@@ -318,7 +318,7 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
 
   - Coded description of a sales tax category (see [VAT Breakdown](#vat-breakdown))
   - Coded description of a sales tax type (see [VAT Breakdown](#vat-breakdown))
-  - The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the sales tax category and the category-specific sales tax rate  must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
+  - The VAT rate applicable to the item invoiced and expressed as a percentage. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
   - Tax amount. Information only for taxes that are not VAT.
   - Reason for tax exemption (free text)
   - Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
