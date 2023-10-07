@@ -65,7 +65,7 @@ $document->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "M
 $document->setDocumentSellerContact("Heinz Müller", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de");
 ```
 
-This call will render
+These calls will render
 
 ```xml
 <ram:SellerTradeParty>
@@ -103,7 +103,7 @@ $document->setDocumentBuyerReference("34676-342323");
 $document->setDocumentBuyerAddress("Kundenstraße 15", "", "", "69876", "Frankfurt", "DE");
 ```
 
-Thie calls will render
+These calls will render
 
 ```xml
 <ram:BuyerTradeParty>
@@ -121,3 +121,76 @@ Thie calls will render
 ### Restrictions on adding trading parties
 
 All methods that add a trading party to the document have in common that the corresponding ``setDocumentXXXXX`` must always be called first. For example, if ``setDocumentSellerAddress`` is called before ``setDocumentSeller``, nothing happens.
+
+### Amount summation on document level
+
+Each invoice document has a total of the line items with net, VAT and gross totals. This can be achieved with the ``setDocumentSummation`` method:
+
+```php
+$document->setDocumentSummation(529.87, 529.87, 473.00, 0.0, 0.0, 473.00, 56.87, null, 0.0);
+```
+
+This call will render
+
+```xml
+<ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+    <ram:LineTotalAmount>473.00</ram:LineTotalAmount>
+    <ram:ChargeTotalAmount>0.00</ram:ChargeTotalAmount>
+    <ram:AllowanceTotalAmount>0.00</ram:AllowanceTotalAmount>
+    <ram:TaxBasisTotalAmount>473.00</ram:TaxBasisTotalAmount>
+    <ram:TaxTotalAmount currencyID="EUR">56.87</ram:TaxTotalAmount>
+    <ram:GrandTotalAmount>529.87</ram:GrandTotalAmount>
+    <ram:TotalPrepaidAmount>0.00</ram:TotalPrepaidAmount>
+    <ram:DuePayableAmount>529.87</ram:DuePayableAmount>
+</ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+```
+
+### VAT breakdown
+
+As a rule, an invoice document must at least include one VAT statement. A statement can be added using the ``addDocumentTax`` method. This method can be called several times. It makes sense to group the VAT statements according to tax category, tax type and VAT rate:
+
+```php
+$document->addDocumentTax("S", "VAT", 275.0, 19.25, 7.0);
+$document->addDocumentTax("S", "VAT", 198.0, 37.62, 19.0);
+```
+
+These calls will render
+
+```xml
+<ram:ApplicableTradeTax>
+    <ram:CalculatedAmount>19.25</ram:CalculatedAmount>
+    <ram:TypeCode>VAT</ram:TypeCode>
+    <ram:BasisAmount>275.00</ram:BasisAmount>
+    <ram:CategoryCode>S</ram:CategoryCode>
+    <ram:RateApplicablePercent>7.00</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>
+<ram:ApplicableTradeTax>
+    <ram:CalculatedAmount>37.62</ram:CalculatedAmount>
+    <ram:TypeCode>VAT</ram:TypeCode>
+    <ram:BasisAmount>198.00</ram:BasisAmount>
+    <ram:CategoryCode>S</ram:CategoryCode>
+    <ram:RateApplicablePercent>19.00</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>
+```
+
+Begriffserklärung
+
+- __Tax Category__
+
+  _Coded description of a sales tax category_
+
+  - S = sales tax is due at the normal rate
+  - Z = goods to be taxed according to the zero rate
+  - E = tax exempt
+  - AE = reversal of tax liability
+  - K = VAT is not shown for intra-community deliveries
+  - G = tax not levied due to export outside the EU
+  - O = Outside the tax scope
+  - L = IGIC (Canary Islands)
+  - M = IPSI (Ceuta / Melilla)
+
+- __Tax Type__
+
+  _Coded description of a sales tax category_
+
+  __Note:__ This always the fixed value ``VAT``
