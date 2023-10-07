@@ -1,4 +1,4 @@
-# Create new Document
+## Create new Document
 
 If you want to create a new electronic document, please use the class `` horstoeko\zugferd\ZugferdDocumentBuilder``. This provides all the possibilities to create a compliant electronic document in the form of an XML. It is very easy to get started:
 
@@ -27,3 +27,38 @@ You can find more in-depth information on the following websites:
 * [ZUGFeRD](https://de.wikipedia.org/wiki/ZUGFeRD) (German)
 * [XRechnung](https://de.wikipedia.org/wiki/XRechnung) (German)
 * [Factur-X](http://fnfe-mpe.org/factur-x/factur-x_en) (France)
+
+## Using the created Document
+
+### General information
+
+There is a ``setDocumentInformation`` method that takes the general invoice information, such as the invoice number and date, but also other information such as the invoice currency:
+
+```php
+$document->setDocumentInformation("471102", "380", \DateTime::createFromFormat("Ymd", "20180305"), "EUR");
+```
+
+### Adding Trade Parties
+
+Depending on the profile used, there are a different number of parties. The two most important ones, which must always be indicated, are the buyer party and the seller party:
+
+Seller
+
+```php
+$document->setDocumentSeller("Lieferant GmbH", "549910");
+$document->addDocumentSellerGlobalId("4000001123452", "0088");
+$document->addDocumentSellerTaxRegistration("FC", "201/113/40209");
+$document->addDocumentSellerTaxRegistration("VA", "DE123456789");
+$document->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "München", "DE");
+$document->setDocumentSellerContact("Heinz Mükker", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de");
+```
+
+Buyer
+
+```php
+$document->setDocumentBuyer("Kunden AG Mitte", "GE2020211");
+$document->setDocumentBuyerReference("34676-342323");
+$document->setDocumentBuyerAddress("Kundenstraße 15", "", "", "69876", "Frankfurt", "DE");
+```
+
+All methods that add a trading party to the document have in common that the corresponding ``setDocumentXXXXX`` must always be called first. For example, if ``setDocumentSellerAddress`` is called before ``setDocumentSeller``, nothing happens.
