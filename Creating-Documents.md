@@ -38,6 +38,18 @@ There is a ``setDocumentInformation`` method that takes the general invoice info
 $document->setDocumentInformation("471102", "380", \DateTime::createFromFormat("Ymd", "20180305"), "EUR");
 ```
 
+This call will render
+
+```xml
+<rsm:ExchangedDocument>
+  <ram:ID>471102</ram:ID>
+  <ram:TypeCode>380</ram:TypeCode>
+  <ram:IssueDateTime>
+    <udt:DateTimeString format="102">20180305</udt:DateTimeString>
+  </ram:IssueDateTime>
+</rsm:ExchangedDocument>
+```
+
 ### Adding Trade Parties
 
 Depending on the profile used, there are a different number of parties. The two most important ones, which must always be indicated, are the buyer party and the seller party:
@@ -50,7 +62,37 @@ $document->addDocumentSellerGlobalId("4000001123452", "0088");
 $document->addDocumentSellerTaxRegistration("FC", "201/113/40209");
 $document->addDocumentSellerTaxRegistration("VA", "DE123456789");
 $document->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "München", "DE");
-$document->setDocumentSellerContact("Heinz Mükker", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de");
+$document->setDocumentSellerContact("Heinz Müller", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de");
+```
+
+This call will render
+
+```xml
+<ram:SellerTradeParty>
+    <ram:ID>549910</ram:ID>
+    <ram:GlobalID schemeID="0088">4000001123452</ram:GlobalID>
+    <ram:Name>Lieferant GmbH</ram:Name>
+    <ram:DefinedTradeContact>
+        <ram:PersonName>Heinz Müller</ram:PersonName>
+        <ram:DepartmentName>Buchhaltung</ram:DepartmentName>
+        <ram:TelephoneUniversalCommunication>
+        <ram:CompleteNumber>+49-111-2222222</ram:CompleteNumber>
+        <ram:URIID>info@lieferant.de</ram:URIID>
+        </ram:EmailURIUniversalCommunication>
+    </ram:DefinedTradeContact>
+    <ram:PostalTradeAddress>
+        <ram:PostcodeCode>80333</ram:PostcodeCode>
+        <ram:LineOne>Lieferantenstraße 20</ram:LineOne>
+        <ram:CityName>München</ram:CityName>
+        <ram:CountryID>DE</ram:CountryID>
+    </ram:PostalTradeAddress>
+    <ram:SpecifiedTaxRegistration>
+        <ram:ID schemeID="FC">201/113/40209</ram:ID>
+    </ram:SpecifiedTaxRegistration>
+    <ram:SpecifiedTaxRegistration>
+        <ram:ID schemeID="VA">DE123456789</ram:ID>
+    </ram:SpecifiedTaxRegistration>
+</ram:SellerTradeParty>
 ```
 
 Buyer
@@ -59,6 +101,21 @@ Buyer
 $document->setDocumentBuyer("Kunden AG Mitte", "GE2020211");
 $document->setDocumentBuyerReference("34676-342323");
 $document->setDocumentBuyerAddress("Kundenstraße 15", "", "", "69876", "Frankfurt", "DE");
+```
+
+Thie calls will render
+
+```xml
+<ram:BuyerTradeParty>
+    <ram:ID>GE2020211</ram:ID>
+    <ram:Name>Kunden AG Mitte</ram:Name>
+    <ram:PostalTradeAddress>
+        <ram:PostcodeCode>69876</ram:PostcodeCode>
+        <ram:LineOne>Kundenstraße 15</ram:LineOne>
+        <ram:CityName>Frankfurt</ram:CityName>
+        <ram:CountryID>DE</ram:CountryID>
+    </ram:PostalTradeAddress>
+</ram:BuyerTradeParty>
 ```
 
 __ATTENTION - All methods that add a trading party to the document have in common that the corresponding ``setDocumentXXXXX`` must always be called first. For example, if ``setDocumentSellerAddress`` is called before ``setDocumentSeller``, nothing happens.__
