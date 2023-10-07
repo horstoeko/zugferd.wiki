@@ -118,4 +118,6 @@ Thie calls will render
 </ram:BuyerTradeParty>
 ```
 
-__ATTENTION - All methods that add a trading party to the document have in common that the corresponding ``setDocumentXXXXX`` must always be called first. For example, if ``setDocumentSellerAddress`` is called before ``setDocumentSeller``, nothing happens.__
+### Restrictions on adding trading parties
+
+All methods that add a trading party to the document have in common that the corresponding ``setDocumentXXXXX`` must always be called first. For example, if ``setDocumentSellerAddress`` is called before ``setDocumentSeller``, nothing happens.
