@@ -356,8 +356,8 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
 
   Parameters (in order of method declaration)
 
-  - Coded description of a sales tax category (see [VAT Breakdown](#vat-breakdown))
-  - Coded description of a sales tax type (see [VAT Breakdown](#vat-breakdown))
+  - Coded description of a sales tax category (see [Specifying a VAT breakdown](#specifying-a-vat-breakdown))
+  - Coded description of a sales tax type (see [Specifying a VAT breakdown](#specifying-a-vat-breakdown))
   - The VAT rate applicable to the item invoiced and expressed as a percentage. For example, the value 20 is given for 20% (and not 0.2)
   - Tax amount. Information only for taxes that are not VAT.
   - Reason for tax exemption (free text)
