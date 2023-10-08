@@ -219,13 +219,13 @@ Explanation of terms
 
   _Coded description of a sales tax category_
 
-  Each VAT breakdown must be identified by a VAT category code. See the code list [UNTDID 5305](https://github.com/horstoeko/zugferd/wiki/Codelistts#untdid-5305) for other possible values
+  Each VAT breakdown must be identified by a VAT category code. See the code list [UNTDID 5305](https://github.com/horstoeko/zugferd/wiki/Codelists#untdid-5305) for other possible values
 
 - __Tax Type__
 
   _Coded description of a sales tax type_
 
-  In EN 16931, only the tax type with the code "VAT" is supported. If other tax types are to be specified, such as insurance tax or mineral oil tax, the EXTENDED profile must be used. The code for the tax type must then be taken from the code list [UNTDID 5153](https://github.com/horstoeko/zugferd/wiki/Codelistts#untdid-5153).
+  In EN 16931, only the tax type with the code "VAT" is supported. If other tax types are to be specified, such as insurance tax or mineral oil tax, the EXTENDED profile must be used. The code for the tax type must then be taken from the code list [UNTDID 5153](https://github.com/horstoeko/zugferd/wiki/Codelists#untdid-5153).
 
 ### Adding document positions
 
@@ -308,7 +308,7 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
   | description | A description of the item, the item description makes it possible to describe the item and its properties in more detail than is possible with the item name. | X
   | sellerAssignedID | An identifier assigned to the item by the seller | X
   | buyerAssignedID | An identifier assigned to the item by the buyer. The article number of the buyer is a clear, bilaterally agreed identification of the product. It can, for example, be the customer article number or the article number assigned by the manufacturer. | X
-  | globalIDType | The identifier for the identification scheme of the identifier of an item according to registered scheme. The identification scheme shall be specified from the entries in the list published by the ISO/IEC 6523 Maintenance Agency. See [ISO/IEC 17 6523](https://github.com/horstoeko/zugferd/wiki/Codelistts#isoiec-17-6523---identifier-scheme-code-icd) | X
+  | globalIDType | The identifier for the identification scheme of the identifier of an item according to registered scheme. The identification scheme shall be specified from the entries in the list published by the ISO/IEC 6523 Maintenance Agency. See [ISO/IEC 17 6523](https://github.com/horstoeko/zugferd/wiki/Codelists#isoiec-17-6523---identifier-scheme-code-icd) | X
   | globalID | Identification of an article according to the registered scheme (Global identifier of the product, GTIN, ...) | X
 
 - __setDocumentPositionGrossPrice__
@@ -344,11 +344,11 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
   | Name | Description | Optional
   | :--- | :---------- | :------:
   | billedQuantity | The quantity of individual items (goods or services) billed in the relevant line |
-  | billedQuantityUnitCode | The unit of measure applicable to the amount billed. The unit of measurement must be taken from the lists from [UN/ECE Recommendation N°20 "Codes for Units of Measure Used in International Trade"](https://github.com/horstoeko/zugferd/wiki/Codelistts#unece-recommendation-n20) and [UN/ECE Recommendation N°21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials"](https://github.com/horstoeko/zugferd/wiki/Codelistts#unece-recommendation-n21) using the UN/ECE Rec No. 20 Intro 2.a) |
+  | billedQuantityUnitCode | The unit of measure applicable to the amount billed. The unit of measurement must be taken from the lists from [UN/ECE Recommendation N°20 "Codes for Units of Measure Used in International Trade"](https://github.com/horstoeko/zugferd/wiki/Codelists#unece-recommendation-n20) and [UN/ECE Recommendation N°21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials"](https://github.com/horstoeko/zugferd/wiki/Codelists#unece-recommendation-n21) using the UN/ECE Rec No. 20 Intro 2.a) |
   | chargeFreeQuantity | Quantity, free of charge | X
-  | chargeFreeQuantityUnitCode | Unit of measure code for the quantity free of charge. The unit of measurement must be taken from the lists from [UN/ECE Recommendation N°20 "Codes for Units of Measure Used in International Trade"](https://github.com/horstoeko/zugferd/wiki/Codelistts#unece-recommendation-n20) and [UN/ECE Recommendation N°21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials"](https://github.com/horstoeko/zugferd/wiki/Codelistts#unece-recommendation-n21) using the UN/ECE Rec No. 20 Intro 2.a) | X
+  | chargeFreeQuantityUnitCode | Unit of measure code for the quantity free of charge. The unit of measurement must be taken from the lists from [UN/ECE Recommendation N°20 "Codes for Units of Measure Used in International Trade"](https://github.com/horstoeko/zugferd/wiki/Codelists#unece-recommendation-n20) and [UN/ECE Recommendation N°21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials"](https://github.com/horstoeko/zugferd/wiki/Codelists#unece-recommendation-n21) using the UN/ECE Rec No. 20 Intro 2.a) | X
   | packageQuantity | Number of packages | X
-  | packageQuantityUnitCode | Unit of measure code for number of packages. The unit of measurement must be taken from the lists from [UN/ECE Recommendation N°20 "Codes for Units of Measure Used in International Trade"](https://github.com/horstoeko/zugferd/wiki/Codelistts#unece-recommendation-n20) and [UN/ECE Recommendation N°21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials"](https://github.com/horstoeko/zugferd/wiki/Codelistts#unece-recommendation-n21) using the UN/ECE Rec No. 20 Intro 2.a) | X
+  | packageQuantityUnitCode | Unit of measure code for number of packages. The unit of measurement must be taken from the lists from [UN/ECE Recommendation N°20 "Codes for Units of Measure Used in International Trade"](https://github.com/horstoeko/zugferd/wiki/Codelists#unece-recommendation-n20) and [UN/ECE Recommendation N°21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials"](https://github.com/horstoeko/zugferd/wiki/Codelists#unece-recommendation-n21) using the UN/ECE Rec No. 20 Intro 2.a) | X
 
 - __addDocumentPositionTax__
 
