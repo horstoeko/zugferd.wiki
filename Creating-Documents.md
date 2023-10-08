@@ -245,12 +245,14 @@ Explanation of terms
     | S | Standard rate | Code specifying the standard rate. |
     | Z | Zero rated goods | Code specifying that the goods are at a zero rate. |
 
+  See also the code list [UNTDID 5153](https://unece.org/fileadmin/DAM/trade/untdid/d16b/tred/tred5305.htm) for other possible values
+
 - __Tax Type__
 
   _Coded description of a sales tax type_
 
   __Note:__ In EN 16931, only the tax type with the code "VAT" is supported.
-If other tax types are to be specified, such as insurance tax or mineral oil tax, the EXTENDED profile must be used. The code for the tax type must then be taken from the code list UNTDID 5153.
+If other tax types are to be specified, such as insurance tax or mineral oil tax, the EXTENDED profile must be used. The code for the tax type must then be taken from the code list [UNTDID 5153](https://unece.org/fileadmin/DAM/trade/untdid/d15a/tred/tred5153.htm).
 
 ### Adding document positions
 
