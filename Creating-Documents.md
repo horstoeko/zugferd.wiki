@@ -335,7 +335,7 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
   | description | A description of the item, the item description makes it possible to describe the item and its properties in more detail than is possible with the item name. | X
   | sellerAssignedID | An identifier assigned to the item by the seller | X
   | buyerAssignedID | An identifier assigned to the item by the buyer. The article number of the buyer is a clear, bilaterally agreed identification of the product. It can, for example, be the customer article number or the article number assigned by the manufacturer. | X
-  | globalIDType | The identifier for the identification scheme of the identifier of an item according to registered scheme. The identification scheme shall be specified from the entries in the list published by the ISO/IEC 6523 Maintenance Agency. | X
+  | globalIDType | The identifier for the identification scheme of the identifier of an item according to registered scheme. The identification scheme shall be specified from the entries in the list published by the ISO/IEC 6523 Maintenance Agency. See [ISO/IEC 17 6523](https://github.com/horstoeko/zugferd/wiki/Codelistts#isoiec-17-6523---identifier-scheme-code-icd) | X
   | globalID | Identification of an article according to the registered scheme (Global identifier of the product, GTIN, ...) | X
 
 - __setDocumentPositionGrossPrice__
