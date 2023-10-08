@@ -219,17 +219,13 @@ Explanation of terms
 
   _Coded description of a sales tax category_
 
-  Each VAT breakdown must be identified by a VAT category code:
-
-
-  See also the code list [UNTDID 5305](https://unece.org/fileadmin/DAM/trade/untdid/d16b/tred/tred5305.htm) for other possible values
+  Each VAT breakdown must be identified by a VAT category code. See the code list [UNTDID 5305](https://github.com/horstoeko/zugferd/wiki/Codelistts#untdid-5305) for other possible values
 
 - __Tax Type__
 
   _Coded description of a sales tax type_
 
-  __Note:__ In EN 16931, only the tax type with the code "VAT" is supported.
-If other tax types are to be specified, such as insurance tax or mineral oil tax, the EXTENDED profile must be used. The code for the tax type must then be taken from the code list [UNTDID 5153](https://unece.org/fileadmin/DAM/trade/untdid/d15a/tred/tred5153.htm).
+  In EN 16931, only the tax type with the code "VAT" is supported. If other tax types are to be specified, such as insurance tax or mineral oil tax, the EXTENDED profile must be used. The code for the tax type must then be taken from the code list [UNTDID 5153](https://unece.org/fileadmin/DAM/trade/untdid/d15a/tred/tred5153.htm).
 
 ### Adding document positions
 

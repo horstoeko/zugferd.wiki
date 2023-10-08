@@ -2,7 +2,8 @@
 
 - [Table of contents](#table-of-contents)
 - [ISO/IEC 17 6523 - Identifier scheme code (ICD)](#isoiec-17-6523---identifier-scheme-code-icd)
-- [UNTDID 5305 Duty or tax or fee category code](#untdid-5305-duty-or-tax-or-fee-category-code)
+- [UNTDID 5305](#untdid-5305)
+- [UNTDID 5153](#untdid-5153)
 - [VAT exemption reason code list](#vat-exemption-reason-code-list)
 
 ## ISO/IEC 17 6523 - Identifier scheme code (ICD)
@@ -230,7 +231,7 @@ Classes moyennes et Energie |
 | XR02 | Freischaltcode | digitaler Gutschein für die Nutzung einer digitale Gesundheitsanwendung (DiGA) nach Paragraph 139e SGB V |
 | XR03 | IK | eindeutiges Kennzeichen für einen Leistungserbringer nach Paragraph 293 SGB V |
 
-## UNTDID 5305 Duty or tax or fee category code
+## UNTDID 5305
 
 The code list is based on code list 5305 (customs or tax or fee category code) of the United Trade Data Interchange Directory (UNTDID).
 
@@ -260,6 +261,10 @@ The code list is based on code list 5305 (customs or tax or fee category code) o
 | O | Services outside scope of tax | Code specifying that taxes are not applicable to the services. |
 | S | Standard rate | Code specifying the standard rate. |
 | Z | Zero rated goods | Code specifying that the goods are at a zero rate. |
+
+## UNTDID 5153
+
+- [Source 1](https://unece.org/fileadmin/DAM/trade/untdid/d15a/tred/tred5153.htm)
 
 ## VAT exemption reason code list
 
