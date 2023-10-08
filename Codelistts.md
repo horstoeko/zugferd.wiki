@@ -7,8 +7,8 @@
 
 Structure for the identification of organizations and organization parts is an international standard that defines a structure for uniquely identifying organizations and parts thereof in computer data interchange and specifies the registration procedure to obtain an International Code Designator (ICD) value for an identification scheme.
 
-> [Source 1](https://www.xrepository.de/details/urn:xoev-de:kosit:codeliste:icd)
-> [Source 2](https://docs.peppol.eu/poacc/billing/3.0/codelist/ICD/)
+- [Source 1](https://www.xrepository.de/details/urn:xoev-de:kosit:codeliste:icd)
+- [Source 2](https://docs.peppol.eu/poacc/billing/3.0/codelist/ICD/)
 
 | code | scheme-name | description |
 |  ------ | ------ | ------ |
