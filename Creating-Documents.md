@@ -245,7 +245,7 @@ Explanation of terms
     | S | Standard rate | Code specifying the standard rate. |
     | Z | Zero rated goods | Code specifying that the goods are at a zero rate. |
 
-  See also the code list [UNTDID 5153](https://unece.org/fileadmin/DAM/trade/untdid/d16b/tred/tred5305.htm) for other possible values
+  See also the code list [UNTDID 5305](https://unece.org/fileadmin/DAM/trade/untdid/d16b/tred/tred5305.htm) for other possible values
 
 - __Tax Type__
 
