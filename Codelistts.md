@@ -274,7 +274,7 @@ In EN 16931, only the tax type "turnover tax" with the code "VAT" is supported. 
 
 ## UNTDID 7161
 
-Die Codeliste basiert auf der Codeliste 7161 (Special service description code) des United Trade Data Interchange Directory (UNTDID)
+The code list is based on code list 7161 (Special service description code) of the United Trade Data Interchange Directory (UNTDID).
 
 - [Source 1](https://www.xrepository.de/details/urn:xoev-de:kosit:codeliste:untdid.7161_3#version)
 
