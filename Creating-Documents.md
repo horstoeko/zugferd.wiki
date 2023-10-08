@@ -249,7 +249,8 @@ Explanation of terms
 
   _Coded description of a sales tax type_
 
-  __Note:__ According to the European regulations, this value is fixed at ``VAT``.
+  __Note:__ In EN 16931, only the tax type with the code "VAT" is supported.
+If other tax types are to be specified, such as insurance tax or mineral oil tax, the EXTENDED profile must be used. The code for the tax type must then be taken from the code list UNTDID 5153.
 
 ### Adding document positions
 
