@@ -7,6 +7,9 @@
 
 Structure for the identification of organizations and organization parts is an international standard that defines a structure for uniquely identifying organizations and parts thereof in computer data interchange and specifies the registration procedure to obtain an International Code Designator (ICD) value for an identification scheme.
 
+> [Source 1](https://www.xrepository.de/details/urn:xoev-de:kosit:codeliste:icd)
+> [Source 2](https://docs.peppol.eu/poacc/billing/3.0/codelist/ICD/)
+
 | code | scheme-name | description |
 |  ------ | ------ | ------ |
 | 0002 | System Information et Repertoire des Entreprise et des Etablissements: SIRENE | Notes on Use of Code: The Sirene number is used in France mainly for the official registration in the Trade Register and as the only number used between authorities and organizations, and between authorities when dealing with data interchange on organizations. Issuing agency: Institut National de la Statistique et des Etudes Economiques, (I.N.S.E.E.), France. |
