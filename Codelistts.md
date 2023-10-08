@@ -264,6 +264,8 @@ The code list is based on code list 5305 (customs or tax or fee category code) o
 
 ## UNTDID 5153
 
+In EN 16931, only the tax type "turnover tax" with the code "VAT" is supported. If other tax types are to be specified, such as insurance tax or mineral oil tax, the EXTENDED profile must be used. The code for the tax type must then be taken from the code list UNTDID 5153.
+
 - [Source 1](https://unece.org/fileadmin/DAM/trade/untdid/d15a/tred/tred5153.htm)
 
 ## VAT exemption reason code list
