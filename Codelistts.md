@@ -10,6 +10,7 @@
 - [UNTDID 4461](#untdid-4461)
 - [UNTDID 2005](#untdid-2005)
 - [UNTDID 4451](#untdid-4451)
+- [UNTDID 6313](#untdid-6313)
 - [VAT exemption reason code list](#vat-exemption-reason-code-list)
 - [UN/ECE Recommendation N°20](#unece-recommendation-n20)
 - [UN/ECE Recommendation N°21](#unece-recommendation-n21)
@@ -2728,6 +2729,12 @@ The code list is based on code list 4451 (Text subject code qualifier) of the Un
 | TXD | Tax declaration | The text contains a statement constituting a tax declaration. |
 | WHI | Warehouse instruction/information | Note contains warehouse information. |
 | ZZZ | Mutually defined | Note contains information mutually defined by trading partners. |
+
+## UNTDID 6313
+
+List of codes specifying the attribute measured.
+
+- [Source 1](https://service.unece.org/trade/untdid/d13b/tred/tred6313.htm)
 
 ## VAT exemption reason code list
 
