@@ -233,7 +233,7 @@ Explanation of terms
 
   _Coded description of a sales tax type_
 
-  __Note:__ This always the fixed value ``VAT``
+  __Note:__ According to the European regulations, this value is fixed at ``VAT``.
 
 ### Adding document positions
 
