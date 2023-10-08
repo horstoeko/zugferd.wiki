@@ -233,6 +233,9 @@ Classes moyennes et Energie |
 
 The code list is based on the Connecting Europe Facility (CEF) VATEX (list of VAT exemption grounds) code list.
 
+- [Source 1](https://docs.peppol.eu/poacc/billing/3.0/codelist/vatex/)
+- [Source 2](https://www.xrepository.de/details/urn:xoev-de:kosit:codeliste:vatex_1)
+
 | Code | code-name | Description | Description (Add.) |
 | :------ | :------ | :------ | :------ |
 | vatex-eu-132 | Exempt based on article 132 of Council Directive 2006/112/EC | Exemptions for certain activities in public interest. |  |
