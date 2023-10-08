@@ -329,12 +329,14 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
 
   Parameters (in order of method declaration)
 
-  - A name of the item (item name)
-  - A description of the item, the item description makes it possible to describe the item and its properties in more detail than is possible with the item name.
-  - An identifier assigned to the item by the seller
-  - An identifier assigned to the item by the buyer. The article number of the buyer is a clear, bilaterally agreed identification of the product. It can, for example, be the customer article number or the article number assigned by the manufacturer.
-  - Global ID scheme
-  - Identification of an article according to the registered scheme (Global identifier of the product, GTIN, ...)
+  | Name | Description | Optional
+  | :--- | :---------- | :------:
+  | name | A name of the item (item name) |
+  | description | A description of the item, the item description makes it possible to describe the item and its properties in more detail than is possible with the item name. | X
+  | sellerAssignedID | An identifier assigned to the item by the seller | X
+  | buyerAssignedID | An identifier assigned to the item by the buyer. The article number of the buyer is a clear, bilaterally agreed identification of the product. It can, for example, be the customer article number or the article number assigned by the manufacturer. | X
+  | globalIDType | The identifier for the identification scheme of the identifier of an item according to registered scheme. The identification scheme shall be specified from the entries in the list published by the ISO/IEC 6523 Maintenance Agency. | X
+  | globalID | Identification of an article according to the registered scheme (Global identifier of the product, GTIN, ...) | X
 
 - __setDocumentPositionGrossPrice__
 
@@ -342,9 +344,11 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
 
   Parameters (in order of method declaration)
 
-  - The unit price excluding sales tax __before__ deduction of the discount on the item price. If the price is shown according to the net calculation, the price must also be shown according to the gross calculation.
-  - The number of item units for which the price applies (price base quantity)
-  - The unit code of the number of item units for which the price applies (price base quantity)
+  | Name | Description | Optional
+  | :--- | :---------- | :------:
+  | amount | The unit price excluding sales tax __before__ deduction of the discount on the item price. If the price is shown according to the net calculation, the price must also be shown according to the gross calculation. |
+  | basisQuantity | The number of item units for which the price applies (price base quantity) | X
+  | basisQuantityUnitCode | The unit code of the number of item units for which the price applies (price base quantity) | X
 
 - __setDocumentPositionNetPrice__
 
@@ -352,9 +356,11 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
 
   Parameters (in order of method declaration)
 
-  - Net price of the item
-  - Base quantity at the item price
-  - Code of the unit of measurement of the base quantity at the item price
+  | Name | Description | Optional
+  | :--- | :---------- | :------:
+  | amount | The price of an item excluding VAT after deduction of the discount on the item price. |
+  | basisQuantity | The number of item units for which the price applies (price base quantity) | X
+  | basisQuantityUnitCode | The unit code of the number of item units for which the price applies (price base quantity) | X
 
 - __setDocumentPositionQuantity__
 
@@ -362,12 +368,14 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
 
   Parameters (in order of method declaration)
 
-  - The quantity of individual items (goods or services) billed in the relevant line
-  - The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from the lists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" and UN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials (with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected
-  - Quantity, free of charge
-  - Unit of measure code for the quantity free of charge
-  - Number of packages
-  - Unit of measure code for number of packages
+  | Name | Description | Optional
+  | :--- | :---------- | :------:
+  | billedQuantity | The quantity of individual items (goods or services) billed in the relevant line |
+  | billedQuantityUnitCode | The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from the lists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" and UN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials (with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected |
+  | chargeFreeQuantity | Quantity, free of charge | X
+  | chargeFreeQuantityUnitCode | Unit of measure code for the quantity free of charge | X
+  | packageQuantity | Number of packages | X
+  | packageQuantityUnitCode | Unit of measure code for number of packages | X
 
 - __addDocumentPositionTax__
 
@@ -375,12 +383,14 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
 
   Parameters (in order of method declaration)
 
-  - Coded description of a sales tax category (see [Specifying a VAT breakdown](#specifying-a-vat-breakdown))
-  - Coded description of a sales tax type (see [Specifying a VAT breakdown](#specifying-a-vat-breakdown))
-  - The VAT rate applicable to the item invoiced and expressed as a percentage. For example, the value 20 is given for 20% (and not 0.2)
-  - Tax amount. Information only for taxes that are not VAT.
-  - Reason for tax exemption (free text)
-  - Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
+  | Name | Description | Optional
+  | :--- | :---------- | :------:
+  | categoryCode | Coded description of a sales tax category (see [Specifying a VAT breakdown](#specifying-a-vat-breakdown)) |
+  | typeCode | Coded description of a sales tax type (see [Specifying a VAT breakdown](#specifying-a-vat-breakdown)) |
+  | rateApplicablePercent | The VAT rate applicable to the item invoiced and expressed as a percentage. For example, the value 20 is given for 20% (and not 0.2) |
+  | calculatedAmount | Tax amount. Information only for taxes that are not VAT. | X
+  | exemptionReason | Reason for tax exemption (free text) | X
+  | exemptionReasonCode | Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility. (See: [VATEX Code List](https://docs.peppol.eu/poacc/billing/3.0/codelist/vatex/)) | X
 
 - __setDocumentPositionLineSummation__
 
@@ -388,5 +398,7 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
 
   Parameters (in order of method declaration)
 
-  - The total amount of the invoice item. This is the "net" amount, that is, excluding sales tax, but including all surcharges
-  - Total amount of item surcharges and discounts (optional)
+  | Name | Description | Optional
+  | :--- | :---------- | :------:
+  | lineTotalAmount | The total amount of the invoice item. This is the "net" amount, that is, excluding sales tax, but including all surcharges |
+  | totalAllowanceChargeAmount | Total amount of item surcharges and discounts | X
