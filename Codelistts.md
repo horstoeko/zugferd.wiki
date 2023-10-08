@@ -12,6 +12,7 @@
 - [UNTDID 4451](#untdid-4451)
 - [UNTDID 6313](#untdid-6313)
 - [UNTDID 7143](#untdid-7143)
+- [Country codes](#country-codes)
 - [VAT exemption reason code list](#vat-exemption-reason-code-list)
 - [UN/ECE Recommendation N°20](#unece-recommendation-n20)
 - [UN/ECE Recommendation N°21](#unece-recommendation-n21)
@@ -2927,6 +2928,266 @@ The code list is based on code list 7143 (Item type identification code) of the 
 | VS | Vendor's supplemental item number | The item number is a specified by the vendor as a supplemental number for the vendor's purposes. |
 | VX | Vendor specification number | The item number has been allocated by the vendor as a specification number. |
 | ZZZ | Mutually defined | Item type identification mutually agreed between interchanging parties. |
+
+## Country codes
+
+The code list is based on the state and territory classification of the Federal Statistical Office (DESTATIS) and the standard "Country codes" of the International Organization for Standardization (ISO). The present list contains the officially assigned codes (alpha-2 and numeric) of the ISO list as well as the user assigned codes for Kosovo ("XK") and Unknown ("QU"). Short and long names of the entries listed were taken from the DESTATIS list where available. For the code entries not included in the DESTATIS list, the corresponding names were taken from the German version of the standard.
+
+- [Source 1](https://www.xrepository.de/details/urn:xoev-de:kosit:codeliste:country-codes_8#version)
+
+| ISOAlpha2code | DESTATIS code state | ShortName | FullName | ISONumeric | Status |
+| :------ | :------ | :------ | :------ | :------ | :------ |
+| AD | 123 | Andorra | the Principality of Andorra | 020 | |
+| AE | 469 | United Arab Emirates | the United Arab Emirates (Abu Dhabi, Ajman, Dubai, Fujairah, Ras al Khaimah, Sharjah, Umm al Kaiwain) | 784 | |
+| AF | 423 | Afghanistan | the Islamic Republic of Afghanistan | 004 | |
+| AG | 320 | Antigua and Barbuda | Antigua and Barbuda | 028 | |
+| AI | | Anguilla | | 660 | |
+| AL | 121 | Albania | the Republic of Albania | 008 | |
+| AM | 422 | Armenia | the Republic of Armenia | 051 | |
+| AO | 223 | Angola | the Republic of Angola | 024 | |
+| AQ | | Antarctica | | 010 | |
+| AR | 323 | Argentina | the Argentine Republic | 032 | |
+| AS | | American Samoa | | 016 | |
+| AT | 151 | Austria | the Republic of Austria | 040 | |
+| AU | 523 | Australia | Australia | 036 | |
+| AW | | Aruba | | 533 | |
+| AX | | Åland Islands | | 248 | |
+| A-Z | 425 | Azerbaijan | the Republic of Azerbaijan | 031 | |
+| BA | 122 | Bosnia and Herzegovina | Bosnia and Herzegovina | 070 | |
+| BB | 322 | Barbados | Barbados | 052 | |
+| BD | 460 | Bangladesh | the People's Republic of Bangladesh | 050 | |
+| BE | 124 | Belgium | the Kingdom of Belgium | 056 | |
+| BF | 258 | Burkina Faso | Burkina Faso | 854 | |
+| BG | 125 | Bulgaria | the Republic of Bulgaria | 100 | |
+| Bra | 424 | Bahrain | the Kingdom of Bahrain | 048 | |
+| BI | 291 | Burundi | the Republic of Burundi | 108 | |
+| BJ | 229 | Benin | the Republic of Benin | 204 | |
+| BL | | St. Barthelemy | | 652 | |
+| BM | | Bermuda | | 060 | |
+| BN | 429 | Brunei Darussalam | Brunei Darussalam | 096 | |
+| BO | 326 | Plurinational State of Bolivia | the Plurinational State of Bolivia | 068 | |
+| BQ | | Bonaire, St. Eustatius and Saba | | 535 | |
+| BR | 327 | Brazil | the Federative Republic of Brazil | 076 | |
+| BS | 324 | Bahamas | the Commonwealth of the Bahamas | 044 | |
+| BT | 426 | Bhutan | the Kingdom of Bhutan | 064 | |
+| BV | | Bouvet Island | | 074 | |
+| BW | 227 | Botswana | the Republic of Botswana | 072 | |
+| BY | 169 | Belarus | the Republic of Belarus | 112 | |
+| BZ | 330 | Belize | Belize | 084 | |
+| CA | 348 | Canada | Canada | 124 | |
+| CC | | Cocos Islands (Keeling) | | 166 | |
+| CD | 246 | Democratic Republic of Congo | the Democratic Republic of Congo | 180 | |
+| CF | 289 | Central African Republic | the Central African Republic | 140 | |
+| CG | 245 | Congo | the Republic of Congo | 178 | |
+| CH | 158 | Switzerland | the Swiss Confederation | 756 | |
+| CI | 231 | Côte d'Ivoire | the Republic of Côte d’Ivoire | 384 | |
+| CK | | Cook Islands | the Cook Islands | 184 | |
+| CL | 332 | Chile | the Republic of Chile | 152 | |
+| CM | 262 | Cameroon | the Republic of Cameroon | 120 | |
+| CN | 479 | China | the People's Republic of China | 156 | |
+| CO | 349 | Colombia | the Republic of Colombia | 170 | |
+| CR | 334 | Costa Rica | the Republic of Costa Rica | 188 | |
+| CU | 351 | Cuba | the Republic of Cuba | 192 | |
+| CV | 242 | Cabo Verde | the Republic of Cabo Verde | 132 | |
+| CW | | Curacao | | 531 | |
+| CX | | Christmas Island | Territory Christmas Island | 162 | |
+| CY | 181 | Cyprus | the Republic of Cyprus | 196 | |
+| CZ | 164 | Czech Republic | the Czech Republic | 203 | |
+| EN | 000 | Germany | the Federal Republic of Germany | 276 | |
+| DJ | 230 | Djibouti | the Republic of Djibouti | 262 | |
+| DK | 126 | Denmark | the Kingdom of Denmark | 208 | |
+| DM | 333 | Dominica | the Commonwealth of Dominica | 212 | |
+| DO | 335 | Dominican Republic | the Dominican Republic | 214 | |
+| Double room | 221 | Algeria | the People's Democratic Republic of Algeria | 012 | |
+| EC | 336 | Ecuador | the Republic of Ecuador | 218 | |
+| EE | 127 | Estonia | the Republic of Estonia | 233 | |
+| EC | 287 | Egypt | the Arab Republic of Egypt | 818 | |
+| EH | | Western Sahara | | 732 | |
+| HE | 224 | Eritrea | the state of Eritrea | 232 | |
+| IT | 161 | Spain | the Kingdom of Spain | 724 | |
+| ET | 225 | Ethiopia | the Federal Democratic Republic of Ethiopia | 231 | |
+| FI | 128 | Finland | the Republic of Finland | 246 | |
+| FJ | 526 | Fiji | the Republic of Fiji | 242 | |
+| FK | | Falkland Islands (Malvinas) | | 238 | |
+| FM | 545 | Federated States of Micronesia | the Federated States of Micronesia | 583 | |
+| FO | | Faroe Islands | | 234 | |
+| FR | 129 | France | the French Republic | 250 | |
+| GA | 236 | Gabon | the Gabonese Republic | 266 | |
+| GB | 168 | United Kingdom | the United Kingdom of Great Britain and Northern Ireland | 826 | |
+| GD | 340 | Grenada | Grenada | 308 | |
+| GE | 430 | Georgia | Georgia | 268 | |
+| GF | | French Guiana | | 254 | |
+| GG | | Guernsey | | 831 | |
+| GH | 238 | Ghana | the Republic of Ghana | 288 | |
+| GI | | Gibraltar | | 292 | |
+| GL | | Greenland | | 304 | |
+| GM | 237 | Gambia | the Republic of Gambia | 270 | |
+| GN | 261 | Guinea | the Republic of Guinea | 324 | |
+| GP | | Guadeloupe | | 312 | |
+| GQ | 274 | Equatorial Guinea | the Republic of Equatorial Guinea | 226 | |
+| GR | 134 | Greece | the Hellenic Republic | 300 | |
+| GS | | South Georgia and the South Sandwich Islands | | 239 | |
+| GT | 345 | Guatemala | the Republic of Guatemala | 320 | |
+| GU | | Guam | | 316 | |
+| GW | 259 | Guinea Bissau | the Republic of Guinea-Bissau | 624 | |
+| GY | 328 | Guyana | the Cooperative Republic of Guyana | 328 | |
+| HK | 411 | Hong Kong | the Hong Kong Special Administrative Region | 344 | |
+| HM | | Heard and the McDonald Islands | Heard Territory and the McDonald Islands | 334 | |
+| HN | 347 | Honduras | the Republic of Honduras | 340 | |
+| HR | 130 | Croatia | the Republic of Croatia | 191 | |
+| HT | 346 | Haiti | the Republic of Haiti | 332 | |
+| HU | 165 | Hungary | Hungary | 348 | |
+| ID | 437 | Indonesia | the Republic of Indonesia | 360 | |
+| IE | 135 | Ireland | Ireland | 372 | |
+| IL | 441 | Israel | the State of Israel | 376 | |
+| IN | | Isle of Man | | 833 | |
+| IN | 436 | India | the Republic of India | 356 | |
+| IO | | British Indian Ocean Territory | | 086 | |
+| IQ | 438 | Iraq | the Republic of Iraq | 368 | |
+| IR | 439 | Islamic Republic of Iran | the Islamic Republic of Iran | 364 | |
+| IS | 136 | Iceland | the Republic of Iceland | 352 | |
+| IT | 137 | Italy | the Italian Republic | 380 | |
+| EVER | | Jersey | | 832 | |
+| JM | 355 | Jamaica | Jamaica | 388 | |
+| JO | 445 | Jordan | the Hashemite Kingdom of Jordan | 400 | |
+| JP | 442 | Japan | Japan | 392 | |
+| KE | 243 | Kenya | the Republic of Kenya | 404 | |
+| KG | 450 | Kyrgyzstan | the Kyrgyz Republic | 417 | |
+| KH | 446 | Cambodia | the Kingdom of Cambodia | 116 | |
+| AI | 530 | Kiribati | the Republic of Kiribati | 296 | |
+| KM | 244 | Comoros | the Union of the Comoros | 174 | |
+| KN | 370 | Saint Kitts and Nevis | the Federation of Saint Kitts and Nevis | 659 | |
+| CP | 434 | Democratic People's Republic of Korea | the Democratic People's Republic of Korea | 408 | |
+| KR | 467 | Republic of Korea | the Republic of Korea | 410 | |
+| KW | 448 | Kuwait | the state of Kuwait | 414 | |
+| KY | | Cayman Islands | | 136 | |
+| Concentration camp | 444 | Kazakhstan | the Republic of Kazakhstan | 398 | |
+| LA | 449 | Lao People's Democratic Republic | the Lao People's Democratic Republic | 418 | |
+| LB | 451 | Lebanon | the Lebanese Republic | 422 | |
+| LC | 366 | Saint Lucia | Saint Lucia | 662 | |
+| LI | 141 | Liechtenstein | the Principality of Liechtenstein | 438 | |
+| LK | 431 | Sri Lanka | the Democratic Socialist Republic of Sri Lanka | 144 | |
+| LR | 247 | Liberia | the Republic of Liberia | 430 | |
+| LS | 226 | Lesotho | the Kingdom of Lesotho | 426 | |
+| LT | 142 | Lithuania | the Republic of Lithuania | 440 | |
+| LU | 143 | Luxembourg | the Grand Duchy of Luxembourg | 442 | |
+| LV | 139 | Latvia | the Republic of Latvia | 428 | |
+| LY | 248 | Libya | the state of Libya | 434 | |
+| M.A. | 252 | Morocco | the Kingdom of Morocco | 504 | |
+| MC | 147 | Monaco | the Principality of Monaco | 492 | |
+| MD | 146 | Republic of Moldova | the Republic of Moldova | 498 | |
+| ME | 140 | Montenegro | Montenegro | 499 | |
+| MF | | St. Martin (French part) | | 663 | |
+| MG | 249 | Madagascar | the Republic of Madagascar | 450 | |
+| MH | 544 | Marshall Islands | the Republic of Marshall Islands | 584 | |
+| MK | 144 | North Macedonia | the Republic of North Macedonia | 807 | |
+| ML | 251 | Mali | the Republic of Mali | 466 | |
+| MM | 427 | Myanmar | the Republic of the Union of Myanmar | 104 | |
+| MN | 457 | Mongolia | Mongolia | 496 | |
+| MO | 412 | Macau | the Macau Special Administrative Region | 446 | |
+| MP | | Mariana Islands, Northern | Commonwealth of the Northern Mariana Islands | 580 | |
+| MQ | | Martinique | | 474 | |
+| MR | 239 | Mauritania | the Islamic Republic of Mauritania | 478 | |
+| MS | | Montserrat | | 500 | |
+| MT | 145 | Malta | the Republic of Malta | 470 | |
+| MU | 253 | Mauritius | the Republic of Mauritius | 480 | |
+| MV | 454 | Maldives | the Republic of Maldives | 462 | |
+| MW | 256 | Malawi | the Republic of Malawi | 454 | |
+| MX | 353 | Mexico | the United Mexican States | 484 | |
+| MY | 482 | Malaysia | Malaysia | 458 | |
+| MZ | 254 | Mozambique | the Republic of Mozambique | 508 | |
+| NA | 267 | Namibia | the Republic of Namibia | 516 | |
+| NC | | New Caledonia | | 540 | |
+| NE | 255 | Niger | the Republic of Niger | 562 | |
+| NF | | Norfolk Island | | 574 | |
+| NG | 232 | Nigeria | the Federal Republic of Nigeria | 566 | |
+| NI | 354 | Nicaragua | the Republic of Nicaragua | 558 | |
+| NL | 148 | Netherlands | the Kingdom of the Netherlands | 528 | |
+| NO | 149 | Norway | the Kingdom of Norway | 578 | |
+| NP | 458 | Nepal | the Democratic Federal Republic
+| NO | 531 | Nauru | the Republic of Nauru | 520 | |
+| NU | | Niue | Niue | 570 | |
+| NZ | 536 | New Zealand | New Zealand | 554 | |
+| OM | 456 | Oman | the Sultanate of Oman | 512 | |
+| PA | 357 | Panama | the Republic of Panama | 591 | |
+| PE | 361 | Peru | the Republic of Peru | 604 | |
+| PF | | French Polynesia | | 258 | |
+| PG | 538 | Papua New Guinea | the Independent State of Papua New Guinea | 598 | |
+| PH | 462 | Philippines | the Republic of the Philippines | 608 | |
+| PK | 461 | Pakistan | the Islamic Republic of Pakistan | 586 | |
+| PL | 152 | Poland | the Republic of Poland | 616 | |
+| PM | | St Pierre and Miquelon | | 666 | |
+| PM | | Pitcairn Islands | | 612 | |
+| PR | | Puerto Rico | Free State of Puerto Rico | 630 | |
+| PS | | Palestinian Territories | Palestinian Territories | 275 | In the international standard ISO 3166, the country symbols PS and PSE are assigned the country name “State of Palestine” or “État de Palestine” (in German “State of Palestine”). The Federal Republic of Germany does not recognize the Palestinian territories as a state. |
+| PT | 153 | Portugal | the Portuguese Republic | 620 | |
+| PW | 537 | Palau | the Republic of Palau | 585 | |
+| PY | 359 | Paraguay | the Republic of Paraguay | 600 | |
+| QA | 447 | Qatar | the state of Qatar | 634 | |
+| QU | | Unknown | Unknown | | user assigned code |
+| RE | | Reunion | | 638 | |
+| RO | 154 | Romania | Romania | 642 | |
+| RS | 170 | Serbia | the Republic of Serbia | 688 | |
+| RU | 160 | Russian Federation | the Russian Federation | 643 | |
+| RW | 265 | Rwanda | the Republic of Rwanda | 646 | |
+| SA | 472 | Saudi Arabia | the Kingdom of Saudi Arabia | 682 | |
+| SB | 524 | Solomon Islands | the Solomon Islands | 090 | |
+| SC | 271 | Seychelles | the Republic of Seychelles | 690 | |
+| SD | 277 | Sudan | the Republic of Sudan | 729 | |
+| SE | 157 | Sweden | the Kingdom of Sweden | 752 | |
+| SG | 474 | Singapore | the Republic of Singapore | 702 | |
+| SH | | St. Helena, Ascension and Tristan da Cunha | | 654 | |
+| SI | 131 | Slovenia | the Republic of Slovenia | 705 | |
+| SJ | | Svalbard and Jan Mayen | | 744 | |
+| SK | 155 | Slovakia | the Slovak Republic | 703 | |
+| SL | 272 | Sierra Leone | the Republic of Sierra Leone | 694 | |
+| SM | 156 | San Marino | the Republic of San Marino | 674 | |
+| SN | 269 | Senegal | the Republic of Senegal | 686 | |
+| SUN | 273 | Somalia | the Federal Republic of Somalia | 706 | |
+| SR | 364 | Suriname | the Republic of Suriname | 740 | |
+| SS | 278 | South Sudan | the Republic of South Sudan | 728 | |
+| ST | 268 | Sao Tome and Principe | the Democratic Republic of São Tomé and Príncipe | 678 | |
+| SV | 337 | El Salvador | the Republic of El Salvador | 222 | |
+| SX | | St. Martin (Dutch part) | | 534 | |
+| SY | 475 | Syrian Arab Republic | the Syrian Arab Republic | 760 | |
+| SZ | 281 | Eswatini | the Kingdom of Eswatini | 748 | |
+| TC | | Turks and Caicos Islands | | 796 | |
+| TD | 284 | Chad | the Republic of Chad | 148 | |
+| TF | | French Southern and Antarctic Territories | | 260 | |
+| TG | 283 | Togo | the Republic of Togo | 768 | |
+| TH | 476 | Thailand | the Kingdom of Thailand | 764 | |
+| TJ | 470 | Tajikistan | the Republic of Tajikistan | 762 | |
+| TK | | Tokelau | | 772 | |
+| TL | 483 | Timor Leste | the Democratic Republic of Timor-Leste | 626 | |
+| TM | 471 | Turkmenistan | Turkmenistan | 795 | |
+| TN | 285 | Tunisia | the Tunisian Republic | 788 | |
+| TO | 541 | Tonga | the Kingdom of Tonga | 776 | |
+| TR | 163 | Türkiye | the Republic of Türkiye | 792 | |
+| TT | 371 | Trinidad and Tobago | the Republic of Trinidad and Tobago | 780 | |
+| TV | 540 | Tuvalu | Tuvalu | 798 | |
+| TW | 465 | Taiwan | Taiwan | 158 | |
+| TZ | 282 | United Republic of Tanzania | the United Republic of Tanzania | 834 | |
+| UA | 166 | Ukraine | the Ukraine | 804 | |
+| UG | 286 | Uganda | the Republic of Uganda | 800 | |
+| UM | | American Overseas Islands, Minor | Minor American Overseas Islands | 581 | |
+| US | 368 | United States | the United States of America | 840 | |
+| UY | 365 | Uruguay | the Republic East of Uruguay | 858 | |
+| UZ | 477 | Uzbekistan | the Republic of Uzbekistan | 860 | |
+| VA | 167 | Vatican City | the Vatican City State | 336 | |
+| VC | 369 | Saint Vincent and the Grenadines | Saint Vincent and the Grenadines | 670 | |
+| VE | 367 | Bolivarian Republic of Venezuela | the Bolivarian Republic of Venezuela | 862 | |
+| VG | | British Virgin Islands | | 092 | |
+| VI | | US Virgin Islands | | 850 | |
+| VN | 432 | Viet Nam | the Socialist Republic of Vietnam | 704 | |
+| VU | 532 | Vanuatu | the Republic of Vanuatu | 548 | |
+| WF | | Wallis and Futuna | | 876 | |
+| WS | 543 | Samoa | the Independent State of Samoa | 882 | |
+| XK | 150 | Kosovo | the Republic of Kosovo | | user assigned code |
+| YE | 421 | Yemen | the Republic of Yemen | 887 | |
+| YT | | Mayotte | | 175 | |
+| ZA | 263 | South Africa | the Republic of South Africa | 710 | |
+| ZM | 257 | Zambia | the Republic of Zambia | 894 | |
+| ZW | 233 | Zimbabwe | the Republic of Zimbabwe | 716 | |
 
 ## VAT exemption reason code list
 
