@@ -1,6 +1,9 @@
 ## Table of contents
 
-### ISO/IEC 17 6523 - Identifier scheme code (ICD)
+- [Table of contents](#table-of-contents)
+- [ISO/IEC 17 6523 - Identifier scheme code (ICD)](#isoiec-17-6523---identifier-scheme-code-icd)
+
+## ISO/IEC 17 6523 - Identifier scheme code (ICD)
 
 Structure for the identification of organizations and organization parts is an international standard that defines a structure for uniquely identifying organizations and parts thereof in computer data interchange and specifies the registration procedure to obtain an International Code Designator (ICD) value for an identification scheme.
 
