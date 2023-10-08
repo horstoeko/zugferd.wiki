@@ -1,3 +1,17 @@
+## Table of contents
+
+- [Table of contents](#table-of-contents)
+- [Create new Document](#create-new-document)
+- [Using the document](#using-the-document)
+  - [Set general document information](#set-general-document-information)
+  - [Specifying trade parties](#specifying-trade-parties)
+  - [Restrictions on adding trading parties](#restrictions-on-adding-trading-parties)
+  - [Available trade parties](#available-trade-parties)
+  - [Set document-level summation](#set-document-level-summation)
+  - [Specifying a VAT breakdown](#specifying-a-vat-breakdown)
+  - [Adding document positions](#adding-document-positions)
+
+
 ## Create new Document
 
 If you want to create a new electronic document, please use the class `` horstoeko\zugferd\ZugferdDocumentBuilder``. This provides all the possibilities to create a compliant electronic document in the form of an XML. It is very easy to get started:
@@ -9,7 +23,7 @@ $document = ZugferdDocumentBuilder::CreateNew(ZugferdProfiles::PROFILE_EN16931)
 When instantiating the class, you just have to be clear about which profile you want to use. The currently supported profiles are defined in the class ``horstoeko\zugferd\ZugferdProfiles``. The following profiles are offered at the moment:
 
 | Identifier | Description  |
-| ---------- | -------------|
+| :--------- | :------------|
 | PROFILE_MINIMUM | The MINIMUM profile includes the main information about the purchaser and vendor, the total invoice amount, and the total sales tax (VAT). Only the purchaser s reference can be given at item level. A breakdown of the sales tax (VAT) is not supported. It is therefore a booking aid.
 | PROFILE_BASIC | The BASIC profile is a subset of EN 16931-1 and can be used for simple VAT-compliant invoices
 | PROFILE_BASICWL | The BASIC WL profile does not contain any invoice items and therefore cannot display any VAT-compliant invoices. However, it contains all the information at document level that is required to post the invoice. It is therefore a booking aid
@@ -28,9 +42,9 @@ You can find more in-depth information on the following websites:
 * [XRechnung](https://de.wikipedia.org/wiki/XRechnung) (German)
 * [Factur-X](http://fnfe-mpe.org/factur-x/factur-x_en) (France)
 
-## Using the created Document
+## Using the document
 
-### General information
+### Set general document information
 
 There is a ``setDocumentInformation`` method that takes the general invoice information, such as the invoice number and date, but also other information such as the invoice currency:
 
@@ -50,7 +64,7 @@ This call will render
 </rsm:ExchangedDocument>
 ```
 
-### Adding Trade Parties
+### Specifying trade parties
 
 Depending on the profile used, there are a different number of parties. The two most important ones, which must always be indicated, are the buyer party and the seller party:
 
@@ -122,7 +136,33 @@ These calls will render
 
 All methods that add a trading party to the document have in common that the corresponding ``setDocumentXXXXX`` must always be called first. For example, if ``setDocumentSellerAddress`` is called before ``setDocumentSeller``, nothing happens.
 
-### Amount summation on document level
+### Available trade parties
+
+Depending on the profile used, additional parties can be specified:
+
+__On document level__
+
+| Method | Description
+| :----- | :-------------------
+| setDocumentSeller | Detailed information about the seller (service provider)
+| setDocumentBuyer | Detailed information about the buyer (service recipient)
+| setDocumentSellerTaxRepresentativeTradeParty | Shall be provided in the invoice if the seller has a tax representative who is liable to pay the VAT due. When this is the case, the tax representative’s VAT identifier, name and postal address are required components in the invoice.
+| setDocumentProductEndUser | Detailed information on the deviating End consumer
+| setDocumentShipTo | Detailed information of the alternative consignee
+| setDocumentUltimateShipTo | Detailed information on the deviating final recipient
+| setDocumentShipFrom | Detailed information on the the deviating consignor
+| setDocumentInvoicer | Detailed information on the different invoicing party
+| setDocumentInvoicee | Detailed information on the different invoice recipient,
+| setDocumentPayee | Set detailed information about the payee, i.e. about the place that receives the payment. The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service.
+
+__On position level__
+
+| Method | Description
+| :----- | :-------------------
+| setDocumentPositionShipTo | Detailed information on the different ship-to party at item level
+| setDocumentPositionUltimateShipTo | Detailed information on the different end recipient
+
+### Set document-level summation
 
 Each invoice document has a total of the line items with net, VAT and gross totals. This can be achieved with the ``setDocumentSummation`` method:
 
@@ -145,7 +185,7 @@ This call will render
 </ram:SpecifiedTradeSettlementHeaderMonetarySummation>
 ```
 
-### VAT breakdown
+### Specifying a VAT breakdown
 
 As a rule, an invoice document must at least include one VAT statement. A statement can be added using the ``addDocumentTax`` method. This method can be called several times. It makes sense to group the VAT statements according to tax category, tax type and VAT rate:
 
@@ -195,7 +235,7 @@ Explanation of terms
 
   __Note:__ This always the fixed value ``VAT``
 
-### Adding a document position
+### Adding document positions
 
 Each invoice usually contains at least one invoice item. Often several items are indicated. A new invoice item is initialised with the ``addNewPosition`` method. This method takes the identification of the position as the first parameter. Please note that all other available methods - starting with ``setDocumentPosition`` and ``addDocumentPosition`` - require the previous call of ``addNewPosition``:
 
