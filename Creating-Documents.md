@@ -335,6 +335,21 @@ There are many methods that start with ``setDocumentPosition`` and ``addDocument
   | basisQuantity | The number of item units for which the price applies (price base quantity) | X
   | basisQuantityUnitCode | The unit code of the number of item units for which the price applies (price base quantity) | X
 
+- __addDocumentPositionAllowanceCharge__
+
+  _Add surcharges and discounts on position level_
+
+  Parameters (in order of method declaration)
+
+  | Name | Description | Optional
+  | :--- | :---------- | :------:
+  | actualAmount | The surcharge/discount amount excluding sales tax |
+  | isCharge | Switch that indicates whether the following data refer to an allowance or a discount |
+  | calculationPercent | The percentage that may be used in conjunction with the base invoice line discount amount to calculate the invoice line discount amount | X
+  | basisAmount | The base amount that may be used in conjunction with the invoice line discount percentage to calculate the invoice line discount amount | X
+  | reasonCode | The reason given as a code for the invoice line discount. Use entries from the UNTDID 5189 code list (discounts) or the UNTDID 7161 code list (surcharges). The invoice line discount reason code and the invoice line discount reason must match. In the case of a discount, the code list UNTDID 5189 must be used. In the event of a surcharge, the code list UNTDID 7161 must be used. | X
+  | reason | The reason given in text form for the invoice item discount/surcharge | X
+
 - __setDocumentPositionQuantity__
 
   _Sets the quantity of the individual items (goods or services) invoiced in the relevant line._
