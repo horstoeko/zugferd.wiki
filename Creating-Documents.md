@@ -153,14 +153,14 @@ __On document level__
 | setDocumentShipFrom | Detailed information on the the deviating consignor
 | setDocumentInvoicer | Detailed information on the different invoicing party
 | setDocumentInvoicee | Detailed information on the different invoice recipient,
-| setDocumentPayee | Set detailed information about the payee, i.e. about the place that receives the payment. The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service.
+| setDocumentPayee | Detailed information about the payee, i.e. about the place that receives the payment. The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service.
 
 __On position level__
 
 | Method | Description
 | :----- | :-------------------
 | setDocumentPositionShipTo | Detailed information on the different ship-to party at item level
-| setDocumentPositionUltimateShipTo | Detailed information on the different end recipient
+| setDocumentPositionUltimateShipTo | Detailed information on the different end recipient at item level
 
 ### Set document-level summation
 
