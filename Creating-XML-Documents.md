@@ -1,7 +1,7 @@
 ## Table of contents
 
 - [Table of contents](#table-of-contents)
-- [Create new Document](#create-new-document)
+- [Create new XML Document](#create-new-xml-document)
 - [Using the document](#using-the-document)
   - [Set general document information](#set-general-document-information)
   - [Specifying trade parties](#specifying-trade-parties)
@@ -12,7 +12,7 @@
   - [Adding document positions](#adding-document-positions)
 
 
-## Create new Document
+## Create new XML Document
 
 If you want to create a new electronic document, please use the class `` horstoeko\zugferd\ZugferdDocumentBuilder``. This provides all the possibilities to create a compliant electronic document in the form of an XML. It is very easy to get started:
 
