@@ -43,4 +43,4 @@ $pdfDocument->generateDocument();
 $pdfContent = $pdfDocument->downloadString('dummyfilename.pdf');
 ```
 
-And that was it. ZugferdDocumentPdfBuilder`` takes care of attaching the XML file to the PDF and also generating the correct XMP metadata.
+And that was it. ``ZugferdDocumentPdfBuilder`` takes care of attaching the XML file to the PDF and also generating the correct XMP metadata.
