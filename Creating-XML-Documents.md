@@ -11,7 +11,6 @@
   - [Specifying a VAT breakdown](#specifying-a-vat-breakdown)
   - [Adding document positions](#adding-document-positions)
 
-
 ## Create new XML Document
 
 If you want to create a new electronic document, please use the class `` horstoeko\zugferd\ZugferdDocumentBuilder``. This provides all the possibilities to create a compliant electronic document in the form of an XML. It is very easy to get started:
