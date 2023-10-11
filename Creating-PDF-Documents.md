@@ -6,7 +6,7 @@
 
 ## Related issued
 
-(Issue 21)[https://github.com/horstoeko/zugferd/issues/21]
+- [Issue 21](https://github.com/horstoeko/zugferd/issues/21)
 
 ## Create new PDF Document
 

@@ -1,7 +1,12 @@
 ## Table of contents
 
 - [Table of contents](#table-of-contents)
+- [Related issued](#related-issued)
 - [Merging](#merging)
+
+## Related issued
+
+- [Issue 14](https://github.com/horstoeko/zugferd/issues/14)
 
 ## Merging
 
