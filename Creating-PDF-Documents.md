@@ -1,10 +1,10 @@
 ## Table of contents
 
 - [Table of contents](#table-of-contents)
-- [Related issued](#related-issued)
+- [Related issues](#related-issues)
 - [Create new PDF Document](#create-new-pdf-document)
 
-## Related issued
+## Related issues
 
 [#21 Unable to find PDF file header](https://github.com/horstoeko/zugferd/issues/21)
 

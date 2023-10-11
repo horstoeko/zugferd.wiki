@@ -1,7 +1,7 @@
 ## Table of contents
 
 - [Table of contents](#table-of-contents)
-- [Related issued](#related-issued)
+- [Related issues](#related-issues)
 - [Create new XML Document](#create-new-xml-document)
 - [Using the document](#using-the-document)
   - [Set general document information](#set-general-document-information)
@@ -12,7 +12,7 @@
   - [Specifying a VAT breakdown](#specifying-a-vat-breakdown)
   - [Adding document positions](#adding-document-positions)
 
-## Related issued
+## Related issues
 
 [#18 Not compatible with xrechnung_2.3 and xrechnung_3.0](https://github.com/horstoeko/zugferd/issues/18)
 
