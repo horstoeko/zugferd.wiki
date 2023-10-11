@@ -6,7 +6,7 @@
 
 ## Related issues
 
-- [Issue 21](https://github.com/horstoeko/zugferd/issues/21)
+- [question] Unable to find PDF file header ([#21][i21])
 
 ## Create new PDF Document
 
