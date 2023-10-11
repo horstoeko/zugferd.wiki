@@ -5,7 +5,7 @@
 
 ## Merging
 
-Let's assume that you already have a compliant/valid XML and an existing PDF file that contains your print layout. With the class ``ZugferdDocumentPdfMerger`` you can easily merge these two things into a compliant PDF file with XML attachment. The con-structure of the class just mentioned has the following parameters:
+Let's assume that you already have a compliant/valid XML and an existing PDF file that contains your print layout. With the class ``ZugferdDocumentPdfMerger`` you can easily merge these two things into a compliant PDF file with XML attachment. The constructure of the class just mentioned has the following parameters:
 
 - A fully-qualified path to a valid XML file or the XML data stream (in the form of a string).
 - A fully-qualified path to a PDF file or a PDF data stream (in the form of a string).
