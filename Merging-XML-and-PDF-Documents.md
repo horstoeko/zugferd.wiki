@@ -6,7 +6,7 @@
 
 ## Related issues
 
-- [Issue 14](https://github.com/horstoeko/zugferd/issues/14)
+[#14 Create new XInvoice from existing xml file](https://github.com/horstoeko/zugferd/issues/14)
 
 ## Merging
 
