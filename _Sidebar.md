@@ -4,3 +4,4 @@
 - [Configuration](https://github.com/horstoeko/zugferd/wiki/Configuration)
 - [Creating XML documents](https://github.com/horstoeko/zugferd/wiki/Creating-XML-Documents)
 - [Creating PDF documents](https://github.com/horstoeko/zugferd/wiki/Creating-PDF-Documents)
+- [Merge existing PDF and XML](https://github.com/horstoeko/zugferd/wiki/Merging-XML-and-PDF-Documents)
