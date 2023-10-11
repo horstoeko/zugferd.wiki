@@ -23,7 +23,7 @@ or...
 ```php
 $xmlData = '<xml>....</xml>';
 $pdfFilename = '/path/to/existing/pdf.pdf';
-$pdfMerger = new ZugferdDocumentPdfMerger($xml, $pdfFilename)
+$pdfMerger = new ZugferdDocumentPdfMerger($xmlData, $pdfFilename)
 ```
 
 or...
