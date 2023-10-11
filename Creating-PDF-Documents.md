@@ -1,9 +1,9 @@
 ## Table of contents
 
 - [Table of contents](#table-of-contents)
-- [Create new XML Document](#create-new-xml-document)
+- [Create new PDF Document](#create-new-pdf-document)
 
-## Create new XML Document
+## Create new PDF Document
 
 If you already have a created PDF file - for example from an external ERP system or from your own PDF generation process - you can use the class ``ZugferdDocumentPdfBuilder`` to connect an XML to this already existing PDF.  The structure of this class takes two parameters: First, an instance of ``ZugferdDocumentBuilder`` and second, a fully qualified path to an existing PDF file:
 
