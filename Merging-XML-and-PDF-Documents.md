@@ -1,10 +1,10 @@
 ## Table of contents
 
 - [Table of contents](#table-of-contents)
-- [Related issued](#related-issued)
+- [Related issues](#related-issues)
 - [Merging](#merging)
 
-## Related issued
+## Related issues
 
 - [Issue 14](https://github.com/horstoeko/zugferd/issues/14)
 
