@@ -77,3 +77,13 @@ After changing the download URL of the JAVA application, it may also be necessar
 ```php
 $kositValidator->setValidatorAppJarFilename('validationtool-1.4.2-java8-standalone.jar');
 ```
+
+Overall, there are different methods to change the behavior of the class ``ZugferdKositValidator``:
+
+| Method | Description | Default
+| :----- | :---------- | :------
+| setBaseDirectory | Sets the temporary directory where all the needed files are downloaded and unpacked to | ```sys_get_temp_dir()```
+| setValidatorDownloadUrl | Sets a different URL (a different version) where the Release of an KoSIT-Validator-Application is located |
+| setValidatorScenarioDownloadUrl | Sets a different URL where the release of validation rules is located |
+| disableCleanup | Disable cleaning the BaseDirectory (see ``setBaseDirectory``)
+| enableCleanup | Enable cleaning the BaseDirectory (see ``setBaseDirectory``)
