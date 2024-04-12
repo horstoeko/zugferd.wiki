@@ -72,7 +72,7 @@ $kositValidator->setValidatorDownloadUrl('https://github.com/itplr-kosit/validat
 $kositValidator->setValidatorScenarioDownloadUrl('https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/release-2023-07-31/validator-configuration-xrechnung_3.0.0_2023-07-31.zip');
 ```
 
-After changing the version by changing the download URL of the JAVA application, it may also be necessary to change the file name of the JAR file to be executed:
+After changing the download URL of the JAVA application, it may also be necessary to change the file name of the JAR file to be executed:
 
 ```php
 $kositValidator->setValidatorAppJarFilename('validationtool-1.4.2-java8-standalone.jar');
