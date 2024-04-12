@@ -96,6 +96,7 @@ Overall, there are different methods to change the behavior of the class ``Zugfe
 | Method | Description | Default
 | :----- | :---------- | :------
 | setBaseDirectory | Sets the temporary directory where all the needed files are downloaded and unpacked to | ```sys_get_temp_dir()```
+| setDocument | Sets a (different) ``ZugferdDocument``-Instance to do the validation for
 | setValidatorDownloadUrl | Sets a different URL (a different version) where the Release of an KoSIT-Validator-Application is located |
 | setValidatorScenarioDownloadUrl | Sets a different URL where the release of validation rules is located |
 | disableCleanup | Disable cleaning the BaseDirectory (see ``setBaseDirectory``)
