@@ -19,3 +19,5 @@ If only a pure validation against the XSD schema is required, then the class ``Z
 ### Validation using the Kosit Validation tool
 
 For a more extensive validation, use the class ``ZugferdKositValidator``. Attention! This class requires a functioning and complete JAVA installation (e.g. ``openjdk-11-jre-headless`` for Linux operating systems) to perform the validation correctly, as the external tool (KoSIT-Validator) is a pure JAVA application that is called by the class. A handling description is also available in the form of an example implementation in the [examples](https://github.com/horstoeko/zugferd/tree/master/examples) folder under [XsdValidator.php](https://github.com/horstoeko/zugferd/blob/master/examples/KositValidator.php).
+
+__Please note__: At present, this feature is still to be considered experimental.
