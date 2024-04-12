@@ -61,3 +61,13 @@ After executing the ``validate`` method, further methods are available to determ
 __Important note__: At present, this feature is still to be considered experimental.
 
 For a more extensive validation, use the class ``ZugferdKositValidator``. Please note that this class requires a functioning and complete JAVA installation (e.g. ``openjdk-11-jre-headless`` for Linux operating systems) to perform the validation correctly, as the external tool (KoSIT-Validator) is a pure JAVA application that is called by the class. A handling description is also available in the form of an example implementation in the [examples](https://github.com/horstoeko/zugferd/tree/master/examples) folder under [XsdValidator.php](https://github.com/horstoeko/zugferd/blob/master/examples/KositValidator.php).
+
+As with the ``ZugferdXsdValidator``, this class can receive several different input instances: ``ZugferdDocumentReader``, ``ZugferdDocumentPdfReader`` and ``ZugferdDocumentBuilder``. See [ZugferdXsdValidator](https://github.com/horstoeko/zugferd/wiki/Validation#pure-xsd-validation).
+
+By default, the class ``ZugferdKositValidator`` uses version 1.5.0 of the KoSIT validator and the validation rule from 15.11.2023. You can also change the version to be used by changing the download URL:
+
+```php
+$kositValidator = new ZugferdKositValidator()
+$kositValidator->setValidatorDownloadUrl('https://github.com/itplr-kosit/validator/releases/download/v1.4.2/validator-1.4.2-distribution.zip');
+$kositValidator->setValidatorScenarioDownloadUrl('https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/release-2023-11-15/validator-configuration-xrechnung_3.0.1_2023-11-15.zip');
+```
