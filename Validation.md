@@ -117,7 +117,7 @@ Process errors can be of various types. For example, the download or unpacking o
 
 | Method | Description
 | :----- | :----------
-| getProcessErrors | Returns process errors as an string errors.
+| getProcessErrors | Returns process errors as an string array.
 | hasNoProcessErrors | Returns true if there are no process errors.
 | hasProcessErrors | Returns true if there are process errors.
 
