@@ -36,7 +36,7 @@ $xsdValidator = new ZugferdXsdValidator($document);
 $xsdValidator->validate();
 ```
 
-From ``ZugferdDocumentBuilder`` 
+From ``ZugferdDocumentBuilder``
 
 ```php
 $document = ZugferdDocumentBuilder::CreateNew(ZugferdProfiles::PROFILE_EN16931);
@@ -64,6 +64,8 @@ For a more extensive validation, use the class ``ZugferdKositValidator``. Please
 
 As with the ``ZugferdXsdValidator``, this class can receive several different input instances: ``ZugferdDocumentReader``, ``ZugferdDocumentPdfReader`` and ``ZugferdDocumentBuilder``. See [ZugferdXsdValidator](https://github.com/horstoeko/zugferd/wiki/Validation#pure-xsd-validation).
 
+#### Change the version of the validator application and the used scenarios
+
 By default, the class ``ZugferdKositValidator`` uses version 1.5.0 of the KoSIT validator and the validation rule from 15.11.2023. You can also change the version to be used by changing the download URL:
 
 ```php
@@ -78,6 +80,8 @@ After changing the download URL of the JAVA application, it may also be necessar
 $kositValidator->setValidatorAppJarFilename('validationtool-1.4.2-java8-standalone.jar');
 ```
 
+#### Methods to control behavior
+
 Overall, there are different methods to change the behavior of the class ``ZugferdKositValidator``:
 
 | Method | Description | Default
@@ -88,6 +92,8 @@ Overall, there are different methods to change the behavior of the class ``Zugfe
 | disableCleanup | Disable cleaning the BaseDirectory (see ``setBaseDirectory``)
 | enableCleanup | Enable cleaning the BaseDirectory (see ``setBaseDirectory``)
 
+#### Run Validation
+
 To start a validation, use the ``validate`` method
 
 ```php
@@ -95,13 +101,17 @@ $kositValidator = new ZugferdKositValidator()
 $kositValidator->validate();
 ```
 
-To obtain any process errors, there are various methods that provide you with information about what went wrong. Process errors can be of various types. For example, the download or unpacking of one of the JAVA validation applications fails.
+#### Obtain process errors
+
+Process errors can be of various types. For example, the download or unpacking of one of the JAVA validation applications fails.
 
 | Method | Description
 | :----- | :----------
-| getProcessErrors | Returns process errors as an string errors. 
+| getProcessErrors | Returns process errors as an string errors.
 | hasNoProcessErrors | Returns true if there are no process errors.
 | hasProcessErrors | Returns true if there are process errors.
+
+#### Obtain validation errors/warnings/information
 
 To obtain the validation results, there are various methods that provide you with information about the validation result:
 
