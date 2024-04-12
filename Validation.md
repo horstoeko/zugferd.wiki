@@ -10,7 +10,7 @@
 There are generally two classes in this library that can validate documents:
 
 * A pure schema validation against the schema (XSD) by the class ``ZugferdXsdValidator``.
-* A complete validation including business rules by the class ``ZugferdKositValidator``. This class relies on an external tool from the __Coordination Office for IT Standards (KoSIT)__ (German institution of the Federal Republic of Germany) to perform the validation. The validation currently only takes into account validation in accordance with EN16931 and the German CIUS XRechnung. For more details see [KoSIT Validator on GitHub](https://github.com/itplr-kosit/validator?tab=readme-ov-file)
+* A complete validation including business rules by the class ``ZugferdKositValidator``. This class relies on an external tool from the __Coordination Office for IT Standards (KoSIT)__ (German institution of the Federal Republic of Germany) to perform the validation. The validation currently only takes into account validation in accordance with EN16931 and the German CIUS XRechnung. For more details see [KoSIT Validator on GitHub](https://github.com/itplr-kosit/validator?tab=readme-ov-file). At present, this feature is still to be considered experimental.
 
 ### Pure XSD Validation
 
