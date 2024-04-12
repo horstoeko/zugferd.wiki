@@ -69,7 +69,7 @@ By default, the class ``ZugferdKositValidator`` uses version 1.5.0 of the KoSIT 
 ```php
 $kositValidator = new ZugferdKositValidator()
 $kositValidator->setValidatorDownloadUrl('https://github.com/itplr-kosit/validator/releases/download/v1.4.2/validator-1.4.2-distribution.zip');
-$kositValidator->setValidatorScenarioDownloadUrl('https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/release-2021-00-31/validator-configuration-xrechnung_3.0.1_2023-11-15.zip');
+$kositValidator->setValidatorScenarioDownloadUrl('https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/release-2023-07-31/validator-configuration-xrechnung_3.0.0_2023-07-31.zip');
 ```
 
 After changing the version by changing the download URL of the JAVA application, it may also be necessary to change the file name of the JAR file to be executed:
