@@ -4,6 +4,13 @@
 - [Different mechanisms](#different-mechanisms)
   - [Pure XSD Validation](#pure-xsd-validation)
   - [Validation using the Kosit Validation tool](#validation-using-the-kosit-validation-tool)
+    - [General](#general)
+    - [Change the version of the validator application and the used scenarios](#change-the-version-of-the-validator-application-and-the-used-scenarios)
+    - [Methods to control behavior](#methods-to-control-behavior)
+    - [Run Validation](#run-validation)
+    - [Obtain process errors](#obtain-process-errors)
+    - [Obtain validation errors/warnings/information](#obtain-validation-errorswarningsinformation)
+    - [Chained validation](#chained-validation)
 
 ## Different mechanisms
 
@@ -57,6 +64,8 @@ After executing the ``validate`` method, further methods are available to determ
 | $xsdValidator->validationErrors | Returns an array of strings. Each array element contains a validation error
 
 ### Validation using the Kosit Validation tool
+
+#### General
 
 __Important note__: At present, this feature is still to be considered experimental.
 
@@ -126,3 +135,28 @@ To obtain the validation results, there are various methods that provide you wit
 | getValidationInformation | Returns a string array with validation information. Each item contains one validation information
 | hasNoValidationInformation | Returns true if there are no validation information.
 | hasValidationInformation | Returns true if there are validation information.
+
+#### Chained validation
+
+Sometimes it is necessary to validate several documents in succession without having to download the Java application and the validation scenarios again each time. Chained validation" can be used here. Here is a small example:
+
+```php
+$document1 = ZugferdDocumentPdfReader::readAndGuessFromFile(dirname(__FILE__) . "/invoice_1.pdf");
+$document2 = ZugferdDocumentPdfReader::readAndGuessFromFile(dirname(__FILE__) . "/invoice_2.pdf");
+$document3 = ZugferdDocumentPdfReader::readAndGuessFromFile(dirname(__FILE__) . "/invoice_3.pdf");
+
+$kositValidator = new ZugferdKositValidator();
+
+if ($kositValidator->disableCleanup()->setDocument($document1)->validate()->hasValidationErrors()) {
+    // Handle validation errors
+}
+
+if ($kositValidator->setDocument($document2)->validate()->hasValidationErrors()) {
+    // Handle validation errors
+}
+
+if ($kositValidator->enableCleanup()->setDocument($document3)->validate()->hasValidationErrors()) {
+    // Handle validation errors
+}
+
+```
