@@ -16,6 +16,46 @@ There are generally two classes in this library that can validate documents:
 
 If only a pure validation against the XSD schema is required, then the class ``ZugferdXsdValidator`` is completely sufficient. A handling description is available in the form of an example implementation in the [examples](https://github.com/horstoeko/zugferd/tree/master/examples) folder under [XsdValidator.php](https://github.com/horstoeko/zugferd/blob/master/examples/XsdValidator.php).
 
+Using the class ``ZugferdXsdValidator`` is very simple: When a new instance of this class is created, the constructor expects a parameter of the type ``ZugferdDocument``. This makes it possible to check/validate both incoming documents from ``ZugferdDocumentReader`` and ``ZugferdDocumentPdfReader`` as well as outgoing documents from ``ZugferdDocumentBuilder``:
+
+From ``ZugferdDocumentReader``:
+
+```php
+$document = ZugferdDocumentReader::readAndGuessFromFile(dirname(__FILE__) . "/incoming.xml");
+
+$xsdValidator = new ZugferdXsdValidator($document);
+$xsdValidator->validate();
+```
+
+From ``ZugferdDocumentPdfReader``:
+
+```php
+$document = ZugferdDocumentPdfReader::readAndGuessFromFile(dirname(__FILE__) . "/incoming.pdf");
+
+$xsdValidator = new ZugferdXsdValidator($document);
+$xsdValidator->validate();
+```
+
+From ``ZugferdDocumentBuilder`` 
+
+```php
+$document = ZugferdDocumentBuilder::CreateNew(ZugferdProfiles::PROFILE_EN16931);
+$document
+    ->setDocumentInformation("471102", "380", \DateTime::createFromFormat("Ymd", "20180305"), "EUR")
+    .....
+
+$xsdValidator = new ZugferdXsdValidator($document);
+$xsdValidator->validate();
+```
+
+After executing the ``validate`` method, further methods are available to determine any validation errors:
+
+| Method | Description
+| :----- | :----------
+| $xsdValidator->validationPased  | Returns true or false. True if the validation has been passed successfully
+| $xsdValidator->validationFailed | Returns true or false. True if the validation failed
+| $xsdValidator->validationErrors | Returns an array of strings. Each array element contains a validation error
+
 ### Validation using the Kosit Validation tool
 
 For a more extensive validation, use the class ``ZugferdKositValidator``. Attention! This class requires a functioning and complete JAVA installation (e.g. ``openjdk-11-jre-headless`` for Linux operating systems) to perform the validation correctly, as the external tool (KoSIT-Validator) is a pure JAVA application that is called by the class. A handling description is also available in the form of an example implementation in the [examples](https://github.com/horstoeko/zugferd/tree/master/examples) folder under [XsdValidator.php](https://github.com/horstoeko/zugferd/blob/master/examples/KositValidator.php).
