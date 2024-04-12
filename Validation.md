@@ -87,3 +87,32 @@ Overall, there are different methods to change the behavior of the class ``Zugfe
 | setValidatorScenarioDownloadUrl | Sets a different URL where the release of validation rules is located |
 | disableCleanup | Disable cleaning the BaseDirectory (see ``setBaseDirectory``)
 | enableCleanup | Enable cleaning the BaseDirectory (see ``setBaseDirectory``)
+
+To start a validation, use the ``validate`` method
+
+```php
+$kositValidator = new ZugferdKositValidator()
+$kositValidator->validate();
+```
+
+To obtain any process errors, there are various methods that provide you with information about what went wrong. Process errors can be of various types. For example, the download or unpacking of one of the JAVA validation applications fails.
+
+| Method | Description
+| :----- | :----------
+| getProcessErrors | Returns process errors as an string errors. 
+| hasNoProcessErrors | Returns true if there are no process errors.
+| hasProcessErrors | Returns true if there are process errors.
+
+To obtain the validation results, there are various methods that provide you with information about the validation result:
+
+| Method | Description
+| :----- | :----------
+| getValidationErrors | Returns a string array with "real" validation errors. Each item contains one validation error
+| hasNoValidationErrors | Returns true if there are no "real" validation errors.
+| hasValidationErrors | Returns true if there are "real" validation errors.
+| getValidationWarnings | Returns a string array with validation warnings. Each item contains one validation warning
+| hasNoValidationWarnings | Returns true if there are no validation warnings.
+| hasValidationWarnings | Returns true if there are validation warnings.
+| getValidationInformation | Returns a string array with validation information. Each item contains one validation information
+| hasNoValidationInformation | Returns true if there are no validation information.
+| hasValidationInformation | Returns true if there are validation information.
