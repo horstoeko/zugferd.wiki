@@ -107,8 +107,19 @@ Overall, there are different methods to change the behavior of the class ``Zugfe
 To start a validation, use the ``validate`` method
 
 ```php
-$kositValidator = new ZugferdKositValidator()
+$document = ZugferdDocumentPdfReader::readAndGuessFromFile(dirname(__FILE__) . "/invoice.pdf");
+
+$kositValidator = new ZugferdKositValidator($document)
 $kositValidator->validate();
+```
+
+or
+
+```php
+$document = ZugferdDocumentPdfReader::readAndGuessFromFile(dirname(__FILE__) . "/invoice.pdf");
+
+$kositValidator = new ZugferdKositValidator()
+$kositValidator->setDocument($document)->validate();
 ```
 
 #### Obtain process errors
