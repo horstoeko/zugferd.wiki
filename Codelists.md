@@ -17,6 +17,7 @@
 - [VAT exemption reason code list](#vat-exemption-reason-code-list)
 - [UN/ECE Recommendation N°20](#unece-recommendation-n20)
 - [UN/ECE Recommendation N°21](#unece-recommendation-n21)
+- [EDIFICASEU AccountingAccountsClassificationType](#edificaseu-accountingaccountsclassificationtype)
 
 ## ISO/IEC 17 6523 - Identifier scheme code (ICD)
 
@@ -6245,3 +6246,15 @@ Codes for Passengers, Types of Cargo, Packages and Packaging Materials (with Com
 | XZX | Intermediate bulk container, plywood |  |
 | XZY | Intermediate bulk container, reconstituted wood |  |
 | XZZ | Mutually defined |  |
+
+## EDIFICASEU AccountingAccountsClassificationType
+
+| Code    | Name    | Description |
+| :------ | :------ | :---------- |
+| 1 | General account chart of accounts. | The code indicates a general chart of accounts,
+| 2 | Cost accounting chart of accounts. | The code indicates a cost chart of accounts.
+| 3 | Budgetary account chart of accounts. | The code indicates a budget chart of accounts.
+| 4 | Payable account chart of accounts. | The code indicates a payable chart of accounts.
+| 5 | Receivable account chart of accounts. | The code indicates a receivable chart of accounts.
+| 6 | Job account chart of accounts. | The code indicates a job chart of accounts.
+| 7 | Building site account chart of accounts. | The code indicates a building site chart of accounts.
