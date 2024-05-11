@@ -138,7 +138,7 @@ These calls will render
 
 ### Restrictions on adding trading parties
 
-All methods that add a trading party to the document have in common that the corresponding ``setDocumentXXXXX`` must always be called first. For example, if ``setDocumentSellerAddress`` is called before ``setDocumentSeller``, nothing happens. Let's have a look at
+All methods that add a trading party to the document have in common that the corresponding ``setDocumentXXXXX`` must always be called first. For example, if ``addDocumentSellerGlobalId`` is called before ``setDocumentSeller``, nothing happens. Let's have a look at
 the following example:
 
 ```php
