@@ -339,6 +339,17 @@ Explanation of terms
 
   In EN 16931, only the tax type with the code "VAT" is supported. If other tax types are to be specified, such as insurance tax or mineral oil tax, the EXTENDED profile must be used. The code for the tax type must then be taken from the code list [UNTDID 5153](https://github.com/horstoeko/zugferd/wiki/Codelists#untdid-5153).
 
+Note
+
+Please note that for each combination of tax category and tax type, the sum of the corresponding line amounts must be entered separately as a tax statement. You can find a very good and simple example of this in the examples folder in En16931Simple.php.
+
+Here you can see that two items are added to the document - position 1 with a tax rate of 19 percent and position 2 with a tax rate of 7 percent. Position 1 has a line amount of 198.00 €, position 2 has a line amount of 275.00 €. This results in the following tax statement:
+
+```php
+$document->addDocumentTax("S", "VAT", 198.0, 37.62, 19.0);
+$document->addDocumentTax("S", "VAT", 275.0, 19.25, 7.0);
+```
+
 ### Adding document positions
 
 Each invoice usually contains at least one invoice item. Often several items are indicated. A new invoice item is initialised with the ``addNewPosition`` method. This method takes the identification of the position as the first parameter. Please note that all other available methods - starting with ``setDocumentPosition`` and ``addDocumentPosition`` - require the previous call of ``addNewPosition``:
