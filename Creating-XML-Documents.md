@@ -557,7 +557,7 @@ $document
 
 #### Row discount (on the total net amount of the row)
 
-By calling ``addDocumentPositionAllowanceCharge``, the total line amount (net unit price * billing quantity) can be reduced or charged. In the following, the corresponding reduced or increased amount must of course also be specified in the call to ```setDocumentPositionLineSummation``. This then also has an effect on the entries when calling ``addDocumentTax`` and ``setDocumentSummation``
+By calling ``addDocumentPositionAllowanceCharge``, the total line amount (net unit price * billing quantity) can be reduced or charged. In the following, the corresponding reduced or increased amount must of course also be specified in the call to ``setDocumentPositionLineSummation``. This then also has an effect on the entries when calling ``addDocumentTax`` and ``setDocumentSummation``
 
 ```php
 $document = ZugferdDocumentBuilder::CreateNew(ZugferdProfiles::PROFILE_EN16931);
