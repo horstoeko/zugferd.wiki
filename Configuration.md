@@ -3,10 +3,6 @@
 - [Table of contents](#table-of-contents)
 - [General](#general)
 - [Options](#options)
-  - [Formatting amount values](#formatting-amount-values)
-  - [Formatting quantity values](#formatting-quantity-values)
-  - [Formatting percentage values](#formatting-percentage-values)
-  - [Other formatting parameters](#other-formatting-parameters)
 
 ## General
 
@@ -14,60 +10,65 @@ By means of the `ZugferdSettings` class it is possible to control various option
 
 ## Options
 
-### Formatting amount values
-
 ```php
-// Returns the currently configured number of decimal places for amount fields (Default: 2).
 public static function getAmountDecimals(): int
 ```
 
+Returns the currently configured number of decimal places for amount fields _(Default: 2)_.
+
 ```php
-// Set the number of decimal places for amount fields.
 public static function setAmountDecimals(int $amountDecimals): void
 ```
 
-### Formatting quantity values
+Set the number of decimal places for amount fields.
 
 ```php
-// Returns the currently configured number of decimal places for quantity fields (Default: 2).
 public static function getQuantityDecimals(): int
 ```
 
+Returns the currently configured number of decimal places for quantity fields _(Default: 2)_.
+
 ```php
-// Set the number of decimal places for quantity fields.
 public static function setQuantityDecimals(int $quantityDecimals): void
 ```
 
-### Formatting percentage values
+Set the number of decimal places for quantity fields.
 
 ```php
-// Returns the currently configured number of decimal places for percentage fields (Default: 2).
 public static function getPercentDecimals(): int
 ```
 
+Returns the currently configured number of decimal places for percentage fields _(Default: 2)_.
+
 ```php
-// Set the number of decimal places for percentage fields.
 public static function setPercentDecimals(int $percentDecimals): void
 ```
 
-### Other formatting parameters
+Set the number of decimal places for percentage fields.
 
 ```php
-// Returns the currently configured character for the decimal separator. (Default: .)
 public static function getDecimalSeparator(): string
 ```
 
+Returns the currently configured character for the decimal separator. _(Default: .)
+
 ```php
-// Set the character to use as the decimal separator.
 public static function setDecimalSeparator(string $decimalSeparator): void
 ```
 
+Set the character to use as the decimal separator.
+
 ```php
-// Returns the currently configured character for the thousands separator. (Default: Empty)
 public static function getThousandsSeparator(): string
 ```
 
+Returns the currently configured character for the thousands separator. _(Default: Empty)_
+
 ```php
-// Set the character to use as the thousands separator.
 public static function setThousandsSeparator(string $thousandsSeparator): void
 ```
+
+Set the character to use as the thousands separator.
+
+
+[def]: #table-of-contents
