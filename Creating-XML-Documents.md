@@ -17,6 +17,7 @@
 
 - [#18 Not compatible with xrechnung_2.3 and xrechnung_3.0](https://github.com/horstoeko/zugferd/issues/18)
 - [#49 AllowanceCharge on LineItem](https://github.com/horstoeko/zugferd/issues/49)
+- [#101 setDocumentShipToAddress() adds no shipping data](https://github.com/horstoeko/zugferd/issues/101)
 
 ## Create new XML Document
 
