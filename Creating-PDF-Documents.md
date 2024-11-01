@@ -3,6 +3,7 @@
 - [Table of contents](#table-of-contents)
 - [Related issues](#related-issues)
 - [Create new PDF Document](#create-new-pdf-document)
+- [Add addtional attachments to PDF](#add-addtional-attachments-to-pdf)
 
 ## Related issues
 
@@ -49,3 +50,12 @@ $pdfContent = $pdfDocument->downloadString('dummyfilename.pdf');
 ```
 
 And that was it. ``ZugferdDocumentPdfBuilder`` takes care of attaching the XML file to the PDF and also generating the correct XMP metadata.
+
+## Add addtional attachments to PDF
+
+You can add further attachments to the PDF to be created. The following methods are available for this:
+
+- ``attachAdditionalFileByRealFile(string $fullFilename, string $displayName = "", string $relationshipType = "")``
+  Adds a real existing file to the PDF as an attachment. You can specify a different display name and the type of relationship. If the display name is omitted, it is derived from the file name of the file to be attached. If you omit the relationship, “Supplement” is assumed by default.
+- ``attachAdditionalFileByContent(string $content, string $filename, string $displayName = "", string $relationshipType = "")``
+  Adds a content string to the PDF as an attachment. You must specify a file name. However, this file does not have to exist but is only used for proper embedding in the PDF. You can specify a different display name and the type of relationship. If the display name is omitted, this is derived from the file name. If you omit the relationship, “Supplement” is assumed by default.
