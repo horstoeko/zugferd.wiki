@@ -68,7 +68,7 @@ An example
 ```php
 $documentPdfBuilder = new ZugferdDocumentPdfBuilder($document, $existingPdf);
 $documentPdfBuilder
-    ->attachAdditionalFileByRealFile(dirname(__FILE__) . '/addattchment.txt', '', 'Dummy')
+    ->attachAdditionalFileByRealFile(dirname(__FILE__) . '/addattchment.txt')
     ->attachAdditionalFileByContent("Test Content", "test.txt", "Test")
     ->generateDocument()
     ->saveDocument($mergeToPdf);
