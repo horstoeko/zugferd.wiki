@@ -70,5 +70,12 @@ public static function setThousandsSeparator(string $thousandsSeparator): void
 
 Set the character to use as the thousands separator.
 
+## More granular definition of decimal places
+
+It is possible to specify further different decimal places for individual node paths, for example:
+
+```php
+ZugferdSettings::addSpecialDecimalPlacesMap('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:GrossPriceProductTradePrice/ram:ChargeAmount', 5);
+```
 
 [def]: #table-of-contents
