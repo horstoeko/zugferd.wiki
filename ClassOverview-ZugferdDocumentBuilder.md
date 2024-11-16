@@ -576,11 +576,11 @@ public function addDocumentSellerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: |  Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: |  Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: |  Detailed information on the seller's phone number
-| contactfaxno | string | :heavy_check_mark: |  Detailed information on the seller's fax number
-| contactemailadd | string | :heavy_check_mark: |  Detailed information on the seller's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-41, From EN 16931__ Such as personal name, name of contact person or department or office
+| contactdepartmentname | string | :heavy_check_mark: | __BT-41-0, From EN 16931__ If a contact person is specified, either the name or the department must be transmitted.
+| contactphoneno | string | :heavy_check_mark: | __BT-42, From EN 16931__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-107, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-43, From EN 16931__ An e-mail address of the contact point
 
 ### setDocumentSellerCommunication
 
