@@ -600,8 +600,8 @@ public function setDocumentSellerCommunication(?string $uriScheme, ?string $uri)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| uriScheme | string | :heavy_check_mark: | __BT-34-1, From BASIC WL__
-| uri | string | :heavy_check_mark: | __BT-34, From BASIC WL__
+| uriScheme | string | :heavy_check_mark: | __BT-34-1, From BASIC WL__ The identifier for the identification scheme of the seller's electronic address
+| uri | string | :heavy_check_mark: | __BT-34, From BASIC WL__ Specifies the electronic address of the seller to which the response to the invoice can be sent at application level
 
 ### setDocumentBuyer
 
