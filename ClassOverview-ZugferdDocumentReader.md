@@ -1,0 +1,2056 @@
+# horstoeko\zugferd\ZugferdDocumentReader
+
+## readAndGuessFromFile
+
+Guess the profile type of a xml file
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| xmlfilename | string | No | 
+
+## readAndGuessFromContent
+
+Guess the profile type of the readden xml document
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| xmlcontent | string | No | The XML content as a string to read the invoice data from
+
+## setBinaryDataDirectory
+
+Set the directory where the attached binary data fromadditional referenced documents are temporary stored
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| binarydatadirectory | string | No | 
+
+## getDocumentInformation
+
+Read general information about the document
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| documentno | string | Yes | Returns the document no issued by the seller
+| documenttypecode | string | Yes | Returns the type of the document, See \horstoeko\codelists\ZugferdInvoiceType for details
+| documentdate | DateTime | Yes | Returns the date when the document was issued by the seller
+| invoiceCurrency | string | Yes | Returns the code for the invoice currency
+| taxCurrency | string | Yes | Returns the code for the currency of the VAT posting
+| documentname | string | Yes | Returns the document type (free text)
+| documentlanguage | string | Yes | Returns the language code in which the document was written
+| effectiveSpecifiedPeriod | DateTime | Yes | Returns the contractual due date of the invoice
+
+## getDocumentGeneralPaymentInformation
+
+Read general payment information
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| creditorReferenceID | string | Yes | Returns the identifier of the creditor (SEPA)
+| paymentReference | string | Yes | Returns the Usage (SEPA)
+
+## getIsDocumentCopy
+
+Read copy indicator
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| copyindicator | bool | Yes | Returns true if this document is a copy from the original document
+
+## getIsTestDocument
+
+Read a test document indicator
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| testdocumentindicator | bool | Yes | Returns true if this document is only for test purposes
+
+## getDocumentSummation
+
+Read Document money summation
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| grandTotalAmount | float | Yes | Returns the total invoice amount including sales tax
+| duePayableAmount | float | Yes | Returns the Payment amount due
+| lineTotalAmount | float | Yes | Returns the sum of the net amounts of all invoice lines
+| chargeTotalAmount | float | Yes | Returns the sum of the surcharges at document level
+| allowanceTotalAmount | float | Yes | Returns the sum of the discounts at document level
+| taxBasisTotalAmount | float | Yes | Returns the total invoice amount excluding sales tax
+| taxTotalAmount | float | Yes | Returns the total amount of the invoice sales tax, total tax amount in the booking currency
+| roundingAmount | float | Yes | Returns the rounding amount
+| totalPrepaidAmount | float | Yes | Returns the alreay payed amout
+
+## getDocumentNotes
+
+Retrieve document notes
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| notes | array | Yes | Returns an array with all document notes. Each array elementcontains an assiociative array containing the following keys: _contentcode_, _subjectcode_ and_content_
+
+## getDocumentBuyerReference
+
+Get the identifier assigned by the buyer and used for internal routing.
+
+__Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),but stated by the seller on the invoice.
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| buyerreference | string | Yes | An identifier assigned by the buyer and used for internal routing
+
+## getDocumentSeller
+
+Get detailed information about the seller (=service provider)
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | The full formal name under which the seller is registered in theNational Register of Legal Entities, Taxable Person or otherwise acting as person(s)
+| id | array | Yes | An identifier of the seller. In many systems, seller identificationis key information. Multiple seller IDs can be assigned or specified. They can be differentiatedby using different identification schemes. If no scheme is given, it should be known to the buyerand seller, e.g. a previously exchanged, buyer-assigned identifier of the seller
+| description | string | Yes | Further legal information that is relevant for the seller
+
+## getDocumentSellerGlobalId
+
+Get global identifier of the seller.
+
+__Notes__- The Seller's ID identification scheme is a unique identifier  assigned to a seller by a global registration organization
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| globalID | array | Yes | Array of the sellers global ids indexed by the identification scheme. The identification scheme resultsfrom the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following schemecodes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+
+## getDocumentSellerTaxRegistration
+
+Get detailed information on the seller's tax information.
+
+__Notes__- The local identification (defined by the seller's address) of the seller for tax purposes or a reference that  enables the seller to indicate his reporting status for tax purposes. This information may have an impact on how the buyer  pays the bill (such as regarding social security contributions). So e.g. in some countries, if the seller is not reported  for tax, the buyer will withhold the tax amount and pay it on behalf of the seller
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxreg | array | Yes | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+
+## getDocumentSellerAddress
+
+Get the address of seller trade party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineone | string | Yes | The main line in the sellers address. This is usually the street name and house number orthe post office box
+| linetwo | string | Yes | Line 2 of the seller's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| linethree | string | Yes | Line 3 of the seller's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| postcode | string | Yes | Identifier for a group of properties, such as a zip code
+| city | string | Yes | Usual name of the city or municipality in which the seller's address is located
+| country | string | Yes | Code used to identify the country. If no tax agent is specified, this is the country in which the sales taxis due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for therepresentation of names of countries and their subdivisions”
+| subdivision | array | Yes | The sellers state
+
+## getDocumentSellerLegalOrganisation
+
+Get the legal organisation of seller trade party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| legalorgid | string | Yes | An identifier issued by an official registrar that identifies theseller as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,it should be known to the buyer and seller
+| legalorgtype | string | Yes | The identifier for the identification scheme of the legalregistration of the seller. If the identification scheme is used, it must be selected fromISO/IEC 6523 list
+| legalorgname | string | Yes | A name by which the seller is known, if different from the seller's name(also known as the company name)
+
+## firstDocumentSellerContact
+
+Seek to the first seller contact of the document.
+
+Returns true if a first seller contact is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentSellerContact
+
+__Returns__ bool
+
+
+## nextDocumentSellerContact
+
+Seek to the next available first seller contact of the document.
+
+Returns true if another seller contact is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentSellerContact
+
+__Returns__ bool
+
+
+## getDocumentSellerContact
+
+Get detailed information on the seller's contact person
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactpersonname | string | Yes | Contact point for a legal entity,such as a personal name of the contact person
+| contactdepartmentname | string | Yes | Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | Yes | Detailed information on the seller's phone number
+| contactfaxno | string | Yes | Detailed information on the seller's fax number
+| contactemailadd | string | Yes | Detailed information on the seller's email address
+
+## getDocumentSellerCommunication
+
+Get detailed information on the seller's electronic communication information
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| uriScheme | string | Yes | __BT-34-1, From BASIC WL__
+| uri | string | Yes | __BT-34, From BASIC WL__
+
+## getDocumentBuyer
+
+Get detailed information about the buyer (service recipient)
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | The full name of the buyer
+| id | array | Yes | An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can beassigned or specified. They can be differentiated by using different identification schemes. If no scheme is given,it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
+| description | string | Yes | Further legal information about the buyer
+
+## getDocumentBuyerGlobalId
+
+Get global identifier of the buyer.
+
+__Notes__- The buyers's ID identification scheme is a unique identifier  assigned to a buyer by a global registration organization
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| globalID | array | Yes | Array of the buyers global ids indexed by the identification scheme. The identification scheme resultsfrom the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following schemecodes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+
+## getDocumentBuyerTaxRegistration
+
+Get detailed information on the buyer's tax information.
+
+__Notes__- The local identification (defined by the buyer's address) of the buyer for tax purposes or a reference that  enables the buyer to indicate his reporting status for tax purposes.
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxreg | array | Yes | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+
+## getDocumentBuyerAddress
+
+Get the address of buyer trade party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineone | string | Yes | The main line in the buyers address. This is usually the street name and house number orthe post office box
+| linetwo | string | Yes | Line 2 of the buyers address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| linethree | string | Yes | Line 3 of the buyers address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| postcode | string | Yes | Identifier for a group of properties, such as a zip code
+| city | string | Yes | Usual name of the city or municipality in which the buyers address is located
+| country | string | Yes | Code used to identify the country. If no tax agent is specified, this is the country in which the sales taxis due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for therepresentation of names of countries and their subdivisions”
+| subdivision | array | Yes | The buyers state
+
+## getDocumentBuyerLegalOrganisation
+
+Get the legal organisation of buyer trade party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| legalorgid | string | Yes | An identifier issued by an official registrar that identifies thebuyer as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,it should be known to the buyer and buyer
+| legalorgtype | string | Yes | The identifier for the identification scheme of the legalregistration of the buyer. If the identification scheme is used, it must be selected fromISO/IEC 6523 list
+| legalorgname | string | Yes | A name by which the buyer is known, if different from the buyers name(also known as the company name)
+
+## firstDocumentBuyerContact
+
+Seek to the first buyer contact of the document.
+
+Returns true if a first buyer contact is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentBuyerContact
+
+__Returns__ bool
+
+
+## nextDocumentBuyerContact
+
+Seek to the next available first Buyer contact of the document.
+
+Returns true if another Buyer contact is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentBuyerContact
+
+__Returns__ bool
+
+
+## getDocumentBuyerContact
+
+Get contact information of buyer trade party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactpersonname | string | Yes | Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | Yes | Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | Yes | Detailed information on the buyer's phone number
+| contactfaxno | string | Yes | Detailed information on the buyer's fax number
+| contactemailadd | string | Yes | Detailed information on the buyer's email address
+
+## getDocumentBuyerCommunication
+
+Get detailed information on the seller's electronic communication information
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| uriScheme | string | Yes | __BT-49-1, From BASIC WL__
+| uri | string | Yes | __BT-49, From BASIC WL__
+
+## getDocumentSellerTaxRepresentative
+
+Get detailed information about the seller's tax agent
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | The full name of the seller's tax agent
+| id | array | Yes | An identifier of the sellers tax agent.
+| description | string | Yes | Further legal information that is relevant for the sellers tax agent
+
+## getDocumentSellerTaxRepresentativeGlobalId
+
+Get document seller tax agent global ids
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| globalID | array | Yes | Returns an array of the seller's tax agent identifier. Identification scheme is an identifier uniquelyassigned to a seller's tax agent by a global registration organization. The array key is the scheme id. The scheme results from thelist published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme codes are used:0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+
+## getDocumentSellerTaxRepresentativeTaxRegistration
+
+Get detailed information on the seller's tax agent tax information.
+
+__Notes__- The local identification (defined by the sellers tax agent address) of the tax agent for tax purposes  or a reference that enables the sellers tax agent to indicate his reporting status for tax purposes.
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxreg | array | Yes | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+
+## getDocumentSellerTaxRepresentativeAddress
+
+Get the address of sellers tax agent
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineone | string | Yes | The main line in the sellers tax agent address. This is usually the street name and house number orthe post office box
+| linetwo | string | Yes | Line 2 of the sellers tax agent address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| linethree | string | Yes | Line 3 of the sellers tax agent address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| postcode | string | Yes | Identifier for a group of properties, such as a zip code
+| city | string | Yes | Usual name of the city or municipality in which the sellers tax agent address is located
+| country | string | Yes | Code used to identify the country. If no tax agent is specified, this is the country in which the sales taxis due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for therepresentation of names of countries and their subdivisions”
+| subdivision | array | Yes | The sellers tax agent state
+
+## getDocumentSellerTaxRepresentativeLegalOrganisation
+
+Get the legal organisation of sellers tax agent
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| legalorgid | string | Yes | An identifier issued by an official registrar that identifies the seller tax agent asa legal entity or legal person.
+| legalorgtype | string | Yes | The identifier for the identification scheme of the legal registration of the sellers taxagent. If the identification scheme is used, it must be selected from  ISO/IEC 6523 list
+| legalorgname | string | Yes | A name by which the sellers tax agent is known, if different from the  sellers tax agentname (also known as the company name)
+
+## firstDocumentSellerTaxRepresentativeContact
+
+Seek to the first Seller Tax Representative contact of the document.
+
+Returns true if a first Seller Tax Representative contact is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentSellerTaxRepresentativeContact
+
+__Returns__ bool
+
+
+## nextDocumentSellerTaxRepresentativeContact
+
+Seek to the next available first seller contact of the document.
+
+Returns true if another seller contact is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentSellerContact
+
+__Returns__ bool
+
+
+## getDocumentSellerTaxRepresentativeContact
+
+Get contact information of sellers tax agent
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactpersonname | string | Yes | Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | Yes | Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | Yes | Detailed information on the seller's phone number
+| contactfaxno | string | Yes | Detailed information on the seller's fax number
+| contactemailadd | string | Yes | Detailed information on the seller's email address
+
+## getDocumentProductEndUser
+
+Get detailed information on the product end user (general information)
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | The full formal name under which the product end user is registered in theNational Register of Legal Entities, Taxable Person or otherwise acting as person(s)
+| id | array | Yes | An identifier of the product end user. In many systems, product end user identificationis key information. Multiple product end user IDs can be assigned or specified. They can be differentiatedby using different identification schemes. If no scheme is given, it should be known to all tradeparties, e.g. a previously exchanged
+| description | string | Yes | Further legal information that is relevant for the product end user
+
+## getDocumentProductEndUserGlobalId
+
+Get global identifier of the product end user.
+
+__Notes__- The product end users ID identification scheme is a unique identifier  assigned to a product end user by a global registration organization
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| globalID | array | Yes | Array of the product end users global ids indexed by the identification scheme. The identification scheme resultsfrom the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following schemecodes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+
+## getDocumentProductEndUserTaxRegistration
+
+Get detailed information on the tax number of the product end user
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxreg | array | Yes | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+
+## getDocumentProductEndUserAddress
+
+Get the address of product end user
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineone | string | Yes | The main line in the product end users address. This is usually the street name and house number orthe post office box
+| linetwo | string | Yes | Line 2 of the product end users address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| linethree | string | Yes | Line 3 of the product end users address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| postcode | string | Yes | Identifier for a group of properties, such as a zip code
+| city | string | Yes | Usual name of the city or municipality in which the product end users address is located
+| country | string | Yes | Code used to identify the country. If no tax agent is specified, this is the country in which the sales taxis due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for therepresentation of names of countries and their subdivisions”
+| subdivision | array | Yes | The product end users state
+
+## getDocumentProductEndUserLegalOrganisation
+
+Get the legal organisation of product end user
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| legalorgid | string | Yes | An identifier issued by an official registrar that identifies theproduct end user as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,it should be known to all trade parties
+| legalorgtype | string | Yes | The identifier for the identification scheme of the legalregistration of the product end user. If the identification scheme is used, it must be selected fromISO/IEC 6523 list
+| legalorgname | string | Yes | A name by which the product end user is known, if different from the productend users name (also known as the company name)
+
+## firstDocumentProductEndUserContactContact
+
+Seek to the first product end-user contact of the document.
+
+Returns true if a first product end-user contact is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentProductEndUserContact
+
+__Returns__ bool
+
+
+## nextDocumentProductEndUserContactContact
+
+Seek to the next available first product end-user contact of the document.
+
+Returns true if another product end-user contact is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentProductEndUserContact
+
+__Returns__ bool
+
+
+## getDocumentProductEndUserContact
+
+Get detailed information on the product end user's contact person
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactpersonname | string | Yes | Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | Yes | Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | Yes | Detailed information on the product end user's phone number
+| contactfaxno | string | Yes | Detailed information on the product end user's fax number
+| contactemailadd | string | Yes | Detailed information on the product end user's email address
+
+## getDocumentShipTo
+
+Get detailed information on the different ship-to party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | The name of the party to whom the goods are being delivered or for whom the services are beingperformed. Must be used if the recipient of the goods or services is not the same as the buyer.
+| id | array | Yes | An identifier for the place where the goods are delivered or where the services are provided.Multiple IDs can be assigned or specified. They can be differentiated by using differentidentification schemes. If no scheme is given, it should be known to the buyer and seller, e.g.a previously exchanged identifier assigned by the buyer or seller.
+| description | string | Yes | Further legal information that is relevant for the party
+
+## getDocumentShipToGlobalId
+
+Get global identifier for the delivery location
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| globalID | array | Yes | Array of the delivery location's global ids indexed by the identification scheme. The identification scheme resultsfrom the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following schemecodes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+
+## getDocumentShipToTaxRegistration
+
+Get detailed information on tax details of the goods recipient
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxreg | array | Yes | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+
+## getDocumentShipToAddress
+
+Get the address to which the invoiced goods are delivered or to which the invoiced services are provided.
+
+__Notes__- In the event of a collection, the delivery address corresponds to the collection address. In order  to meet the legal requirements, a sufficient number of components of the address must be entered.
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineone | string | Yes | The main line in the party's address. This is usually the street name and house number orthe post office box
+| linetwo | string | Yes | Line 2 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| linethree | string | Yes | Line 3 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| postcode | string | Yes | Identifier for a group of properties, such as a zip code
+| city | string | Yes | Usual name of the city or municipality in which the party's address is located
+| country | string | Yes | Code used to identify the country. If no tax agent is specified, this is the country in which the sales taxis due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for therepresentation of names of countries and their subdivisions”
+| subdivision | array | Yes | The party's state
+
+## getDocumentShipToLegalOrganisation
+
+Legal organisation of Ship-To trade party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| legalorgid | string | Yes | An identifier issued by an official registrar that identifies the party as a legal entity or legalperson. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer orseller party
+| legalorgtype | string | Yes | The identifier for the identification scheme of the legalregistration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | Yes | A name by which the party is known, if different from the party's name (also known as the company name)
+
+## firstDocumentShipToContact
+
+Seek to the first Ship-To contact of the document.
+
+Returns true if a first ship-to contact is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentShipToContact
+
+__Returns__ bool
+
+
+## nextDocumentShipToContact
+
+Seek to the next available first ship-to contact of the document.
+
+Returns true if another ship-to contact is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentShipToContact
+
+__Returns__ bool
+
+
+## getDocumentShipToContact
+
+Get detailed information on the contact person of the goods recipient
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactpersonname | string | Yes | Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | Yes | Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | Yes | Detailed information on the party's phone number
+| contactfaxno | string | Yes | Detailed information on the party's fax number
+| contactemailadd | string | Yes | Detailed information on the party's email address
+
+## getDocumentUltimateShipTo
+
+Get detailed information on the different end recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | Name or company name of the different end recipient
+| id | array | Yes | Identification of the different end recipient. Multiple IDs can be assigned or specified. They can bedifferentiated by using different identification schemes.
+| description | string | Yes | Further legal information that is relevant for the different end recipient
+
+## getDocumentUltimateShipToGlobalId
+
+Get global identifiers of the different end recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| globalID | array | Yes | Array of the party's global ids indexed by the identification scheme. The identification scheme resultsfrom the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following schemecodes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+
+## getDocumentUltimateShipToTaxRegistration
+
+Get detailed information on tax details of the different end recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxreg | array | Yes | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+
+## getDocumentUltimateShipToAddress
+
+Get detailed information on the address of the different end recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineone | string | Yes | The main line in the party's address. This is usually the street name and house number orthe post office box. For major customer addresses, this field must be filled with "-".
+| linetwo | string | Yes | Line 2 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| linethree | string | Yes | Line 3 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| postcode | string | Yes | Identifier for a group of properties, such as a zip code
+| city | string | Yes | Usual name of the city or municipality in which the party's address is located
+| country | string | Yes | Code used to identify the country. If no tax agent is specified, this is the country in which the sales taxis due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for therepresentation of names of countries and their subdivisions”
+| subdivision | array | Yes | The party's state
+
+## getDocumentUltimateShipToLegalOrganisation
+
+Get detailed information about the Legal organisation of the different end recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| legalorgid | string | Yes | An identifier issued by an official registrar that identifies theparty as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,it should be known to the buyer or seller party
+| legalorgtype | string | Yes | The identifier for the identification scheme of the legal registration of the party. In particular,the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | Yes | A name by which the party is known, if different from the party's name (also known as the company name)
+
+## firstDocumentUltimateShipToContact
+
+Seek to the first contact person of the different end recipient partyReturns true if a first contact person of the different end recipient partyis available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentUltimateShipToContact
+
+__Returns__ bool
+
+
+## nextDocumentUltimateShipToContact
+
+Seek to the next available contact person of the different end recipient party.
+
+Returns true if another contact person of the different end recipient partyis available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentUltimateShipToContact
+
+__Returns__ bool
+
+
+## getDocumentUltimateShipToContact
+
+Get detailed information on the contact person of the different end recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactpersonname | string | Yes | Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | Yes | Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | Yes | Detailed information on the party's phone number
+| contactfaxno | string | Yes | Detailed information on the party's fax number
+| contactemailadd | string | Yes | Detailed information on the party's email address
+
+## getDocumentShipFrom
+
+Get detailed information of the deviating consignor party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | The name of the party
+| id | array | Yes | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by usingdifferent identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.a previously exchanged identifier assigned by the buyer or seller.
+| description | string | Yes | Further legal information that is relevant for the party
+
+## getDocumentShipFromGlobalId
+
+Get global identifier of the deviating consignor party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| globalID | array | Yes | Array of the party's global ids indexed by the identification scheme. The identification scheme resultsfrom the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following schemecodes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+
+## getDocumentShipFromTaxRegistration
+
+Get detailed information on tax details of the deviating consignor party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxreg | array | Yes | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+
+## getDocumentShipFromAddress
+
+Get Detailed information on the address of the deviating consignor party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineone | string | Yes | The main line in the party's address. This is usually the street name and house number orthe post office box
+| linetwo | string | Yes | Line 2 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| linethree | string | Yes | Line 3 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| postcode | string | Yes | Identifier for a group of properties, such as a zip code
+| city | string | Yes | Usual name of the city or municipality in which the party's address is located
+| country | string | Yes | Code used to identify the country. If no tax agent is specified, this is the country in which the sales taxis due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for therepresentation of names of countries and their subdivisions”
+| subdivision | array | Yes | The party's state
+
+## getDocumentShipFromLegalOrganisation
+
+Get information about the legal organisation of the deviating consignor party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| legalorgid | string | Yes | An identifier issued by an official registrar that identifies theparty as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,it should be known to the buyer or seller party
+| legalorgtype | string | Yes | The identifier for the identification scheme of the legal registration of the party. In particular,the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | Yes | A name by which the party is known, if different from the party's name (also known as the company name)
+
+## firstDocumentShipFromContact
+
+Seek to the first contact information of the deviating consignor party of the document.
+
+Returns true if a first contact information of the deviating consignor party is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentShipFromContact
+
+__Returns__ bool
+
+
+## nextDocumentShipFromContact
+
+Seek to the next available first contact information of the deviating consignor party of the document.
+
+Returns true if another contact information of the deviating consignor party is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentShipFromContact
+
+__Returns__ bool
+
+
+## getDocumentShipFromContact
+
+Get contact information of the deviating consignor party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactpersonname | string | Yes | Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | Yes | Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | Yes | Detailed information on the party's phone number
+| contactfaxno | string | Yes | Detailed information on the party's fax number
+| contactemailadd | string | Yes | Detailed information on the party's email address
+
+## getDocumentInvoicer
+
+Get detailed information of the invoicer party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | The name of the party
+| id | array | Yes | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by usingdifferent identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.a previously exchanged identifier assigned by the buyer or seller.
+| description | string | Yes | Further legal information that is relevant for the party
+
+## getDocumentInvoicerGlobalId
+
+Get global identifier of the invoicer party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| globalID | array | Yes | Array of the party's global ids indexed by the identification scheme. The identification scheme resultsfrom the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following schemecodes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+
+## getDocumentInvoicerTaxRegistration
+
+Get detailed information on tax details of the invoicer party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxreg | array | Yes | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+
+## getDocumentInvoicerAddress
+
+Get Detailed information on the address of the invoicer party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineone | string | Yes | The main line in the party's address. This is usually the street name and house number orthe post office box
+| linetwo | string | Yes | Line 2 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| linethree | string | Yes | Line 3 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| postcode | string | Yes | Identifier for a group of properties, such as a zip code
+| city | string | Yes | Usual name of the city or municipality in which the party's address is located
+| country | string | Yes | Code used to identify the country. If no tax agent is specified, this is the country in which the sales taxis due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for therepresentation of names of countries and their subdivisions”
+| subdivision | array | Yes | The party's state
+
+## getDocumentInvoicerLegalOrganisation
+
+Get information about the legal organisation of the invoicer party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| legalorgid | string | Yes | An identifier issued by an official registrar that identifies theparty as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,it should be known to the buyer or seller party
+| legalorgtype | string | Yes | The identifier for the identification scheme of the legal registration of the party. In particular,the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,* 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | Yes | A name by which the party is known, if different from the party's name (also known as the company name)
+
+## firstDocumentInvoicerContact
+
+Seek to the first contact information of the invoicer party of the document.
+
+Returns true if a first contact information of the invoicer party is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentInvoicerContact
+
+__Returns__ bool
+
+
+## nextDocumentInvoicerContact
+
+Seek to the next available contact information of the invoicer party of the document.
+
+Returns true if another contact information of the invoicer party is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentInvoicerContact
+
+__Returns__ bool
+
+
+## getDocumentInvoicerContact
+
+Get contact information of the invoicer party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactpersonname | string | Yes | Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | Yes | Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | Yes | Detailed information on the party's phone number
+| contactfaxno | string | Yes | Detailed information on the party's fax number
+| contactemailadd | string | Yes | Detailed information on the party's email address
+
+## getDocumentInvoicee
+
+Get detailed information on the different invoice recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | The name of the party
+| id | array | Yes | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by usingdifferent identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.a previously exchanged identifier assigned by the buyer or seller.
+| description | string | Yes | Further legal information that is relevant for the party
+
+## getDocumentInvoiceeGlobalId
+
+Get global identifier of the different invoice recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| globalID | array | Yes | Array of the party's global ids indexed by the identification scheme. The identification scheme resultsfrom the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following schemecodes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+
+## getDocumentInvoiceeTaxRegistration
+
+Get detailed information on tax details of the different invoice recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxreg | array | Yes | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+
+## getDocumentInvoiceeAddress
+
+Get Detailed information on the address of the different invoice recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineone | string | Yes | The main line in the party's address. This is usually the street name and house number orthe post office box
+| linetwo | string | Yes | Line 2 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| linethree | string | Yes | Line 3 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| postcode | string | Yes | Identifier for a group of properties, such as a zip code
+| city | string | Yes | Usual name of the city or municipality in which the party's address is located
+| country | string | Yes | Code used to identify the country. If no tax agent is specified, this is the country in which the sales taxis due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for therepresentation of names of countries and their subdivisions”
+| subdivision | array | Yes | The party's state
+
+## getDocumentInvoiceeLegalOrganisation
+
+Get information about the legal organisation of the different invoice recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| legalorgid | string | Yes | An identifier issued by an official registrar that identifies theparty as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,it should be known to the buyer or seller party
+| legalorgtype | string | Yes | The identifier for the identification scheme of the legal registration of the party. In particular,the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | Yes | A name by which the party is known, if different from the party's name (also known as the company name)
+
+## firstDocumentInvoiceeContact
+
+Seek to the first contact information of the different invoice recipient party of the document.
+
+Returns true if a first contact information of the different invoice recipient party is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentInvoiceeContact
+
+__Returns__ bool
+
+
+## nextDocumentInvoiceeContact
+
+Seek to the next available first contact information of the different invoice recipient party of the document.
+
+Returns true if another contact information of the different invoice recipient party is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentInvoiceeContact
+
+__Returns__ bool
+
+
+## getDocumentInvoiceeContact
+
+Get contact information of the different invoice recipient party
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactpersonname | string | Yes | Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | Yes | Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | Yes | Detailed information on the party's phone number
+| contactfaxno | string | Yes | Detailed information on the party's fax number
+| contactemailadd | string | Yes | Detailed information on the party's email address
+
+## getDocumentPayee
+
+Get detailed information about the payee, i.e. about the place that receives the payment.
+
+The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service.
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | The name of the party. Must be used if the payee is not the same as the seller. However, the name of thepayee may match the name of the seller.
+| id | array | Yes | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by usingdifferent identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.a previously exchanged identifier assigned by the buyer or seller.
+| description | string | Yes | Further legal information that is relevant for the party
+
+## getDocumentPayeeGlobalId
+
+Get global identifier of the payee party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| globalID | array | Yes | Array of the party's global ids indexed by the identification scheme. The identification scheme resultsfrom the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following schemecodes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+
+## getDocumentPayeeTaxRegistration
+
+Get detailed information on tax details of the payee party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxreg | array | Yes | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+
+## getDocumentPayeeAddress
+
+Get Detailed information on the address of the payee party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineone | string | Yes | The main line in the party's address. This is usually the street name and house number orthe post office box
+| linetwo | string | Yes | Line 2 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| linethree | string | Yes | Line 3 of the party's address. This is an additional address line in an address that can beused to provide additional details in addition to the main line
+| postcode | string | Yes | Identifier for a group of properties, such as a zip code
+| city | string | Yes | Usual name of the city or municipality in which the party's address is located
+| country | string | Yes | Code used to identify the country. If no tax agent is specified, this is the country in which the sales taxis due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for therepresentation of names of countries and their subdivisions”
+| subdivision | array | Yes | The party's state
+
+## getDocumentPayeeLegalOrganisation
+
+Get information about the legal organisation of the payee party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| legalorgid | string | Yes | An identifier issued by an official registrar that identifies theparty as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,it should be known to the buyer or seller party
+| legalorgtype | string | Yes | The identifier for the identification scheme of the legal registration of the party. In particular,the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | Yes | A name by which the party is known, if different from the party's name (also known as the company name)
+
+## firstDocumentPayeeContact
+
+Seek to the first contact information of the payee party of the document.
+
+Returns true if a first contact information of the payee party is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentPayeeContact
+
+__Returns__ bool
+
+
+## nextDocumentPayeeContact
+
+Seek to the next available first contact information of the payee party of the document.
+
+Returns true if another contact information of the payee party is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentPayeeContact
+
+__Returns__ bool
+
+
+## getDocumentPayeeContact
+
+Get contact information of the payee party
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactpersonname | string | Yes | Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | Yes | Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | Yes | Detailed information on the party's phone number
+| contactfaxno | string | Yes | Detailed information on the party's fax number
+| contactemailadd | string | Yes | Detailed information on the party's email address
+
+## getDocumentDeliveryTerms
+
+Get detailed information on the delivery conditions
+
+__Note__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| code | string | Yes | Delivery condition (code)
+
+## getDocumentSellerOrderReferencedDocument
+
+Get details of the associated order confirmation
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | An identifier issued by the seller for a referenced sales order (Order confirmation number)
+| issueddate | DateTime | Yes | Order confirmation date
+
+## getDocumentBuyerOrderReferencedDocument
+
+Get details of the related buyer order
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | An identifier issued by the buyer for a referenced order (order number)
+| issueddate | DateTime | Yes | Date of order
+
+## getDocumentContractReferencedDocument
+
+Get details of the associated contract
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | The contract reference should be assigned once in the context of the specific trade relationship and for adefined period of time (contract number)
+| issueddate | DateTime | Yes | Contract date
+
+## firstDocumentAdditionalReferencedDocument
+
+Get first additional referenced document for the documentReturns true if an additional referenced document is available, otherwise false
+
+__Returns__ bool
+
+
+## nextDocumentAdditionalReferencedDocument
+
+Get next additional referenced document for the documentReturns true when another additional referenced document is available, otherwise false
+
+__Returns__ bool
+
+
+## getDocumentAdditionalReferencedDocument
+
+Get information about billing documents that provide evidence of claims made in the bill
+
+__Notes__- The documents justifying the invoice can be used to reference a document number, which should be  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes  to large attachments and / or sensitive information, e.g. for personal services, which must be separated  from the bill- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced  documents
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller foran object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| typecode | string | Yes | Type of referenced document (See codelist UNTDID 1001)- Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based- Code 50 "Price / sales catalog response" is used to reference the tender or the lot- Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
+| uriid | string | Yes | The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resourceincluding the primary access method intended for it, e.g. http: // or ftp: //. The location of the external documentmust be used if the buyer needs additional information to support the amounts billed. External documents are not partof the invoice. Access to external documents can involve certain risks.
+| name | array | Yes | A description of the document, e.g. Hourly billing, usage or consumption report, etc.
+| reftypecode | string | Yes | The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to therecipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selectedfrom UNTDID 1153 in accordance with the code list entries.
+| issueddate | DateTime | Yes | Document date
+| binarydatafilename | string | Yes | Contains a file name of an attachment document embedded as a binary object or sent with the invoice. Where thebinary attached file is stored can be controlled by using the methud ZugferdDocumentReader::setBinaryDataDirectory()
+
+## getDocumentAdditionalReferencedDocuments
+
+Get all additional referenced documents
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| refdocs | array | Yes | Array contains all additional referenced documents, but without extracting attached binary objects. If youwant to access attached binary objects you have to use ZugferdDocumentReader::getDocumentAdditionalReferencedDocument
+
+## firstDocumentInvoiceReferencedDocument
+
+Get first reference to the previous invoiceReturns true if an invoice reference document is available, otherwise false
+
+__Returns__ bool
+
+
+## nextDocumentInvoiceReferencedDocument
+
+Get next reference to the previous invoiceReturns true when another invoice reference document is available, otherwise false
+
+__Returns__ bool
+
+
+## getDocumentInvoiceReferencedDocument
+
+Get reference to the previous invoice
+
+__Returns__ void
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | __BT-X-331__ Reference to the previous invoice
+| typecode | string | Yes | __BT-X-332__ Type of previous invoice (code)
+| issueddate | DateTime | Yes | __BT-X-333-00__ Document date
+
+## getDocumentInvoiceReferencedDocuments
+
+Get all references to the previous invoice
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| invoiceRefDocs | array | Yes | Array contains all invoice referenced documents, but without extracting attached binary objects. If youwant to access attached binary objects you have to use ZugferdDocumentReader::getDocumentInvoiceReferencedDocument
+
+## getDocumentProcuringProject
+
+Get Details of a project reference
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| id | string | Yes | Project Data
+| name | string | Yes | Project Name
+
+## firstDocumentUltimateCustomerOrderReferencedDocument
+
+Get first additional referenced document for the documentReturns true if the first position is available, otherwise false
+
+__Returns__ bool
+
+
+## nextDocumentUltimateCustomerOrderReferencedDocument
+
+Get next additional referenced document for the documentReturns true if the first position is available, otherwise false
+
+__Returns__ bool
+
+
+## getDocumentUltimateCustomerOrderReferencedDocument
+
+Get details of the ultimate customer order
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | 
+| issueddate | DateTime | Yes | 
+
+## getDocumentUltimateCustomerOrderReferencedDocuments
+
+Details of the ultimate customer order
+
+__Returns__ \ZugferdDocumentReader
+
+
+## getDocumentSupplyChainEvent
+
+Get detailed information on the actual delivery
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| date | DateTime | Yes | Actual delivery time. In Germany, the delivery and service date is a mandatory requirement on invoices.This can be done here or at item level.
+
+## getDocumentDespatchAdviceReferencedDocument
+
+Get detailed information on the associated shipping notification
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | Shipping notification reference
+| issueddate | DateTime | Yes | Shipping notification date
+
+## getDocumentReceivingAdviceReferencedDocument
+
+Get detailed information on the associated goods receipt notification
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | An identifier for a referenced goods receipt notification (Goods receipt number)
+| issueddate | DateTime | Yes | Goods receipt date
+
+## getDocumentDeliveryNoteReferencedDocument
+
+Get detailed information on the associated delivery note
+
+__Notes__- This is only available in the EXTENDED profile
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | Delivery receipt number
+| issueddate | DateTime | Yes | Delivery receipt date
+
+## firstGetDocumentPaymentMeans
+
+Seek to the first payment means of the document.
+
+Returns true if a first payment mean is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentPaymentMeans
+
+__Returns__ bool
+
+
+## nextGetDocumentPaymentMeans
+
+Seek to the next payment means of the documentReturns true if another payment mean is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentPaymentMeans
+
+__Returns__ bool
+
+
+## getDocumentPaymentMeans
+
+Get detailed information on the payment method
+
+__Notes__- The SpecifiedTradeSettlementPaymentMeans element can only be repeated for each bank account if  several bank accounts are to be transferred for transfers. The code for the payment method in the Typecode  element must therefore not differ in the repetitions. The elements ApplicableTradeSettlementFinancialCard  and PayerPartyDebtorFinancialAccount must not be specified for bank transfers.
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| typecode | string | Yes | The expected or used means of payment, expressed as a code. The entries from the UNTDID 4461 code listmust be used. A distinction should be made between SEPA and non-SEPA payments as well as between creditpayments, direct debits, card payments and other means of payment In particular, the following codes canbe used: - 10: cash - 20: check - 30: transfer - 42: Payment to bank account - 48: Card payment - 49: direct debit - 57: Standing order - 58: SEPA Credit Transfer - 59: SEPA Direct Debit - 97: Report
+| information | string | Yes | The expected or used means of payment expressed in text form, e.g. cash, bank transfer, direct debit,credit card, etc.
+| cardType | string | Yes | The type of the card
+| cardId | string | Yes | The primary account number (PAN) to which the card used for payment belongs. In accordance with cardpayment security standards, an invoice should never contain a full payment card master account number.The following specification of the PCI Security Standards Council currently applies: The first 6 andlast 4 digits at most are to be displayed
+| cardHolderName | string | Yes | Name of the payment card holder
+| buyerIban | string | Yes | Direct debit: ID of the account to be debited
+| payeeIban | string | Yes | Transfer: A unique identifier for the financial account held with a payment service provider to whichthe payment should be made, e.g. Use an IBAN (in the case of a SEPA payment) for a national ProprietaryIDaccount number
+| payeeAccountName | string | Yes | The name of the payment account held with a payment service provider to which the payment should be made.Information only required if different from the name of the payee / seller
+| payeePropId | string | Yes | National account number (not for SEPA)
+| payeeBic | string | Yes | Seller's banking institution, An identifier for the payment service provider with whom the payment accountis managed, such as the BIC or a national bank code, if required. No identification scheme is to be used.
+
+## firstDocumentTax
+
+Seek to the first document taxReturns true if a first tax (at document level) is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentTax
+
+__Returns__ bool
+
+
+## nextDocumentTax
+
+Seek to the next document taxReturns true if another tax (at document level) is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentTax
+
+__Returns__ bool
+
+
+## getDocumentTax
+
+Get current VAT breakdown (at document level)
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| categoryCode | string | Yes | Coded description of a sales tax categoryThe following entries from UNTDID 5305 are used (details in brackets): - Standard rate (sales tax is due according to the normal procedure) - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero) - Tax exempt (USt./IGIC/IPSI) - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries) - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU) - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax applies) - IPSI (tax for Ceuta / Melilla) applies.The codes for the VAT category are as follows: - S = sales tax is due at the normal rate - Z = goods to be taxed according to the zero rate - E = tax exempt - AE = reversal of tax liability - K = VAT is not shown for intra-community deliveries - G = tax not levied due to export outside the EU - O = Outside the tax scope - L = IGIC (Canary Islands) - M = IPSI (Ceuta / Melilla)
+| typeCode | string | Yes | Coded description of a sales tax category. Note: Fixed value = "VAT"
+| basisAmount | float | Yes | Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
+| calculatedAmount | float | Yes | The total amount to be paid for the relevant VAT category. Note: Calculated by multiplyingthe amount to be taxed according to the sales tax category by the sales tax rate applicablefor the sales tax category concerned
+| rateApplicablePercent | float | Yes | The sales tax rate, expressed as the percentage applicable to the sales tax category inquestion. Note: The code of the sales tax category and the category-specific sales tax ratemust correspond to one another. The value to be given is the percentage. For example, thevalue 20 is given for 20% (and not 0.2)
+| exemptionReason | string | Yes | Reason for tax exemption (free text)
+| exemptionReasonCode | string | Yes | Reason given in code form for the exemption of the amount from VAT. Note: Code list issuedand maintained by the Connecting Europe Facility.
+| lineTotalBasisAmount | float | Yes | Tax rate goods amount
+| allowanceChargeBasisAmount | float | Yes | Total amount of surcharges and deductions of the tax rate at document level
+| taxPointDate | DateTime | Yes | Specification of a date, in accordance with the sales tax guideline, on which the sales taxfor the seller and for the buyer becomes relevant for accounting, insofar as this date can bedetermined and differs from the invoice dateNote: The tax collection date for VAT purposes is usually the date the goods were delivered orthe service was completed (the base tax date). There are a few variations. For further information,please refer to Article 226 (7) of Council Directive 2006/112 / EC. This element is requiredif the date set for the sales tax return differs from the invoice date. Both the buyer and theseller should use the delivery date for VAT returns, if provided by the seller.This is not used in Germany. Instead, the delivery and service date must be specified.
+| dueDateTypeCode | string | Yes | The code for the date on which sales tax becomes relevant for the seller and the buyer.The code must distinguish between the following entries from UNTDID 2005: - date of issue of the invoice document - actual delivery date - Date of payment.The VAT Collection Date Code is used when the VAT Collection Date is not known for VAT purposeswhen the invoice is issued.The semantic values cited in the standard, which are represented by the values 3, 35, 432 inUNTDID2005, are mapped to the following values of UNTDID2475, which is the relevant code listsupported by CII 16B: - 5: date of issue of the invoice - 29: Delivery date, current status - 72: Paid to dateIn Germany, the date of delivery and service is decisive.
+
+## getDocumentBillingPeriod
+
+Get detailed information on the billing period
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| startdate | DateTime | Yes | Start of the billing period
+| endDate | DateTime | Yes | End of the billing period
+
+## getDocumentAllowanceCharges
+
+Get information about surcharges and charges applicable to the bill as a whole, Deductions, such as forwithheld taxes may also be specified in this group
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| allowanceCharge | array | Yes | 
+
+## firstDocumentAllowanceCharge
+
+Seek to the first documents allowance charge. Returns true if the first position is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentAllowanceCharge
+
+__Returns__ bool
+
+
+## nextDocumentAllowanceCharge
+
+Seek to the next documents allowance charge. Returns true if a other position is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentAllowanceCharge
+
+__Returns__ bool
+
+
+## getDocumentAllowanceCharge
+
+Get information about the currently seeked surcharges and charges applicable to thebill as a whole, Deductions, such as for withheld taxes may also be specified in this group
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| actualAmount | float | Yes | Amount of the surcharge or discount at document level
+| isCharge | bool | Yes | Switch that indicates whether the following data refer to an allowance or a discount, true means thatthis an charge
+| taxCategoryCode | string | Yes | A coded indication of which sales tax category applies to the surcharge or deduction at document levelThe following entries from UNTDID 5305 are used (details in brackets): - Standard rate (sales tax is due according to the normal procedure) - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero) - Tax exempt (USt./IGIC/IPSI) - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries) - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU) - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax applies) - IPSI (tax for Ceuta / Melilla) applies.The codes for the VAT category are as follows: - S = sales tax is due at the normal rate - Z = goods to be taxed according to the zero rate - E = tax exempt - AE = reversal of tax liability - K = VAT is not shown for intra-community deliveries - G = tax not levied due to export outside the EU - O = Outside the tax scope - L = IGIC (Canary Islands) - M = IPSI (Ceuta/Melilla)
+| taxTypeCode | string | Yes | Code for the VAT category of the surcharge or charge at document level. Note: Fixed value = "VAT"
+| rateApplicablePercent | float | Yes | VAT rate for the surcharge or discount on document level. Note: The code of the sales tax categoryand the category-specific sales tax rate must correspond to one another. The value to be given isthe percentage. For example, the value 20 is given for 20% (and not 0.2)
+| sequence | float | Yes | Calculation order
+| calculationPercent | float | Yes | Percentage surcharge or discount at document level
+| basisAmount | float | Yes | The base amount that may be used in conjunction with the percentage of the surcharge or discountat document level to calculate the amount of the discount at document level
+| basisQuantity | float | Yes | Basismenge des Rabatts
+| basisQuantityUnitCode | string | Yes | Einheit der Preisbasismenge- Codeliste: Rec. N°20 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass  beide Listen kombiniert anzuwenden sind.- Codeliste: Rec. N°21 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass  beide Listen kombiniert anzuwenden sind.
+| reasonCode | string | Yes | The reason given as a code for the surcharge or discount at document level. Note: Use entries fromthe UNTDID 5189 code list. The code of the reason for the surcharge or discount at document leveland the reason for the surcharge or discount at document level must correspond to each otherCode list: UNTDID 7161 Complete list, code list: UNTDID 5189 RestrictedInclude PEPPOL subset: - 41 - Bonus for works ahead of schedule - 42 - Other bonus - 60 - Manufacturer’s consumer discount - 62 - Due to military status - 63 - Due to work accident - 64 - Special agreement - 65 - Production error discount - 66 - New outlet discount - 67 - Sample discount - 68 - End-of-range discount - 70 - Incoterm discount - 71 - Point of sales threshold allowance - 88 - Material surcharge/deduction - 95 - Discount - 100 - Special rebate - 102 - Fixed long term - 103 - Temporary - 104 - Standard - 105 - Yearly turnover
+| reason | string | Yes | The reason given in text form for the surcharge or discount at document level
+
+## firstDocumentLogisticsServiceCharge
+
+Seek to the first documents service charge positionReturns true if the first position is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentLogisticsServiceCharge
+
+__Returns__ bool
+
+
+## nextDocumentLogisticsServiceCharge
+
+Seek to the next documents service charge positionReturns true if a other position is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentLogisticsServiceCharge
+
+__Returns__ bool
+
+
+## getDocumentLogisticsServiceCharge
+
+Get currently seeked logistical service fees (On document level)
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| description | string | Yes | Identification of the service fee
+| appliedAmount | float | Yes | Amount of the service fee
+| taxTypeCodes | array | Yes | Coded description of a sales tax category. Note: Fixed value = "VAT"
+| taxCategoryCodes | array | Yes | Coded description of a sales tax categoryThe following entries from UNTDID 5305 are used (details in brackets): - Standard rate (sales tax is due according to the normal procedure) - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero) - Tax exempt (USt./IGIC/IPSI) - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries) - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU) - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax applies) - IPSI (tax for Ceuta / Melilla) applies.The codes for the VAT category are as follows: - S = sales tax is due at the normal rate - Z = goods to be taxed according to the zero rate - E = tax exempt - AE = reversal of tax liability - K = VAT is not shown for intra-community deliveries - G = tax not levied due to export outside the EU - O = Outside the tax scope - L = IGIC (Canary Islands) - M = IPSI (Ceuta / Melilla)
+| rateApplicablePercents | array | Yes | The sales tax rate, expressed as the percentage applicable to the sales tax category inquestion. Note: The code of the sales tax category and the category-specific sales tax ratemust correspond to one another. The value to be given is the percentage. For example, thevalue 20 is given for 20% (and not 0.2)
+
+## getDocumentPaymentTerms
+
+Get all documents payment terms
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| paymentTerms | array | Yes | 
+
+## firstDocumentPaymentTerms
+
+Seek to the first documents payment terms positionReturns true if the first position is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentPaymentTerm
+
+__Returns__ bool
+
+
+## nextDocumentPaymentTerms
+
+Seek to the next documents payment terms positionReturns true if a other position is available, otherwise falseYou may use this together with ZugferdDocumentReader::getDocumentPaymentTerm
+
+__Returns__ bool
+
+
+## getDocumentPaymentTerm
+
+Get currently seeked payment termThis controlled by firstDocumentPaymentTerms and nextDocumentPaymentTerms methods
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| description | string | Yes | A text description of the payment terms that apply to the payment amount due (including adescription of possible penalties). Note: This element can contain multiple lines andmultiple conditions.
+| dueDate | DateTime | Yes | The date by which payment is due Note: The payment due date reflects the net payment duedate. In the case of partial payments, this indicates the first due date of a net payment.The corresponding description of more complex payment terms can be given in BT-20.
+| directDebitMandateID | string | Yes | Unique identifier assigned by the payee to reference the direct debit authorization.__Note:__ Used to inform the buyer in advance about a SEPA direct debit. __Synonym:__ mandate reference for SEPA
+
+## getDiscountTermsFromPaymentTerm
+
+Get detailed information on payment discounts
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| calculationPercent | float | Yes | Percentage of the down payment
+| basisDateTime | DateTime | Yes | Due date reference date
+| basisPeriodMeasureValue | float | Yes | Due period
+| basisPeriodMeasureUnitCode | string | Yes | Due period, unit
+| basisAmount | float | Yes | Base amount of the down payment
+| actualDiscountAmount | float | Yes | Amount of the down payment
+
+## firstDocumentPosition
+
+Seek to the first document positionReturns true if the first position is available, otherwise falseYou may use it together with getDocumentPositionGenerals
+
+__Returns__ bool
+
+
+## nextDocumentPosition
+
+Seek to the next document positionReturns true if another position is available, otherwise falseYou may use it together with getDocumentPositionGenerals
+
+__Returns__ bool
+
+
+## getDocumentPositionGenerals
+
+Get general information of the current position
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineid | string | Yes | A unique identifier for the relevant item within the invoice (item number)
+| lineStatusCode | string | Yes | Indicates whether the invoice item contains prices that must be taken into account whencalculating the invoice amount, or whether it only contains information.The following code should be used: TYPE_LINE
+| lineStatusReasonCode | string | Yes | Adds the type to specify whether the invoice line is: - detail (normal position) - Subtotal - Information onlyIf the $lineStatusCode field is used, the LineStatusReasonCode field must use the following codes: - detail - grouping - information
+
+## firstDocumentPositionNote
+
+Seek to the first document positionReturns true if the first position is available, otherwise falseYou may use it together with getDocumentPositionNote
+
+__Returns__ bool
+
+
+## nextDocumentPositionNote
+
+Seek to the next document positionReturns true if the first position is available, otherwise falseYou may use it together with getDocumentPositionNote
+
+__Returns__ bool
+
+
+## getDocumentPositionNote
+
+Get detailed information on the free text on the position
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| content | string | Yes | A free text that contains unstructured information that is relevant to the invoice item
+| contentCode | string | Yes | Text modules agreed bilaterally, which are transmitted here as code.
+| subjectCode | string | Yes | Free text for the position (code for the type)__Codelist:__ UNTDID 4451
+
+## getDocumentPositionProductDetails
+
+Get information about the goods and services billed
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | A name of the item (item name)
+| description | string | Yes | A description of the item, the item description makes it possible to describe the item and itsproperties in more detail than is possible with the item name.
+| sellerAssignedID | string | Yes | An identifier assigned to the item by the seller
+| buyerAssignedID | string | Yes | An identifier assigned to the item by the buyer. The article number of the buyer is a clear,bilaterally agreed identification of the product. It can, for example, be the customer articlenumber or the article number assigned by the manufacturer.
+| globalIDType | string | Yes | The scheme for $globalID
+| globalID | string | Yes | Identification of an article according to the registered scheme (Global identifier of the product,GTIN, ...)
+
+## getDocumentPositionProductDetailsExt
+
+Get information about the goods and services billed (Enhanced, with Model, Brand, etc.)
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | A name of the item (item name)
+| description | string | Yes | A description of the item, the item description makes it possible to describe the item and itsproperties in more detail than is possible with the item name.
+| sellerAssignedID | string | Yes | An identifier assigned to the item by the seller
+| buyerAssignedID | string | Yes | An identifier assigned to the item by the buyer. The article number of the buyer is a clear,bilaterally agreed identification of the product. It can, for example, be the customer articlenumber or the article number assigned by the manufacturer.
+| globalIDType | string | Yes | The scheme for $globalID
+| globalID | string | Yes | Identification of an article according to the registered scheme (Global identifier of the product,GTIN, ...)
+| industryAssignedID | string | Yes | D assigned by the industry to the contained referenced product
+| modelID | string | Yes | A unique model identifier for this product
+| batchID | string | Yes | Identification of the batch (lot) of the product
+| brandName | string | Yes | The brand name, expressed as text, for this product
+| modelName | string | Yes | Model designation of the product
+
+## getDocumentPositionBuyerOrderReferencedDocument
+
+Get details of the related buyer order position
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | An identifier issued by the buyer for a referenced order (order number)
+| lineid | string | Yes | An identifier for a position within an order placed by the buyer. Note: Reference is made to the orderreference at the document level.
+| issueddate | DateTime | Yes | Date of order
+
+## getDocumentPositionContractReferencedDocument
+
+Get details of the related contract position
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | The contract reference should be assigned once in the context of the specific trade relationship and for adefined period of time (contract number)
+| lineid | string | Yes | Identifier of the according contract position
+| issueddate | DateTime | Yes | Contract date
+
+## firstDocumentPositionAdditionalReferencedDocument
+
+Seek to the first documents position additional referenced documentReturns true if the first position is available, otherwise falseYou may use it together with getDocumentPositionAdditionalReferencedDocument
+
+__Returns__ bool
+
+
+## nextDocumentPositionAdditionalReferencedDocument
+
+Seek to the next documents position additional referenced documentReturns true if the first position is available, otherwise falseYou may use it together with getDocumentPositionAdditionalReferencedDocument
+
+__Returns__ bool
+
+
+## getDocumentPositionAdditionalReferencedDocument
+
+Details of an additional Document reference (on position level)
+
+__Notes__- The documents justifying the invoice can be used to reference a document number, which should be  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes  to large attachments and / or sensitive information, e.g. for personal services, which must be separated  from the bill- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced  documents
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller foran object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| typecode | string | Yes | Type of referenced document (See codelist UNTDID 1001)- Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based- Code 50 "Price / sales catalog response" is used to reference the tender or the lot- Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
+| uriid | string | Yes | The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resourceincluding the primary access method intended for it, e.g. http: // or ftp: //. The location of the external documentmust be used if the buyer needs additional information to support the amounts billed. External documents are not partof the invoice. Access to external documents can involve certain risks.
+| lineid | string | Yes | The referenced position identifier in the additional document
+| name | string | Yes | A description of the document, e.g. Hourly billing, usage or consumption report, etc.
+| reftypecode | string | Yes | The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to therecipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selectedfrom UNTDID 1153 in accordance with the code list entries.
+| issueddate | DateTime | Yes | Document date
+
+## getDocumentPositionGrossPrice
+
+Get the unit price excluding sales tax before deduction of the discount on the item price.
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| amount | float | Yes | The unit price excluding sales tax before deduction of the discount on the item price.Note: If the price is shown according to the net calculation, the price must also be shownaccording to the gross calculation.
+| basisQuantity | float | Yes | The number of item units for which the price applies (price base quantity)
+| basisQuantityUnitCode | string | Yes | The unit code of the number of item units for which the price applies (price base quantity)
+
+## firstDocumentPositionGrossPriceAllowanceCharge
+
+Seek to the first documents position gross price allowance charge positionReturns true if the first position is available, otherwise falseYou may use it together with getDocumentPositionGrossPriceAllowanceCharge
+
+__Returns__ bool
+
+
+## nextDocumentPositionGrossPriceAllowanceCharge
+
+Seek to the next documents position gross price allowance charge positionReturns true if a other position is available, otherwise falseYou may use it together with getDocumentPositionGrossPriceAllowanceCharge
+
+__Returns__ bool
+
+
+## getDocumentPositionGrossPriceAllowanceCharge
+
+Get detailed information on surcharges and discounts
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| actualAmount | float | Yes | Discount on the item price. The total discount subtracted from the gross price to calculate thenet price. Note: Only applies if the discount is given per unit and is not included in the gross price.
+| isCharge | bool | Yes | Switch for surcharge/discount, if true then its an charge
+| calculationPercent | float | Yes | Discount/surcharge in percent. Up to level EN16931, only the final result of the discount (ActualAmount)is transferred
+| basisAmount | float | Yes | Base amount of the discount/surcharge
+| reason | string | Yes | Reason for surcharge/discount (free text)
+| taxTypeCode | string | Yes | 
+| taxCategoryCode | string | Yes | 
+| rateApplicablePercent | float | Yes | 
+| sequence | float | Yes | 
+| basisQuantity | float | Yes | 
+| basisQuantityUnitCode | string | Yes | 
+| reasonCode | string | Yes | 
+
+## getDocumentPositionNetPrice
+
+Get detailed information on the net price of the item
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| amount | float | Yes | Net price of the item
+| basisQuantity | float | Yes | Base quantity at the item price
+| basisQuantityUnitCode | string | Yes | Code of the unit of measurement of the base quantity at the item price
+
+## getDocumentPositionNetPriceTax
+
+Tax included for B2C on position level
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| categoryCode | string | Yes | Coded description of a sales tax categoryThe following entries from UNTDID 5305 are used (details in brackets): - Standard rate (sales tax is due according to the normal procedure) - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero) - Tax exempt (USt./IGIC/IPSI) - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries) - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU) - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax applies) - IPSI (tax for Ceuta / Melilla) applies.The codes for the VAT category are as follows: - S = sales tax is due at the normal rate - Z = goods to be taxed according to the zero rate - E = tax exempt - AE = reversal of tax liability - K = VAT is not shown for intra-community deliveries - G = tax not levied due to export outside the EU - O = Outside the tax scope - L = IGIC (Canary Islands) - M = IPSI (Ceuta / Melilla)
+| typeCode | string | Yes | Coded description of a sales tax category. Note: Fixed value = "VAT"
+| rateApplicablePercent | float | Yes | The sales tax rate, expressed as the percentage applicable to the sales tax category inquestion. Note: The code of the sales tax category and the category-specific sales tax ratemust correspond to one another. The value to be given is the percentage. For example, thevalue 20 is given for 20% (and not 0.2)
+| calculatedAmount | float | Yes | The total amount to be paid for the relevant VAT category. Note: Calculated by multiplyingthe amount to be taxed according to the sales tax category by the sales tax rate applicablefor the sales tax category concerned
+| exemptionReason | string | Yes | Reason for tax exemption (free text)
+| exemptionReasonCode | string | Yes | Reason given in code form for the exemption of the amount from VAT. Note: Code list issuedand maintained by the Connecting Europe Facility.
+
+## getDocumentPositionQuantity
+
+Get the position Quantity
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| billedQuantity | float | Yes | The quantity of individual items (goods or services) billed in the relevant line
+| billedQuantityUnitCode | string | Yes | The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from thelists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" andUN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials(with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected.It should be noted that in most cases it is not necessary for buyers and sellers to fully implement theselists in their software. Sellers only need to support the entities necessary for their goods and services;Buyers only need to verify that the units used in the invoice match those in other documents (such as inContracts, catalogs, orders and shipping notifications) match the units used.
+| chargeFreeQuantity | float | Yes | Quantity, free of charge
+| chargeFreeQuantityUnitCpde | string | Yes | Unit of measure code for the quantity free of charge
+| packageQuantity | float | Yes | Number of packages
+| packageQuantityUnitCode | string | Yes | Unit of measure code for number of packages
+
+## getDocumentPositionSupplyChainEvent
+
+Get detailed information on the actual delivery (on position level)
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| date | DateTime | Yes | Actual delivery time. In Germany, the delivery and service date is a mandatory requirement on invoices.
+
+## getDocumentPositionDespatchAdviceReferencedDocument
+
+Get detailed information on the associated shipping notification (on position level)
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | Shipping notification reference
+| lineid | string | Yes | Shipping notification position reference date
+| issueddate | DateTime | Yes | Shipping notification date
+
+## getDocumentPositionReceivingAdviceReferencedDocument
+
+Detailed information on the associated shipping notification (on position level)
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | 
+| lineid | string | Yes | 
+| issueddate | DateTime | Yes | 
+
+## getDocumentPositionDeliveryNoteReferencedDocument
+
+Detailed information on the associated delivery note on position level
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | Yes | 
+| lineid | string | Yes | 
+| issueddate | DateTime | Yes | 
+
+## firstDocumentPositionTax
+
+Seek to the first document position taxReturns true if the first tax position is available, otherwise falseYou may use it together with ZugferdDocumentReader::getDocumentPositionTax
+
+__Returns__ bool
+
+
+## nextDocumentPositionTax
+
+Seek to the next document position taxReturns true if another tax position is available, otherwise falseYou may use it together with ZugferdDocumentReader::getDocumentPositionTax
+
+__Returns__ bool
+
+
+## getDocumentPositionTax
+
+Get information about the sales tax that applies to the goods and services invoicedin the relevant invoice line
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| categoryCode | string | Yes | Coded description of a sales tax categoryThe following entries from UNTDID 5305 are used (details in brackets): - Standard rate (sales tax is due according to the normal procedure) - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero) - Tax exempt (USt./IGIC/IPSI) - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries) - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU) - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax applies) - IPSI (tax for Ceuta / Melilla) applies.The codes for the VAT category are as follows: - S = sales tax is due at the normal rate - Z = goods to be taxed according to the zero rate - E = tax exempt - AE = reversal of tax liability - K = VAT is not shown for intra-community deliveries - G = tax not levied due to export outside the EU - O = Outside the tax scope - L = IGIC (Canary Islands) - M = IPSI (Ceuta / Melilla)
+| typeCode | string | Yes | Coded description of a sales tax category. Note: Fixed value = "VAT"In EN 16931 only the tax type “sales tax” with the code “VAT” is supported. If other types of tax areto be specified, such as an insurance tax or a mineral oil tax, the EXTENDED profile must be used. Thecode for the tax type must then be taken from the code list UNTDID 5153.
+| rateApplicablePercent | float | Yes | The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the salestax category and the category-specific sales tax rate  must correspond to one another. The value to begiven is the percentage. For example, the value 20 is given for 20% (and not 0.2)
+| calculatedAmount | float | Yes | Tax amount. Information only for taxes that are not VAT.
+| exemptionReason | string | Yes | Reason for tax exemption (free text)
+| exemptionReasonCode | string | Yes | Reason given in code form for the exemption of the amount from VAT. Note: Code list issuedand maintained by the Connecting Europe Facility.
+
+## getDocumentPositionBillingPeriod
+
+Get information about the period relevant for the invoice item.
+
+Note: Also known as the invoice line delivery period.
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| startdate | DateTime | Yes | Start of the billing period
+| endDate | DateTime | Yes | End of the billing period
+
+## firstDocumentPositionAllowanceCharge
+
+Seek to the first allowance charge (on position level)Returns true if the first position is available, otherwise falseYou may use it together with ZugferdDocumentReader::getDocumentPositionAllowanceCharge
+
+__Returns__ bool
+
+
+## nextDocumentPositionAllowanceCharge
+
+Seek to the next allowance charge (on position level)Returns true if another position is available, otherwise falseYou may use it together with ZugferdDocumentReader::getDocumentPositionAllowanceCharge
+
+__Returns__ bool
+
+
+## getDocumentPositionAllowanceCharge
+
+Detailed information on currentley seeked surcharges and discounts on position level
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| actualAmount | float | Yes | The surcharge / discount amount excluding sales tax
+| isCharge | bool | Yes | Switch that indicates whether the following data refer to an allowance or a discount,true means that
+| calculationPercent | float | Yes | The percentage that may be used in conjunction with the base invoice line discountamount to calculate the invoice line discount amount
+| basisAmount | float | Yes | The base amount that may be used in conjunction with the invoice line discount percentageto calculate the invoice line discount amount
+| reason | string | Yes | The reason given in text form for the invoice item discount/surcharge__Notes__ - The invoice line discount reason code (BT-140) and the invoice line discount reason   (BT-139) must show the same allowance type. - Each line item discount (BG-27) must include a corresponding line discount reason   (BT-139) or an appropriate line discount reason code (BT-140), or both. - The code for the reason for the charge at the invoice line level (BT-145) and the   reason for the invoice line discount (BT-144) must show the same discount type
+| taxTypeCode | string | Yes | Not used, this is only a dummy
+| taxCategoryCode | string | Yes | Not used, this is only a dummy
+| rateApplicablePercent | float | Yes | Not used, this is only a dummy
+| sequence | float | Yes | Not used, this is only a dummy
+| basisQuantity | float | Yes | Not used, this is only a dummy
+| basisQuantityUnitCode | string | Yes | Not used, this is only a dummy
+| reasonCode | string | Yes | The reason given as a code for the invoice line discount__Notes__ - Use entries from the UNTDID 5189 code list (discounts) or the UNTDID 7161 code list   (surcharges). The invoice line discount reason code and the invoice line discount reason must   match. - In the case of a discount, the code list UNTDID 5189 must be used. - In the event of a surcharge, the code list UNTDID 7161 must be used.In particular, the following codes can be used: - AA = Advertising - ABL = Additional packaging - ADR = Other services - ADT = Pick-up - FC = Freight service - FI = Financing - LA = LabellingInclude PEPPOL subset: - 41 - Bonus for works ahead of schedule - 42 - Other bonus - 60 - Manufacturer’s consumer discount - 62 - Due to military status - 63 - Due to work accident - 64 - Special agreement - 65 - Production error discount - 66 - New outlet discount - 67 - Sample discount - 68 - End-of-range discount - 70 - Incoterm discount - 71 - Point of sales threshold allowance - 88 - Material surcharge/deduction - 95 - Discount - 100 - Special rebate - 102 - Fixed long term - 103 - Temporary - 104 - Standard - 105 - Yearly turnoverCodelists: UNTDID 7161 (Complete list), UNTDID 5189 (Restricted)
+
+## getDocumentPositionAllowanceCharge2
+
+Detailed information on surcharges and discounts on position level (on a simple way)This is the simplified version of ZugferdDocumentReader::getDocumentPositionAllowanceCharge
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| actualAmount | float | Yes | The surcharge / discount amount excluding sales tax
+| isCharge | bool | Yes | Switch that indicates whether the following data refer to an allowance or a discount,true means that
+| calculationPercent | float | Yes | The percentage that may be used in conjunction with the base invoice line discountamount to calculate the invoice line discount amount
+| basisAmount | float | Yes | The base amount that may be used in conjunction with the invoice line discount percentageto calculate the invoice line discount amount
+| reasonCode | string | Yes | The reason given as a code for the invoice line discount__Notes__ - Use entries from the UNTDID 5189 code list (discounts) or the UNTDID 7161 code list   (surcharges). The invoice line discount reason code and the invoice line discount reason must   match. - In the case of a discount, the code list UNTDID 5189 must be used. - In the event of a surcharge, the code list UNTDID 7161 must be used.In particular, the following codes can be used: - AA = Advertising - ABL = Additional packaging - ADR = Other services - ADT = Pick-up - FC = Freight service - FI = Financing - LA = LabellingInclude PEPPOL subset: - 41 - Bonus for works ahead of schedule - 42 - Other bonus - 60 - Manufacturer’s consumer discount - 62 - Due to military status - 63 - Due to work accident - 64 - Special agreement - 65 - Production error discount - 66 - New outlet discount - 67 - Sample discount - 68 - End-of-range discount - 70 - Incoterm discount - 71 - Point of sales threshold allowance - 88 - Material surcharge/deduction - 95 - Discount - 100 - Special rebate - 102 - Fixed long term - 103 - Temporary - 104 - Standard - 105 - Yearly turnoverCodelists: UNTDID 7161 (Complete list), UNTDID 5189 (Restricted)
+| reason | string | Yes | The reason given in text form for the invoice item discount / surcharge__Notes__ - The invoice line discount reason code (BT-140) and the invoice line discount reason   (BT-139) must show the same allowance type. - Each line item discount (BG-27) must include a corresponding line discount reason   or an appropriate line discount reason code (BT-140), or both. - The code for the reason for the charge at the invoice line level (BT-145) and the   reason for the invoice line discount (BT-144) must show the same discount type
+
+## getDocumentPositionLineSummation
+
+Get detailed information on item totals
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineTotalAmount | float | Yes | The total amount of the invoice item.__Note:__ This is the "net" amount, that is, excluding sales tax, but including all surchargesand discounts applicable to the item level, as well as other taxes.
+| totalAllowanceChargeAmount | float | Yes | Total amount of item surcharges and discounts
+
+## firstDocumentPositionProductCharacteristic
+
+Seek to the first document position's product characteristicReturns true if the first position propduct characteristic is available, otherwise falseYou may use it together with getDocumentPositionProductCharacteristic
+
+__Returns__ bool
+
+
+## nextDocumentPositionProductCharacteristic
+
+Seek to the next document position's product characteristicReturns true if more position propduct characteristics are available, otherwise falseYou may use it together with getDocumentPositionProductCharacteristic
+
+__Returns__ bool
+
+
+## getDocumentPositionProductCharacteristic
+
+Get extra characteristics to the formerly added product.
+
+Contains information about the characteristics of the goods and services invoiced
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| description | string | Yes | The name of the attribute or property of the product such as "Colour"
+| value | string | Yes | The value of the attribute or property of the product such as "Red"
+| typecode | string | Yes | Type of product property (code). The codes must be taken from theUNTDID 6313 codelist. Available only in the Extended-Profile
+| valueMeasure | float | Yes | Value of the product property (numerical measurand)
+| valueMeasureUnitCode | string | Yes | Unit of measurement of the measurand- Codeliste: Rec. N°20 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass  beide Listen kombiniert anzuwenden sind.- Codeliste: Rec. N°21 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass  beide Listen kombiniert anzuwenden sind.
+
+## firstDocumentPositionProductClassification
+
+Seek to the first document position's product classificationReturns true if the first position propduct classification is available, otherwise falseYou may use it together with getDocumentPositionProductClassification
+
+__Returns__ bool
+
+
+## nextDocumentPositionProductClassification
+
+Seek to the next document position's product classificationReturns true if more position propduct classifications are available, otherwise falseYou may use it together with getDocumentPositionProductClassification
+
+__Returns__ bool
+
+
+## getDocumentPositionProductClassification
+
+Get detailed information on product classification
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| classCode | string | Yes | A code for classifying the item by type or nature or essence or condition.__Note__: Classification codes are used to group similar items for different purposes, such as publicprocurement (using the Common Procurement Vocabulary [CPV]), e-commerce (UNSPSC), etc.
+| className | string | Yes | Classification name
+| listID | string | Yes | The identifier for the identification scheme of the identifier of the article classification__Note__: The identification scheme must be selected from the entries from UNTDID 7143.
+| listVersionID | string | Yes | The version of the identification scheme
+
+## firstDocumentPositionReferencedProduct
+
+Seek to the first document position's referenced productReturns true if the first position referenced product is available, otherwise falseYou may use it together with getDocumentPositionReferencedProduct
+
+__Returns__ bool
+
+
+## nextDocumentPositionReferencedProduct
+
+Seek to the next document position's referenced productReturns true if more position referenced products are available, otherwise falseYou may use it together with getDocumentPositionReferencedProduct
+
+__Returns__ bool
+
+
+## getDocumentPositionReferencedProduct
+
+Get detailed information on included products. This information relates to theproduct that has just been added
+
+__Returns__ \ZugferdDocumentReader
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | Yes | Item name
+| description | string | Yes | Item description
+| sellerAssignedID | string | Yes | Item number of the seller
+| buyerAssignedID | string | Yes | Item number of the buyer__Note__: The identifier of the product is a unique, bilaterally agreed identification of theproduct. It can, for example, be the customer article number or the article number assigned bythe manufacturer.
+| globalID | array | Yes | Array of the global ids indexed by the identification scheme. The identification scheme resultsfrom the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following schemecodes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| unitQuantity | float | Yes | Included quantity
+| unitCode | string | Yes | Unit of measurement of the included quantity
+
+## getProfileId
+
+Returns the selected profile id
+
+__Returns__ int
+
+
+## getProfileDefinition
+
+Returns the profile definition
+
+__Returns__ array
+
+
+## getProfileDefinitionParameter
+
+Get a parameter from profile definition
+
+__Returns__ mixed
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| parameterName | string | No | 
+
+## deserialize
+
+Deserialize XML content to internal invoice object
+
+__Returns__ \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| xmlContent | mixed | No | 
+
+## serializeAsXml
+
+Serialize internal invoice object as XML
+
+__Returns__ string
+
+
+## serializeAsJson
+
+Serialize internal invoice object as JSON
+
+__Returns__ string
+
