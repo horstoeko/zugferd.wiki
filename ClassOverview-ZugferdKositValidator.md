@@ -123,13 +123,6 @@ Perform validation
 __Returns__ \ZugferdKositValidator
 
 
-## resolveScenatioZipFilename
-
-Get the full filename of the archive to download which contains the Java validation application scenarios
-
-__Returns__ string
-
-
 ## getValidationErrors
 
 Returns an array of all validation errors
