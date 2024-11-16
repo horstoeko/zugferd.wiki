@@ -47,6 +47,18 @@ public static function setPercentDecimals(int $percentDecimals): void
 Set the number of decimal places for percentage fields.
 
 ```php
+public static function getMeasureDecimals(): int
+```
+
+Returns the currently configured number of decimal places for measure fields _(Default: 2)_.
+
+```php
+public static function setMeasureDecimals(int $measureDecimals): void
+```
+
+Set the number of decimal places for measure fields.
+
+```php
 public static function getDecimalSeparator(): string
 ```
 
