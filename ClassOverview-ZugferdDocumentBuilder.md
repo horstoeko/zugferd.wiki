@@ -463,7 +463,7 @@ public function addDocumentSellerTaxRegistration(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: | __BT-31-0/BT-32-0, From __ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
+| taxregtype | string | :heavy_check_mark: | __BT-31-0/BT-32-0, From MINIMUM/EN 16931__ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | __BT-31/32, From MINIMUM/EN 16931__ Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentSellerAddress
