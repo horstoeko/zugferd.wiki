@@ -258,7 +258,7 @@ public function setDocumentSummation(
 | chargeTotalAmount | float | :heavy_check_mark: | __BT-108, From BASIC WL__ Sum of the surcharges at document level
 | allowanceTotalAmount | float | :heavy_check_mark: | __BT-107, From BASIC WL__ Sum of the discounts at document level
 | taxBasisTotalAmount | float | :heavy_check_mark: | __BT-109, From MINIMUM__ Total invoice amount excluding sales tax
-| taxTotalAmount | float | :heavy_check_mark: | __BT-110/111, From MINIMUM/BASIC WL__ if BT--6 is not null $taxTotalAmount = BT--111. Total amount of the invoice sales tax, Total tax amount in the booking currency
+| taxTotalAmount | float | :heavy_check_mark: | __BT-110/111, From MINIMUM/BASIC WL__ if BT-6 is not null $taxTotalAmount = BT-111. Total amount of the invoice sales tax, Total tax amount in the booking currency
 | roundingAmount | float | :heavy_check_mark: | __BT-114, From EN 16931__ Rounding amount
 | totalPrepaidAmount | float | :heavy_check_mark: | __BT-113, From BASIC WL__ Prepayment amount
 
@@ -333,7 +333,7 @@ public function addDocumentNote(
 
 An identifier assigned by the buyer and used for internal routing.
 
-__Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT--10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
+__Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
 
 #### Signature
 
@@ -438,7 +438,7 @@ public function addDocumentSellerGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | __BT-29/BT--29-0, From BASIC WL__ The seller's identifier identification scheme is an identifier uniquely assigned to a seller by a global registration organization.
+| globalID | string | :heavy_check_mark: | __BT-29/BT-29-0, From BASIC WL__ The seller's identifier identification scheme is an identifier uniquely assigned to a seller by a global registration organization.
 | globalIDType | string | :heavy_check_mark: | __BT-29-1, From BASIC WL__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentSellerTaxRegistration
@@ -3125,7 +3125,7 @@ public function addDocumentPaymentTerm(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | description | string | :heavy_check_mark: | __BT-20, From _BASIC WL__ A text description of the payment terms that apply to the payment amount due (including a description of possible penalties). Note: This element can contain multiple lines and multiple conditions.
-| dueDate | DateTime | :heavy_check_mark: | __BT-9, From BASIC WL__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT--20.
+| dueDate | DateTime | :heavy_check_mark: | __BT-9, From BASIC WL__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT-20.
 | directDebitMandateID | string | :heavy_check_mark: | __BT-89, From BASIC WL__ Unique identifier assigned by the payee to reference the direct debit authorization.<br/>__Note:__ Used to inform the buyer in advance about a SEPA direct debit. __Synonym:__ mandate reference for SEPA
 
 ### addDiscountTermsToPaymentTerms
@@ -4232,7 +4232,7 @@ public function addDocumentPositionAllowanceCharge(
 | calculationPercent | float | :heavy_check_mark: | __BT-??, From BASIC__ The percentage that may be used in conjunction with the base invoice line discount amount to calculate the invoice line discount amount
 | basisAmount | float | :heavy_check_mark: | __BT-??, From BASIC__ The base amount that may be used in conjunction with the invoice line discount percentage to calculate the invoice line discount amount
 | reasonCode | string | :heavy_check_mark: | __BT-140/BT-145, From BASIC__ The reason given as a code for the invoice line discount<br/>__Notes__<br/>- Use entries from the UNTDID 5189 code list (discounts) or the UNTDID 7161 code list<br/>(surcharges). The invoice line discount reason code and the invoice line discount reason must<br/>match.<br/>- In the case of a discount, the code list UNTDID 5189 must be used.<br/>- In the event of a surcharge, the code list UNTDID 7161 must be used.<br/><br/>In particular, the following codes can be used:<br/>- AA = Advertising<br/>- ABL = Additional packaging<br/>- ADR = Other services<br/>- ADT = Pick-up<br/>- FC = Freight service<br/>- FI = Financing<br/>- LA = Labelling<br/><br/>Include PEPPOL subset:<br/>- 41 - Bonus for works ahead of schedule<br/>- 42 - Other bonus<br/>- 60 - Manufacturer’s consumer discount<br/>- 62 - Due to military status<br/>- 63 - Due to work accident<br/>- 64 - Special agreement<br/>- 65 - Production error discount<br/>- 66 - New outlet discount<br/>- 67 - Sample discount<br/>- 68 - End-of-range discount<br/>- 70 - Incoterm discount<br/>- 71 - Point of sales threshold allowance<br/>- 88 - Material surcharge/deduction<br/>- 95 - Discount<br/>- 100 - Special rebate<br/>- 102 - Fixed long term<br/>- 103 - Temporary<br/>- 104 - Standard<br/>- 105 - Yearly turnover<br/><br/>Codelists: UNTDID 7161 (Complete list), UNTDID 5189 (Restricted)
-| reason | string | :heavy_check_mark: | __BT-139/BT-144, From BASIC__ The reason given in text form for the invoice item discount/surcharge<br/>__Notes__<br/>- The invoice line discount reason code (BT--140) and the invoice line discount reason<br/>(BT--139) must show the same allowance type.<br/>- Each line item discount (BG-27) must include a corresponding line discount reason<br/>(BT--139) or an appropriate line discount reason code (BT--140), or both.<br/>- The code for the reason for the charge at the invoice line level (BT--145) and the<br/>reason for the invoice line discount (BT--144) must show the same discount type
+| reason | string | :heavy_check_mark: | __BT-139/BT-144, From BASIC__ The reason given in text form for the invoice item discount/surcharge<br/>__Notes__<br/>- The invoice line discount reason code (BT-140) and the invoice line discount reason<br/>(BT-139) must show the same allowance type.<br/>- Each line item discount (BG-27) must include a corresponding line discount reason<br/>(BT-139) or an appropriate line discount reason code (BT-140), or both.<br/>- The code for the reason for the charge at the invoice line level (BT-145) and the<br/>reason for the invoice line discount (BT-144) must show the same discount type
 
 ### setDocumentPositionLineSummation
 
