@@ -1,6 +1,6 @@
 # horstoeko\zugferd\ZugferdDocumentReader
 
-## readAndGuessFromFile ``static``
+## readAndGuessFromFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Guess the profile type of a xml file
 
@@ -10,7 +10,7 @@ __Returns__ \ZugferdDocumentReader
 | :------ | :------ | :-----: | :------
 | xmlfilename | string | :x: |
 
-## readAndGuessFromContent ``static``
+## readAndGuessFromContent <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Guess the profile type of the readden xml document
 

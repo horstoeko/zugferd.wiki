@@ -7,7 +7,7 @@ Receive the content as XML string
 __Returns__ string
 
 
-## createNew ``static``
+## createNew <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Creates a new ZugferdDocumentBuilder with profile $profile
 

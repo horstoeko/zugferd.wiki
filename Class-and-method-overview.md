@@ -9,3 +9,4 @@ The following class overviews are currently available
 - [ZugferdDocumentBuilder](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentBuilder)
 - [ZugferdDocumentPdfReader](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentPdfReader)
 - [ZugferdDocumentPdfBuilder](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentPdfBuilder)
+- [ZugferdDocumentPdfMerger](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentPdfMerger)

@@ -1,13 +1,13 @@
 # horstoeko\zugferd\ZugferdSettings
 
-## getAmountDecimals ``static``
+## getAmountDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the number of decimals to use for amount values
 
 __Returns__ int
 
 
-## setAmountDecimals ``static``
+## setAmountDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Set the number of decimals to use for amount values
 
@@ -17,14 +17,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | amountDecimals | int | :x: |
 
-## getQuantityDecimals ``static``
+## getQuantityDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the number of decimals to use for amount values
 
 __Returns__ int
 
 
-## setQuantityDecimals ``static``
+## setQuantityDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Set the number of decimals to use for quantity values
 
@@ -34,14 +34,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | quantityDecimals | int | :x: |
 
-## getPercentDecimals ``static``
+## getPercentDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the number of decimals to use for percent values
 
 __Returns__ int
 
 
-## setPercentDecimals ``static``
+## setPercentDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Set the number of decimals to use for percent values
 
@@ -51,14 +51,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | percentDecimals | int | :x: |
 
-## getMeasureDecimals ``static``
+## getMeasureDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the number of decimals to use for measure values
 
 __Returns__ int
 
 
-## setMeasureDecimals ``static``
+## setMeasureDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Set the number of decimals to use for measure values
 
@@ -68,14 +68,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | measureDecimals | int | :x: |
 
-## getDecimalSeparator ``static``
+## getDecimalSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the decimal separator
 
 __Returns__ string
 
 
-## setDecimalSeparator ``static``
+## setDecimalSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Set the decimal separator
 
@@ -85,14 +85,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | decimalSeparator | string | :x: |
 
-## getThousandsSeparator ``static``
+## getThousandsSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the thousands separator
 
 __Returns__ string
 
 
-## setThousandsSeparator ``static``
+## setThousandsSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Set the thousands separator
 
@@ -102,14 +102,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | thousandsSeparator | string | :x: |
 
-## getIccProfileFilename ``static``
+## getIccProfileFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the filename of the ICC Profile
 
 __Returns__ string
 
 
-## setIccProfileFilename ``static``
+## setIccProfileFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Set the filename of the ICC Profile
 
@@ -119,14 +119,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | iccProfileFilename | string | :x: |
 
-## getXmpMetaDataFilename ``static``
+## getXmpMetaDataFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the filename for the XMP meta data
 
 __Returns__ string
 
 
-## setXmpMetaDataFilename ``static``
+## setXmpMetaDataFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Set the filename for the XMP meta data
 
@@ -136,14 +136,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | xmpMetaDataFilename | string | :x: |
 
-## getSpecialDecimalPlacesMaps ``static``
+## getSpecialDecimalPlacesMaps <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Returns a list of node paths which have a special number of decimal places
 
 __Returns__ array
 
 
-## getSpecialDecimalPlacesMap ``static``
+## getSpecialDecimalPlacesMap <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get a specific map for node paths with a special number of decimal places. If not map<br/>is found then the default value is returns
 
@@ -154,7 +154,7 @@ __Returns__ int
 | nodePath | string | :x: |
 | defaultDecimalPlaces | int | :x: |
 
-## setSpecialDecimalPlacesMaps ``static``
+## setSpecialDecimalPlacesMaps <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Update the map of node paths which have a special number of decimal places
 
@@ -164,7 +164,7 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | specialDecimalPlacesMaps | array | :x: |
 
-## addSpecialDecimalPlacesMap ``static``
+## addSpecialDecimalPlacesMap <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Add a new map for a node path with a special number of decimal places
 
@@ -175,7 +175,7 @@ __Returns__ void
 | nodePath | string | :x: |
 | defaultDecimalPlaces | int | :x: |
 
-## setUnitAmountDecimals ``static``
+## setUnitAmountDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Set the number of decimals to use for unit single amount (unit prices) values
 
@@ -185,56 +185,56 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | amountDecimals | int | :x: |
 
-## getRootDirectory ``static``
+## getRootDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get root directory
 
 __Returns__ string
 
 
-## getSourceDirectory ``static``
+## getSourceDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the directory where all the sources are stored
 
 __Returns__ string
 
 
-## getAssetDirectory ``static``
+## getAssetDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the directory where all the assets are stored
 
 __Returns__ string
 
 
-## getYamlDirectory ``static``
+## getYamlDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the directory where all the assets are stored
 
 __Returns__ string
 
 
-## getValidationDirectory ``static``
+## getValidationDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the directory where all the validation files are located
 
 __Returns__ string
 
 
-## getSchemaDirectory ``static``
+## getSchemaDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the directory where all the schema (XSD) files are located
 
 __Returns__ string
 
 
-## getFullIccProfileFilename ``static``
+## getFullIccProfileFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the full filename of the ICC profile to use
 
 __Returns__ string
 
 
-## getFullXmpMetaDataFilename ``static``
+## getFullXmpMetaDataFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
 
 Get the full filename containg the XNP information to user
 
