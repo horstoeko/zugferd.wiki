@@ -557,7 +557,7 @@ public function setDocumentSellerContact(
 
 #### Summary
 
-Add additional detailed information on the seller's contact person. Only supported<br/>in EXTENDED profile
+Add detailed information on the seller's contact person (EXTENDED Profile only)
 
 #### Signature
 
