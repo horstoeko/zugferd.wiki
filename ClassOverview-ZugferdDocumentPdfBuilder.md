@@ -1,6 +1,6 @@
 # horstoeko\zugferd\ZugferdDocumentPdfBuilder
 
-## fromPdfFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
+## fromPdfFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 No summary available.
 
@@ -11,7 +11,7 @@ __Returns__ void
 | documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: |
 | pdfFileName | string | :x: |
 
-## fromPdfString <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">static</span>
+## fromPdfString <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 No summary available.
 
