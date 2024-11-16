@@ -7,3 +7,5 @@
 - [Merging existing PDF and XML](https://github.com/horstoeko/zugferd/wiki/Merging-XML-and-PDF-Documents)
 - [Validation](https://github.com/horstoeko/zugferd/wiki/Validation)
 - [Common Codelists](https://github.com/horstoeko/zugferd/wiki/Codelists)
+- [Class and method overview](https://github.com/horstoeko/zugferd/wiki/Class-and-method-overview)
+  - [ZugferdDocumentBuilder](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentBuilder)
