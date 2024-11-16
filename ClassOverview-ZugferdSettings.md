@@ -15,7 +15,7 @@ __Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| amountDecimals | int | No | 
+| amountDecimals | int | :x: | 
 
 ## getQuantityDecimals
 
@@ -32,7 +32,7 @@ __Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| quantityDecimals | int | No | 
+| quantityDecimals | int | :x: | 
 
 ## getPercentDecimals
 
@@ -49,7 +49,7 @@ __Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| percentDecimals | int | No | 
+| percentDecimals | int | :x: | 
 
 ## getMeasureDecimals
 
@@ -66,7 +66,7 @@ __Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| measureDecimals | int | No | 
+| measureDecimals | int | :x: | 
 
 ## getDecimalSeparator
 
@@ -83,7 +83,7 @@ __Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| decimalSeparator | string | No | 
+| decimalSeparator | string | :x: | 
 
 ## getThousandsSeparator
 
@@ -100,7 +100,7 @@ __Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| thousandsSeparator | string | No | 
+| thousandsSeparator | string | :x: | 
 
 ## getIccProfileFilename
 
@@ -117,7 +117,7 @@ __Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| iccProfileFilename | string | No | 
+| iccProfileFilename | string | :x: | 
 
 ## getXmpMetaDataFilename
 
@@ -134,7 +134,7 @@ __Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| xmpMetaDataFilename | string | No | 
+| xmpMetaDataFilename | string | :x: | 
 
 ## getSpecialDecimalPlacesMaps
 
@@ -151,8 +151,8 @@ __Returns__ int
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| nodePath | string | No | 
-| defaultDecimalPlaces | int | No | 
+| nodePath | string | :x: | 
+| defaultDecimalPlaces | int | :x: | 
 
 ## setSpecialDecimalPlacesMaps
 
@@ -162,7 +162,7 @@ __Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| specialDecimalPlacesMaps | array | No | 
+| specialDecimalPlacesMaps | array | :x: | 
 
 ## addSpecialDecimalPlacesMap
 
@@ -172,8 +172,8 @@ __Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| nodePath | string | No | 
-| defaultDecimalPlaces | int | No | 
+| nodePath | string | :x: | 
+| defaultDecimalPlaces | int | :x: | 
 
 ## setUnitAmountDecimals
 
@@ -183,7 +183,7 @@ __Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| amountDecimals | int | No | 
+| amountDecimals | int | :x: | 
 
 ## getRootDirectory
 
