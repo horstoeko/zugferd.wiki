@@ -787,7 +787,7 @@ public function setDocumentBuyerContact(
 
 #### Summary
 
-Add additional contact of the buyer party. This only supported in the<br/>EXTENDED profile
+Add detailed information on the buyers's contact person (EXTENDED Profile only)
 
 #### Signature
 
