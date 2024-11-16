@@ -145,7 +145,7 @@ __Returns__ array
 
 ## getSpecialDecimalPlacesMap
 
-Get a specific map for node paths with a special number of decimal places. If not map is found then the default value is returns
+Get a specific map for node paths with a special number of decimal places. If not map<br/>is found then the default value is returns
 
 __Returns__ int
 
