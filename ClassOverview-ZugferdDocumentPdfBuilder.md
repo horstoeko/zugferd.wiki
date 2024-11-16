@@ -1,5 +1,7 @@
 # horstoeko\zugferd\ZugferdDocumentPdfBuilder
 
+Class representing the facillity adding XML data from ZugferdDocumentBuilder<br/>to an existing PDF with conversion to PDF/A
+
 ## fromPdfFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 No summary available.

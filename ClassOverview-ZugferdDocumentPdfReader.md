@@ -1,5 +1,7 @@
 # horstoeko\zugferd\ZugferdDocumentPdfReader
 
+Class representing the document reader for incoming PDF/A-Documents with<br/>attached XML data in BASIC-, EN16931- and EXTENDED profile
+
 ## readAndGuessFromFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 Load a PDF file (ZUGFeRD/Factur-X)

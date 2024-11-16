@@ -1,5 +1,7 @@
 # horstoeko\zugferd\ZugferdDocumentBuilder
 
+Class representing the document builder for outgoing documents
+
 ## __toString
 
 Receive the content as XML string
