@@ -6,9 +6,13 @@ Class representing the validator against Schematron (Kosit) for documents
 
 ### __construct
 
-Constructor
+```php
+public function __construct(?horstoeko\zugferd\ZugferdDocument $document = null): void
+{
+}
 
-__Returns__ void
+```
+Constructor
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -16,9 +20,13 @@ __Returns__ void
 
 ### setDocument
 
-Set the ZugferdDocument instance to validate
+```php
+public function setDocument(horstoeko\zugferd\ZugferdDocument $document): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Set the ZugferdDocument instance to validate
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -26,9 +34,13 @@ __Returns__ \ZugferdKositValidator
 
 ### setBaseDirectory
 
-Setup the base directory. In the base directory all files will be downloaded<br/>and created
+```php
+public function setBaseDirectory(string $newBaseDirectory): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Setup the base directory. In the base directory all files will be downloaded<br/>and created
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -36,9 +48,13 @@ __Returns__ \ZugferdKositValidator
 
 ### setValidatorDownloadUrl
 
-Setup the KOSIT validator application download url
+```php
+public function setValidatorDownloadUrl(string $newValidatorDownloadUrl): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Setup the KOSIT validator application download url
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -46,9 +62,13 @@ __Returns__ \ZugferdKositValidator
 
 ### setValidatorScenarioDownloadUrl
 
-Setup the KOSIT validator scenario download url
+```php
+public function setValidatorScenarioDownloadUrl(string $newValidatorScenarioDownloadUrl): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Setup the KOSIT validator scenario download url
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -56,9 +76,13 @@ __Returns__ \ZugferdKositValidator
 
 ### setValidatorAppZipFilename
 
-Set the filename of the ZIP file which contains the validation application
+```php
+public function setValidatorAppZipFilename(string $newValidatorAppZipFilename): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Set the filename of the ZIP file which contains the validation application
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -66,9 +90,13 @@ __Returns__ \ZugferdKositValidator
 
 ### setValidatorScenarioZipFilename
 
-Set the filename of the ZIP file which contains the validation scenarios
+```php
+public function setValidatorScenarioZipFilename(string $newValidatorScenarioZipFilename): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Set the filename of the ZIP file which contains the validation scenarios
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -76,9 +104,13 @@ __Returns__ \ZugferdKositValidator
 
 ### setValidatorAppJarFilename
 
-Set the filename of the applications JAR
+```php
+public function setValidatorAppJarFilename(string $newValidatorAppJarFilename): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Set the filename of the applications JAR
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -86,9 +118,13 @@ __Returns__ \ZugferdKositValidator
 
 ### setValidatorAppScenarioFilename
 
-Set the filename of the application scenario file
+```php
+public function setValidatorAppScenarioFilename(string $newValidatorAppScenarioFilename): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Set the filename of the application scenario file
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -96,9 +132,13 @@ __Returns__ \ZugferdKositValidator
 
 ### setFileToValidateFilename
 
-Set the filename of the file which contains the temporary xml data to validate
+```php
+public function setFileToValidateFilename(string $newFileToValidateFilename): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Set the filename of the file which contains the temporary xml data to validate
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -106,112 +146,176 @@ __Returns__ \ZugferdKositValidator
 
 ### disableCleanup
 
-Disable cleanup base directory
+```php
+public function disableCleanup(): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Disable cleanup base directory
 
 
 ### enableCleanup
 
-Enable cleanup base directory
+```php
+public function enableCleanup(): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Enable cleanup base directory
 
 
 ### validate
 
-Perform validation
+```php
+public function validate(): \ZugferdKositValidator
+{
+}
 
-__Returns__ \ZugferdKositValidator
+```
+Perform validation
 
 
 ### getValidationErrors
 
-Returns an array of all validation errors
+```php
+public function getValidationErrors(): array
+{
+}
 
-__Returns__ array
+```
+Returns an array of all validation errors
 
 
 ### hasNoValidationErrors
 
-Returns true if __no__ validation errors are present otherwise false
+```php
+public function hasNoValidationErrors(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if __no__ validation errors are present otherwise false
 
 
 ### hasValidationErrors
 
-Returns true if validation errors are present otherwise false
+```php
+public function hasValidationErrors(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if validation errors are present otherwise false
 
 
 ### getValidationWarnings
 
-Returns an array of all validation warnings
+```php
+public function getValidationWarnings(): array
+{
+}
 
-__Returns__ array
+```
+Returns an array of all validation warnings
 
 
 ### hasNoValidationWarnings
 
-Returns true if __no__ validation warnings are present otherwise false
+```php
+public function hasNoValidationWarnings(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if __no__ validation warnings are present otherwise false
 
 
 ### hasValidationWarnings
 
-Returns true if validation warnings are present otherwise false
+```php
+public function hasValidationWarnings(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if validation warnings are present otherwise false
 
 
 ### getValidationInformation
 
-Returns an array of all validation information
+```php
+public function getValidationInformation(): array
+{
+}
 
-__Returns__ array
+```
+Returns an array of all validation information
 
 
 ### hasNoValidationInformation
 
-Returns true if __no__ validation information are present otherwise false
+```php
+public function hasNoValidationInformation(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if __no__ validation information are present otherwise false
 
 
 ### hasValidationInformation
 
-Returns true if validation Information are present otherwise false
+```php
+public function hasValidationInformation(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if validation Information are present otherwise false
 
 
 ### getProcessErrors
 
-Return an array of all internal errors (such as download error or system exceptions)
+```php
+public function getProcessErrors(): array
+{
+}
 
-__Returns__ array
+```
+Return an array of all internal errors (such as download error or system exceptions)
 
 
 ### hasNoProcessErrors
 
-Returns true if there are __no__ system errors (e.g. exceptions before the validation app was called)
+```php
+public function hasNoProcessErrors(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if there are __no__ system errors (e.g. exceptions before the validation app was called)
 
 
 ### hasProcessErrors
 
-Returns true if there are any system errors (e.g. exceptions before the validation app was called)
+```php
+public function hasProcessErrors(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if there are any system errors (e.g. exceptions before the validation app was called)
 
 
 ### getProcessOutput
 
-Returns an array of all messages from process system (calling external applications)
+```php
+public function getProcessOutput(): array
+{
+}
 
-__Returns__ array
+```
+Returns an array of all messages from process system (calling external applications)
 

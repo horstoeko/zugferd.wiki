@@ -6,9 +6,13 @@ Class representing the facillity adding existing XML data (file or data-string)<
 
 ### __construct
 
-Constructor
+```php
+public function __construct(string $xmlDataOrFilename, string $pdfData): void
+{
+}
 
-__Returns__ void
+```
+Constructor
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -17,9 +21,13 @@ __Returns__ void
 
 ### getProfileDefinitionParameter
 
-Get a parameter from profile definition
+```php
+public function getProfileDefinitionParameter(string $parameterName): mixed
+{
+}
 
-__Returns__ mixed
+```
+Get a parameter from profile definition
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -27,16 +35,24 @@ __Returns__ mixed
 
 ### generateDocument
 
-Generates the final document
+```php
+public function generateDocument(): static
+{
+}
 
-__Returns__ static
+```
+Generates the final document
 
 
 ### saveDocument
 
-Saves the document generated with generateDocument to a file
+```php
+public function saveDocument(string $toFilename): static
+{
+}
 
-__Returns__ static
+```
+Saves the document generated with generateDocument to a file
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -44,9 +60,13 @@ __Returns__ static
 
 ### saveDocumentInline
 
-Returns the PDF as an inline file
+```php
+public function saveDocumentInline(string $toFilename): string
+{
+}
 
-__Returns__ string
+```
+Returns the PDF as an inline file
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -54,9 +74,13 @@ __Returns__ string
 
 ### downloadString
 
-Returns the PDF as a string
+```php
+public function downloadString(string $toFilename): string
+{
+}
 
-__Returns__ string
+```
+Returns the PDF as a string
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -64,9 +88,13 @@ __Returns__ string
 
 ### setAdditionalCreatorTool
 
-Sets an additional creator tool (e.g. the ERP software that called the PHP library)
+```php
+public function setAdditionalCreatorTool(string $additionalCreatorTool): static
+{
+}
 
-__Returns__ static
+```
+Sets an additional creator tool (e.g. the ERP software that called the PHP library)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -74,16 +102,24 @@ __Returns__ static
 
 ### getCreatorToolName
 
-Returns the creator tool name (the PHP library, and if given also the additional creator tool)
+```php
+public function getCreatorToolName(): string
+{
+}
 
-__Returns__ string
+```
+Returns the creator tool name (the PHP library, and if given also the additional creator tool)
 
 
 ### setAttachmentRelationshipType
 
-Set the type of relationship for the XML attachment. Allowed<br/>types are 'Data', 'Alternative'
+```php
+public function setAttachmentRelationshipType(string $relationshipType): static
+{
+}
 
-__Returns__ static
+```
+Set the type of relationship for the XML attachment. Allowed<br/>types are 'Data', 'Alternative'
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -91,37 +127,60 @@ __Returns__ static
 
 ### getAttachmentRelationshipType
 
-Returns the relationship type for the XML attachment. This<br/>can return 'Data', 'Alternative'
+```php
+public function getAttachmentRelationshipType(): string
+{
+}
 
-__Returns__ string
+```
+Returns the relationship type for the XML attachment. This<br/>can return 'Data', 'Alternative'
 
 
 ### setAttachmentRelationshipTypeToData
 
-Set the type of relationship for the XML attachment to "Data"
+```php
+public function setAttachmentRelationshipTypeToData(): static
+{
+}
 
-__Returns__ static
+```
+Set the type of relationship for the XML attachment to "Data"
 
 
 ### setAttachmentRelationshipTypeToAlternative
 
-Set the type of relationship for the XML attachment to "Alternative"
+```php
+public function setAttachmentRelationshipTypeToAlternative(): static
+{
+}
 
-__Returns__ static
+```
+Set the type of relationship for the XML attachment to "Alternative"
 
 
 ### setAttachmentRelationshipTypeToSource
 
-Set the type of relationship for the XML attachment to "Source"
+```php
+public function setAttachmentRelationshipTypeToSource(): static
+{
+}
 
-__Returns__ static
+```
+Set the type of relationship for the XML attachment to "Source"
 
 
 ### attachAdditionalFileByRealFile
 
-Attach an additional file to PDF. The file that is specified in $fullFilename<br/>must exists
+```php
+public function attachAdditionalFileByRealFile(
+	string $fullFilename,
+	string $displayName = '',
+	string $relationshipType = ''
+): static {
+}
 
-__Returns__ static
+```
+Attach an additional file to PDF. The file that is specified in $fullFilename<br/>must exists
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -131,9 +190,17 @@ __Returns__ static
 
 ### attachAdditionalFileByContent
 
-Attach an additional file to PDF by a content string
+```php
+public function attachAdditionalFileByContent(
+	string $content,
+	string $filename,
+	string $displayName = '',
+	string $relationshipType = ''
+): static {
+}
 
-__Returns__ static
+```
+Attach an additional file to PDF by a content string
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------

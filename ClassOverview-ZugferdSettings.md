@@ -6,16 +6,24 @@ Class representing the general settings
 
 ### getAmountDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the number of decimals to use for amount values
+```php
+public static function getAmountDecimals(): int
+{
+}
 
-__Returns__ int
+```
+Get the number of decimals to use for amount values
 
 
 ### setAmountDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Set the number of decimals to use for amount values
+```php
+public static function setAmountDecimals(int $amountDecimals): void
+{
+}
 
-__Returns__ void
+```
+Set the number of decimals to use for amount values
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -23,16 +31,24 @@ __Returns__ void
 
 ### getQuantityDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the number of decimals to use for amount values
+```php
+public static function getQuantityDecimals(): int
+{
+}
 
-__Returns__ int
+```
+Get the number of decimals to use for amount values
 
 
 ### setQuantityDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Set the number of decimals to use for quantity values
+```php
+public static function setQuantityDecimals(int $quantityDecimals): void
+{
+}
 
-__Returns__ void
+```
+Set the number of decimals to use for quantity values
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -40,16 +56,24 @@ __Returns__ void
 
 ### getPercentDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the number of decimals to use for percent values
+```php
+public static function getPercentDecimals(): int
+{
+}
 
-__Returns__ int
+```
+Get the number of decimals to use for percent values
 
 
 ### setPercentDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Set the number of decimals to use for percent values
+```php
+public static function setPercentDecimals(int $percentDecimals): void
+{
+}
 
-__Returns__ void
+```
+Set the number of decimals to use for percent values
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -57,16 +81,24 @@ __Returns__ void
 
 ### getMeasureDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the number of decimals to use for measure values
+```php
+public static function getMeasureDecimals(): int
+{
+}
 
-__Returns__ int
+```
+Get the number of decimals to use for measure values
 
 
 ### setMeasureDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Set the number of decimals to use for measure values
+```php
+public static function setMeasureDecimals(int $measureDecimals): void
+{
+}
 
-__Returns__ void
+```
+Set the number of decimals to use for measure values
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -74,16 +106,24 @@ __Returns__ void
 
 ### getDecimalSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the decimal separator
+```php
+public static function getDecimalSeparator(): string
+{
+}
 
-__Returns__ string
+```
+Get the decimal separator
 
 
 ### setDecimalSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Set the decimal separator
+```php
+public static function setDecimalSeparator(string $decimalSeparator): void
+{
+}
 
-__Returns__ void
+```
+Set the decimal separator
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -91,16 +131,24 @@ __Returns__ void
 
 ### getThousandsSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the thousands separator
+```php
+public static function getThousandsSeparator(): string
+{
+}
 
-__Returns__ string
+```
+Get the thousands separator
 
 
 ### setThousandsSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Set the thousands separator
+```php
+public static function setThousandsSeparator(string $thousandsSeparator): void
+{
+}
 
-__Returns__ void
+```
+Set the thousands separator
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -108,16 +156,24 @@ __Returns__ void
 
 ### getIccProfileFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the filename of the ICC Profile
+```php
+public static function getIccProfileFilename(): string
+{
+}
 
-__Returns__ string
+```
+Get the filename of the ICC Profile
 
 
 ### setIccProfileFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Set the filename of the ICC Profile
+```php
+public static function setIccProfileFilename(string $iccProfileFilename): void
+{
+}
 
-__Returns__ void
+```
+Set the filename of the ICC Profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -125,16 +181,24 @@ __Returns__ void
 
 ### getXmpMetaDataFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the filename for the XMP meta data
+```php
+public static function getXmpMetaDataFilename(): string
+{
+}
 
-__Returns__ string
+```
+Get the filename for the XMP meta data
 
 
 ### setXmpMetaDataFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Set the filename for the XMP meta data
+```php
+public static function setXmpMetaDataFilename(string $xmpMetaDataFilename): void
+{
+}
 
-__Returns__ void
+```
+Set the filename for the XMP meta data
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -142,16 +206,24 @@ __Returns__ void
 
 ### getSpecialDecimalPlacesMaps <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Returns a list of node paths which have a special number of decimal places
+```php
+public static function getSpecialDecimalPlacesMaps(): array
+{
+}
 
-__Returns__ array
+```
+Returns a list of node paths which have a special number of decimal places
 
 
 ### getSpecialDecimalPlacesMap <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get a specific map for node paths with a special number of decimal places. If not map<br/>is found then the default value is returns
+```php
+public static function getSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces): int
+{
+}
 
-__Returns__ int
+```
+Get a specific map for node paths with a special number of decimal places. If not map<br/>is found then the default value is returns
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -160,9 +232,13 @@ __Returns__ int
 
 ### setSpecialDecimalPlacesMaps <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Update the map of node paths which have a special number of decimal places
+```php
+public static function setSpecialDecimalPlacesMaps(array $specialDecimalPlacesMaps): void
+{
+}
 
-__Returns__ void
+```
+Update the map of node paths which have a special number of decimal places
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -170,9 +246,13 @@ __Returns__ void
 
 ### addSpecialDecimalPlacesMap <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Add a new map for a node path with a special number of decimal places
+```php
+public static function addSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces): void
+{
+}
 
-__Returns__ void
+```
+Add a new map for a node path with a special number of decimal places
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -181,9 +261,13 @@ __Returns__ void
 
 ### setUnitAmountDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Set the number of decimals to use for unit single amount (unit prices) values
+```php
+public static function setUnitAmountDecimals(int $amountDecimals): void
+{
+}
 
-__Returns__ void
+```
+Set the number of decimals to use for unit single amount (unit prices) values
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -191,56 +275,88 @@ __Returns__ void
 
 ### getRootDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get root directory
+```php
+public static function getRootDirectory(): string
+{
+}
 
-__Returns__ string
+```
+Get root directory
 
 
 ### getSourceDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the directory where all the sources are stored
+```php
+public static function getSourceDirectory(): string
+{
+}
 
-__Returns__ string
+```
+Get the directory where all the sources are stored
 
 
 ### getAssetDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the directory where all the assets are stored
+```php
+public static function getAssetDirectory(): string
+{
+}
 
-__Returns__ string
+```
+Get the directory where all the assets are stored
 
 
 ### getYamlDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the directory where all the assets are stored
+```php
+public static function getYamlDirectory(): string
+{
+}
 
-__Returns__ string
+```
+Get the directory where all the assets are stored
 
 
 ### getValidationDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the directory where all the validation files are located
+```php
+public static function getValidationDirectory(): string
+{
+}
 
-__Returns__ string
+```
+Get the directory where all the validation files are located
 
 
 ### getSchemaDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the directory where all the schema (XSD) files are located
+```php
+public static function getSchemaDirectory(): string
+{
+}
 
-__Returns__ string
+```
+Get the directory where all the schema (XSD) files are located
 
 
 ### getFullIccProfileFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the full filename of the ICC profile to use
+```php
+public static function getFullIccProfileFilename(): string
+{
+}
 
-__Returns__ string
+```
+Get the full filename of the ICC profile to use
 
 
 ### getFullXmpMetaDataFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Get the full filename containg the XNP information to user
+```php
+public static function getFullXmpMetaDataFilename(): string
+{
+}
 
-__Returns__ string
+```
+Get the full filename containg the XNP information to user
 

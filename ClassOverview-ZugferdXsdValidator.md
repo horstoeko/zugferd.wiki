@@ -6,9 +6,13 @@ Class representing the validator against XSD for documents
 
 ### __construct
 
-Constructor
+```php
+public function __construct(horstoeko\zugferd\ZugferdDocument $document): void
+{
+}
 
-__Returns__ void
+```
+Constructor
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -16,42 +20,66 @@ __Returns__ void
 
 ### validate
 
-Perform validation of document
+```php
+public function validate(): \ZugferdXsdValidator
+{
+}
 
-__Returns__ \ZugferdXsdValidator
+```
+Perform validation of document
 
 
 ### validationPased
 
-Returns true if validation passed otherwise false
+```php
+public function validationPased(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if validation passed otherwise false
 
 
 ### validationFailed
 
-Returns true if validation failed otherwise false
+```php
+public function validationFailed(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if validation failed otherwise false
 
 
 ### hasNoValidationErrors
 
-Returns true if validation passed otherwise false
+```php
+public function hasNoValidationErrors(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if validation passed otherwise false
 
 
 ### hasValidationErrors
 
-Returns true if validation errors are present otherwise false
+```php
+public function hasValidationErrors(): bool
+{
+}
 
-__Returns__ bool
+```
+Returns true if validation errors are present otherwise false
 
 
 ### validationErrors
 
-Returns an array of all validation errors
+```php
+public function validationErrors(): array
+{
+}
 
-__Returns__ array
+```
+Returns an array of all validation errors
 

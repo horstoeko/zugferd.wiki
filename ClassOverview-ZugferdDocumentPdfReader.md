@@ -6,9 +6,13 @@ Class representing the document reader for incoming PDF/A-Documents with<br/>att
 
 ### readAndGuessFromFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Load a PDF file (ZUGFeRD/Factur-X)
+```php
+public static function readAndGuessFromFile(string $pdfFilename): \ZugferdDocumentReader
+{
+}
 
-__Returns__ \ZugferdDocumentReader
+```
+Load a PDF file (ZUGFeRD/Factur-X)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -16,9 +20,13 @@ __Returns__ \ZugferdDocumentReader
 
 ### readAndGuessFromContent <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Tries to load an attachment content from PDF and return a ZugferdDocumentReader
+```php
+public static function readAndGuessFromContent(string $pdfContent): \ZugferdDocumentReader
+{
+}
 
-__Returns__ \ZugferdDocumentReader
+```
+Tries to load an attachment content from PDF and return a ZugferdDocumentReader
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -26,9 +34,13 @@ __Returns__ \ZugferdDocumentReader
 
 ### getXmlFromFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Returns a XML content from a PDF file
+```php
+public static function getXmlFromFile(string $pdfFilename): string
+{
+}
 
-__Returns__ string
+```
+Returns a XML content from a PDF file
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -36,9 +48,13 @@ __Returns__ string
 
 ### getXmlFromContent <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Returns a XML content from a PDF binary stream (string)
+```php
+public static function getXmlFromContent(string $pdfContent): string
+{
+}
 
-__Returns__ string
+```
+Returns a XML content from a PDF binary stream (string)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------

@@ -6,9 +6,13 @@ Class representing the document validator for incoming documents
 
 ### __construct
 
-Constructor
+```php
+public function __construct(horstoeko\zugferd\ZugferdDocument $document): void
+{
+}
 
-__Returns__ void
+```
+Constructor
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -16,7 +20,11 @@ __Returns__ void
 
 ### validateDocument
 
-Perform the validation of the document
+```php
+public function validateDocument(): \ConstraintViolationListInterface
+{
+}
 
-__Returns__ \ConstraintViolationListInterface
+```
+Perform the validation of the document
 

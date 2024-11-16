@@ -6,16 +6,24 @@ Class representing the document builder for outgoing documents
 
 ### __toString
 
-Receive the content as XML string
+```php
+public function __toString(): string
+{
+}
 
-__Returns__ string
+```
+Receive the content as XML string
 
 
 ### createNew <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
-Creates a new ZugferdDocumentBuilder with profile $profile
+```php
+public static function createNew(int $profileId): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Creates a new ZugferdDocumentBuilder with profile $profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -23,37 +31,57 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### initNewDocument
 
-Initialized a new document with profile settings
+```php
+public function initNewDocument(): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Initialized a new document with profile settings
 
 
 ### getContent
 
-Write the content of a CrossIndustryInvoice object to a string
+```php
+public function getContent(): string
+{
+}
 
-__Returns__ string
+```
+Write the content of a CrossIndustryInvoice object to a string
 
 
 ### getContentAsDomDocument
 
-Write the content of a invoice object to a DOMDocument instance
+```php
+public function getContentAsDomDocument(): \DOMDocument
+{
+}
 
-__Returns__ \DOMDocument
+```
+Write the content of a invoice object to a DOMDocument instance
 
 
 ### getContentAsDomXPath
 
-Write the content of a invoice object to a DOMXpath instance
+```php
+public function getContentAsDomXPath(): \DOMXpath
+{
+}
 
-__Returns__ \DOMXpath
+```
+Write the content of a invoice object to a DOMXpath instance
 
 
 ### writeFile
 
-Write the content of a CrossIndustryInvoice object to a file
+```php
+public function writeFile(string $xmlfilename): \ZugferdDocument
+{
+}
 
-__Returns__ \ZugferdDocument
+```
+Write the content of a CrossIndustryInvoice object to a file
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -61,9 +89,20 @@ __Returns__ \ZugferdDocument
 
 ### setDocumentInformation
 
-Set main information about this document
+```php
+public function setDocumentInformation(
+	string $documentno,
+	string $documenttypecode,
+	DateTime $documentdate,
+	string $invoiceCurrency,
+	?string $documentname = null,
+	?string $documentlanguage = null,
+	?DateTime $effectiveSpecifiedPeriod = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set main information about this document
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -77,9 +116,13 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentBusinessProcess
 
-Set grouping of business process information
+```php
+public function setDocumentBusinessProcess(string $id): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set grouping of business process information
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -87,9 +130,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentGeneralPaymentInformation
 
-Set general payment information
+```php
+public function setDocumentGeneralPaymentInformation(
+	?string $creditorReferenceID = null,
+	?string $paymentReference = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set general payment information
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -98,23 +147,44 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setIsDocumentCopy
 
-Mark document as a copy from the original one
+```php
+public function setIsDocumentCopy(): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Mark document as a copy from the original one
 
 
 ### setIsTestDocument
 
-Mark document as a test document
+```php
+public function setIsTestDocument(): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Mark document as a test document
 
 
 ### setDocumentSummation
 
-Document money summation
+```php
+public function setDocumentSummation(
+	float $grandTotalAmount,
+	float $duePayableAmount,
+	?float $lineTotalAmount = null,
+	?float $chargeTotalAmount = null,
+	?float $allowanceTotalAmount = null,
+	?float $taxBasisTotalAmount = null,
+	?float $taxTotalAmount = null,
+	?float $roundingAmount = null,
+	?float $totalPrepaidAmount = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Document money summation
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -130,16 +200,27 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### initDocumentSummation
 
-Initilize the main document summation
+```php
+public function initDocumentSummation(): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Initilize the main document summation
 
 
 ### setForeignCurrency
 
-Sets a foreign currency (code) with the tax amount. The exchange rate<br/>is calculated by tax amounts
+```php
+public function setForeignCurrency(
+	string $foreignCurrencyCode,
+	float $foreignTaxAmount,
+	?float $exchangeRate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets a foreign currency (code) with the tax amount. The exchange rate<br/>is calculated by tax amounts
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -149,9 +230,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentNote
 
-Add a note to the docuzment
+```php
+public function addDocumentNote(
+	string $content,
+	?string $contentCode = null,
+	?string $subjectCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a note to the docuzment
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -161,11 +249,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentBuyerReference
 
+```php
+public function setDocumentBuyerReference(?string $buyerreference): \ZugferdDocumentBuilder
+{
+}
+
+```
 An identifier assigned by the buyer and used for internal routing.
 
 __Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT--10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -173,11 +265,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentRoutingId
 
+```php
+public function setDocumentRoutingId(string $routingId): \ZugferdDocumentBuilder
+{
+}
+
+```
 Set the routing-id (needed for German XRechnung)<br/>This is an alias-method for setDocumentBuyerReference
 
 __Note__: The route ID must be specified in the Buyer Reference (BT--10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -185,9 +281,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentSeller
 
-Detailed information about the seller (=service provider)
+```php
+public function setDocumentSeller(
+	string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Detailed information about the seller (=service provider)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -197,9 +300,13 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentSellerId
 
-Add an id to the document seller
+```php
+public function addDocumentSellerId(string $id): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an id to the document seller
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -207,11 +314,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentSellerGlobalId
 
+```php
+public function addDocumentSellerGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add a global id for the seller
 
 __Notes__<br/><br/>- The Seller's ID identification scheme is a unique identifier<br/>  assigned to a seller by a global registration organization
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -220,11 +333,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentSellerTaxRegistration
 
+```php
+public function addDocumentSellerTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add detailed information on the seller's tax information
 
 The local identification (defined by the seller's address) of the seller for tax purposes or a reference that enables the seller<br/>to indicate his reporting status for tax purposes The sales tax identification number of the seller<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the seller is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>seller. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -233,9 +352,20 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentSellerAddress
 
-Sets detailed information on the business address of the seller
+```php
+public function setDocumentSellerAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets detailed information on the business address of the seller
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -249,9 +379,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentSellerLegalOrganisation
 
-Set Organization details
+```php
+public function setDocumentSellerLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set Organization details
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -261,9 +398,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentSellerContact
 
-Set detailed information on the seller's contact person
+```php
+public function setDocumentSellerContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set detailed information on the seller's contact person
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -275,9 +421,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentSellerContact
 
-Add additional detailed information on the seller's contact person. Only supported<br/>in EXTENDED profile
+```php
+public function addDocumentSellerContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add additional detailed information on the seller's contact person. Only supported<br/>in EXTENDED profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -289,9 +444,13 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentSellerCommunication
 
-Set Sellers electronic communication information
+```php
+public function setDocumentSellerCommunication(?string $uriScheme, ?string $uri): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set Sellers electronic communication information
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -300,9 +459,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentBuyer
 
-Detailed information about the buyer (service recipient)
+```php
+public function setDocumentBuyer(
+	string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Detailed information about the buyer (service recipient)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -312,9 +478,13 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentBuyerId
 
-Add an id to the document buyer
+```php
+public function addDocumentBuyerId(string $id): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an id to the document buyer
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -322,9 +492,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentBuyerGlobalId
 
-Add a global id for the buyer
+```php
+public function addDocumentBuyerGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a global id for the buyer
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -333,11 +509,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentBuyerTaxRegistration
 
+```php
+public function addDocumentBuyerTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add detailed information on the buyers's tax information
 
 The local identification (defined by the buyers's address) of the buyers for tax purposes or a reference that enables the buyers<br/>to indicate his reporting status for tax purposes The sales tax identification number of the buyers<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the buyers is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>buyers. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -346,9 +528,20 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentBuyerAddress
 
-Sets detailed information on the business address of the buyer
+```php
+public function setDocumentBuyerAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets detailed information on the business address of the buyer
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -362,9 +555,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentBuyerLegalOrganisation
 
-Set legal organisation of the buyer party
+```php
+public function setDocumentBuyerLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set legal organisation of the buyer party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -374,9 +574,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentBuyerContact
 
-Set contact of the buyer party
+```php
+public function setDocumentBuyerContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set contact of the buyer party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -388,9 +597,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentBuyerContact
 
-Add additional contact of the buyer party. This only supported in the<br/>EXTENDED profile
+```php
+public function addDocumentBuyerContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add additional contact of the buyer party. This only supported in the<br/>EXTENDED profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -402,9 +620,13 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentBuyerCommunication
 
-Set Buyers electronic communication information
+```php
+public function setDocumentBuyerCommunication(?string $uriScheme, ?string $uri): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set Buyers electronic communication information
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -413,9 +635,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentSellerTaxRepresentativeTradeParty
 
-Sets the sellers tax representative trade party
+```php
+public function setDocumentSellerTaxRepresentativeTradeParty(
+	string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets the sellers tax representative trade party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -425,9 +654,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentSellerTaxRepresentativeGlobalId
 
-Add a global id for the Tax representative party
+```php
+public function addDocumentSellerTaxRepresentativeGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a global id for the Tax representative party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -436,9 +671,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentSellerTaxRepresentativeTaxRegistration
 
-Add Tax registration to tax representative party
+```php
+public function addDocumentSellerTaxRepresentativeTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add Tax registration to tax representative party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -447,9 +688,20 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentSellerTaxRepresentativeAddress
 
-Sets the postal address of the tax representative party
+```php
+public function setDocumentSellerTaxRepresentativeAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets the postal address of the tax representative party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -463,9 +715,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentSellerTaxRepresentativeLegalOrganisation
 
-Set legal organisation of the tax representative party
+```php
+public function setDocumentSellerTaxRepresentativeLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set legal organisation of the tax representative party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -475,9 +734,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentSellerTaxRepresentativeContact
 
-Set contact of the tax representative party
+```php
+public function setDocumentSellerTaxRepresentativeContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set contact of the tax representative party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -489,9 +757,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentSellerTaxRepresentativeContact
 
-Add an additional contact to the tax representative party. This is only supported in<br/>EXTENDED profile
+```php
+public function addDocumentSellerTaxRepresentativeContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an additional contact to the tax representative party. This is only supported in<br/>EXTENDED profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -503,9 +780,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentProductEndUser
 
-Detailed information on the product end user (general information)
+```php
+public function setDocumentProductEndUser(
+	string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Detailed information on the product end user (general information)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -515,9 +799,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentProductEndUserGlobalId
 
-Add a global id for the Product Enduser Trade Party
+```php
+public function addDocumentProductEndUserGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a global id for the Product Enduser Trade Party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -526,11 +816,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentProductEndUserTaxRegistration
 
+```php
+public function addDocumentProductEndUserTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add Tax registration to Product Enduser Trade Party
 
 The local identification (defined by the party's address) of the party for tax purposes or a reference that enables the party<br/>to indicate his reporting status for tax purposes The sales tax identification number of the party<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the party is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>party. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -539,9 +835,20 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentProductEndUserAddress
 
-Sets the postal address of the Product Enduser party
+```php
+public function setDocumentProductEndUserAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets the postal address of the Product Enduser party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -555,9 +862,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentProductEndUserLegalOrganisation
 
-Set legal organisation of the Product Enduser party
+```php
+public function setDocumentProductEndUserLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set legal organisation of the Product Enduser party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -567,9 +881,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentProductEndUserContact
 
-Set contact of the Product Enduser party
+```php
+public function setDocumentProductEndUserContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set contact of the Product Enduser party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -581,9 +904,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentProductEndUserContact
 
-Add an additional contact to the Product Enduser party. This is only supported in<br/>EXTENDED profile
+```php
+public function addDocumentProductEndUserContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an additional contact to the Product Enduser party. This is only supported in<br/>EXTENDED profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -595,9 +927,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentShipTo
 
-Ship-To
+```php
+public function setDocumentShipTo(
+	?string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Ship-To
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -607,9 +946,13 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentShipTolId
 
-Add an id to the Ship-to Trade Party
+```php
+public function addDocumentShipTolId(string $id): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an id to the Ship-to Trade Party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -617,9 +960,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentShipToGlobalId
 
-Add a global id for the Ship-to Trade Party
+```php
+public function addDocumentShipToGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a global id for the Ship-to Trade Party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -628,9 +977,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentShipToTaxRegistration
 
-Add Tax registration to Ship-To Trade party
+```php
+public function addDocumentShipToTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add Tax registration to Ship-To Trade party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -639,9 +994,20 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentShipToAddress
 
-Sets the postal address of the Ship-To party
+```php
+public function setDocumentShipToAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets the postal address of the Ship-To party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -655,9 +1021,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentShipToLegalOrganisation
 
-Set legal organisation of the Ship-To party
+```php
+public function setDocumentShipToLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set legal organisation of the Ship-To party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -667,9 +1040,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentShipToContact
 
-Set contact of the Ship-To party. All formerly assigned contacts will be<br/>overwritten
+```php
+public function setDocumentShipToContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set contact of the Ship-To party. All formerly assigned contacts will be<br/>overwritten
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -681,9 +1063,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentShipToContact
 
-Add a contact to the Ship-To party. This is actually only possible in<br/>the EXTENDED profile
+```php
+public function addDocumentShipToContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a contact to the Ship-To party. This is actually only possible in<br/>the EXTENDED profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -695,11 +1086,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentUltimateShipTo
 
+```php
+public function setDocumentUltimateShipTo(
+	string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Detailed information on the different end recipient
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -709,11 +1107,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentUltimateShipToId
 
+```php
+public function addDocumentUltimateShipToId(string $id): \ZugferdDocumentBuilder
+{
+}
+
+```
 Add an id to the different end recipient party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -721,11 +1123,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentUltimateShipToGlobalId
 
+```php
+public function addDocumentUltimateShipToGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add a global id for the different end recipient party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -734,11 +1142,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentUltimateShipToTaxRegistration
 
+```php
+public function addDocumentUltimateShipToTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add Tax registration to the different end recipient party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -747,11 +1161,22 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentUltimateShipToAddress
 
+```php
+public function setDocumentUltimateShipToAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Sets the postal address of the different end recipient
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -765,11 +1190,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentUltimateShipToLegalOrganisation
 
+```php
+public function setDocumentUltimateShipToLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set legal organisation of the different end recipient
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -779,9 +1211,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentUltimateShipToContact
 
-Set contact of the different end recipient
+```php
+public function setDocumentUltimateShipToContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set contact of the different end recipient
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -793,9 +1234,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentUltimateShipToContact
 
-Add an additional contact to the different end recipient. This is only supported in the<br/>EXTENDED profile
+```php
+public function addDocumentUltimateShipToContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an additional contact to the different end recipient. This is only supported in the<br/>EXTENDED profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -807,11 +1257,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentShipFrom
 
+```php
+public function setDocumentShipFrom(
+	string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set detailed information of the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -821,11 +1278,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentShipFromId
 
+```php
+public function addDocumentShipFromId(string $id): \ZugferdDocumentBuilder
+{
+}
+
+```
 Add an id to the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -833,11 +1294,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentShipFromGlobalId
 
+```php
+public function addDocumentShipFromGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add a global id for the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -846,11 +1313,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentShipFromTaxRegistration
 
+```php
+public function addDocumentShipFromTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add Tax registration to the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -859,11 +1332,22 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentShipFromAddress
 
+```php
+public function setDocumentShipFromAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Sets the postal address of the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -877,11 +1361,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentShipFromLegalOrganisation
 
+```php
+public function setDocumentShipFromLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set legal organisation of the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -891,9 +1382,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentShipFromContact
 
-Set contact of the deviating consignor party
+```php
+public function setDocumentShipFromContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set contact of the deviating consignor party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -905,9 +1405,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentShipFromContact
 
-Add an additional contact to the deviating consignor party. This is only supported in the<br/>EXTENDED profile
+```php
+public function addDocumentShipFromContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an additional contact to the deviating consignor party. This is only supported in the<br/>EXTENDED profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -919,9 +1428,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentInvoicer
 
-Invoicer (Rechnungssteller)
+```php
+public function setDocumentInvoicer(
+	string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Invoicer (Rechnungssteller)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -931,11 +1447,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentInvoicerId
 
+```php
+public function addDocumentInvoicerId(string $id): \ZugferdDocumentBuilder
+{
+}
+
+```
 Add an id to the Invoicer Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -943,11 +1463,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentInvoicerGlobalId
 
+```php
+public function addDocumentInvoicerGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add a global id for the Invoicer Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -956,11 +1482,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentInvoicerTaxRegistration
 
+```php
+public function addDocumentInvoicerTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add Tax registration to Invoicer Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -969,11 +1501,22 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentInvoicerAddress
 
+```php
+public function setDocumentInvoicerAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Sets the postal address of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -987,11 +1530,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentInvoicerLegalOrganisation
 
+```php
+public function setDocumentInvoicerLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set legal organisation of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1001,11 +1551,20 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentInvoicerContact
 
+```php
+public function setDocumentInvoicerContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set contact of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1017,9 +1576,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentInvoicerContact
 
-Add an additional contact to the ultimate Ship-from party
+```php
+public function addDocumentInvoicerContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an additional contact to the ultimate Ship-from party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1031,11 +1599,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentInvoicee
 
+```php
+public function setDocumentInvoicee(
+	string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set detailed information on the different invoice recipient,
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1045,11 +1620,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentInvoiceeId
 
+```php
+public function addDocumentInvoiceeId(string $id): \ZugferdDocumentBuilder
+{
+}
+
+```
 Add an id to the Invoicee Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1057,11 +1636,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentInvoiceeGlobalId
 
+```php
+public function addDocumentInvoiceeGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add a global id for the Invoicee Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1070,11 +1655,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentInvoiceeTaxRegistration
 
+```php
+public function addDocumentInvoiceeTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add Tax registration to Invoicer Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1083,11 +1674,22 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentInvoiceeAddress
 
+```php
+public function setDocumentInvoiceeAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Sets the postal address of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1101,11 +1703,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentInvoiceeLegalOrganisation
 
+```php
+public function setDocumentInvoiceeLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set legal organisation of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1115,11 +1724,20 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentInvoiceeContact
 
+```php
+public function setDocumentInvoiceeContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set contact of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1131,9 +1749,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentInvoiceeContact
 
-Add an additional contact to the ultimate Ship-from party. This is only supported in the<br/>EXTENDED profile
+```php
+public function addDocumentInvoiceeContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an additional contact to the ultimate Ship-from party. This is only supported in the<br/>EXTENDED profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1145,11 +1772,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPayee
 
+```php
+public function setDocumentPayee(
+	string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set detailed information about the payee, i.e. about the place that receives the payment.
 
 The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1159,9 +1793,13 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPayeeId
 
-Add an id to the payee trade party
+```php
+public function addDocumentPayeeId(string $id): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an id to the payee trade party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1169,9 +1807,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPayeeGlobalId
 
-Add a global id for the payee trade party
+```php
+public function addDocumentPayeeGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a global id for the payee trade party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1180,9 +1824,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPayeeTaxRegistration
 
-Add Tax registration to payee trade party
+```php
+public function addDocumentPayeeTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add Tax registration to payee trade party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1191,9 +1841,20 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPayeeAddress
 
-Sets the postal address of the payee trade party
+```php
+public function setDocumentPayeeAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets the postal address of the payee trade party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1207,9 +1868,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPayeeLegalOrganisation
 
-Set legal organisation of the payee trade party
+```php
+public function setDocumentPayeeLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set legal organisation of the payee trade party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1219,9 +1887,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPayeeContact
 
-Set contact of the payee trade party
+```php
+public function setDocumentPayeeContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set contact of the payee trade party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1233,9 +1910,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPayeeContact
 
-Add an additional contact to the payee trade party. Note this is only supported in the<br/>EXTENDED profile
+```php
+public function addDocumentPayeeContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an additional contact to the payee trade party. Note this is only supported in the<br/>EXTENDED profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1247,11 +1933,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentDeliveryTerms
 
+```php
+public function setDocumentDeliveryTerms(?string $code): \ZugferdDocumentBuilder
+{
+}
+
+```
 Set information on the delivery conditions
 
 __Note__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1259,9 +1949,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentSellerOrderReferencedDocument
 
-Set details of the associated order confirmation
+```php
+public function setDocumentSellerOrderReferencedDocument(
+	string $issuerassignedid,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set details of the associated order confirmation
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1270,9 +1966,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentBuyerOrderReferencedDocument
 
-Set details of the related buyer order
+```php
+public function setDocumentBuyerOrderReferencedDocument(
+	?string $issuerassignedid,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set details of the related buyer order
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1281,9 +1983,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentContractReferencedDocument
 
-Set details of the associated contract
+```php
+public function setDocumentContractReferencedDocument(
+	?string $issuerassignedid,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set details of the associated contract
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1292,11 +2000,22 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentAdditionalReferencedDocument
 
+```php
+public function addDocumentAdditionalReferencedDocument(
+	string $issuerassignedid,
+	string $typecode,
+	?string $uriid = null,
+	mixed $name = null,
+	?string $reftypecode = null,
+	?DateTime $issueddate = null,
+	?string $binarydatafilename = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set information about billing documents that provide evidence of claims made in the bill
 
 __Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1310,11 +2029,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentInvoiceReferencedDocument
 
+```php
+public function setDocumentInvoiceReferencedDocument(
+	string $issuerassignedid,
+	?string $typecode = null,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set a Reference to the previous invoice
 
 To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1324,11 +2050,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentInvoiceReferencedDocument
 
+```php
+public function addDocumentInvoiceReferencedDocument(
+	string $issuerassignedid,
+	?string $typecode = null,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add a Reference to the previous invoice
 
 To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1338,9 +2071,13 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentProcuringProject
 
-Set Details of a project reference
+```php
+public function setDocumentProcuringProject(string $id, string $name = 'Project Reference'): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set Details of a project reference
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1349,9 +2086,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentUltimateCustomerOrderReferencedDocument
 
-Add a reference of the ultimate customer order
+```php
+public function addDocumentUltimateCustomerOrderReferencedDocument(
+	string $issuerassignedid,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a reference of the ultimate customer order
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1360,9 +2103,13 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentSupplyChainEvent
 
-Set detailed information on the actual delivery
+```php
+public function setDocumentSupplyChainEvent(?DateTime $date): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set detailed information on the actual delivery
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1370,9 +2117,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentDespatchAdviceReferencedDocument
 
-Set detailed information on the associated shipping notification
+```php
+public function setDocumentDespatchAdviceReferencedDocument(
+	?string $issuerassignedid,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set detailed information on the associated shipping notification
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1381,9 +2134,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentReceivingAdviceReferencedDocument
 
-Set detailed information on the associated goods receipt notification
+```php
+public function setDocumentReceivingAdviceReferencedDocument(
+	string $issuerassignedid,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set detailed information on the associated goods receipt notification
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1392,11 +2151,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentDeliveryNoteReferencedDocument
 
+```php
+public function setDocumentDeliveryNoteReferencedDocument(
+	string $issuerassignedid,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Set detailed information on the associated delivery note
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1405,11 +2170,25 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPaymentMean
 
+```php
+public function addDocumentPaymentMean(
+	string $typecode,
+	?string $information = null,
+	?string $cardType = null,
+	?string $cardId = null,
+	?string $cardHolderName = null,
+	?string $buyerIban = null,
+	?string $payeeIban = null,
+	?string $payeeAccountName = null,
+	?string $payeePropId = null,
+	?string $payeeBic = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add detailed information on the payment method
 
 __Notes__<br/>- The SpecifiedTradeSettlementPaymentMeans element can only be repeated for each bank account if<br/>  several bank accounts are to be transferred for transfers. The code for the payment method in the Typecode<br/>  element must therefore not differ in the repetitions. The elements ApplicableTradeSettlementFinancialCard<br/>  and PayerPartyDebtorFinancialAccount must not be specified for bank transfers.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1426,9 +2205,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPaymentMeanToCreditTransfer
 
-Sets the document payment means to _SEPA Credit Transfer_<br/>German translation: _Überweisung_
+```php
+public function addDocumentPaymentMeanToCreditTransfer(
+	string $payeeIban,
+	?string $payeeAccountName = null,
+	?string $payeePropId = null,
+	?string $payeeBic = null,
+	?string $paymentReference = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets the document payment means to _SEPA Credit Transfer_<br/>German translation: _Überweisung_
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1440,9 +2228,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPaymentMeanToDirectDebit
 
-Sets the document payment means to _SEPA Direct Debit_
+```php
+public function addDocumentPaymentMeanToDirectDebit(
+	string $buyerIban,
+	?string $creditorReferenceID = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets the document payment means to _SEPA Direct Debit_
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1451,9 +2245,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPaymentMeanToPaymentCard
 
-Sets the document payment means to _Payment card_
+```php
+public function addDocumentPaymentMeanToPaymentCard(
+	string $cardType,
+	string $cardId,
+	?string $cardHolderName = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets the document payment means to _Payment card_
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1463,9 +2264,24 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentTax
 
-Add a VAT breakdown (at document level)
+```php
+public function addDocumentTax(
+	string $categoryCode,
+	string $typeCode,
+	float $basisAmount,
+	float $calculatedAmount,
+	?float $rateApplicablePercent = null,
+	?string $exemptionReason = null,
+	?string $exemptionReasonCode = null,
+	?float $lineTotalBasisAmount = null,
+	?float $allowanceChargeBasisAmount = null,
+	?DateTime $taxPointDate = null,
+	?string $dueDateTypeCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a VAT breakdown (at document level)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1483,9 +2299,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentTaxSimple
 
-Add a VAT breakdown (at document level) in a more simple way
+```php
+public function addDocumentTaxSimple(
+	string $categoryCode,
+	string $typeCode,
+	float $basisAmount,
+	float $calculatedAmount,
+	?float $rateApplicablePercent = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a VAT breakdown (at document level) in a more simple way
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1497,9 +2322,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentBillingPeriod
 
-Get detailed information on the billing period
+```php
+public function setDocumentBillingPeriod(
+	?DateTime $startdate,
+	?DateTime $endDate,
+	?string $description
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Get detailed information on the billing period
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1509,9 +2341,25 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentAllowanceCharge
 
-Add information about surcharges and charges applicable to the bill as a whole, Deductions,<br/>such as for withheld taxes may also be specified in this group
+```php
+public function addDocumentAllowanceCharge(
+	float $actualAmount,
+	bool $isCharge,
+	string $taxCategoryCode,
+	string $taxTypeCode,
+	?float $rateApplicablePercent,
+	?float $sequence = null,
+	?float $calculationPercent = null,
+	?float $basisAmount = null,
+	?float $basisQuantity = null,
+	?string $basisQuantityUnitCode = null,
+	?string $reasonCode = null,
+	?string $reason = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add information about surcharges and charges applicable to the bill as a whole, Deductions,<br/>such as for withheld taxes may also be specified in this group
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1530,9 +2378,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentLogisticsServiceCharge
 
-Add a logistical service fees (On document level)
+```php
+public function addDocumentLogisticsServiceCharge(
+	string $description,
+	float $appliedAmount,
+	?array $taxTypeCodes = null,
+	?array $taxCategoryCodes = null,
+	?array $rateApplicablePercents = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a logistical service fees (On document level)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1544,9 +2401,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPaymentTerm
 
-Add a payment term
+```php
+public function addDocumentPaymentTerm(
+	?string $description = null,
+	?DateTime $dueDate = null,
+	?string $directDebitMandateID = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a payment term
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1556,9 +2420,19 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDiscountTermsToPaymentTerms
 
-Add discount Terms to last added payment term
+```php
+public function addDiscountTermsToPaymentTerms(
+	?float $calculationPercent = null,
+	?DateTime $basisDateTime = null,
+	?float $basisPeriodMeasureValue = null,
+	?string $basisPeriodMeasureUnitCode = null,
+	?float $basisAmount = null,
+	?float $actualDiscountAmount = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add discount Terms to last added payment term
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1571,9 +2445,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentReceivableSpecifiedTradeAccountingAccount
 
-Add an AccountingAccount<br/>Detailinformationen zur Buchungsreferenz
+```php
+public function addDocumentReceivableSpecifiedTradeAccountingAccount(
+	?string $id,
+	?string $typeCode
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an AccountingAccount<br/>Detailinformationen zur Buchungsreferenz
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1582,9 +2462,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addNewPosition
 
-Adds a new position (line) to document
+```php
+public function addNewPosition(
+	string $lineid,
+	?string $lineStatusCode = null,
+	?string $lineStatusReasonCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Adds a new position (line) to document
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1594,9 +2481,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addNewTextPosition
 
-Adds a new text-only position (line) to document
+```php
+public function addNewTextPosition(
+	string $lineid,
+	?string $lineStatusCode = null,
+	?string $lineStatusReasonCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Adds a new text-only position (line) to document
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1606,9 +2500,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionNote
 
-Add detailed information on the free text on the position
+```php
+public function setDocumentPositionNote(
+	?string $content,
+	?string $contentCode = null,
+	?string $subjectCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add detailed information on the free text on the position
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1618,9 +2519,24 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionProductDetails
 
-Adds product details to the last created position (line) in the document
+```php
+public function setDocumentPositionProductDetails(
+	string $name,
+	?string $description = null,
+	?string $sellerAssignedID = null,
+	?string $buyerAssignedID = null,
+	?string $globalIDType = null,
+	?string $globalID = null,
+	?string $industryAssignedID = null,
+	?string $modelID = null,
+	?string $batchID = null,
+	?string $brandName = null,
+	?string $modelName = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Adds product details to the last created position (line) in the document
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1638,11 +2554,20 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionProductCharacteristic
 
+```php
+public function addDocumentPositionProductCharacteristic(
+	string $description,
+	string $value,
+	?string $typecode = null,
+	?float $valueMeasure = null,
+	?string $valueMeasureUnitCode = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add extra characteristics to the formerly added product.
 
 Contains information about the characteristics of the goods and services invoiced
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1654,9 +2579,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionProductClassification
 
-Add detailed information on product classification
+```php
+public function addDocumentPositionProductClassification(
+	string $classCode,
+	?string $className = null,
+	?string $listID = null,
+	?string $listVersionID = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add detailed information on product classification
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1667,9 +2600,13 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionProductOriginTradeCountry
 
-Sets the detailed information on the product origin
+```php
+public function setDocumentPositionProductOriginTradeCountry(string $country): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets the detailed information on the product origin
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1677,9 +2614,21 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionReferencedProduct
 
-Add detailed information on included products. This information relates to the<br/>product that has just been added
+```php
+public function addDocumentPositionReferencedProduct(
+	string $name,
+	?string $description = null,
+	?string $sellerAssignedID = null,
+	?string $buyerAssignedID = null,
+	?string $globalID = null,
+	?string $globalIDType = null,
+	?float $unitQuantity = null,
+	?string $unitCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add detailed information on included products. This information relates to the<br/>product that has just been added
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1694,9 +2643,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionBuyerOrderReferencedDocument
 
-Set details of the related buyer order position
+```php
+public function setDocumentPositionBuyerOrderReferencedDocument(
+	string $issuerassignedid,
+	string $lineid,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set details of the related buyer order position
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1706,9 +2662,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionContractReferencedDocument
 
-Set details of the related contract position
+```php
+public function setDocumentPositionContractReferencedDocument(
+	string $issuerassignedid,
+	string $lineid,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set details of the related contract position
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1718,11 +2681,23 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionAdditionalReferencedDocument
 
+```php
+public function addDocumentPositionAdditionalReferencedDocument(
+	string $issuerassignedid,
+	string $typecode,
+	?string $uriid = null,
+	?string $lineid = null,
+	?string $name = null,
+	?string $reftypecode = null,
+	?DateTime $issueddate = null,
+	?string $binarydatafilename = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add an additional Document reference on a position
 
 __Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1737,9 +2712,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionUltimateCustomerOrderReferencedDocument
 
-Add a referennce to a ultimate customer order referenced document
+```php
+public function addDocumentPositionUltimateCustomerOrderReferencedDocument(
+	string $issuerassignedid,
+	string $lineid,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a referennce to a ultimate customer order referenced document
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1749,9 +2731,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionGrossPrice
 
-Set the unit price excluding sales tax before deduction of the discount on the item price.
+```php
+public function setDocumentPositionGrossPrice(
+	float $amount,
+	?float $basisQuantity = null,
+	?string $basisQuantityUnitCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set the unit price excluding sales tax before deduction of the discount on the item price.
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1761,9 +2750,25 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionGrossPriceAllowanceCharge
 
-Detailed information on surcharges and discounts on item gross price
+```php
+public function addDocumentPositionGrossPriceAllowanceCharge(
+	float $actualAmount,
+	bool $isCharge,
+	?float $calculationPercent = null,
+	?float $basisAmount = null,
+	?string $reason = null,
+	?string $taxTypeCode = null,
+	?string $taxCategoryCode = null,
+	?float $rateApplicablePercent = null,
+	?float $sequence = null,
+	?float $basisQuantity = null,
+	?string $basisQuantityUnitCode = null,
+	?string $reasonCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Detailed information on surcharges and discounts on item gross price
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1782,9 +2787,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionNetPrice
 
-Set detailed information on the net price of the item
+```php
+public function setDocumentPositionNetPrice(
+	float $amount,
+	?float $basisQuantity = null,
+	?string $basisQuantityUnitCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set detailed information on the net price of the item
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1794,9 +2806,19 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionNetPriceTax
 
-Tax included for B2C on position level
+```php
+public function setDocumentPositionNetPriceTax(
+	string $categoryCode,
+	string $typeCode,
+	float $rateApplicablePercent,
+	float $calculatedAmount,
+	?string $exemptionReason = null,
+	?string $exemptionReasonCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Tax included for B2C on position level
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1809,9 +2831,19 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionQuantity
 
-Set the position Quantity
+```php
+public function setDocumentPositionQuantity(
+	float $billedQuantity,
+	string $billedQuantityUnitCode,
+	?float $chargeFreeQuantity = null,
+	?string $chargeFreeQuantityUnitCpde = null,
+	?float $packageQuantity = null,
+	?string $packageQuantityUnitCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set the position Quantity
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1824,9 +2856,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionShipTo
 
-Set detailed information on the different ship-to party at item level
+```php
+public function setDocumentPositionShipTo(
+	string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set detailed information on the different ship-to party at item level
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1836,9 +2875,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionShipToGlobalId
 
-Add a global id for the Ship-to Trade Party
+```php
+public function addDocumentPositionShipToGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a global id for the Ship-to Trade Party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1847,11 +2892,17 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionShipToTaxRegistration
 
+```php
+public function addDocumentPositionShipToTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
+
+```
 Add Tax registration to Ship-To Trade party
 
 The local identification (defined by the party's address) of the party for tax purposes or a reference that enables the party<br/>to indicate his reporting status for tax purposes The sales tax identification number of the party<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the party is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>party. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1860,9 +2911,20 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionShipToAddress
 
-Sets the postal address of the Ship-To party
+```php
+public function setDocumentPositionShipToAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets the postal address of the Ship-To party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1876,9 +2938,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionShipToLegalOrganisation
 
-Set legal organisation of the Ship-To party on item level
+```php
+public function setDocumentPositionShipToLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set legal organisation of the Ship-To party on item level
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1888,9 +2957,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionShipToContact
 
-Set contact of the Ship-To party
+```php
+public function setDocumentPositionShipToContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set contact of the Ship-To party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1902,9 +2980,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionShipToContact
 
-Add an additional contact to the Ship-To party
+```php
+public function addDocumentPositionShipToContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an additional contact to the Ship-To party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1916,9 +3003,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionUltimateShipTo
 
-Detailed information on the different end recipient
+```php
+public function setDocumentPositionUltimateShipTo(
+	string $name,
+	?string $id = null,
+	?string $description = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Detailed information on the different end recipient
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1928,9 +3022,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionUltimateShipToGlobalId
 
-Add a global id for the Ship-to Trade Party
+```php
+public function addDocumentPositionUltimateShipToGlobalId(
+	?string $globalID = null,
+	?string $globalIDType = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add a global id for the Ship-to Trade Party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1939,9 +3039,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionUltimateShipToTaxRegistration
 
-Add Tax registration to Ship-To Trade party
+```php
+public function addDocumentPositionUltimateShipToTaxRegistration(
+	?string $taxregtype = null,
+	?string $taxregid = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add Tax registration to Ship-To Trade party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1950,9 +3056,20 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionUltimateShipToAddress
 
-Sets the postal address of the Ship-To party
+```php
+public function setDocumentPositionUltimateShipToAddress(
+	?string $lineone = null,
+	?string $linetwo = null,
+	?string $linethree = null,
+	?string $postcode = null,
+	?string $city = null,
+	?string $country = null,
+	?string $subdivision = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Sets the postal address of the Ship-To party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1966,9 +3083,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionUltimateShipToLegalOrganisation
 
-Set legal organisation of the Ship-To party
+```php
+public function setDocumentPositionUltimateShipToLegalOrganisation(
+	?string $legalorgid,
+	?string $legalorgtype,
+	?string $legalorgname
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set legal organisation of the Ship-To party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1978,9 +3102,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionUltimateShipToContact
 
-Set contact of the Ship-To party
+```php
+public function setDocumentPositionUltimateShipToContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set contact of the Ship-To party
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1992,9 +3125,18 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionUltimateShipToContact
 
-Add an additional contact of the Ship-To party. This is only supported in the<br/>EXTENDED profile
+```php
+public function addDocumentPositionUltimateShipToContact(
+	?string $contactpersonname,
+	?string $contactdepartmentname,
+	?string $contactphoneno,
+	?string $contactfaxno,
+	?string $contactemailadd
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an additional contact of the Ship-To party. This is only supported in the<br/>EXTENDED profile
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2006,9 +3148,13 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionSupplyChainEvent
 
-Detailed information on the actual delivery on item level
+```php
+public function setDocumentPositionSupplyChainEvent(?DateTime $date): \ZugferdDocumentBuilder
+{
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Detailed information on the actual delivery on item level
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2016,9 +3162,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionDespatchAdviceReferencedDocument
 
-Detailed information on the associated shipping notification on item level
+```php
+public function setDocumentPositionDespatchAdviceReferencedDocument(
+	string $issuerassignedid,
+	?string $lineid = null,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Detailed information on the associated shipping notification on item level
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2028,9 +3181,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionReceivingAdviceReferencedDocument
 
-Detailed information on the associated shipping notification on item level
+```php
+public function setDocumentPositionReceivingAdviceReferencedDocument(
+	string $issuerassignedid,
+	?string $lineid = null,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Detailed information on the associated shipping notification on item level
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2040,9 +3200,16 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionDeliveryNoteReferencedDocument
 
-Detailed information on the associated delivery note on item level
+```php
+public function setDocumentPositionDeliveryNoteReferencedDocument(
+	string $issuerassignedid,
+	?string $lineid = null,
+	?DateTime $issueddate = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Detailed information on the associated delivery note on item level
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2052,9 +3219,19 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionTax
 
-Add information about the sales tax that applies to the goods and services invoiced<br/>in the relevant invoice line
+```php
+public function addDocumentPositionTax(
+	string $categoryCode,
+	string $typeCode,
+	?float $rateApplicablePercent,
+	?float $calculatedAmount = null,
+	?string $exemptionReason = null,
+	?string $exemptionReasonCode = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add information about the sales tax that applies to the goods and services invoiced<br/>in the relevant invoice line
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2067,11 +3244,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionBillingPeriod
 
+```php
+public function setDocumentPositionBillingPeriod(?DateTime $startdate, ?DateTime $endDate): \ZugferdDocumentBuilder
+{
+}
+
+```
 Set information about the period relevant for the invoice item.
 
 Note: Also known as the invoice line delivery period.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2080,9 +3261,19 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionAllowanceCharge
 
-Add surcharges and discounts on position level
+```php
+public function addDocumentPositionAllowanceCharge(
+	float $actualAmount,
+	bool $isCharge,
+	?float $calculationPercent = null,
+	?float $basisAmount = null,
+	?string $reasonCode = null,
+	?string $reason = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add surcharges and discounts on position level
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2095,9 +3286,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### setDocumentPositionLineSummation
 
-Set information on item totals
+```php
+public function setDocumentPositionLineSummation(
+	float $lineTotalAmount,
+	?float $totalAllowanceChargeAmount = null
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Set information on item totals
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2106,9 +3303,15 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### addDocumentPositionReceivableSpecifiedTradeAccountingAccount
 
-Add an AccountingAccount on item level<br/>Detailinformationen zur Buchungsreferenz
+```php
+public function addDocumentPositionReceivableSpecifiedTradeAccountingAccount(
+	string $id,
+	?string $typeCode
+): \ZugferdDocumentBuilder {
+}
 
-__Returns__ \ZugferdDocumentBuilder
+```
+Add an AccountingAccount on item level<br/>Detailinformationen zur Buchungsreferenz
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2117,23 +3320,35 @@ __Returns__ \ZugferdDocumentBuilder
 
 ### getProfileId
 
-Returns the selected profile id
+```php
+public function getProfileId(): int
+{
+}
 
-__Returns__ int
+```
+Returns the selected profile id
 
 
 ### getProfileDefinition
 
-Returns the profile definition
+```php
+public function getProfileDefinition(): array
+{
+}
 
-__Returns__ array
+```
+Returns the profile definition
 
 
 ### getProfileDefinitionParameter
 
-Get a parameter from profile definition
+```php
+public function getProfileDefinitionParameter(string $parameterName): mixed
+{
+}
 
-__Returns__ mixed
+```
+Get a parameter from profile definition
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2141,9 +3356,13 @@ __Returns__ mixed
 
 ### deserialize
 
-Deserialize XML content to internal invoice object
+```php
+public function deserialize(mixed $xmlContent): \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice
+{
+}
 
-__Returns__ \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice
+```
+Deserialize XML content to internal invoice object
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2151,14 +3370,22 @@ __Returns__ \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoek
 
 ### serializeAsXml
 
-Serialize internal invoice object as XML
+```php
+public function serializeAsXml(): string
+{
+}
 
-__Returns__ string
+```
+Serialize internal invoice object as XML
 
 
 ### serializeAsJson
 
-Serialize internal invoice object as JSON
+```php
+public function serializeAsJson(): string
+{
+}
 
-__Returns__ string
+```
+Serialize internal invoice object as JSON
 
