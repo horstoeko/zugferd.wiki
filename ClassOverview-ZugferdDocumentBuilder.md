@@ -586,7 +586,7 @@ public function addDocumentSellerContact(
 
 #### Summary
 
-Set Sellers electronic communication information
+Set the seller's electronic communication information
 
 #### Signature
 
@@ -816,7 +816,7 @@ public function addDocumentBuyerContact(
 
 #### Summary
 
-Set Buyers electronic communication information
+Set the buyers's electronic communication information
 
 #### Signature
 
@@ -830,14 +830,14 @@ public function setDocumentBuyerCommunication(?string $uriScheme, ?string $uri):
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| uriScheme | string | :heavy_check_mark: | __BT-49-1, From BASIC WL__
-| uri | string | :heavy_check_mark: | __BT-49, From BASIC WL__
+| uriScheme | string | :heavy_check_mark: | __BT-49-1, From BASIC WL__ The identifier for the identification scheme of the buyer's electronic address
+| uri | string | :heavy_check_mark: | __BT-49, From BASIC WL__ Specifies the electronic address of the buyer to which the response to the invoice can be sent at application level
 
 ### setDocumentSellerTaxRepresentativeTradeParty
 
 #### Summary
 
-Sets the sellers tax representative trade party
+Sets the seller's tax representative trade party
 
 #### Signature
 
