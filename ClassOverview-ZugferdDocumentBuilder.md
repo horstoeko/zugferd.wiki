@@ -626,7 +626,7 @@ public function setDocumentBuyer(
 | :------ | :------ | :-----: | :------
 | name | string | :x: | __BT-44, From MINIMUM__ The full name of the buyer
 | id | string | :heavy_check_mark: | __BT-46, From BASIC WL__ An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
-| description | string | :heavy_check_mark: |   Further legal information about the buyer
+| description | string | :heavy_check_mark: | __BT-X-334, From EXTENDED__ Further legal information about the buyer
 
 ### addDocumentBuyerId
 
@@ -668,8 +668,8 @@ public function addDocumentBuyerGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | __BT-46/BT-46-0, From BASIC WL__ The buyers's identifier identification scheme is an identifier uniquely assigned to a buyer by a global registration organization.
-| globalIDType | string | :heavy_check_mark: | __BT-46-1__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-46-0, From BASIC WL__ The buyers's identifier identification scheme is an identifier uniquely assigned to a buyer by a global registration organization.
+| globalIDType | string | :heavy_check_mark: | __BT-46-1, From BASIC WL__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentBuyerTaxRegistration
 
@@ -778,9 +778,9 @@ public function setDocumentBuyerContact(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | __BT-56, From EN 16931__ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: |  Contact point for a legal entity, such as a name of the department or office
+| contactdepartmentname | string | :heavy_check_mark: | __BT-56-0, From EN 16931__ Contact point for a legal entity, such as a name of the department or office
 | contactphoneno | string | :heavy_check_mark: | __BT-57, From EN 16931__ Detailed information on the buyer's phone number
-| contactfaxno | string | :heavy_check_mark: |  Detailed information on the buyer's fax number
+| contactfaxno | string | :heavy_check_mark: | __BT-X-115, From EXTENDED__ Detailed information on the buyer's fax number
 | contactemailadd | string | :heavy_check_mark: | __BT-58, From EN 16931__ Detailed information on the buyer's email address
 
 ### addDocumentBuyerContact
@@ -806,11 +806,11 @@ public function addDocumentBuyerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: |  Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: |  Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: |  Detailed information on the buyer's phone number
-| contactfaxno | string | :heavy_check_mark: |  Detailed information on the buyer's fax number
-| contactemailadd | string | :heavy_check_mark: |  Detailed information on the buyer's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-56, From EN 16931__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-56-0, From EN 16931__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-57, From EN 16931__ Detailed information on the buyer's phone number
+| contactfaxno | string | :heavy_check_mark: | __BT-X-115, From EXTENDED__ Detailed information on the buyer's fax number
+| contactemailadd | string | :heavy_check_mark: | __BT-58, From EN 16931__ Detailed information on the buyer's email address
 
 ### setDocumentBuyerCommunication
 
