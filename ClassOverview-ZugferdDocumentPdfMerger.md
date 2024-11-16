@@ -2,124 +2,112 @@
 
 Class representing the facillity adding existing XML data (file or data-string)<br/>to an existing PDF with conversion to PDF/A
 
-## __construct
+## Methods
+
+### __construct
+ : ``void``
 
 Constructor
-
-__Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | xmlDataOrFilename | string | :x: | The XML data as a string or the full qualified path to an XML-File<br/>containing the XML-data
 | pdfData | string | :x: | The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by a ERP system)
 
-## getProfileDefinitionParameter
+### getProfileDefinitionParameter
+ : ``mixed``
 
 Get a parameter from profile definition
-
-__Returns__ mixed
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | parameterName | string | :x: |
 
-## generateDocument
+### generateDocument
+ : ``static``
 
 Generates the final document
 
-__Returns__ static
 
-
-## saveDocument
+### saveDocument
+ : ``static``
 
 Saves the document generated with generateDocument to a file
-
-__Returns__ static
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | toFilename | string | :x: | The full qualified filename to which the generated PDF (with attachment)<br/>is stored
 
-## saveDocumentInline
+### saveDocumentInline
+ : ``string``
 
 Returns the PDF as an inline file
 
-__Returns__ string
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | toFilename | string | :x: |
 
-## downloadString
+### downloadString
+ : ``string``
 
 Returns the PDF as a string
 
-__Returns__ string
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | toFilename | string | :x: |
 
-## setAdditionalCreatorTool
+### setAdditionalCreatorTool
+ : ``static``
 
 Sets an additional creator tool (e.g. the ERP software that called the PHP library)
-
-__Returns__ static
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | additionalCreatorTool | string | :x: | The name of the creator
 
-## getCreatorToolName
+### getCreatorToolName
+ : ``string``
 
 Returns the creator tool name (the PHP library, and if given also the additional creator tool)
 
-__Returns__ string
 
-
-## setAttachmentRelationshipType
+### setAttachmentRelationshipType
+ : ``static``
 
 Set the type of relationship for the XML attachment. Allowed<br/>types are 'Data', 'Alternative'
-
-__Returns__ static
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | relationshipType | string | :x: |
 
-## getAttachmentRelationshipType
+### getAttachmentRelationshipType
+ : ``string``
 
 Returns the relationship type for the XML attachment. This<br/>can return 'Data', 'Alternative'
 
-__Returns__ string
 
-
-## setAttachmentRelationshipTypeToData
+### setAttachmentRelationshipTypeToData
+ : ``static``
 
 Set the type of relationship for the XML attachment to "Data"
 
-__Returns__ static
 
-
-## setAttachmentRelationshipTypeToAlternative
+### setAttachmentRelationshipTypeToAlternative
+ : ``static``
 
 Set the type of relationship for the XML attachment to "Alternative"
 
-__Returns__ static
 
-
-## setAttachmentRelationshipTypeToSource
+### setAttachmentRelationshipTypeToSource
+ : ``static``
 
 Set the type of relationship for the XML attachment to "Source"
 
-__Returns__ static
 
-
-## attachAdditionalFileByRealFile
+### attachAdditionalFileByRealFile
+ : ``static``
 
 Attach an additional file to PDF. The file that is specified in $fullFilename<br/>must exists
-
-__Returns__ static
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -127,11 +115,10 @@ __Returns__ static
 | displayName | string | :x: |
 | relationshipType | string | :x: |
 
-## attachAdditionalFileByContent
+### attachAdditionalFileByContent
+ : ``static``
 
 Attach an additional file to PDF by a content string
-
-__Returns__ static
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------

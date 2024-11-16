@@ -2,214 +2,190 @@
 
 Class representing the validator against Schematron (Kosit) for documents
 
-## __construct
+## Methods
+
+### __construct
+ : ``void``
 
 Constructor
-
-__Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | document | horstoeko\zugferd\ZugferdDocument | :heavy_check_mark: |
 
-## setDocument
+### setDocument
+ : ``\ZugferdKositValidator``
 
 Set the ZugferdDocument instance to validate
-
-__Returns__ \ZugferdKositValidator
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | document | horstoeko\zugferd\ZugferdDocument | :x: |
 
-## setBaseDirectory
+### setBaseDirectory
+ : ``\ZugferdKositValidator``
 
 Setup the base directory. In the base directory all files will be downloaded<br/>and created
-
-__Returns__ \ZugferdKositValidator
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newBaseDirectory | string | :x: |
 
-## setValidatorDownloadUrl
+### setValidatorDownloadUrl
+ : ``\ZugferdKositValidator``
 
 Setup the KOSIT validator application download url
-
-__Returns__ \ZugferdKositValidator
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newValidatorDownloadUrl | string | :x: |
 
-## setValidatorScenarioDownloadUrl
+### setValidatorScenarioDownloadUrl
+ : ``\ZugferdKositValidator``
 
 Setup the KOSIT validator scenario download url
-
-__Returns__ \ZugferdKositValidator
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newValidatorScenarioDownloadUrl | string | :x: |
 
-## setValidatorAppZipFilename
+### setValidatorAppZipFilename
+ : ``\ZugferdKositValidator``
 
 Set the filename of the ZIP file which contains the validation application
-
-__Returns__ \ZugferdKositValidator
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newValidatorAppZipFilename | string | :x: |
 
-## setValidatorScenarioZipFilename
+### setValidatorScenarioZipFilename
+ : ``\ZugferdKositValidator``
 
 Set the filename of the ZIP file which contains the validation scenarios
-
-__Returns__ \ZugferdKositValidator
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newValidatorScenarioZipFilename | string | :x: |
 
-## setValidatorAppJarFilename
+### setValidatorAppJarFilename
+ : ``\ZugferdKositValidator``
 
 Set the filename of the applications JAR
-
-__Returns__ \ZugferdKositValidator
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newValidatorAppJarFilename | string | :x: |
 
-## setValidatorAppScenarioFilename
+### setValidatorAppScenarioFilename
+ : ``\ZugferdKositValidator``
 
 Set the filename of the application scenario file
-
-__Returns__ \ZugferdKositValidator
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newValidatorAppScenarioFilename | string | :x: |
 
-## setFileToValidateFilename
+### setFileToValidateFilename
+ : ``\ZugferdKositValidator``
 
 Set the filename of the file which contains the temporary xml data to validate
-
-__Returns__ \ZugferdKositValidator
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newFileToValidateFilename | string | :x: |
 
-## disableCleanup
+### disableCleanup
+ : ``\ZugferdKositValidator``
 
 Disable cleanup base directory
 
-__Returns__ \ZugferdKositValidator
 
-
-## enableCleanup
+### enableCleanup
+ : ``\ZugferdKositValidator``
 
 Enable cleanup base directory
 
-__Returns__ \ZugferdKositValidator
 
-
-## validate
+### validate
+ : ``\ZugferdKositValidator``
 
 Perform validation
 
-__Returns__ \ZugferdKositValidator
 
-
-## getValidationErrors
+### getValidationErrors
+ : ``array``
 
 Returns an array of all validation errors
 
-__Returns__ array
 
-
-## hasNoValidationErrors
+### hasNoValidationErrors
+ : ``bool``
 
 Returns true if __no__ validation errors are present otherwise false
 
-__Returns__ bool
 
-
-## hasValidationErrors
+### hasValidationErrors
+ : ``bool``
 
 Returns true if validation errors are present otherwise false
 
-__Returns__ bool
 
-
-## getValidationWarnings
+### getValidationWarnings
+ : ``array``
 
 Returns an array of all validation warnings
 
-__Returns__ array
 
-
-## hasNoValidationWarnings
+### hasNoValidationWarnings
+ : ``bool``
 
 Returns true if __no__ validation warnings are present otherwise false
 
-__Returns__ bool
 
-
-## hasValidationWarnings
+### hasValidationWarnings
+ : ``bool``
 
 Returns true if validation warnings are present otherwise false
 
-__Returns__ bool
 
-
-## getValidationInformation
+### getValidationInformation
+ : ``array``
 
 Returns an array of all validation information
 
-__Returns__ array
 
-
-## hasNoValidationInformation
+### hasNoValidationInformation
+ : ``bool``
 
 Returns true if __no__ validation information are present otherwise false
 
-__Returns__ bool
 
-
-## hasValidationInformation
+### hasValidationInformation
+ : ``bool``
 
 Returns true if validation Information are present otherwise false
 
-__Returns__ bool
 
-
-## getProcessErrors
+### getProcessErrors
+ : ``array``
 
 Return an array of all internal errors (such as download error or system exceptions)
 
-__Returns__ array
 
-
-## hasNoProcessErrors
+### hasNoProcessErrors
+ : ``bool``
 
 Returns true if there are __no__ system errors (e.g. exceptions before the validation app was called)
 
-__Returns__ bool
 
-
-## hasProcessErrors
+### hasProcessErrors
+ : ``bool``
 
 Returns true if there are any system errors (e.g. exceptions before the validation app was called)
 
-__Returns__ bool
 
-
-## getProcessOutput
+### getProcessOutput
+ : ``array``
 
 Returns an array of all messages from process system (calling external applications)
-
-__Returns__ array
 

@@ -2,54 +2,49 @@
 
 Class representing the validator against XSD for documents
 
-## __construct
+## Methods
+
+### __construct
+ : ``void``
 
 Constructor
-
-__Returns__ void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | document | horstoeko\zugferd\ZugferdDocument | :x: |
 
-## validate
+### validate
+ : ``\ZugferdXsdValidator``
 
 Perform validation of document
 
-__Returns__ \ZugferdXsdValidator
 
-
-## validationPased
+### validationPased
+ : ``bool``
 
 Returns true if validation passed otherwise false
 
-__Returns__ bool
 
-
-## validationFailed
+### validationFailed
+ : ``bool``
 
 Returns true if validation failed otherwise false
 
-__Returns__ bool
 
-
-## hasNoValidationErrors
+### hasNoValidationErrors
+ : ``bool``
 
 Returns true if validation passed otherwise false
 
-__Returns__ bool
 
-
-## hasValidationErrors
+### hasValidationErrors
+ : ``bool``
 
 Returns true if validation errors are present otherwise false
 
-__Returns__ bool
 
-
-## validationErrors
+### validationErrors
+ : ``array``
 
 Returns an array of all validation errors
-
-__Returns__ array
 

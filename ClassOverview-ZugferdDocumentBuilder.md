@@ -2,66 +2,59 @@
 
 Class representing the document builder for outgoing documents
 
-## __toString
+## Methods
+
+### __toString
+ : ``string``
 
 Receive the content as XML string
 
-__Returns__ string
 
-
-## createNew <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+### createNew <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span> : ``\ZugferdDocumentBuilder``
 
 Creates a new ZugferdDocumentBuilder with profile $profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | profileId | int | :x: |
 
-## initNewDocument
+### initNewDocument
+ : ``\ZugferdDocumentBuilder``
 
 Initialized a new document with profile settings
 
-__Returns__ \ZugferdDocumentBuilder
 
-
-## getContent
+### getContent
+ : ``string``
 
 Write the content of a CrossIndustryInvoice object to a string
 
-__Returns__ string
 
-
-## getContentAsDomDocument
+### getContentAsDomDocument
+ : ``\DOMDocument``
 
 Write the content of a invoice object to a DOMDocument instance
 
-__Returns__ \DOMDocument
 
-
-## getContentAsDomXPath
+### getContentAsDomXPath
+ : ``\DOMXpath``
 
 Write the content of a invoice object to a DOMXpath instance
 
-__Returns__ \DOMXpath
 
-
-## writeFile
+### writeFile
+ : ``\ZugferdDocument``
 
 Write the content of a CrossIndustryInvoice object to a file
-
-__Returns__ \ZugferdDocument
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | xmlfilename | string | :x: |
 
-## setDocumentInformation
+### setDocumentInformation
+ : ``\ZugferdDocumentBuilder``
 
 Set main information about this document
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -73,46 +66,41 @@ __Returns__ \ZugferdDocumentBuilder
 | documentlanguage | string | :heavy_check_mark: | Language indicator. The language code in which the document was written
 | effectiveSpecifiedPeriod | DateTime | :heavy_check_mark: | The contractual due date of the invoice
 
-## setDocumentBusinessProcess
+### setDocumentBusinessProcess
+ : ``\ZugferdDocumentBuilder``
 
 Set grouping of business process information
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-23, From MINIMUM__ Identifies the context of a business process where the transaction is taking place, thus allowing the buyer to process the invoice in an appropriate manner.<br/>__Note__: These data make it possible to define the purpose of the settlement (invoice of the authorised person, contractual partner, subcontractor, settlement document for a<br/>building contract etc.).
 
-## setDocumentGeneralPaymentInformation
+### setDocumentGeneralPaymentInformation
+ : ``\ZugferdDocumentBuilder``
 
 Set general payment information
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | creditorReferenceID | string | :heavy_check_mark: | __BT-90, From BASIC WL__ Identifier of the creditor
 | paymentReference | string | :heavy_check_mark: | __BT-83, From BASIC WL__ Intended use for payment
 
-## setIsDocumentCopy
+### setIsDocumentCopy
+ : ``\ZugferdDocumentBuilder``
 
 Mark document as a copy from the original one
 
-__Returns__ \ZugferdDocumentBuilder
 
-
-## setIsTestDocument
+### setIsTestDocument
+ : ``\ZugferdDocumentBuilder``
 
 Mark document as a test document
 
-__Returns__ \ZugferdDocumentBuilder
 
-
-## setDocumentSummation
+### setDocumentSummation
+ : ``\ZugferdDocumentBuilder``
 
 Document money summation
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -126,18 +114,16 @@ __Returns__ \ZugferdDocumentBuilder
 | roundingAmount | float | :heavy_check_mark: | __BT-114, From EN 16931__ Rounding amount
 | totalPrepaidAmount | float | :heavy_check_mark: | __BT-113, From BASIC WL__ Prepayment amount
 
-## initDocumentSummation
+### initDocumentSummation
+ : ``\ZugferdDocumentBuilder``
 
 Initilize the main document summation
 
-__Returns__ \ZugferdDocumentBuilder
 
-
-## setForeignCurrency
+### setForeignCurrency
+ : ``\ZugferdDocumentBuilder``
 
 Sets a foreign currency (code) with the tax amount. The exchange rate<br/>is calculated by tax amounts
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -145,11 +131,10 @@ __Returns__ \ZugferdDocumentBuilder
 | foreignTaxAmount | float | :x: |  Required from EXTENDED Tax total amount in the foreign currency
 | exchangeRate | float | :heavy_check_mark: | __BT-X-260, From EXTENDED __ Exchange Rate
 
-## addDocumentNote
+### addDocumentNote
+ : ``\ZugferdDocumentBuilder``
 
 Add a note to the docuzment
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -157,35 +142,32 @@ __Returns__ \ZugferdDocumentBuilder
 | contentCode | string | :heavy_check_mark: |  Free text at document level
 | subjectCode | string | :heavy_check_mark: | __BT-21, From BASIC WL__ Code to qualify the free text for the invoice
 
-## setDocumentBuyerReference
+### setDocumentBuyerReference
+ : ``\ZugferdDocumentBuilder``
 
 An identifier assigned by the buyer and used for internal routing.
 
 __Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT--10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | buyerreference | string | :heavy_check_mark: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
 
-## setDocumentRoutingId
+### setDocumentRoutingId
+ : ``\ZugferdDocumentBuilder``
 
 Set the routing-id (needed for German XRechnung)<br/>This is an alias-method for setDocumentBuyerReference
 
 __Note__: The route ID must be specified in the Buyer Reference (BT--10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | routingId | string | :x: |  The routing ID
 
-## setDocumentSeller
+### setDocumentSeller
+ : ``\ZugferdDocumentBuilder``
 
 Detailed information about the seller (=service provider)
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -193,47 +175,43 @@ __Returns__ \ZugferdDocumentBuilder
 | id | string | :heavy_check_mark: | __BT-29, From BASIC WL__ An identifier of the seller. In many systems, seller identification is key information. Multiple seller IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged, buyer-assigned identifier of the seller
 | description | string | :heavy_check_mark: | __BT-33, From EN 16931__ Further legal information that is relevant for the seller
 
-## addDocumentSellerId
+### addDocumentSellerId
+ : ``\ZugferdDocumentBuilder``
 
 Add an id to the document seller
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-29, From BASIC WL__ An identifier of the seller. In many systems, seller identification is key information. Multiple seller IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged, buyer-assigned identifier of the seller
 
-## addDocumentSellerGlobalId
+### addDocumentSellerGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the seller
 
 __Notes__<br/><br/>- The Seller's ID identification scheme is a unique identifier<br/>  assigned to a seller by a global registration organization
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | __BT-29/BT--29-0, From BASIC WL__ The seller's identifier identification scheme is an identifier uniquely assigned to a seller by a global registration organization.
 | globalIDType | string | :heavy_check_mark: | __BT-29-1, From BASIC WL__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentSellerTaxRegistration
+### addDocumentSellerTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add detailed information on the seller's tax information
 
 The local identification (defined by the seller's address) of the seller for tax purposes or a reference that enables the seller<br/>to indicate his reporting status for tax purposes The sales tax identification number of the seller<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the seller is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>seller. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | __BT-31-0/BT-32-0, From __ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | __BT-31/32, From MINIMUM/EN 16931__ Tax number of the seller or sales tax identification number of the seller
 
-## setDocumentSellerAddress
+### setDocumentSellerAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets detailed information on the business address of the seller
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -245,11 +223,10 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | __BT-40, From MINIMUM__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | __BT-39, From BASIC WL__ The sellers state
 
-## setDocumentSellerLegalOrganisation
+### setDocumentSellerLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set Organization details
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -257,11 +234,10 @@ __Returns__ \ZugferdDocumentBuilder
 | legalorgtype | string | :heavy_check_mark: | __BT-30-1, From MINIMUM__ The identifier for the identification scheme of the legal registration of the seller. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
 | legalorgname | string | :heavy_check_mark: | __BT-28, From BASIC WL__ A name by which the seller is known, if different from the seller's name (also known as the company name). Note: This may be used if different from the seller's name.
 
-## setDocumentSellerContact
+### setDocumentSellerContact
+ : ``\ZugferdDocumentBuilder``
 
 Set detailed information on the seller's contact person
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -271,11 +247,10 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: |  Detailed information on the seller's fax number
 | contactemailadd | string | :heavy_check_mark: | __BT-43, From __ Detailed information on the seller's email address
 
-## addDocumentSellerContact
+### addDocumentSellerContact
+ : ``\ZugferdDocumentBuilder``
 
 Add additional detailed information on the seller's contact person. Only supported<br/>in EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -285,22 +260,20 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: |  Detailed information on the seller's fax number
 | contactemailadd | string | :heavy_check_mark: |  Detailed information on the seller's email address
 
-## setDocumentSellerCommunication
+### setDocumentSellerCommunication
+ : ``\ZugferdDocumentBuilder``
 
 Set Sellers electronic communication information
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | uriScheme | string | :heavy_check_mark: | __BT-34-1, From BASIC WL__
 | uri | string | :heavy_check_mark: | __BT-34, From BASIC WL__
 
-## setDocumentBuyer
+### setDocumentBuyer
+ : ``\ZugferdDocumentBuilder``
 
 Detailed information about the buyer (service recipient)
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -308,45 +281,41 @@ __Returns__ \ZugferdDocumentBuilder
 | id | string | :heavy_check_mark: | __BT-46, From BASIC WL__ An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
 | description | string | :heavy_check_mark: |   Further legal information about the buyer
 
-## addDocumentBuyerId
+### addDocumentBuyerId
+ : ``\ZugferdDocumentBuilder``
 
 Add an id to the document buyer
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-46, From BASIC WL__ An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
 
-## addDocumentBuyerGlobalId
+### addDocumentBuyerGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the buyer
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | __BT-46/BT-46-0, From BASIC WL__ The buyers's identifier identification scheme is an identifier uniquely assigned to a buyer by a global registration organization.
 | globalIDType | string | :heavy_check_mark: | __BT-46-1__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentBuyerTaxRegistration
+### addDocumentBuyerTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add detailed information on the buyers's tax information
 
 The local identification (defined by the buyers's address) of the buyers for tax purposes or a reference that enables the buyers<br/>to indicate his reporting status for tax purposes The sales tax identification number of the buyers<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the buyers is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>buyers. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | __BT-48-0, From BASIC WL__ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | __BT-48, From BASIC WL__ Tax number of the seller or sales tax identification number of the seller. Tax number of the seller or sales tax identification number of the (FC = Tax number, VA = Sales tax number)
 
-## setDocumentBuyerAddress
+### setDocumentBuyerAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets detailed information on the business address of the buyer
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -358,11 +327,10 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | __BT-55, From BASIC WL__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | __BT-54, From BASIC WL__ The buyers state
 
-## setDocumentBuyerLegalOrganisation
+### setDocumentBuyerLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set legal organisation of the buyer party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -370,11 +338,10 @@ __Returns__ \ZugferdDocumentBuilder
 | legalorgtype | string | :heavy_check_mark: | __BT-47-1, From MINIMUM__ The identifier for the identification scheme of the legal registration of the buyer. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
 | legalorgname | string | :heavy_check_mark: | __BT-45, From EN 16931__ A name by which the buyer is known, if different from the buyers name (also known as the company name)
 
-## setDocumentBuyerContact
+### setDocumentBuyerContact
+ : ``\ZugferdDocumentBuilder``
 
 Set contact of the buyer party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -384,11 +351,10 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: |  Detailed information on the buyer's fax number
 | contactemailadd | string | :heavy_check_mark: | __BT-58, From EN 16931__ Detailed information on the buyer's email address
 
-## addDocumentBuyerContact
+### addDocumentBuyerContact
+ : ``\ZugferdDocumentBuilder``
 
 Add additional contact of the buyer party. This only supported in the<br/>EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -398,22 +364,20 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: |  Detailed information on the buyer's fax number
 | contactemailadd | string | :heavy_check_mark: |  Detailed information on the buyer's email address
 
-## setDocumentBuyerCommunication
+### setDocumentBuyerCommunication
+ : ``\ZugferdDocumentBuilder``
 
 Set Buyers electronic communication information
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | uriScheme | string | :heavy_check_mark: | __BT-49-1, From BASIC WL__
 | uri | string | :heavy_check_mark: | __BT-49, From BASIC WL__
 
-## setDocumentSellerTaxRepresentativeTradeParty
+### setDocumentSellerTaxRepresentativeTradeParty
+ : ``\ZugferdDocumentBuilder``
 
 Sets the sellers tax representative trade party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -421,33 +385,30 @@ __Returns__ \ZugferdDocumentBuilder
 | id | string | :heavy_check_mark: |  An identifier of the sellers tax agent.
 | description | string | :heavy_check_mark: |  Further legal information that is relevant for the sellers tax agent
 
-## addDocumentSellerTaxRepresentativeGlobalId
+### addDocumentSellerTaxRepresentativeGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the Tax representative party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | The seller's tax agent identifier identification scheme is an identifier uniquely assigned to a seller by a<br/>global registration organization.
 | globalIDType | string | :heavy_check_mark: | If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentSellerTaxRepresentativeTaxRegistration
+### addDocumentSellerTaxRepresentativeTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add Tax registration to tax representative party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | __BT-63-0, From BASIC WL__ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | __BT-63, From BASIC WL__ Tax number of the seller or sales tax identification number of the seller
 
-## setDocumentSellerTaxRepresentativeAddress
+### setDocumentSellerTaxRepresentativeAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets the postal address of the tax representative party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -459,11 +420,10 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | __BT-69, From BASIC WL__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | __BT-68, From BASIC WL__ The sellers tax agent state
 
-## setDocumentSellerTaxRepresentativeLegalOrganisation
+### setDocumentSellerTaxRepresentativeLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set legal organisation of the tax representative party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -471,12 +431,11 @@ __Returns__ \ZugferdDocumentBuilder
 | legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the sellers tax<br/>agent. If the identification scheme is used, it must be selected from  ISO/IEC 6523 list
 | legalorgname | string | :heavy_check_mark: | A name by which the sellers tax agent is known, if different from the  sellers tax agent<br/>name (also known as the company name)
 
-## setDocumentSellerTaxRepresentativeContact
+### setDocumentSellerTaxRepresentativeContact
+ : ``\ZugferdDocumentBuilder``
 
 Set contact of the tax representative party
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -485,12 +444,11 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the seller's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the seller's email address
 
-## addDocumentSellerTaxRepresentativeContact
+### addDocumentSellerTaxRepresentativeContact
+ : ``\ZugferdDocumentBuilder``
 
 Add an additional contact to the tax representative party. This is only supported in<br/>EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -499,11 +457,10 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the seller's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the seller's email address
 
-## setDocumentProductEndUser
+### setDocumentProductEndUser
+ : ``\ZugferdDocumentBuilder``
 
 Detailed information on the product end user (general information)
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -511,35 +468,32 @@ __Returns__ \ZugferdDocumentBuilder
 | id | string | :heavy_check_mark: | An identifier of the product end user. In many systems, product end user identification<br/>is key information. Multiple product end user IDs can be assigned or specified. They can be differentiated<br/>by using different identification schemes. If no scheme is given, it should be known to all trade<br/>parties, e.g. a previously exchanged
 | description | string | :heavy_check_mark: | Further legal information that is relevant for the product end user
 
-## addDocumentProductEndUserGlobalId
+### addDocumentProductEndUserGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the Product Enduser Trade Party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | The identifier is uniquely assigned to a party by a global registration organization.
 | globalIDType | string | :heavy_check_mark: | If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentProductEndUserTaxRegistration
+### addDocumentProductEndUserTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add Tax registration to Product Enduser Trade Party
 
 The local identification (defined by the party's address) of the party for tax purposes or a reference that enables the party<br/>to indicate his reporting status for tax purposes The sales tax identification number of the party<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the party is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>party. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
-## setDocumentProductEndUserAddress
+### setDocumentProductEndUserAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets the postal address of the Product Enduser party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -551,11 +505,10 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | The product end users state
 
-## setDocumentProductEndUserLegalOrganisation
+### setDocumentProductEndUserLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set legal organisation of the Product Enduser party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -563,12 +516,11 @@ __Returns__ \ZugferdDocumentBuilder
 | legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal<br/>registration of the product end user. If the identification scheme is used, it must be selected from<br/>ISO/IEC 6523 list
 | legalorgname | string | :heavy_check_mark: | A name by which the product end user is known, if different from the product<br/>end users name (also known as the company name)
 
-## setDocumentProductEndUserContact
+### setDocumentProductEndUserContact
+ : ``\ZugferdDocumentBuilder``
 
 Set contact of the Product Enduser party
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -577,12 +529,11 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the product end user's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the product end user's email address
 
-## addDocumentProductEndUserContact
+### addDocumentProductEndUserContact
+ : ``\ZugferdDocumentBuilder``
 
 Add an additional contact to the Product Enduser party. This is only supported in<br/>EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -591,11 +542,10 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the product end user's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the product end user's email address
 
-## setDocumentShipTo
+### setDocumentShipTo
+ : ``\ZugferdDocumentBuilder``
 
 Ship-To
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -603,43 +553,39 @@ __Returns__ \ZugferdDocumentBuilder
 | id | string | :heavy_check_mark: | __BT-71, From BASIC WL__ An identifier for the place where the goods are delivered or where the services are provided. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 | description | string | :heavy_check_mark: |  Further legal information that is relevant for the party
 
-## addDocumentShipTolId
+### addDocumentShipTolId
+ : ``\ZugferdDocumentBuilder``
 
 Add an id to the Ship-to Trade Party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-71, From BASIC WL__ An identifier for the place where the goods are delivered or where the services are provided. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 
-## addDocumentShipToGlobalId
+### addDocumentShipToGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the Ship-to Trade Party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | __BT-71-0, From __ Global identifier of the goods recipient
 | globalIDType | string | :heavy_check_mark: | __BT-71-1, From __ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentShipToTaxRegistration
+### addDocumentShipToTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add Tax registration to Ship-To Trade party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: |  Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: |  Tax number of the seller or sales tax identification number of the seller
 
-## setDocumentShipToAddress
+### setDocumentShipToAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets the postal address of the Ship-To party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -651,11 +597,10 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | __BT-80, From BASIC WL__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | __BT-79, From BASIC WL__ The party's state
 
-## setDocumentShipToLegalOrganisation
+### setDocumentShipToLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set legal organisation of the Ship-To party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -663,12 +608,11 @@ __Returns__ \ZugferdDocumentBuilder
 | legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal<br/>registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,<br/>0060 : DUNS, 0177 : ODETTE
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name<br/>(also known as the company name)
 
-## setDocumentShipToContact
+### setDocumentShipToContact
+ : ``\ZugferdDocumentBuilder``
 
 Set contact of the Ship-To party. All formerly assigned contacts will be<br/>overwritten
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -677,12 +621,11 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## addDocumentShipToContact
+### addDocumentShipToContact
+ : ``\ZugferdDocumentBuilder``
 
 Add a contact to the Ship-To party. This is actually only possible in<br/>the EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -691,13 +634,12 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## setDocumentUltimateShipTo
+### setDocumentUltimateShipTo
+ : ``\ZugferdDocumentBuilder``
 
 Detailed information on the different end recipient
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -705,51 +647,47 @@ __Returns__ \ZugferdDocumentBuilder
 | id | string | :heavy_check_mark: | Identification of the different end recipient. Multiple IDs can be assigned or specified. They can be<br/>differentiated by using different identification schemes.
 | description | string | :heavy_check_mark: | Further legal information that is relevant for the different end recipient
 
-## addDocumentUltimateShipToId
+### addDocumentUltimateShipToId
+ : ``\ZugferdDocumentBuilder``
 
 Add an id to the different end recipient party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | Identification of the different end recipient. Multiple IDs can be assigned or specified. They can be<br/>differentiated by using different identification schemes.
 
-## addDocumentUltimateShipToGlobalId
+### addDocumentUltimateShipToGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the different end recipient party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | Global identifier of the goods recipient
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentUltimateShipToTaxRegistration
+### addDocumentUltimateShipToTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add Tax registration to the different end recipient party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
-## setDocumentUltimateShipToAddress
+### setDocumentUltimateShipToAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets the postal address of the different end recipient
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -761,26 +699,24 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | The party's state
 
-## setDocumentUltimateShipToLegalOrganisation
+### setDocumentUltimateShipToLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set legal organisation of the different end recipient
 
 __Notes__<br/>- This is only available in the EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
 | legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
 
-## setDocumentUltimateShipToContact
+### setDocumentUltimateShipToContact
+ : ``\ZugferdDocumentBuilder``
 
 Set contact of the different end recipient
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -789,12 +725,11 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## addDocumentUltimateShipToContact
+### addDocumentUltimateShipToContact
+ : ``\ZugferdDocumentBuilder``
 
 Add an additional contact to the different end recipient. This is only supported in the<br/>EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -803,65 +738,60 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## setDocumentShipFrom
+### setDocumentShipFrom
+ : ``\ZugferdDocumentBuilder``
 
 Set detailed information of the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | name | string | :x: | The name of the party
 | id | string | :heavy_check_mark: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
 | description | string | :heavy_check_mark: | Further legal information that is relevant for the party
 
-## addDocumentShipFromId
+### addDocumentShipFromId
+ : ``\ZugferdDocumentBuilder``
 
 Add an id to the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
 
-## addDocumentShipFromGlobalId
+### addDocumentShipFromGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | Global identifier of the goods recipient
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentShipFromTaxRegistration
+### addDocumentShipFromTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add Tax registration to the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
-## setDocumentShipFromAddress
+### setDocumentShipFromAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets the postal address of the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -873,13 +803,12 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | The party's state
 
-## setDocumentShipFromLegalOrganisation
+### setDocumentShipFromLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set legal organisation of the deviating consignor party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -887,12 +816,11 @@ __Returns__ \ZugferdDocumentBuilder
 | legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
 
-## setDocumentShipFromContact
+### setDocumentShipFromContact
+ : ``\ZugferdDocumentBuilder``
 
 Set contact of the deviating consignor party
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -901,12 +829,11 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## addDocumentShipFromContact
+### addDocumentShipFromContact
+ : ``\ZugferdDocumentBuilder``
 
 Add an additional contact to the deviating consignor party. This is only supported in the<br/>EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -915,11 +842,10 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## setDocumentInvoicer
+### setDocumentInvoicer
+ : ``\ZugferdDocumentBuilder``
 
 Invoicer (Rechnungssteller)
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -927,51 +853,47 @@ __Returns__ \ZugferdDocumentBuilder
 | id | string | :heavy_check_mark: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
 | description | string | :heavy_check_mark: | Further legal information that is relevant for the party
 
-## addDocumentInvoicerId
+### addDocumentInvoicerId
+ : ``\ZugferdDocumentBuilder``
 
 Add an id to the Invoicer Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
 
-## addDocumentInvoicerGlobalId
+### addDocumentInvoicerGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the Invoicer Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | Global identifier of the goods recipient
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentInvoicerTaxRegistration
+### addDocumentInvoicerTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add Tax registration to Invoicer Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
-## setDocumentInvoicerAddress
+### setDocumentInvoicerAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets the postal address of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -983,13 +905,12 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | The party's state
 
-## setDocumentInvoicerLegalOrganisation
+### setDocumentInvoicerLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set legal organisation of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -997,14 +918,13 @@ __Returns__ \ZugferdDocumentBuilder
 | legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,* 0060 : DUNS, 0177 : ODETTE
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
 
-## setDocumentInvoicerContact
+### setDocumentInvoicerContact
+ : ``\ZugferdDocumentBuilder``
 
 Set contact of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -1013,12 +933,11 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## addDocumentInvoicerContact
+### addDocumentInvoicerContact
+ : ``\ZugferdDocumentBuilder``
 
 Add an additional contact to the ultimate Ship-from party
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -1027,13 +946,12 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## setDocumentInvoicee
+### setDocumentInvoicee
+ : ``\ZugferdDocumentBuilder``
 
 Set detailed information on the different invoice recipient,
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1041,51 +959,47 @@ __Returns__ \ZugferdDocumentBuilder
 | id | string | :heavy_check_mark: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
 | description | string | :heavy_check_mark: | Further legal information that is relevant for the party
 
-## addDocumentInvoiceeId
+### addDocumentInvoiceeId
+ : ``\ZugferdDocumentBuilder``
 
 Add an id to the Invoicee Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
 
-## addDocumentInvoiceeGlobalId
+### addDocumentInvoiceeGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the Invoicee Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | Global identification number
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentInvoiceeTaxRegistration
+### addDocumentInvoiceeTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add Tax registration to Invoicer Trade Party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
-## setDocumentInvoiceeAddress
+### setDocumentInvoiceeAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets the postal address of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1097,13 +1011,12 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | The party's state
 
-## setDocumentInvoiceeLegalOrganisation
+### setDocumentInvoiceeLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set legal organisation of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1111,14 +1024,13 @@ __Returns__ \ZugferdDocumentBuilder
 | legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
 
-## setDocumentInvoiceeContact
+### setDocumentInvoiceeContact
+ : ``\ZugferdDocumentBuilder``
 
 Set contact of the ultimate Ship-from party
 
 __Notes__<br/>- This is only available in the EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -1127,12 +1039,11 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## addDocumentInvoiceeContact
+### addDocumentInvoiceeContact
+ : ``\ZugferdDocumentBuilder``
 
 Add an additional contact to the ultimate Ship-from party. This is only supported in the<br/>EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -1141,13 +1052,12 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## setDocumentPayee
+### setDocumentPayee
+ : ``\ZugferdDocumentBuilder``
 
 Set detailed information about the payee, i.e. about the place that receives the payment.
 
 The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1155,43 +1065,39 @@ __Returns__ \ZugferdDocumentBuilder
 | id | string | :heavy_check_mark: | __BT-60, From BASIC WL__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 | description | string | :heavy_check_mark: |  Further legal information that is relevant for the party
 
-## addDocumentPayeeId
+### addDocumentPayeeId
+ : ``\ZugferdDocumentBuilder``
 
 Add an id to the payee trade party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-60, From BASIC WL__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 
-## addDocumentPayeeGlobalId
+### addDocumentPayeeGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the payee trade party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | Global identification number
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentPayeeTaxRegistration
+### addDocumentPayeeTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add Tax registration to payee trade party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | __BT-??, From BASIC WL__ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | __BT-60, From BASIC WL__ Tax number of the seller or sales tax identification number of the seller
 
-## setDocumentPayeeAddress
+### setDocumentPayeeAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets the postal address of the payee trade party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1203,11 +1109,10 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | The party's state
 
-## setDocumentPayeeLegalOrganisation
+### setDocumentPayeeLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set legal organisation of the payee trade party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1215,12 +1120,11 @@ __Returns__ \ZugferdDocumentBuilder
 | legalorgtype | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 | legalorgname | string | :heavy_check_mark: |  A name by which the party is known, if different from the party's name (also known as the company name)
 
-## setDocumentPayeeContact
+### setDocumentPayeeContact
+ : ``\ZugferdDocumentBuilder``
 
 Set contact of the payee trade party
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -1229,12 +1133,11 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## addDocumentPayeeContact
+### addDocumentPayeeContact
+ : ``\ZugferdDocumentBuilder``
 
 Add an additional contact to the payee trade party. Note this is only supported in the<br/>EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -1243,58 +1146,53 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## setDocumentDeliveryTerms
+### setDocumentDeliveryTerms
+ : ``\ZugferdDocumentBuilder``
 
 Set information on the delivery conditions
 
 __Note__<br/>- This is only available in the EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | code | string | :heavy_check_mark: |
 
-## setDocumentSellerOrderReferencedDocument
+### setDocumentSellerOrderReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Set details of the associated order confirmation
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-14, From EN 16931__ An identifier issued by the seller for a referenced sales order (Order confirmation number)
 | issueddate | DateTime | :heavy_check_mark: |  Order confirmation date
 
-## setDocumentBuyerOrderReferencedDocument
+### setDocumentBuyerOrderReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Set details of the related buyer order
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :heavy_check_mark: | __BT-13, From MINIMUM__ An identifier issued by the buyer for a referenced order (order number)
 | issueddate | DateTime | :heavy_check_mark: |  Date of order
 
-## setDocumentContractReferencedDocument
+### setDocumentContractReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Set details of the associated contract
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :heavy_check_mark: | __BT-12, From BASIC WL__ The contract reference should be assigned once in the context of the specific trade relationship and for a defined period of time (contract number)
 | issueddate | DateTime | :heavy_check_mark: |  Contract date
 
-## addDocumentAdditionalReferencedDocument
+### addDocumentAdditionalReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Set information about billing documents that provide evidence of claims made in the bill
 
 __Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1306,108 +1204,99 @@ __Returns__ \ZugferdDocumentBuilder
 | issueddate | DateTime | :heavy_check_mark: | Document date
 | binarydatafilename | string | :heavy_check_mark: | Contains a file name of an attachment document embedded as a binary object
 
-## setDocumentInvoiceReferencedDocument
+### setDocumentInvoiceReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Set a Reference to the previous invoice
 
 To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-25, From BASIC WL__ The identification of an invoice previously sent by the seller
 | typecode | string | :heavy_check_mark: | Type of previous invoice (code)
 | issueddate | DateTime | :heavy_check_mark: | __BT-26, From BASIC WL__ Date of the previous invoice
 
-## addDocumentInvoiceReferencedDocument
+### addDocumentInvoiceReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Add a Reference to the previous invoice
 
 To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-25, From BASIC WL__ The identification of an invoice previously sent by the seller
 | typecode | string | :heavy_check_mark: | Type of previous invoice (code)
 | issueddate | DateTime | :heavy_check_mark: | __BT-26, From BASIC WL__ Date of the previous invoice
 
-## setDocumentProcuringProject
+### setDocumentProcuringProject
+ : ``\ZugferdDocumentBuilder``
 
 Set Details of a project reference
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-11, From EN 16931__ Project Data
 | name | string | :x: |  Project Name
 
-## addDocumentUltimateCustomerOrderReferencedDocument
+### addDocumentUltimateCustomerOrderReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Add a reference of the ultimate customer order
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: |
 | issueddate | DateTime | :heavy_check_mark: |
 
-## setDocumentSupplyChainEvent
+### setDocumentSupplyChainEvent
+ : ``\ZugferdDocumentBuilder``
 
 Set detailed information on the actual delivery
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | date | DateTime | :heavy_check_mark: | __BT-72, From BASIC WL__ Actual delivery time
 
-## setDocumentDespatchAdviceReferencedDocument
+### setDocumentDespatchAdviceReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Set detailed information on the associated shipping notification
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :heavy_check_mark: | __BT-16, From BASIC WL__ Shipping notification reference
 | issueddate | DateTime | :heavy_check_mark: |  Shipping notification date
 
-## setDocumentReceivingAdviceReferencedDocument
+### setDocumentReceivingAdviceReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Set detailed information on the associated goods receipt notification
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-15, From EN 16931__ An identifier for a referenced goods receipt notification (Goods receipt number)
 | issueddate | DateTime | :heavy_check_mark: |  Goods receipt date
 
-## setDocumentDeliveryNoteReferencedDocument
+### setDocumentDeliveryNoteReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Set detailed information on the associated delivery note
 
 __Notes__<br/>- This is only available in the EXTENDED profile
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | Delivery receipt number
 | issueddate | DateTime | :heavy_check_mark: | Delivery receipt date
 
-## addDocumentPaymentMean
+### addDocumentPaymentMean
+ : ``\ZugferdDocumentBuilder``
 
 Add detailed information on the payment method
 
 __Notes__<br/>- The SpecifiedTradeSettlementPaymentMeans element can only be repeated for each bank account if<br/>  several bank accounts are to be transferred for transfers. The code for the payment method in the Typecode<br/>  element must therefore not differ in the repetitions. The elements ApplicableTradeSettlementFinancialCard<br/>  and PayerPartyDebtorFinancialAccount must not be specified for bank transfers.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1422,11 +1311,10 @@ __Returns__ \ZugferdDocumentBuilder
 | payeePropId | string | :heavy_check_mark: |  National account number (not for SEPA)
 | payeeBic | string | :heavy_check_mark: |  Seller's banking institution, An identifier for the payment service provider with whom the payment account is managed, such as the BIC or a national bank code, if required. No identification scheme is to be used.
 
-## addDocumentPaymentMeanToCreditTransfer
+### addDocumentPaymentMeanToCreditTransfer
+ : ``\ZugferdDocumentBuilder``
 
 Sets the document payment means to _SEPA Credit Transfer_<br/>German translation: _Überweisung_
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1436,22 +1324,20 @@ __Returns__ \ZugferdDocumentBuilder
 | payeeBic | string | :heavy_check_mark: | Seller's banking institution, An identifier for the payment service provider with whom the payment account<br/>is managed, such as the BIC or a national bank code, if required. No identification scheme is to be used.
 | paymentReference | string | :heavy_check_mark: | Intended use for payment. It can also be set using `setDocumentGeneralPaymentInformation()`.
 
-## addDocumentPaymentMeanToDirectDebit
+### addDocumentPaymentMeanToDirectDebit
+ : ``\ZugferdDocumentBuilder``
 
 Sets the document payment means to _SEPA Direct Debit_
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | buyerIban | string | :x: | Direct debit: ID of the account to be debited
 | creditorReferenceID | string | :heavy_check_mark: | Identifier of the creditor (German: "Gläubiger ID").<br/>It can also be set using `setDocumentGeneralPaymentInformation()`.
 
-## addDocumentPaymentMeanToPaymentCard
+### addDocumentPaymentMeanToPaymentCard
+ : ``\ZugferdDocumentBuilder``
 
 Sets the document payment means to _Payment card_
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1459,11 +1345,10 @@ __Returns__ \ZugferdDocumentBuilder
 | cardId | string | :x: | The primary account number (PAN) to which the card used for payment belongs. In accordance with card<br/>payment security standards, an invoice should never contain a full payment card master account number.<br/>The following specification of the PCI Security Standards Council currently applies: The first 6 and<br/>last 4 digits at most are to be displayed
 | cardHolderName | string | :heavy_check_mark: | Name of the payment card holder
 
-## addDocumentTax
+### addDocumentTax
+ : ``\ZugferdDocumentBuilder``
 
 Add a VAT breakdown (at document level)
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1479,11 +1364,10 @@ __Returns__ \ZugferdDocumentBuilder
 | taxPointDate | DateTime | :heavy_check_mark: |  Specification of a date, in accordance with the sales tax guideline, on which the sales tax for the seller and for the buyer becomes relevant for accounting, insofar as this date can be determined and differs from the invoice date<br/>Note: The tax collection date for VAT purposes is usually the date the goods were delivered or the service was completed (the base tax date). There are a few variations. For further information, please refer to Article 226 (7) of Council Directive 2006/112 / EC. This element is required if the<br/>date set for the sales tax return differs from the invoice date. Both the buyer and the seller should use the delivery date for VAT returns, if provided by the seller. This is not used in Germany. Instead, the delivery and service date must be specified.
 | dueDateTypeCode | string | :heavy_check_mark: | __BT-8, From BASIC WL__ The code for the date on which sales tax becomes relevant for the seller and the buyer.<br/>The code must distinguish between the following entries from UNTDID 2005:<br/>- date of issue of the invoice document<br/>- actual delivery date<br/>- Date of payment.<br/>The VAT Collection Date Code is used when the VAT Collection Date is not known for VAT purposes<br/>when the invoice is issued.<br/>The semantic values cited in the standard, which are represented by the values 3, 35, 432 in<br/>UNTDID2005, are mapped to the following values of UNTDID2475, which is the relevant code list<br/>supported by CII 16B:<br/>- 5: date of issue of the invoice<br/>- 29: Delivery date, current status<br/>- 72: Paid to date<br/>In Germany, the date of delivery and service is decisive.
 
-## addDocumentTaxSimple
+### addDocumentTaxSimple
+ : ``\ZugferdDocumentBuilder``
 
 Add a VAT breakdown (at document level) in a more simple way
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1493,11 +1377,10 @@ __Returns__ \ZugferdDocumentBuilder
 | calculatedAmount | float | :x: | The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying<br/>the amount to be taxed according to the sales tax category by the sales tax rate applicable<br/>for the sales tax category concerned
 | rateApplicablePercent | float | :heavy_check_mark: | The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
 
-## setDocumentBillingPeriod
+### setDocumentBillingPeriod
+ : ``\ZugferdDocumentBuilder``
 
 Get detailed information on the billing period
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1505,11 +1388,10 @@ __Returns__ \ZugferdDocumentBuilder
 | endDate | DateTime | :heavy_check_mark: | __BT-74, From BASIC WL__ End of the billing period
 | description | string | :heavy_check_mark: |  Further information of the billing period
 
-## addDocumentAllowanceCharge
+### addDocumentAllowanceCharge
+ : ``\ZugferdDocumentBuilder``
 
 Add information about surcharges and charges applicable to the bill as a whole, Deductions,<br/>such as for withheld taxes may also be specified in this group
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1526,11 +1408,10 @@ __Returns__ \ZugferdDocumentBuilder
 | reasonCode | string | :heavy_check_mark: | __BT-98/BT-105, From BASIC WL__ The reason given as a code for the surcharge or discount at document level. Note: Use entries from the UNTDID 5189 code list. The code of the reason for the surcharge or discount at document level and the reason for the surcharge or discount at document level must correspond to each other<br/>Code list: UNTDID 7161 Complete list, code list: UNTDID 5189 Restricted<br/>Include PEPPOL subset:<br/>- 41 - Bonus for works ahead of schedule<br/>- 42 - Other bonus<br/>- 60 - Manufacturer’s consumer discount<br/>- 62 - Due to military status<br/>- 63 - Due to work accident<br/>- 64 - Special agreement<br/>- 65 - Production error discount<br/>- 66 - New outlet discount<br/>- 67 - Sample discount<br/>- 68 - End-of-range discount<br/>- 70 - Incoterm discount<br/>- 71 - Point of sales threshold allowance<br/>- 88 - Material surcharge/deduction<br/>- 95 - Discount<br/>- 100 - Special rebate<br/>- 102 - Fixed long term<br/>- 103 - Temporary<br/>- 104 - Standard<br/>- 105 - Yearly turnover
 | reason | string | :heavy_check_mark: | __BT-97/BT-104, From BASIC WL__ The reason given in text form for the surcharge or discount at document level
 
-## addDocumentLogisticsServiceCharge
+### addDocumentLogisticsServiceCharge
+ : ``\ZugferdDocumentBuilder``
 
 Add a logistical service fees (On document level)
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1540,11 +1421,10 @@ __Returns__ \ZugferdDocumentBuilder
 | taxCategoryCodes | array | :heavy_check_mark: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
 | rateApplicablePercents | array | :heavy_check_mark: | The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
 
-## addDocumentPaymentTerm
+### addDocumentPaymentTerm
+ : ``\ZugferdDocumentBuilder``
 
 Add a payment term
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1552,11 +1432,10 @@ __Returns__ \ZugferdDocumentBuilder
 | dueDate | DateTime | :heavy_check_mark: | __BT-9, From BASIC WL__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT--20.
 | directDebitMandateID | string | :heavy_check_mark: | __BT-89, From BASIC WL__ Unique identifier assigned by the payee to reference the direct debit authorization.<br/>__Note:__ Used to inform the buyer in advance about a SEPA direct debit. __Synonym:__ mandate reference for SEPA
 
-## addDiscountTermsToPaymentTerms
+### addDiscountTermsToPaymentTerms
+ : ``\ZugferdDocumentBuilder``
 
 Add discount Terms to last added payment term
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1567,22 +1446,20 @@ __Returns__ \ZugferdDocumentBuilder
 | basisAmount | float | :heavy_check_mark: | Base amount of the down payment
 | actualDiscountAmount | float | :heavy_check_mark: | Amount of the down payment
 
-## addDocumentReceivableSpecifiedTradeAccountingAccount
+### addDocumentReceivableSpecifiedTradeAccountingAccount
+ : ``\ZugferdDocumentBuilder``
 
 Add an AccountingAccount<br/>Detailinformationen zur Buchungsreferenz
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :heavy_check_mark: | __BT-19, From BASIC WL__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
 | typeCode | string | :heavy_check_mark: | __BT-X-290, From EXTENDED__ Type of the posting reference<br/>Allowed values:<br/>- 1 Financial<br/>- 2 Subsidiary<br/>- 3 Budget<br/>- 4 Cost Accounting<br/>- 5 Payable<br/>- 6 Job Cose Accounting
 
-## addNewPosition
+### addNewPosition
+ : ``\ZugferdDocumentBuilder``
 
 Adds a new position (line) to document
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1590,11 +1467,10 @@ __Returns__ \ZugferdDocumentBuilder
 | lineStatusCode | string | :heavy_check_mark: | __BT-??, From BASIC__ Indicates whether the invoice item contains prices that must be taken into account when calculating the invoice amount, or whether it only contains information. The following code should be used: TYPE_LINE
 | lineStatusReasonCode | string | :heavy_check_mark: | __BT-??, From BASIC__ Adds the type to specify whether the invoice line is:<br/>- detail (normal position)<br/>- Subtotal<br/>- Information only<br/><br/>If the $lineStatusCode field is used, the LineStatusReasonCode field must use the following codes:<br/>- detail<br/>- grouping<br/>- information
 
-## addNewTextPosition
+### addNewTextPosition
+ : ``\ZugferdDocumentBuilder``
 
 Adds a new text-only position (line) to document
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1602,11 +1478,10 @@ __Returns__ \ZugferdDocumentBuilder
 | lineStatusCode | string | :heavy_check_mark: | Indicates whether the invoice item contains prices that must be taken into account when<br/>calculating the invoice amount, or whether it only contains information.<br/>The following code should be used: TYPE_LINE
 | lineStatusReasonCode | string | :heavy_check_mark: | Adds the type to specify whether the invoice line is:<br/> - detail (normal position)<br/> - Subtotal<br/> - Information only<br/>If the $lineStatusCode field is used, the LineStatusReasonCode field must use the following codes:<br/> - detail<br/> - grouping<br/> - information
 
-## setDocumentPositionNote
+### setDocumentPositionNote
+ : ``\ZugferdDocumentBuilder``
 
 Add detailed information on the free text on the position
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1614,11 +1489,10 @@ __Returns__ \ZugferdDocumentBuilder
 | contentCode | string | :heavy_check_mark: |  Text modules agreed bilaterally, which are transmitted here as code.
 | subjectCode | string | :heavy_check_mark: |  Free text for the position (code for the type)<br/>__Codelist:__ UNTDID 4451
 
-## setDocumentPositionProductDetails
+### setDocumentPositionProductDetails
+ : ``\ZugferdDocumentBuilder``
 
 Adds product details to the last created position (line) in the document
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1634,13 +1508,12 @@ __Returns__ \ZugferdDocumentBuilder
 | brandName | string | :heavy_check_mark: | __BT-X-535. From EXTENDED__ The brand name, expressed as text, for this product
 | modelName | string | :heavy_check_mark: | __BT-X-536. From EXTENDED__ Model designation of the product
 
-## addDocumentPositionProductCharacteristic
+### addDocumentPositionProductCharacteristic
+ : ``\ZugferdDocumentBuilder``
 
 Add extra characteristics to the formerly added product.
 
 Contains information about the characteristics of the goods and services invoiced
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1650,11 +1523,10 @@ __Returns__ \ZugferdDocumentBuilder
 | valueMeasure | float | :heavy_check_mark: | Value of the product property (numerical measurand)
 | valueMeasureUnitCode | string | :heavy_check_mark: | Unit of measurement of the measurand<br/>- Codeliste: Rec. N°20 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>  beide Listen kombiniert anzuwenden sind.<br/>- Codeliste: Rec. N°21 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>  beide Listen kombiniert anzuwenden sind.
 
-## addDocumentPositionProductClassification
+### addDocumentPositionProductClassification
+ : ``\ZugferdDocumentBuilder``
 
 Add detailed information on product classification
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1663,21 +1535,19 @@ __Returns__ \ZugferdDocumentBuilder
 | listID | string | :heavy_check_mark: | The identifier for the identification scheme of the identifier of the article classification<br/>__Note__: The identification scheme must be selected from the entries from UNTDID 7143.
 | listVersionID | string | :heavy_check_mark: | The version of the identification scheme
 
-## setDocumentPositionProductOriginTradeCountry
+### setDocumentPositionProductOriginTradeCountry
+ : ``\ZugferdDocumentBuilder``
 
 Sets the detailed information on the product origin
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | country | string | :x: | __BT-159, From EN 16931__ The code indicating the country the goods came from<br/>__Note__: The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”.
 
-## addDocumentPositionReferencedProduct
+### addDocumentPositionReferencedProduct
+ : ``\ZugferdDocumentBuilder``
 
 Add detailed information on included products. This information relates to the<br/>product that has just been added
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1690,11 +1560,10 @@ __Returns__ \ZugferdDocumentBuilder
 | unitQuantity | float | :heavy_check_mark: | Included quantity
 | unitCode | string | :heavy_check_mark: | Unit of measurement of the included quantity
 
-## setDocumentPositionBuyerOrderReferencedDocument
+### setDocumentPositionBuyerOrderReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Set details of the related buyer order position
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1702,11 +1571,10 @@ __Returns__ \ZugferdDocumentBuilder
 | lineid | string | :x: | __BT-132, From EN 16931__ An identifier for a position within an order placed by the buyer. Note: Reference is made to the order reference at the document level.
 | issueddate | DateTime | :heavy_check_mark: |  Date of order
 
-## setDocumentPositionContractReferencedDocument
+### setDocumentPositionContractReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Set details of the related contract position
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1714,13 +1582,12 @@ __Returns__ \ZugferdDocumentBuilder
 | lineid | string | :x: | Identifier of the according contract position
 | issueddate | DateTime | :heavy_check_mark: | Contract date
 
-## addDocumentPositionAdditionalReferencedDocument
+### addDocumentPositionAdditionalReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Add an additional Document reference on a position
 
 __Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1733,11 +1600,10 @@ __Returns__ \ZugferdDocumentBuilder
 | issueddate | DateTime | :heavy_check_mark: | Document date
 | binarydatafilename | string | :heavy_check_mark: | Contains a file name of an attachment document embedded as a binary object
 
-## addDocumentPositionUltimateCustomerOrderReferencedDocument
+### addDocumentPositionUltimateCustomerOrderReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Add a referennce to a ultimate customer order referenced document
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1745,11 +1611,10 @@ __Returns__ \ZugferdDocumentBuilder
 | lineid | string | :x: |
 | issueddate | DateTime | :heavy_check_mark: |
 
-## setDocumentPositionGrossPrice
+### setDocumentPositionGrossPrice
+ : ``\ZugferdDocumentBuilder``
 
 Set the unit price excluding sales tax before deduction of the discount on the item price.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1757,11 +1622,10 @@ __Returns__ \ZugferdDocumentBuilder
 | basisQuantity | float | :heavy_check_mark: | __BT-149-1, From BASIC__ The number of item units for which the price applies (price base quantity)
 | basisQuantityUnitCode | string | :heavy_check_mark: | __BT-150-1, From BASIC__ The unit code of the number of item units for which the price applies (price base quantity)
 
-## addDocumentPositionGrossPriceAllowanceCharge
+### addDocumentPositionGrossPriceAllowanceCharge
+ : ``\ZugferdDocumentBuilder``
 
 Detailed information on surcharges and discounts on item gross price
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1778,11 +1642,10 @@ __Returns__ \ZugferdDocumentBuilder
 | basisQuantityUnitCode | string | :heavy_check_mark: | __BT-??, From BASIC__
 | reasonCode | string | :heavy_check_mark: | __BT-??, From BASIC__
 
-## setDocumentPositionNetPrice
+### setDocumentPositionNetPrice
+ : ``\ZugferdDocumentBuilder``
 
 Set detailed information on the net price of the item
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1790,11 +1653,10 @@ __Returns__ \ZugferdDocumentBuilder
 | basisQuantity | float | :heavy_check_mark: | __BT-149, From BASIC__ Base quantity at the item price
 | basisQuantityUnitCode | string | :heavy_check_mark: | __BT-150, From BASIC__ Code of the unit of measurement of the base quantity at the item price
 
-## setDocumentPositionNetPriceTax
+### setDocumentPositionNetPriceTax
+ : ``\ZugferdDocumentBuilder``
 
 Tax included for B2C on position level
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1805,11 +1667,10 @@ __Returns__ \ZugferdDocumentBuilder
 | exemptionReason | string | :heavy_check_mark: |  Reason for tax exemption (free text)
 | exemptionReasonCode | string | :heavy_check_mark: |  Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
 
-## setDocumentPositionQuantity
+### setDocumentPositionQuantity
+ : ``\ZugferdDocumentBuilder``
 
 Set the position Quantity
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1820,11 +1681,10 @@ __Returns__ \ZugferdDocumentBuilder
 | packageQuantity | float | :heavy_check_mark: |  Number of packages
 | packageQuantityUnitCode | string | :heavy_check_mark: |  Unit of measure code for number of packages
 
-## setDocumentPositionShipTo
+### setDocumentPositionShipTo
+ : ``\ZugferdDocumentBuilder``
 
 Set detailed information on the different ship-to party at item level
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1832,35 +1692,32 @@ __Returns__ \ZugferdDocumentBuilder
 | id | string | :heavy_check_mark: | An identifier for the place where the goods are delivered or where the services are provided.<br/>Multiple IDs can be assigned or specified. They can be differentiated by using different<br/>identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
 | description | string | :heavy_check_mark: | Further legal information that is relevant for the party
 
-## addDocumentPositionShipToGlobalId
+### addDocumentPositionShipToGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the Ship-to Trade Party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | The identifier is uniquely assigned to a party by a global registration organization.
 | globalIDType | string | :heavy_check_mark: | If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentPositionShipToTaxRegistration
+### addDocumentPositionShipToTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add Tax registration to Ship-To Trade party
 
 The local identification (defined by the party's address) of the party for tax purposes or a reference that enables the party<br/>to indicate his reporting status for tax purposes The sales tax identification number of the party<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the party is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>party. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
-## setDocumentPositionShipToAddress
+### setDocumentPositionShipToAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets the postal address of the Ship-To party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1872,11 +1729,10 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | The product end users state
 
-## setDocumentPositionShipToLegalOrganisation
+### setDocumentPositionShipToLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set legal organisation of the Ship-To party on item level
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1884,12 +1740,11 @@ __Returns__ \ZugferdDocumentBuilder
 | legalorgtype | string | :heavy_check_mark: | registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,<br/>0060 : DUNS, 0177 : ODETTE
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name<br/>(also known as the company name)
 
-## setDocumentPositionShipToContact
+### setDocumentPositionShipToContact
+ : ``\ZugferdDocumentBuilder``
 
 Set contact of the Ship-To party
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -1898,12 +1753,11 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## addDocumentPositionShipToContact
+### addDocumentPositionShipToContact
+ : ``\ZugferdDocumentBuilder``
 
 Add an additional contact to the Ship-To party
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -1912,11 +1766,10 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## setDocumentPositionUltimateShipTo
+### setDocumentPositionUltimateShipTo
+ : ``\ZugferdDocumentBuilder``
 
 Detailed information on the different end recipient
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1924,33 +1777,30 @@ __Returns__ \ZugferdDocumentBuilder
 | id | string | :heavy_check_mark: | An identifier for the party Multiple IDs can be assigned or specified. They can be differentiated<br/>by using different identification schemes. If no scheme is given, it should be known to the buyer<br/>and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 | description | string | :heavy_check_mark: | Further legal information that is relevant for the party
 
-## addDocumentPositionUltimateShipToGlobalId
+### addDocumentPositionUltimateShipToGlobalId
+ : ``\ZugferdDocumentBuilder``
 
 Add a global id for the Ship-to Trade Party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | Global identifier of the parfty
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
-## addDocumentPositionUltimateShipToTaxRegistration
+### addDocumentPositionUltimateShipToTaxRegistration
+ : ``\ZugferdDocumentBuilder``
 
 Add Tax registration to Ship-To Trade party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
-## setDocumentPositionUltimateShipToAddress
+### setDocumentPositionUltimateShipToAddress
+ : ``\ZugferdDocumentBuilder``
 
 Sets the postal address of the Ship-To party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1962,11 +1812,10 @@ __Returns__ \ZugferdDocumentBuilder
 | country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
 | subdivision | string | :heavy_check_mark: | The party's state
 
-## setDocumentPositionUltimateShipToLegalOrganisation
+### setDocumentPositionUltimateShipToLegalOrganisation
+ : ``\ZugferdDocumentBuilder``
 
 Set legal organisation of the Ship-To party
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1974,12 +1823,11 @@ __Returns__ \ZugferdDocumentBuilder
 | legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal<br/>registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,<br/>0060 : DUNS, 0177 : ODETTE
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name<br/>(also known as the company name)
 
-## setDocumentPositionUltimateShipToContact
+### setDocumentPositionUltimateShipToContact
+ : ``\ZugferdDocumentBuilder``
 
 Set contact of the Ship-To party
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -1988,12 +1836,11 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## addDocumentPositionUltimateShipToContact
+### addDocumentPositionUltimateShipToContact
+ : ``\ZugferdDocumentBuilder``
 
 Add an additional contact of the Ship-To party. This is only supported in the<br/>EXTENDED profile
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
@@ -2002,21 +1849,19 @@ __Returns__ \ZugferdDocumentBuilder
 | contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
-## setDocumentPositionSupplyChainEvent
+### setDocumentPositionSupplyChainEvent
+ : ``\ZugferdDocumentBuilder``
 
 Detailed information on the actual delivery on item level
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | date | DateTime | :heavy_check_mark: |
 
-## setDocumentPositionDespatchAdviceReferencedDocument
+### setDocumentPositionDespatchAdviceReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Detailed information on the associated shipping notification on item level
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2024,11 +1869,10 @@ __Returns__ \ZugferdDocumentBuilder
 | lineid | string | :heavy_check_mark: |
 | issueddate | DateTime | :heavy_check_mark: |
 
-## setDocumentPositionReceivingAdviceReferencedDocument
+### setDocumentPositionReceivingAdviceReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Detailed information on the associated shipping notification on item level
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2036,23 +1880,21 @@ __Returns__ \ZugferdDocumentBuilder
 | lineid | string | :heavy_check_mark: |
 | issueddate | DateTime | :heavy_check_mark: |
 
-## setDocumentPositionDeliveryNoteReferencedDocument
+### setDocumentPositionDeliveryNoteReferencedDocument
+ : ``\ZugferdDocumentBuilder``
 
 Detailed information on the associated delivery note on item level
 
-__Returns__ \ZugferdDocumentBuilder
-
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: |
 | lineid | string | :heavy_check_mark: |
 | issueddate | DateTime | :heavy_check_mark: |
 
-## addDocumentPositionTax
+### addDocumentPositionTax
+ : ``\ZugferdDocumentBuilder``
 
 Add information about the sales tax that applies to the goods and services invoiced<br/>in the relevant invoice line
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2063,24 +1905,22 @@ __Returns__ \ZugferdDocumentBuilder
 | exemptionReason | string | :heavy_check_mark: |  Reason for tax exemption (free text)
 | exemptionReasonCode | string | :heavy_check_mark: |  Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
 
-## setDocumentPositionBillingPeriod
+### setDocumentPositionBillingPeriod
+ : ``\ZugferdDocumentBuilder``
 
 Set information about the period relevant for the invoice item.
 
 Note: Also known as the invoice line delivery period.
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | startdate | DateTime | :heavy_check_mark: | __BT-134, From BASIC__ Start of the billing period
 | endDate | DateTime | :heavy_check_mark: | __BT-135, From BASIC__ End of the billing period
 
-## addDocumentPositionAllowanceCharge
+### addDocumentPositionAllowanceCharge
+ : ``\ZugferdDocumentBuilder``
 
 Add surcharges and discounts on position level
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2091,72 +1931,64 @@ __Returns__ \ZugferdDocumentBuilder
 | reasonCode | string | :heavy_check_mark: | __BT-140/BT-145, From BASIC__ The reason given as a code for the invoice line discount<br/>__Notes__<br/>- Use entries from the UNTDID 5189 code list (discounts) or the UNTDID 7161 code list<br/>(surcharges). The invoice line discount reason code and the invoice line discount reason must<br/>match.<br/>- In the case of a discount, the code list UNTDID 5189 must be used.<br/>- In the event of a surcharge, the code list UNTDID 7161 must be used.<br/><br/>In particular, the following codes can be used:<br/>- AA = Advertising<br/>- ABL = Additional packaging<br/>- ADR = Other services<br/>- ADT = Pick-up<br/>- FC = Freight service<br/>- FI = Financing<br/>- LA = Labelling<br/><br/>Include PEPPOL subset:<br/>- 41 - Bonus for works ahead of schedule<br/>- 42 - Other bonus<br/>- 60 - Manufacturer’s consumer discount<br/>- 62 - Due to military status<br/>- 63 - Due to work accident<br/>- 64 - Special agreement<br/>- 65 - Production error discount<br/>- 66 - New outlet discount<br/>- 67 - Sample discount<br/>- 68 - End-of-range discount<br/>- 70 - Incoterm discount<br/>- 71 - Point of sales threshold allowance<br/>- 88 - Material surcharge/deduction<br/>- 95 - Discount<br/>- 100 - Special rebate<br/>- 102 - Fixed long term<br/>- 103 - Temporary<br/>- 104 - Standard<br/>- 105 - Yearly turnover<br/><br/>Codelists: UNTDID 7161 (Complete list), UNTDID 5189 (Restricted)
 | reason | string | :heavy_check_mark: | __BT-139/BT-144, From BASIC__ The reason given in text form for the invoice item discount/surcharge<br/>__Notes__<br/>- The invoice line discount reason code (BT--140) and the invoice line discount reason<br/>(BT--139) must show the same allowance type.<br/>- Each line item discount (BG-27) must include a corresponding line discount reason<br/>(BT--139) or an appropriate line discount reason code (BT--140), or both.<br/>- The code for the reason for the charge at the invoice line level (BT--145) and the<br/>reason for the invoice line discount (BT--144) must show the same discount type
 
-## setDocumentPositionLineSummation
+### setDocumentPositionLineSummation
+ : ``\ZugferdDocumentBuilder``
 
 Set information on item totals
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | lineTotalAmount | float | :x: | __BT-131, From BASIC__ The total amount of the invoice item.<br/>__Note:__ This is the "net" amount, that is, excluding sales tax, but including all surcharges and discounts applicable to the item level, as well as other taxes.
 | totalAllowanceChargeAmount | float | :heavy_check_mark: |  Total amount of item surcharges and discounts
 
-## addDocumentPositionReceivableSpecifiedTradeAccountingAccount
+### addDocumentPositionReceivableSpecifiedTradeAccountingAccount
+ : ``\ZugferdDocumentBuilder``
 
 Add an AccountingAccount on item level<br/>Detailinformationen zur Buchungsreferenz
-
-__Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-133, From COMFORT__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
 | typeCode | string | :heavy_check_mark: | __BT-X-99, From EXTENDED__ Type of the posting reference<br/>Allowed values:<br/>- 1 Financial<br/>- 2 Subsidiary<br/>- 3 Budget<br/>- 4 Cost Accounting<br/>- 5 Payable<br/>- 6 Job Cose Accounting
 
-## getProfileId
+### getProfileId
+ : ``int``
 
 Returns the selected profile id
 
-__Returns__ int
 
-
-## getProfileDefinition
+### getProfileDefinition
+ : ``array``
 
 Returns the profile definition
 
-__Returns__ array
 
-
-## getProfileDefinitionParameter
+### getProfileDefinitionParameter
+ : ``mixed``
 
 Get a parameter from profile definition
-
-__Returns__ mixed
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | parameterName | string | :x: |
 
-## deserialize
+### deserialize
+ : ``\horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice``
 
 Deserialize XML content to internal invoice object
-
-__Returns__ \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | xmlContent | mixed | :x: |
 
-## serializeAsXml
+### serializeAsXml
+ : ``string``
 
 Serialize internal invoice object as XML
 
-__Returns__ string
 
-
-## serializeAsJson
+### serializeAsJson
+ : ``string``
 
 Serialize internal invoice object as JSON
-
-__Returns__ string
 
