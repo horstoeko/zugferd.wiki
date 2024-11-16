@@ -831,7 +831,7 @@ public function setDocumentBuyerCommunication(?string $uriScheme, ?string $uri):
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | uriScheme | string | :heavy_check_mark: | __BT-49-1, From BASIC WL__ The identifier for the identification scheme of the buyer's electronic address
-| uri | string | :heavy_check_mark: | __BT-49, From BASIC WL__ Specifies the electronic address of the buyer to which the response to the invoice can be sent at application level
+| uri | string | :heavy_check_mark: | __BT-49, From BASIC WL__ Specifies the buyer's electronic address to which the invoice is sent
 
 ### setDocumentSellerTaxRepresentativeTradeParty
 
