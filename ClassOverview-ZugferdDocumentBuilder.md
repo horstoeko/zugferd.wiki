@@ -7,7 +7,7 @@ Receive the content as XML string
 __Returns__ string
 
 
-## createNew
+## createNew ``static``
 
 Creates a new ZugferdDocumentBuilder with profile $profile
 

@@ -1,6 +1,6 @@
 # horstoeko\zugferd\ZugferdDocumentPdfReader
 
-## readAndGuessFromFile
+## readAndGuessFromFile ``static``
 
 Load a PDF file (ZUGFeRD/Factur-X)
 
@@ -10,7 +10,7 @@ __Returns__ \ZugferdDocumentReader
 | :------ | :------ | :-----: | :------
 | pdfFilename | string | :x: | Contains a full-qualified filename which must exist and must be readable
 
-## readAndGuessFromContent
+## readAndGuessFromContent ``static``
 
 Tries to load an attachment content from PDF and return a ZugferdDocumentReader
 
@@ -20,7 +20,7 @@ __Returns__ \ZugferdDocumentReader
 | :------ | :------ | :-----: | :------
 | pdfContent | string | :x: | String containing the binary pdf data
 
-## getXmlFromFile
+## getXmlFromFile ``static``
 
 Returns a XML content from a PDF file
 
@@ -30,7 +30,7 @@ __Returns__ string
 | :------ | :------ | :-----: | :------
 | pdfFilename | string | :x: | Contains a full-qualified filename which must exist and must be readable
 
-## getXmlFromContent
+## getXmlFromContent ``static``
 
 Returns a XML content from a PDF binary stream (string)
 

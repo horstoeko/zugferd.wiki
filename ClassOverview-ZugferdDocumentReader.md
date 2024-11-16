@@ -1,6 +1,6 @@
 # horstoeko\zugferd\ZugferdDocumentReader
 
-## readAndGuessFromFile
+## readAndGuessFromFile ``static``
 
 Guess the profile type of a xml file
 
@@ -10,7 +10,7 @@ __Returns__ \ZugferdDocumentReader
 | :------ | :------ | :-----: | :------
 | xmlfilename | string | :x: |
 
-## readAndGuessFromContent
+## readAndGuessFromContent ``static``
 
 Guess the profile type of the readden xml document
 

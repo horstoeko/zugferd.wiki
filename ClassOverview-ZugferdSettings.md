@@ -1,13 +1,13 @@
 # horstoeko\zugferd\ZugferdSettings
 
-## getAmountDecimals
+## getAmountDecimals ``static``
 
 Get the number of decimals to use for amount values
 
 __Returns__ int
 
 
-## setAmountDecimals
+## setAmountDecimals ``static``
 
 Set the number of decimals to use for amount values
 
@@ -17,14 +17,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | amountDecimals | int | :x: |
 
-## getQuantityDecimals
+## getQuantityDecimals ``static``
 
 Get the number of decimals to use for amount values
 
 __Returns__ int
 
 
-## setQuantityDecimals
+## setQuantityDecimals ``static``
 
 Set the number of decimals to use for quantity values
 
@@ -34,14 +34,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | quantityDecimals | int | :x: |
 
-## getPercentDecimals
+## getPercentDecimals ``static``
 
 Get the number of decimals to use for percent values
 
 __Returns__ int
 
 
-## setPercentDecimals
+## setPercentDecimals ``static``
 
 Set the number of decimals to use for percent values
 
@@ -51,14 +51,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | percentDecimals | int | :x: |
 
-## getMeasureDecimals
+## getMeasureDecimals ``static``
 
 Get the number of decimals to use for measure values
 
 __Returns__ int
 
 
-## setMeasureDecimals
+## setMeasureDecimals ``static``
 
 Set the number of decimals to use for measure values
 
@@ -68,14 +68,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | measureDecimals | int | :x: |
 
-## getDecimalSeparator
+## getDecimalSeparator ``static``
 
 Get the decimal separator
 
 __Returns__ string
 
 
-## setDecimalSeparator
+## setDecimalSeparator ``static``
 
 Set the decimal separator
 
@@ -85,14 +85,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | decimalSeparator | string | :x: |
 
-## getThousandsSeparator
+## getThousandsSeparator ``static``
 
 Get the thousands separator
 
 __Returns__ string
 
 
-## setThousandsSeparator
+## setThousandsSeparator ``static``
 
 Set the thousands separator
 
@@ -102,14 +102,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | thousandsSeparator | string | :x: |
 
-## getIccProfileFilename
+## getIccProfileFilename ``static``
 
 Get the filename of the ICC Profile
 
 __Returns__ string
 
 
-## setIccProfileFilename
+## setIccProfileFilename ``static``
 
 Set the filename of the ICC Profile
 
@@ -119,14 +119,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | iccProfileFilename | string | :x: |
 
-## getXmpMetaDataFilename
+## getXmpMetaDataFilename ``static``
 
 Get the filename for the XMP meta data
 
 __Returns__ string
 
 
-## setXmpMetaDataFilename
+## setXmpMetaDataFilename ``static``
 
 Set the filename for the XMP meta data
 
@@ -136,14 +136,14 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | xmpMetaDataFilename | string | :x: |
 
-## getSpecialDecimalPlacesMaps
+## getSpecialDecimalPlacesMaps ``static``
 
 Returns a list of node paths which have a special number of decimal places
 
 __Returns__ array
 
 
-## getSpecialDecimalPlacesMap
+## getSpecialDecimalPlacesMap ``static``
 
 Get a specific map for node paths with a special number of decimal places. If not map<br/>is found then the default value is returns
 
@@ -154,7 +154,7 @@ __Returns__ int
 | nodePath | string | :x: |
 | defaultDecimalPlaces | int | :x: |
 
-## setSpecialDecimalPlacesMaps
+## setSpecialDecimalPlacesMaps ``static``
 
 Update the map of node paths which have a special number of decimal places
 
@@ -164,7 +164,7 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | specialDecimalPlacesMaps | array | :x: |
 
-## addSpecialDecimalPlacesMap
+## addSpecialDecimalPlacesMap ``static``
 
 Add a new map for a node path with a special number of decimal places
 
@@ -175,7 +175,7 @@ __Returns__ void
 | nodePath | string | :x: |
 | defaultDecimalPlaces | int | :x: |
 
-## setUnitAmountDecimals
+## setUnitAmountDecimals ``static``
 
 Set the number of decimals to use for unit single amount (unit prices) values
 
@@ -185,56 +185,56 @@ __Returns__ void
 | :------ | :------ | :-----: | :------
 | amountDecimals | int | :x: |
 
-## getRootDirectory
+## getRootDirectory ``static``
 
 Get root directory
 
 __Returns__ string
 
 
-## getSourceDirectory
+## getSourceDirectory ``static``
 
 Get the directory where all the sources are stored
 
 __Returns__ string
 
 
-## getAssetDirectory
+## getAssetDirectory ``static``
 
 Get the directory where all the assets are stored
 
 __Returns__ string
 
 
-## getYamlDirectory
+## getYamlDirectory ``static``
 
 Get the directory where all the assets are stored
 
 __Returns__ string
 
 
-## getValidationDirectory
+## getValidationDirectory ``static``
 
 Get the directory where all the validation files are located
 
 __Returns__ string
 
 
-## getSchemaDirectory
+## getSchemaDirectory ``static``
 
 Get the directory where all the schema (XSD) files are located
 
 __Returns__ string
 
 
-## getFullIccProfileFilename
+## getFullIccProfileFilename ``static``
 
 Get the full filename of the ICC profile to use
 
 __Returns__ string
 
 
-## getFullXmpMetaDataFilename
+## getFullXmpMetaDataFilename ``static``
 
 Get the full filename containg the XNP information to user
 

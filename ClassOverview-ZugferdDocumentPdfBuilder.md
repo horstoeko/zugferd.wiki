@@ -1,6 +1,6 @@
 # horstoeko\zugferd\ZugferdDocumentPdfBuilder
 
-## fromPdfFile
+## fromPdfFile ``static``
 
 No summary available.
 
@@ -11,7 +11,7 @@ __Returns__ void
 | documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: |
 | pdfFileName | string | :x: |
 
-## fromPdfString
+## fromPdfString ``static``
 
 No summary available.
 
