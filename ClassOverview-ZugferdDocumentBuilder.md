@@ -323,9 +323,9 @@ public function addDocumentNote(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| content | string | :x: | __BT-22, From BASIC WL__ Free text on the invoice
-| contentCode | string | :heavy_check_mark: |  Free text at document level
-| subjectCode | string | :heavy_check_mark: | __BT-21, From BASIC WL__ Code to qualify the free text for the invoice
+| content | string | :x: | __BT-22, From BASIC WL__ A free text containing unstructured information that is relevant to the invoice as a whole
+| contentCode | string | :heavy_check_mark: | __BT-X-5, From EXTENDED__ A code to classify the content of the free text of the invoice
+| subjectCode | string | :heavy_check_mark: | __BT-21, From BASIC WL__ The qualification of the free text for the invoice from BT-22
 
 ### setDocumentBuyerReference
 
@@ -355,7 +355,7 @@ public function setDocumentBuyerReference(?string $buyerreference): \ZugferdDocu
 
 Set the routing-id (needed for German XRechnung)<br/>This is an alias-method for setDocumentBuyerReference
 
-__Note__: The route ID must be specified in the Buyer Reference (BT--10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
+__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung.
 
 #### Signature
 
@@ -369,7 +369,7 @@ public function setDocumentRoutingId(string $routingId): \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| routingId | string | :x: |  The routing ID
+| routingId | string | :x: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
 
 ### setDocumentSeller
 
