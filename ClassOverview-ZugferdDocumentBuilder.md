@@ -493,7 +493,7 @@ public function setDocumentSellerAddress(
 | :------ | :------ | :-----: | :------
 | lineone | string | :heavy_check_mark: | __BT-35, From BASIC WL__ The main line in the sellers address. This is usually the street name and house number or the post office box
 | linetwo | string | :heavy_check_mark: | __BT-36, From BASIC WL__ Line 2 of the seller's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | __BT-162, From BASIC WL__Line 3 of the seller's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | __BT-162, From BASIC WL__ Line 3 of the seller's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postcode | string | :heavy_check_mark: | __BT-38, From BASIC WL__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-37, From BASIC WL__ Usual name of the city or municipality in which the seller's address is located
 | country | string | :heavy_check_mark: | __BT-40, From MINIMUM__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
