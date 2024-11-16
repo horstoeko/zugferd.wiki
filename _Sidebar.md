@@ -8,5 +8,3 @@
 - [Validation](https://github.com/horstoeko/zugferd/wiki/Validation)
 - [Common Codelists](https://github.com/horstoeko/zugferd/wiki/Codelists)
 - [Class and method overview](https://github.com/horstoeko/zugferd/wiki/Class-and-method-overview)
-  - [ZugferdDocumentReader](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentReader)
-  - [ZugferdDocumentBuilder](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentBuilder)

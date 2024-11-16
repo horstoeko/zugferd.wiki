@@ -1,6 +1,9 @@
+## General
+
 Here you can view the frequently used classes and their methods in simple overviews
 
 The following class overviews are currently available
 
+- [ZugferdDocumentSettings](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdSettings)
 - [ZugferdDocumentReader](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentReader)
 - [ZugferdDocumentBuilder](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentBuilder)
