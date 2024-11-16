@@ -6,13 +6,19 @@ Class representing the validator against XSD for documents
 
 ### __construct
 
+#### Summary
+
+Constructor
+
+#### Signature
+
 ```php
 public function __construct(horstoeko\zugferd\ZugferdDocument $document): void
 {
 }
 
 ```
-Constructor
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -20,16 +26,26 @@ Constructor
 
 ### validate
 
+#### Summary
+
+Perform validation of document
+
+#### Signature
+
 ```php
 public function validate(): \ZugferdXsdValidator
 {
 }
 
 ```
-Perform validation of document
-
 
 ### validationPased
+
+#### Summary
+
+Returns true if validation passed otherwise false
+
+#### Signature
 
 ```php
 public function validationPased(): bool
@@ -37,10 +53,14 @@ public function validationPased(): bool
 }
 
 ```
-Returns true if validation passed otherwise false
-
 
 ### validationFailed
+
+#### Summary
+
+Returns true if validation failed otherwise false
+
+#### Signature
 
 ```php
 public function validationFailed(): bool
@@ -48,10 +68,14 @@ public function validationFailed(): bool
 }
 
 ```
-Returns true if validation failed otherwise false
-
 
 ### hasNoValidationErrors
+
+#### Summary
+
+Returns true if validation passed otherwise false
+
+#### Signature
 
 ```php
 public function hasNoValidationErrors(): bool
@@ -59,10 +83,14 @@ public function hasNoValidationErrors(): bool
 }
 
 ```
-Returns true if validation passed otherwise false
-
 
 ### hasValidationErrors
+
+#### Summary
+
+Returns true if validation errors are present otherwise false
+
+#### Signature
 
 ```php
 public function hasValidationErrors(): bool
@@ -70,10 +98,14 @@ public function hasValidationErrors(): bool
 }
 
 ```
-Returns true if validation errors are present otherwise false
-
 
 ### validationErrors
+
+#### Summary
+
+Returns an array of all validation errors
+
+#### Signature
 
 ```php
 public function validationErrors(): array
@@ -81,5 +113,3 @@ public function validationErrors(): array
 }
 
 ```
-Returns an array of all validation errors
-

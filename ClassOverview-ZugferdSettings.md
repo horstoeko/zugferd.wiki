@@ -6,16 +6,26 @@ Class representing the general settings
 
 ### getAmountDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Get the number of decimals to use for amount values
+
+#### Signature
+
 ```php
 public static function getAmountDecimals(): int
 {
 }
 
 ```
-Get the number of decimals to use for amount values
-
 
 ### setAmountDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Set the number of decimals to use for amount values
+
+#### Signature
 
 ```php
 public static function setAmountDecimals(int $amountDecimals): void
@@ -23,7 +33,7 @@ public static function setAmountDecimals(int $amountDecimals): void
 }
 
 ```
-Set the number of decimals to use for amount values
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -31,16 +41,26 @@ Set the number of decimals to use for amount values
 
 ### getQuantityDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Get the number of decimals to use for amount values
+
+#### Signature
+
 ```php
 public static function getQuantityDecimals(): int
 {
 }
 
 ```
-Get the number of decimals to use for amount values
-
 
 ### setQuantityDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Set the number of decimals to use for quantity values
+
+#### Signature
 
 ```php
 public static function setQuantityDecimals(int $quantityDecimals): void
@@ -48,7 +68,7 @@ public static function setQuantityDecimals(int $quantityDecimals): void
 }
 
 ```
-Set the number of decimals to use for quantity values
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -56,16 +76,26 @@ Set the number of decimals to use for quantity values
 
 ### getPercentDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Get the number of decimals to use for percent values
+
+#### Signature
+
 ```php
 public static function getPercentDecimals(): int
 {
 }
 
 ```
-Get the number of decimals to use for percent values
-
 
 ### setPercentDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Set the number of decimals to use for percent values
+
+#### Signature
 
 ```php
 public static function setPercentDecimals(int $percentDecimals): void
@@ -73,7 +103,7 @@ public static function setPercentDecimals(int $percentDecimals): void
 }
 
 ```
-Set the number of decimals to use for percent values
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -81,16 +111,26 @@ Set the number of decimals to use for percent values
 
 ### getMeasureDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Get the number of decimals to use for measure values
+
+#### Signature
+
 ```php
 public static function getMeasureDecimals(): int
 {
 }
 
 ```
-Get the number of decimals to use for measure values
-
 
 ### setMeasureDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Set the number of decimals to use for measure values
+
+#### Signature
 
 ```php
 public static function setMeasureDecimals(int $measureDecimals): void
@@ -98,7 +138,7 @@ public static function setMeasureDecimals(int $measureDecimals): void
 }
 
 ```
-Set the number of decimals to use for measure values
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -106,16 +146,26 @@ Set the number of decimals to use for measure values
 
 ### getDecimalSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Get the decimal separator
+
+#### Signature
+
 ```php
 public static function getDecimalSeparator(): string
 {
 }
 
 ```
-Get the decimal separator
-
 
 ### setDecimalSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Set the decimal separator
+
+#### Signature
 
 ```php
 public static function setDecimalSeparator(string $decimalSeparator): void
@@ -123,7 +173,7 @@ public static function setDecimalSeparator(string $decimalSeparator): void
 }
 
 ```
-Set the decimal separator
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -131,16 +181,26 @@ Set the decimal separator
 
 ### getThousandsSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Get the thousands separator
+
+#### Signature
+
 ```php
 public static function getThousandsSeparator(): string
 {
 }
 
 ```
-Get the thousands separator
-
 
 ### setThousandsSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Set the thousands separator
+
+#### Signature
 
 ```php
 public static function setThousandsSeparator(string $thousandsSeparator): void
@@ -148,7 +208,7 @@ public static function setThousandsSeparator(string $thousandsSeparator): void
 }
 
 ```
-Set the thousands separator
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -156,16 +216,26 @@ Set the thousands separator
 
 ### getIccProfileFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Get the filename of the ICC Profile
+
+#### Signature
+
 ```php
 public static function getIccProfileFilename(): string
 {
 }
 
 ```
-Get the filename of the ICC Profile
-
 
 ### setIccProfileFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Set the filename of the ICC Profile
+
+#### Signature
 
 ```php
 public static function setIccProfileFilename(string $iccProfileFilename): void
@@ -173,7 +243,7 @@ public static function setIccProfileFilename(string $iccProfileFilename): void
 }
 
 ```
-Set the filename of the ICC Profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -181,16 +251,26 @@ Set the filename of the ICC Profile
 
 ### getXmpMetaDataFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Get the filename for the XMP meta data
+
+#### Signature
+
 ```php
 public static function getXmpMetaDataFilename(): string
 {
 }
 
 ```
-Get the filename for the XMP meta data
-
 
 ### setXmpMetaDataFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Set the filename for the XMP meta data
+
+#### Signature
 
 ```php
 public static function setXmpMetaDataFilename(string $xmpMetaDataFilename): void
@@ -198,7 +278,7 @@ public static function setXmpMetaDataFilename(string $xmpMetaDataFilename): void
 }
 
 ```
-Set the filename for the XMP meta data
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -206,16 +286,26 @@ Set the filename for the XMP meta data
 
 ### getSpecialDecimalPlacesMaps <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Returns a list of node paths which have a special number of decimal places
+
+#### Signature
+
 ```php
 public static function getSpecialDecimalPlacesMaps(): array
 {
 }
 
 ```
-Returns a list of node paths which have a special number of decimal places
-
 
 ### getSpecialDecimalPlacesMap <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Get a specific map for node paths with a special number of decimal places. If not map<br/>is found then the default value is returns
+
+#### Signature
 
 ```php
 public static function getSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces): int
@@ -223,7 +313,7 @@ public static function getSpecialDecimalPlacesMap(string $nodePath, int $default
 }
 
 ```
-Get a specific map for node paths with a special number of decimal places. If not map<br/>is found then the default value is returns
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -232,13 +322,19 @@ Get a specific map for node paths with a special number of decimal places. If no
 
 ### setSpecialDecimalPlacesMaps <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Update the map of node paths which have a special number of decimal places
+
+#### Signature
+
 ```php
 public static function setSpecialDecimalPlacesMaps(array $specialDecimalPlacesMaps): void
 {
 }
 
 ```
-Update the map of node paths which have a special number of decimal places
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -246,13 +342,19 @@ Update the map of node paths which have a special number of decimal places
 
 ### addSpecialDecimalPlacesMap <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Add a new map for a node path with a special number of decimal places
+
+#### Signature
+
 ```php
 public static function addSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces): void
 {
 }
 
 ```
-Add a new map for a node path with a special number of decimal places
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -261,13 +363,19 @@ Add a new map for a node path with a special number of decimal places
 
 ### setUnitAmountDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Set the number of decimals to use for unit single amount (unit prices) values
+
+#### Signature
+
 ```php
 public static function setUnitAmountDecimals(int $amountDecimals): void
 {
 }
 
 ```
-Set the number of decimals to use for unit single amount (unit prices) values
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -275,16 +383,26 @@ Set the number of decimals to use for unit single amount (unit prices) values
 
 ### getRootDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Get root directory
+
+#### Signature
+
 ```php
 public static function getRootDirectory(): string
 {
 }
 
 ```
-Get root directory
-
 
 ### getSourceDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Get the directory where all the sources are stored
+
+#### Signature
 
 ```php
 public static function getSourceDirectory(): string
@@ -292,10 +410,14 @@ public static function getSourceDirectory(): string
 }
 
 ```
-Get the directory where all the sources are stored
-
 
 ### getAssetDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Get the directory where all the assets are stored
+
+#### Signature
 
 ```php
 public static function getAssetDirectory(): string
@@ -303,10 +425,14 @@ public static function getAssetDirectory(): string
 }
 
 ```
-Get the directory where all the assets are stored
-
 
 ### getYamlDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Get the directory where all the assets are stored
+
+#### Signature
 
 ```php
 public static function getYamlDirectory(): string
@@ -314,10 +440,14 @@ public static function getYamlDirectory(): string
 }
 
 ```
-Get the directory where all the assets are stored
-
 
 ### getValidationDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Get the directory where all the validation files are located
+
+#### Signature
 
 ```php
 public static function getValidationDirectory(): string
@@ -325,10 +455,14 @@ public static function getValidationDirectory(): string
 }
 
 ```
-Get the directory where all the validation files are located
-
 
 ### getSchemaDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Get the directory where all the schema (XSD) files are located
+
+#### Signature
 
 ```php
 public static function getSchemaDirectory(): string
@@ -336,10 +470,14 @@ public static function getSchemaDirectory(): string
 }
 
 ```
-Get the directory where all the schema (XSD) files are located
-
 
 ### getFullIccProfileFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Get the full filename of the ICC profile to use
+
+#### Signature
 
 ```php
 public static function getFullIccProfileFilename(): string
@@ -347,10 +485,14 @@ public static function getFullIccProfileFilename(): string
 }
 
 ```
-Get the full filename of the ICC profile to use
-
 
 ### getFullXmpMetaDataFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Get the full filename containg the XNP information to user
+
+#### Signature
 
 ```php
 public static function getFullXmpMetaDataFilename(): string
@@ -358,5 +500,3 @@ public static function getFullXmpMetaDataFilename(): string
 }
 
 ```
-Get the full filename containg the XNP information to user
-

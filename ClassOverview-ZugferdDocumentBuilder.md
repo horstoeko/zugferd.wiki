@@ -6,16 +6,26 @@ Class representing the document builder for outgoing documents
 
 ### __toString
 
+#### Summary
+
+Receive the content as XML string
+
+#### Signature
+
 ```php
 public function __toString(): string
 {
 }
 
 ```
-Receive the content as XML string
-
 
 ### createNew <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+Creates a new ZugferdDocumentBuilder with profile $profile
+
+#### Signature
 
 ```php
 public static function createNew(int $profileId): \ZugferdDocumentBuilder
@@ -23,7 +33,7 @@ public static function createNew(int $profileId): \ZugferdDocumentBuilder
 }
 
 ```
-Creates a new ZugferdDocumentBuilder with profile $profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -31,16 +41,26 @@ Creates a new ZugferdDocumentBuilder with profile $profile
 
 ### initNewDocument
 
+#### Summary
+
+Initialized a new document with profile settings
+
+#### Signature
+
 ```php
 public function initNewDocument(): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Initialized a new document with profile settings
-
 
 ### getContent
+
+#### Summary
+
+Write the content of a CrossIndustryInvoice object to a string
+
+#### Signature
 
 ```php
 public function getContent(): string
@@ -48,10 +68,14 @@ public function getContent(): string
 }
 
 ```
-Write the content of a CrossIndustryInvoice object to a string
-
 
 ### getContentAsDomDocument
+
+#### Summary
+
+Write the content of a invoice object to a DOMDocument instance
+
+#### Signature
 
 ```php
 public function getContentAsDomDocument(): \DOMDocument
@@ -59,10 +83,14 @@ public function getContentAsDomDocument(): \DOMDocument
 }
 
 ```
-Write the content of a invoice object to a DOMDocument instance
-
 
 ### getContentAsDomXPath
+
+#### Summary
+
+Write the content of a invoice object to a DOMXpath instance
+
+#### Signature
 
 ```php
 public function getContentAsDomXPath(): \DOMXpath
@@ -70,10 +98,14 @@ public function getContentAsDomXPath(): \DOMXpath
 }
 
 ```
-Write the content of a invoice object to a DOMXpath instance
-
 
 ### writeFile
+
+#### Summary
+
+Write the content of a CrossIndustryInvoice object to a file
+
+#### Signature
 
 ```php
 public function writeFile(string $xmlfilename): \ZugferdDocument
@@ -81,13 +113,19 @@ public function writeFile(string $xmlfilename): \ZugferdDocument
 }
 
 ```
-Write the content of a CrossIndustryInvoice object to a file
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | xmlfilename | string | :x: |
 
 ### setDocumentInformation
+
+#### Summary
+
+Set main information about this document
+
+#### Signature
 
 ```php
 public function setDocumentInformation(
@@ -102,7 +140,7 @@ public function setDocumentInformation(
 }
 
 ```
-Set main information about this document
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -116,19 +154,31 @@ Set main information about this document
 
 ### setDocumentBusinessProcess
 
+#### Summary
+
+Set grouping of business process information
+
+#### Signature
+
 ```php
 public function setDocumentBusinessProcess(string $id): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Set grouping of business process information
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-23, From MINIMUM__ Identifies the context of a business process where the transaction is taking place, thus allowing the buyer to process the invoice in an appropriate manner.<br/>__Note__: These data make it possible to define the purpose of the settlement (invoice of the authorised person, contractual partner, subcontractor, settlement document for a<br/>building contract etc.).
 
 ### setDocumentGeneralPaymentInformation
+
+#### Summary
+
+Set general payment information
+
+#### Signature
 
 ```php
 public function setDocumentGeneralPaymentInformation(
@@ -138,7 +188,7 @@ public function setDocumentGeneralPaymentInformation(
 }
 
 ```
-Set general payment information
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -147,16 +197,26 @@ Set general payment information
 
 ### setIsDocumentCopy
 
+#### Summary
+
+Mark document as a copy from the original one
+
+#### Signature
+
 ```php
 public function setIsDocumentCopy(): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Mark document as a copy from the original one
-
 
 ### setIsTestDocument
+
+#### Summary
+
+Mark document as a test document
+
+#### Signature
 
 ```php
 public function setIsTestDocument(): \ZugferdDocumentBuilder
@@ -164,10 +224,14 @@ public function setIsTestDocument(): \ZugferdDocumentBuilder
 }
 
 ```
-Mark document as a test document
-
 
 ### setDocumentSummation
+
+#### Summary
+
+Document money summation
+
+#### Signature
 
 ```php
 public function setDocumentSummation(
@@ -184,7 +248,7 @@ public function setDocumentSummation(
 }
 
 ```
-Document money summation
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -200,16 +264,26 @@ Document money summation
 
 ### initDocumentSummation
 
+#### Summary
+
+Initilize the main document summation
+
+#### Signature
+
 ```php
 public function initDocumentSummation(): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Initilize the main document summation
-
 
 ### setForeignCurrency
+
+#### Summary
+
+Sets a foreign currency (code) with the tax amount. The exchange rate<br/>is calculated by tax amounts
+
+#### Signature
 
 ```php
 public function setForeignCurrency(
@@ -220,7 +294,7 @@ public function setForeignCurrency(
 }
 
 ```
-Sets a foreign currency (code) with the tax amount. The exchange rate<br/>is calculated by tax amounts
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -229,6 +303,12 @@ Sets a foreign currency (code) with the tax amount. The exchange rate<br/>is cal
 | exchangeRate | float | :heavy_check_mark: | __BT-X-260, From EXTENDED __ Exchange Rate
 
 ### addDocumentNote
+
+#### Summary
+
+Add a note to the docuzment
+
+#### Signature
 
 ```php
 public function addDocumentNote(
@@ -239,7 +319,7 @@ public function addDocumentNote(
 }
 
 ```
-Add a note to the docuzment
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -249,15 +329,21 @@ Add a note to the docuzment
 
 ### setDocumentBuyerReference
 
+#### Summary
+
+An identifier assigned by the buyer and used for internal routing.
+
+__Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT--10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
+
+#### Signature
+
 ```php
 public function setDocumentBuyerReference(?string $buyerreference): \ZugferdDocumentBuilder
 {
 }
 
 ```
-An identifier assigned by the buyer and used for internal routing.
-
-__Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT--10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -265,21 +351,33 @@ __Note__: The reference is specified by the buyer (e.g. contact details, departm
 
 ### setDocumentRoutingId
 
+#### Summary
+
+Set the routing-id (needed for German XRechnung)<br/>This is an alias-method for setDocumentBuyerReference
+
+__Note__: The route ID must be specified in the Buyer Reference (BT--10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
+
+#### Signature
+
 ```php
 public function setDocumentRoutingId(string $routingId): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Set the routing-id (needed for German XRechnung)<br/>This is an alias-method for setDocumentBuyerReference
-
-__Note__: The route ID must be specified in the Buyer Reference (BT--10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | routingId | string | :x: |  The routing ID
 
 ### setDocumentSeller
+
+#### Summary
+
+Detailed information about the seller (=service provider)
+
+#### Signature
 
 ```php
 public function setDocumentSeller(
@@ -290,7 +388,7 @@ public function setDocumentSeller(
 }
 
 ```
-Detailed information about the seller (=service provider)
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -300,19 +398,33 @@ Detailed information about the seller (=service provider)
 
 ### addDocumentSellerId
 
+#### Summary
+
+Add an id to the document seller
+
+#### Signature
+
 ```php
 public function addDocumentSellerId(string $id): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Add an id to the document seller
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-29, From BASIC WL__ An identifier of the seller. In many systems, seller identification is key information. Multiple seller IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged, buyer-assigned identifier of the seller
 
 ### addDocumentSellerGlobalId
+
+#### Summary
+
+Add a global id for the seller
+
+__Notes__<br/><br/>- The Seller's ID identification scheme is a unique identifier<br/>  assigned to a seller by a global registration organization
+
+#### Signature
 
 ```php
 public function addDocumentSellerGlobalId(
@@ -322,9 +434,7 @@ public function addDocumentSellerGlobalId(
 }
 
 ```
-Add a global id for the seller
-
-__Notes__<br/><br/>- The Seller's ID identification scheme is a unique identifier<br/>  assigned to a seller by a global registration organization
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -332,6 +442,14 @@ __Notes__<br/><br/>- The Seller's ID identification scheme is a unique identifie
 | globalIDType | string | :heavy_check_mark: | __BT-29-1, From BASIC WL__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentSellerTaxRegistration
+
+#### Summary
+
+Add detailed information on the seller's tax information
+
+The local identification (defined by the seller's address) of the seller for tax purposes or a reference that enables the seller<br/>to indicate his reporting status for tax purposes The sales tax identification number of the seller<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the seller is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>seller. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
+
+#### Signature
 
 ```php
 public function addDocumentSellerTaxRegistration(
@@ -341,9 +459,7 @@ public function addDocumentSellerTaxRegistration(
 }
 
 ```
-Add detailed information on the seller's tax information
-
-The local identification (defined by the seller's address) of the seller for tax purposes or a reference that enables the seller<br/>to indicate his reporting status for tax purposes The sales tax identification number of the seller<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the seller is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>seller. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -351,6 +467,12 @@ The local identification (defined by the seller's address) of the seller for tax
 | taxregid | string | :heavy_check_mark: | __BT-31/32, From MINIMUM/EN 16931__ Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentSellerAddress
+
+#### Summary
+
+Sets detailed information on the business address of the seller
+
+#### Signature
 
 ```php
 public function setDocumentSellerAddress(
@@ -365,7 +487,7 @@ public function setDocumentSellerAddress(
 }
 
 ```
-Sets detailed information on the business address of the seller
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -379,6 +501,12 @@ Sets detailed information on the business address of the seller
 
 ### setDocumentSellerLegalOrganisation
 
+#### Summary
+
+Set Organization details
+
+#### Signature
+
 ```php
 public function setDocumentSellerLegalOrganisation(
 	?string $legalorgid,
@@ -388,7 +516,7 @@ public function setDocumentSellerLegalOrganisation(
 }
 
 ```
-Set Organization details
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -397,6 +525,12 @@ Set Organization details
 | legalorgname | string | :heavy_check_mark: | __BT-28, From BASIC WL__ A name by which the seller is known, if different from the seller's name (also known as the company name). Note: This may be used if different from the seller's name.
 
 ### setDocumentSellerContact
+
+#### Summary
+
+Set detailed information on the seller's contact person
+
+#### Signature
 
 ```php
 public function setDocumentSellerContact(
@@ -409,7 +543,7 @@ public function setDocumentSellerContact(
 }
 
 ```
-Set detailed information on the seller's contact person
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -420,6 +554,12 @@ Set detailed information on the seller's contact person
 | contactemailadd | string | :heavy_check_mark: | __BT-43, From __ Detailed information on the seller's email address
 
 ### addDocumentSellerContact
+
+#### Summary
+
+Add additional detailed information on the seller's contact person. Only supported<br/>in EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentSellerContact(
@@ -432,7 +572,7 @@ public function addDocumentSellerContact(
 }
 
 ```
-Add additional detailed information on the seller's contact person. Only supported<br/>in EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -444,13 +584,19 @@ Add additional detailed information on the seller's contact person. Only support
 
 ### setDocumentSellerCommunication
 
+#### Summary
+
+Set Sellers electronic communication information
+
+#### Signature
+
 ```php
 public function setDocumentSellerCommunication(?string $uriScheme, ?string $uri): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Set Sellers electronic communication information
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -458,6 +604,12 @@ Set Sellers electronic communication information
 | uri | string | :heavy_check_mark: | __BT-34, From BASIC WL__
 
 ### setDocumentBuyer
+
+#### Summary
+
+Detailed information about the buyer (service recipient)
+
+#### Signature
 
 ```php
 public function setDocumentBuyer(
@@ -468,7 +620,7 @@ public function setDocumentBuyer(
 }
 
 ```
-Detailed information about the buyer (service recipient)
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -478,19 +630,31 @@ Detailed information about the buyer (service recipient)
 
 ### addDocumentBuyerId
 
+#### Summary
+
+Add an id to the document buyer
+
+#### Signature
+
 ```php
 public function addDocumentBuyerId(string $id): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Add an id to the document buyer
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-46, From BASIC WL__ An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
 
 ### addDocumentBuyerGlobalId
+
+#### Summary
+
+Add a global id for the buyer
+
+#### Signature
 
 ```php
 public function addDocumentBuyerGlobalId(
@@ -500,7 +664,7 @@ public function addDocumentBuyerGlobalId(
 }
 
 ```
-Add a global id for the buyer
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -508,6 +672,14 @@ Add a global id for the buyer
 | globalIDType | string | :heavy_check_mark: | __BT-46-1__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentBuyerTaxRegistration
+
+#### Summary
+
+Add detailed information on the buyers's tax information
+
+The local identification (defined by the buyers's address) of the buyers for tax purposes or a reference that enables the buyers<br/>to indicate his reporting status for tax purposes The sales tax identification number of the buyers<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the buyers is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>buyers. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
+
+#### Signature
 
 ```php
 public function addDocumentBuyerTaxRegistration(
@@ -517,9 +689,7 @@ public function addDocumentBuyerTaxRegistration(
 }
 
 ```
-Add detailed information on the buyers's tax information
-
-The local identification (defined by the buyers's address) of the buyers for tax purposes or a reference that enables the buyers<br/>to indicate his reporting status for tax purposes The sales tax identification number of the buyers<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the buyers is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>buyers. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -527,6 +697,12 @@ The local identification (defined by the buyers's address) of the buyers for tax
 | taxregid | string | :heavy_check_mark: | __BT-48, From BASIC WL__ Tax number of the seller or sales tax identification number of the seller. Tax number of the seller or sales tax identification number of the (FC = Tax number, VA = Sales tax number)
 
 ### setDocumentBuyerAddress
+
+#### Summary
+
+Sets detailed information on the business address of the buyer
+
+#### Signature
 
 ```php
 public function setDocumentBuyerAddress(
@@ -541,7 +717,7 @@ public function setDocumentBuyerAddress(
 }
 
 ```
-Sets detailed information on the business address of the buyer
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -555,6 +731,12 @@ Sets detailed information on the business address of the buyer
 
 ### setDocumentBuyerLegalOrganisation
 
+#### Summary
+
+Set legal organisation of the buyer party
+
+#### Signature
+
 ```php
 public function setDocumentBuyerLegalOrganisation(
 	?string $legalorgid,
@@ -564,7 +746,7 @@ public function setDocumentBuyerLegalOrganisation(
 }
 
 ```
-Set legal organisation of the buyer party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -573,6 +755,12 @@ Set legal organisation of the buyer party
 | legalorgname | string | :heavy_check_mark: | __BT-45, From EN 16931__ A name by which the buyer is known, if different from the buyers name (also known as the company name)
 
 ### setDocumentBuyerContact
+
+#### Summary
+
+Set contact of the buyer party
+
+#### Signature
 
 ```php
 public function setDocumentBuyerContact(
@@ -585,7 +773,7 @@ public function setDocumentBuyerContact(
 }
 
 ```
-Set contact of the buyer party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -596,6 +784,12 @@ Set contact of the buyer party
 | contactemailadd | string | :heavy_check_mark: | __BT-58, From EN 16931__ Detailed information on the buyer's email address
 
 ### addDocumentBuyerContact
+
+#### Summary
+
+Add additional contact of the buyer party. This only supported in the<br/>EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentBuyerContact(
@@ -608,7 +802,7 @@ public function addDocumentBuyerContact(
 }
 
 ```
-Add additional contact of the buyer party. This only supported in the<br/>EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -620,13 +814,19 @@ Add additional contact of the buyer party. This only supported in the<br/>EXTEND
 
 ### setDocumentBuyerCommunication
 
+#### Summary
+
+Set Buyers electronic communication information
+
+#### Signature
+
 ```php
 public function setDocumentBuyerCommunication(?string $uriScheme, ?string $uri): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Set Buyers electronic communication information
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -634,6 +834,12 @@ Set Buyers electronic communication information
 | uri | string | :heavy_check_mark: | __BT-49, From BASIC WL__
 
 ### setDocumentSellerTaxRepresentativeTradeParty
+
+#### Summary
+
+Sets the sellers tax representative trade party
+
+#### Signature
 
 ```php
 public function setDocumentSellerTaxRepresentativeTradeParty(
@@ -644,7 +850,7 @@ public function setDocumentSellerTaxRepresentativeTradeParty(
 }
 
 ```
-Sets the sellers tax representative trade party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -654,6 +860,12 @@ Sets the sellers tax representative trade party
 
 ### addDocumentSellerTaxRepresentativeGlobalId
 
+#### Summary
+
+Add a global id for the Tax representative party
+
+#### Signature
+
 ```php
 public function addDocumentSellerTaxRepresentativeGlobalId(
 	?string $globalID = null,
@@ -662,7 +874,7 @@ public function addDocumentSellerTaxRepresentativeGlobalId(
 }
 
 ```
-Add a global id for the Tax representative party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -670,6 +882,12 @@ Add a global id for the Tax representative party
 | globalIDType | string | :heavy_check_mark: | If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentSellerTaxRepresentativeTaxRegistration
+
+#### Summary
+
+Add Tax registration to tax representative party
+
+#### Signature
 
 ```php
 public function addDocumentSellerTaxRepresentativeTaxRegistration(
@@ -679,7 +897,7 @@ public function addDocumentSellerTaxRepresentativeTaxRegistration(
 }
 
 ```
-Add Tax registration to tax representative party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -687,6 +905,12 @@ Add Tax registration to tax representative party
 | taxregid | string | :heavy_check_mark: | __BT-63, From BASIC WL__ Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentSellerTaxRepresentativeAddress
+
+#### Summary
+
+Sets the postal address of the tax representative party
+
+#### Signature
 
 ```php
 public function setDocumentSellerTaxRepresentativeAddress(
@@ -701,7 +925,7 @@ public function setDocumentSellerTaxRepresentativeAddress(
 }
 
 ```
-Sets the postal address of the tax representative party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -715,6 +939,12 @@ Sets the postal address of the tax representative party
 
 ### setDocumentSellerTaxRepresentativeLegalOrganisation
 
+#### Summary
+
+Set legal organisation of the tax representative party
+
+#### Signature
+
 ```php
 public function setDocumentSellerTaxRepresentativeLegalOrganisation(
 	?string $legalorgid,
@@ -724,7 +954,7 @@ public function setDocumentSellerTaxRepresentativeLegalOrganisation(
 }
 
 ```
-Set legal organisation of the tax representative party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -733,6 +963,12 @@ Set legal organisation of the tax representative party
 | legalorgname | string | :heavy_check_mark: | A name by which the sellers tax agent is known, if different from the  sellers tax agent<br/>name (also known as the company name)
 
 ### setDocumentSellerTaxRepresentativeContact
+
+#### Summary
+
+Set contact of the tax representative party
+
+#### Signature
 
 ```php
 public function setDocumentSellerTaxRepresentativeContact(
@@ -745,7 +981,7 @@ public function setDocumentSellerTaxRepresentativeContact(
 }
 
 ```
-Set contact of the tax representative party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -756,6 +992,12 @@ Set contact of the tax representative party
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the seller's email address
 
 ### addDocumentSellerTaxRepresentativeContact
+
+#### Summary
+
+Add an additional contact to the tax representative party. This is only supported in<br/>EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentSellerTaxRepresentativeContact(
@@ -768,7 +1010,7 @@ public function addDocumentSellerTaxRepresentativeContact(
 }
 
 ```
-Add an additional contact to the tax representative party. This is only supported in<br/>EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -780,6 +1022,12 @@ Add an additional contact to the tax representative party. This is only supporte
 
 ### setDocumentProductEndUser
 
+#### Summary
+
+Detailed information on the product end user (general information)
+
+#### Signature
+
 ```php
 public function setDocumentProductEndUser(
 	string $name,
@@ -789,7 +1037,7 @@ public function setDocumentProductEndUser(
 }
 
 ```
-Detailed information on the product end user (general information)
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -799,6 +1047,12 @@ Detailed information on the product end user (general information)
 
 ### addDocumentProductEndUserGlobalId
 
+#### Summary
+
+Add a global id for the Product Enduser Trade Party
+
+#### Signature
+
 ```php
 public function addDocumentProductEndUserGlobalId(
 	?string $globalID = null,
@@ -807,7 +1061,7 @@ public function addDocumentProductEndUserGlobalId(
 }
 
 ```
-Add a global id for the Product Enduser Trade Party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -815,6 +1069,14 @@ Add a global id for the Product Enduser Trade Party
 | globalIDType | string | :heavy_check_mark: | If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentProductEndUserTaxRegistration
+
+#### Summary
+
+Add Tax registration to Product Enduser Trade Party
+
+The local identification (defined by the party's address) of the party for tax purposes or a reference that enables the party<br/>to indicate his reporting status for tax purposes The sales tax identification number of the party<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the party is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>party. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
+
+#### Signature
 
 ```php
 public function addDocumentProductEndUserTaxRegistration(
@@ -824,9 +1086,7 @@ public function addDocumentProductEndUserTaxRegistration(
 }
 
 ```
-Add Tax registration to Product Enduser Trade Party
-
-The local identification (defined by the party's address) of the party for tax purposes or a reference that enables the party<br/>to indicate his reporting status for tax purposes The sales tax identification number of the party<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the party is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>party. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -834,6 +1094,12 @@ The local identification (defined by the party's address) of the party for tax p
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentProductEndUserAddress
+
+#### Summary
+
+Sets the postal address of the Product Enduser party
+
+#### Signature
 
 ```php
 public function setDocumentProductEndUserAddress(
@@ -848,7 +1114,7 @@ public function setDocumentProductEndUserAddress(
 }
 
 ```
-Sets the postal address of the Product Enduser party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -862,6 +1128,12 @@ Sets the postal address of the Product Enduser party
 
 ### setDocumentProductEndUserLegalOrganisation
 
+#### Summary
+
+Set legal organisation of the Product Enduser party
+
+#### Signature
+
 ```php
 public function setDocumentProductEndUserLegalOrganisation(
 	?string $legalorgid,
@@ -871,7 +1143,7 @@ public function setDocumentProductEndUserLegalOrganisation(
 }
 
 ```
-Set legal organisation of the Product Enduser party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -880,6 +1152,12 @@ Set legal organisation of the Product Enduser party
 | legalorgname | string | :heavy_check_mark: | A name by which the product end user is known, if different from the product<br/>end users name (also known as the company name)
 
 ### setDocumentProductEndUserContact
+
+#### Summary
+
+Set contact of the Product Enduser party
+
+#### Signature
 
 ```php
 public function setDocumentProductEndUserContact(
@@ -892,7 +1170,7 @@ public function setDocumentProductEndUserContact(
 }
 
 ```
-Set contact of the Product Enduser party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -903,6 +1181,12 @@ Set contact of the Product Enduser party
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the product end user's email address
 
 ### addDocumentProductEndUserContact
+
+#### Summary
+
+Add an additional contact to the Product Enduser party. This is only supported in<br/>EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentProductEndUserContact(
@@ -915,7 +1199,7 @@ public function addDocumentProductEndUserContact(
 }
 
 ```
-Add an additional contact to the Product Enduser party. This is only supported in<br/>EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -927,6 +1211,12 @@ Add an additional contact to the Product Enduser party. This is only supported i
 
 ### setDocumentShipTo
 
+#### Summary
+
+Ship-To
+
+#### Signature
+
 ```php
 public function setDocumentShipTo(
 	?string $name,
@@ -936,7 +1226,7 @@ public function setDocumentShipTo(
 }
 
 ```
-Ship-To
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -946,19 +1236,31 @@ Ship-To
 
 ### addDocumentShipTolId
 
+#### Summary
+
+Add an id to the Ship-to Trade Party
+
+#### Signature
+
 ```php
 public function addDocumentShipTolId(string $id): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Add an id to the Ship-to Trade Party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-71, From BASIC WL__ An identifier for the place where the goods are delivered or where the services are provided. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 
 ### addDocumentShipToGlobalId
+
+#### Summary
+
+Add a global id for the Ship-to Trade Party
+
+#### Signature
 
 ```php
 public function addDocumentShipToGlobalId(
@@ -968,7 +1270,7 @@ public function addDocumentShipToGlobalId(
 }
 
 ```
-Add a global id for the Ship-to Trade Party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -976,6 +1278,12 @@ Add a global id for the Ship-to Trade Party
 | globalIDType | string | :heavy_check_mark: | __BT-71-1, From __ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentShipToTaxRegistration
+
+#### Summary
+
+Add Tax registration to Ship-To Trade party
+
+#### Signature
 
 ```php
 public function addDocumentShipToTaxRegistration(
@@ -985,7 +1293,7 @@ public function addDocumentShipToTaxRegistration(
 }
 
 ```
-Add Tax registration to Ship-To Trade party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -993,6 +1301,12 @@ Add Tax registration to Ship-To Trade party
 | taxregid | string | :heavy_check_mark: |  Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentShipToAddress
+
+#### Summary
+
+Sets the postal address of the Ship-To party
+
+#### Signature
 
 ```php
 public function setDocumentShipToAddress(
@@ -1007,7 +1321,7 @@ public function setDocumentShipToAddress(
 }
 
 ```
-Sets the postal address of the Ship-To party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1021,6 +1335,12 @@ Sets the postal address of the Ship-To party
 
 ### setDocumentShipToLegalOrganisation
 
+#### Summary
+
+Set legal organisation of the Ship-To party
+
+#### Signature
+
 ```php
 public function setDocumentShipToLegalOrganisation(
 	?string $legalorgid,
@@ -1030,7 +1350,7 @@ public function setDocumentShipToLegalOrganisation(
 }
 
 ```
-Set legal organisation of the Ship-To party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1039,6 +1359,12 @@ Set legal organisation of the Ship-To party
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name<br/>(also known as the company name)
 
 ### setDocumentShipToContact
+
+#### Summary
+
+Set contact of the Ship-To party. All formerly assigned contacts will be<br/>overwritten
+
+#### Signature
 
 ```php
 public function setDocumentShipToContact(
@@ -1051,7 +1377,7 @@ public function setDocumentShipToContact(
 }
 
 ```
-Set contact of the Ship-To party. All formerly assigned contacts will be<br/>overwritten
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1062,6 +1388,12 @@ Set contact of the Ship-To party. All formerly assigned contacts will be<br/>ove
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
 ### addDocumentShipToContact
+
+#### Summary
+
+Add a contact to the Ship-To party. This is actually only possible in<br/>the EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentShipToContact(
@@ -1074,7 +1406,7 @@ public function addDocumentShipToContact(
 }
 
 ```
-Add a contact to the Ship-To party. This is actually only possible in<br/>the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1086,6 +1418,14 @@ Add a contact to the Ship-To party. This is actually only possible in<br/>the EX
 
 ### setDocumentUltimateShipTo
 
+#### Summary
+
+Detailed information on the different end recipient
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function setDocumentUltimateShipTo(
 	string $name,
@@ -1095,9 +1435,7 @@ public function setDocumentUltimateShipTo(
 }
 
 ```
-Detailed information on the different end recipient
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1107,21 +1445,35 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ### addDocumentUltimateShipToId
 
+#### Summary
+
+Add an id to the different end recipient party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function addDocumentUltimateShipToId(string $id): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Add an id to the different end recipient party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | Identification of the different end recipient. Multiple IDs can be assigned or specified. They can be<br/>differentiated by using different identification schemes.
 
 ### addDocumentUltimateShipToGlobalId
+
+#### Summary
+
+Add a global id for the different end recipient party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentUltimateShipToGlobalId(
@@ -1131,9 +1483,7 @@ public function addDocumentUltimateShipToGlobalId(
 }
 
 ```
-Add a global id for the different end recipient party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1141,6 +1491,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentUltimateShipToTaxRegistration
+
+#### Summary
+
+Add Tax registration to the different end recipient party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentUltimateShipToTaxRegistration(
@@ -1150,9 +1508,7 @@ public function addDocumentUltimateShipToTaxRegistration(
 }
 
 ```
-Add Tax registration to the different end recipient party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1160,6 +1516,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentUltimateShipToAddress
+
+#### Summary
+
+Sets the postal address of the different end recipient
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function setDocumentUltimateShipToAddress(
@@ -1174,9 +1538,7 @@ public function setDocumentUltimateShipToAddress(
 }
 
 ```
-Sets the postal address of the different end recipient
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1190,6 +1552,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ### setDocumentUltimateShipToLegalOrganisation
 
+#### Summary
+
+Set legal organisation of the different end recipient
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function setDocumentUltimateShipToLegalOrganisation(
 	?string $legalorgid,
@@ -1199,9 +1569,7 @@ public function setDocumentUltimateShipToLegalOrganisation(
 }
 
 ```
-Set legal organisation of the different end recipient
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1210,6 +1578,12 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
 
 ### setDocumentUltimateShipToContact
+
+#### Summary
+
+Set contact of the different end recipient
+
+#### Signature
 
 ```php
 public function setDocumentUltimateShipToContact(
@@ -1222,7 +1596,7 @@ public function setDocumentUltimateShipToContact(
 }
 
 ```
-Set contact of the different end recipient
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1233,6 +1607,12 @@ Set contact of the different end recipient
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
 ### addDocumentUltimateShipToContact
+
+#### Summary
+
+Add an additional contact to the different end recipient. This is only supported in the<br/>EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentUltimateShipToContact(
@@ -1245,7 +1625,7 @@ public function addDocumentUltimateShipToContact(
 }
 
 ```
-Add an additional contact to the different end recipient. This is only supported in the<br/>EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1257,6 +1637,14 @@ Add an additional contact to the different end recipient. This is only supported
 
 ### setDocumentShipFrom
 
+#### Summary
+
+Set detailed information of the deviating consignor party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function setDocumentShipFrom(
 	string $name,
@@ -1266,9 +1654,7 @@ public function setDocumentShipFrom(
 }
 
 ```
-Set detailed information of the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1278,21 +1664,35 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ### addDocumentShipFromId
 
+#### Summary
+
+Add an id to the deviating consignor party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function addDocumentShipFromId(string $id): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Add an id to the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
 
 ### addDocumentShipFromGlobalId
+
+#### Summary
+
+Add a global id for the deviating consignor party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentShipFromGlobalId(
@@ -1302,9 +1702,7 @@ public function addDocumentShipFromGlobalId(
 }
 
 ```
-Add a global id for the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1312,6 +1710,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentShipFromTaxRegistration
+
+#### Summary
+
+Add Tax registration to the deviating consignor party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentShipFromTaxRegistration(
@@ -1321,9 +1727,7 @@ public function addDocumentShipFromTaxRegistration(
 }
 
 ```
-Add Tax registration to the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1331,6 +1735,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentShipFromAddress
+
+#### Summary
+
+Sets the postal address of the deviating consignor party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function setDocumentShipFromAddress(
@@ -1345,9 +1757,7 @@ public function setDocumentShipFromAddress(
 }
 
 ```
-Sets the postal address of the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1361,6 +1771,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ### setDocumentShipFromLegalOrganisation
 
+#### Summary
+
+Set legal organisation of the deviating consignor party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function setDocumentShipFromLegalOrganisation(
 	?string $legalorgid,
@@ -1370,9 +1788,7 @@ public function setDocumentShipFromLegalOrganisation(
 }
 
 ```
-Set legal organisation of the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1381,6 +1797,12 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
 
 ### setDocumentShipFromContact
+
+#### Summary
+
+Set contact of the deviating consignor party
+
+#### Signature
 
 ```php
 public function setDocumentShipFromContact(
@@ -1393,7 +1815,7 @@ public function setDocumentShipFromContact(
 }
 
 ```
-Set contact of the deviating consignor party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1404,6 +1826,12 @@ Set contact of the deviating consignor party
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
 ### addDocumentShipFromContact
+
+#### Summary
+
+Add an additional contact to the deviating consignor party. This is only supported in the<br/>EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentShipFromContact(
@@ -1416,7 +1844,7 @@ public function addDocumentShipFromContact(
 }
 
 ```
-Add an additional contact to the deviating consignor party. This is only supported in the<br/>EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1428,6 +1856,12 @@ Add an additional contact to the deviating consignor party. This is only support
 
 ### setDocumentInvoicer
 
+#### Summary
+
+Invoicer (Rechnungssteller)
+
+#### Signature
+
 ```php
 public function setDocumentInvoicer(
 	string $name,
@@ -1437,7 +1871,7 @@ public function setDocumentInvoicer(
 }
 
 ```
-Invoicer (Rechnungssteller)
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1447,21 +1881,35 @@ Invoicer (Rechnungssteller)
 
 ### addDocumentInvoicerId
 
+#### Summary
+
+Add an id to the Invoicer Trade Party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function addDocumentInvoicerId(string $id): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Add an id to the Invoicer Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
 
 ### addDocumentInvoicerGlobalId
+
+#### Summary
+
+Add a global id for the Invoicer Trade Party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentInvoicerGlobalId(
@@ -1471,9 +1919,7 @@ public function addDocumentInvoicerGlobalId(
 }
 
 ```
-Add a global id for the Invoicer Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1481,6 +1927,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentInvoicerTaxRegistration
+
+#### Summary
+
+Add Tax registration to Invoicer Trade Party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentInvoicerTaxRegistration(
@@ -1490,9 +1944,7 @@ public function addDocumentInvoicerTaxRegistration(
 }
 
 ```
-Add Tax registration to Invoicer Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1500,6 +1952,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentInvoicerAddress
+
+#### Summary
+
+Sets the postal address of the ultimate Ship-from party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function setDocumentInvoicerAddress(
@@ -1514,9 +1974,7 @@ public function setDocumentInvoicerAddress(
 }
 
 ```
-Sets the postal address of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1530,6 +1988,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ### setDocumentInvoicerLegalOrganisation
 
+#### Summary
+
+Set legal organisation of the ultimate Ship-from party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function setDocumentInvoicerLegalOrganisation(
 	?string $legalorgid,
@@ -1539,9 +2005,7 @@ public function setDocumentInvoicerLegalOrganisation(
 }
 
 ```
-Set legal organisation of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1550,6 +2014,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
 
 ### setDocumentInvoicerContact
+
+#### Summary
+
+Set contact of the ultimate Ship-from party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function setDocumentInvoicerContact(
@@ -1562,9 +2034,7 @@ public function setDocumentInvoicerContact(
 }
 
 ```
-Set contact of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1575,6 +2045,12 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
 ### addDocumentInvoicerContact
+
+#### Summary
+
+Add an additional contact to the ultimate Ship-from party
+
+#### Signature
 
 ```php
 public function addDocumentInvoicerContact(
@@ -1587,7 +2063,7 @@ public function addDocumentInvoicerContact(
 }
 
 ```
-Add an additional contact to the ultimate Ship-from party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1599,6 +2075,14 @@ Add an additional contact to the ultimate Ship-from party
 
 ### setDocumentInvoicee
 
+#### Summary
+
+Set detailed information on the different invoice recipient,
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function setDocumentInvoicee(
 	string $name,
@@ -1608,9 +2092,7 @@ public function setDocumentInvoicee(
 }
 
 ```
-Set detailed information on the different invoice recipient,
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1620,21 +2102,35 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ### addDocumentInvoiceeId
 
+#### Summary
+
+Add an id to the Invoicee Trade Party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function addDocumentInvoiceeId(string $id): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Add an id to the Invoicee Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
 
 ### addDocumentInvoiceeGlobalId
+
+#### Summary
+
+Add a global id for the Invoicee Trade Party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentInvoiceeGlobalId(
@@ -1644,9 +2140,7 @@ public function addDocumentInvoiceeGlobalId(
 }
 
 ```
-Add a global id for the Invoicee Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1654,6 +2148,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentInvoiceeTaxRegistration
+
+#### Summary
+
+Add Tax registration to Invoicer Trade Party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentInvoiceeTaxRegistration(
@@ -1663,9 +2165,7 @@ public function addDocumentInvoiceeTaxRegistration(
 }
 
 ```
-Add Tax registration to Invoicer Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1673,6 +2173,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentInvoiceeAddress
+
+#### Summary
+
+Sets the postal address of the ultimate Ship-from party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function setDocumentInvoiceeAddress(
@@ -1687,9 +2195,7 @@ public function setDocumentInvoiceeAddress(
 }
 
 ```
-Sets the postal address of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1703,6 +2209,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ### setDocumentInvoiceeLegalOrganisation
 
+#### Summary
+
+Set legal organisation of the ultimate Ship-from party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function setDocumentInvoiceeLegalOrganisation(
 	?string $legalorgid,
@@ -1712,9 +2226,7 @@ public function setDocumentInvoiceeLegalOrganisation(
 }
 
 ```
-Set legal organisation of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1723,6 +2235,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
 
 ### setDocumentInvoiceeContact
+
+#### Summary
+
+Set contact of the ultimate Ship-from party
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function setDocumentInvoiceeContact(
@@ -1735,9 +2255,7 @@ public function setDocumentInvoiceeContact(
 }
 
 ```
-Set contact of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1748,6 +2266,12 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
 ### addDocumentInvoiceeContact
+
+#### Summary
+
+Add an additional contact to the ultimate Ship-from party. This is only supported in the<br/>EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentInvoiceeContact(
@@ -1760,7 +2284,7 @@ public function addDocumentInvoiceeContact(
 }
 
 ```
-Add an additional contact to the ultimate Ship-from party. This is only supported in the<br/>EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1772,6 +2296,14 @@ Add an additional contact to the ultimate Ship-from party. This is only supporte
 
 ### setDocumentPayee
 
+#### Summary
+
+Set detailed information about the payee, i.e. about the place that receives the payment.
+
+The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service.
+
+#### Signature
+
 ```php
 public function setDocumentPayee(
 	string $name,
@@ -1781,9 +2313,7 @@ public function setDocumentPayee(
 }
 
 ```
-Set detailed information about the payee, i.e. about the place that receives the payment.
-
-The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service.
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1793,19 +2323,31 @@ The role of the payee may also be performed by a party other than the seller, e.
 
 ### addDocumentPayeeId
 
+#### Summary
+
+Add an id to the payee trade party
+
+#### Signature
+
 ```php
 public function addDocumentPayeeId(string $id): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Add an id to the payee trade party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-60, From BASIC WL__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 
 ### addDocumentPayeeGlobalId
+
+#### Summary
+
+Add a global id for the payee trade party
+
+#### Signature
 
 ```php
 public function addDocumentPayeeGlobalId(
@@ -1815,7 +2357,7 @@ public function addDocumentPayeeGlobalId(
 }
 
 ```
-Add a global id for the payee trade party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1823,6 +2365,12 @@ Add a global id for the payee trade party
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentPayeeTaxRegistration
+
+#### Summary
+
+Add Tax registration to payee trade party
+
+#### Signature
 
 ```php
 public function addDocumentPayeeTaxRegistration(
@@ -1832,7 +2380,7 @@ public function addDocumentPayeeTaxRegistration(
 }
 
 ```
-Add Tax registration to payee trade party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1840,6 +2388,12 @@ Add Tax registration to payee trade party
 | taxregid | string | :heavy_check_mark: | __BT-60, From BASIC WL__ Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentPayeeAddress
+
+#### Summary
+
+Sets the postal address of the payee trade party
+
+#### Signature
 
 ```php
 public function setDocumentPayeeAddress(
@@ -1854,7 +2408,7 @@ public function setDocumentPayeeAddress(
 }
 
 ```
-Sets the postal address of the payee trade party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1868,6 +2422,12 @@ Sets the postal address of the payee trade party
 
 ### setDocumentPayeeLegalOrganisation
 
+#### Summary
+
+Set legal organisation of the payee trade party
+
+#### Signature
+
 ```php
 public function setDocumentPayeeLegalOrganisation(
 	?string $legalorgid,
@@ -1877,7 +2437,7 @@ public function setDocumentPayeeLegalOrganisation(
 }
 
 ```
-Set legal organisation of the payee trade party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1886,6 +2446,12 @@ Set legal organisation of the payee trade party
 | legalorgname | string | :heavy_check_mark: |  A name by which the party is known, if different from the party's name (also known as the company name)
 
 ### setDocumentPayeeContact
+
+#### Summary
+
+Set contact of the payee trade party
+
+#### Signature
 
 ```php
 public function setDocumentPayeeContact(
@@ -1898,7 +2464,7 @@ public function setDocumentPayeeContact(
 }
 
 ```
-Set contact of the payee trade party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1909,6 +2475,12 @@ Set contact of the payee trade party
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
 ### addDocumentPayeeContact
+
+#### Summary
+
+Add an additional contact to the payee trade party. Note this is only supported in the<br/>EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentPayeeContact(
@@ -1921,7 +2493,7 @@ public function addDocumentPayeeContact(
 }
 
 ```
-Add an additional contact to the payee trade party. Note this is only supported in the<br/>EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1933,21 +2505,33 @@ Add an additional contact to the payee trade party. Note this is only supported 
 
 ### setDocumentDeliveryTerms
 
+#### Summary
+
+Set information on the delivery conditions
+
+__Note__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
+
 ```php
 public function setDocumentDeliveryTerms(?string $code): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Set information on the delivery conditions
-
-__Note__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | code | string | :heavy_check_mark: |
 
 ### setDocumentSellerOrderReferencedDocument
+
+#### Summary
+
+Set details of the associated order confirmation
+
+#### Signature
 
 ```php
 public function setDocumentSellerOrderReferencedDocument(
@@ -1957,7 +2541,7 @@ public function setDocumentSellerOrderReferencedDocument(
 }
 
 ```
-Set details of the associated order confirmation
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1965,6 +2549,12 @@ Set details of the associated order confirmation
 | issueddate | DateTime | :heavy_check_mark: |  Order confirmation date
 
 ### setDocumentBuyerOrderReferencedDocument
+
+#### Summary
+
+Set details of the related buyer order
+
+#### Signature
 
 ```php
 public function setDocumentBuyerOrderReferencedDocument(
@@ -1974,7 +2564,7 @@ public function setDocumentBuyerOrderReferencedDocument(
 }
 
 ```
-Set details of the related buyer order
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1982,6 +2572,12 @@ Set details of the related buyer order
 | issueddate | DateTime | :heavy_check_mark: |  Date of order
 
 ### setDocumentContractReferencedDocument
+
+#### Summary
+
+Set details of the associated contract
+
+#### Signature
 
 ```php
 public function setDocumentContractReferencedDocument(
@@ -1991,7 +2587,7 @@ public function setDocumentContractReferencedDocument(
 }
 
 ```
-Set details of the associated contract
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -1999,6 +2595,14 @@ Set details of the associated contract
 | issueddate | DateTime | :heavy_check_mark: |  Contract date
 
 ### addDocumentAdditionalReferencedDocument
+
+#### Summary
+
+Set information about billing documents that provide evidence of claims made in the bill
+
+__Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
+
+#### Signature
 
 ```php
 public function addDocumentAdditionalReferencedDocument(
@@ -2013,9 +2617,7 @@ public function addDocumentAdditionalReferencedDocument(
 }
 
 ```
-Set information about billing documents that provide evidence of claims made in the bill
-
-__Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2029,6 +2631,14 @@ __Notes__<br/>- The documents justifying the invoice can be used to reference a 
 
 ### setDocumentInvoiceReferencedDocument
 
+#### Summary
+
+Set a Reference to the previous invoice
+
+To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *
+
+#### Signature
+
 ```php
 public function setDocumentInvoiceReferencedDocument(
 	string $issuerassignedid,
@@ -2038,9 +2648,7 @@ public function setDocumentInvoiceReferencedDocument(
 }
 
 ```
-Set a Reference to the previous invoice
-
-To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2049,6 +2657,14 @@ To be used if:<br/>- a previous invoice is corrected<br/>- reference is made fro
 | issueddate | DateTime | :heavy_check_mark: | __BT-26, From BASIC WL__ Date of the previous invoice
 
 ### addDocumentInvoiceReferencedDocument
+
+#### Summary
+
+Add a Reference to the previous invoice
+
+To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *
+
+#### Signature
 
 ```php
 public function addDocumentInvoiceReferencedDocument(
@@ -2059,9 +2675,7 @@ public function addDocumentInvoiceReferencedDocument(
 }
 
 ```
-Add a Reference to the previous invoice
-
-To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2071,13 +2685,19 @@ To be used if:<br/>- a previous invoice is corrected<br/>- reference is made fro
 
 ### setDocumentProcuringProject
 
+#### Summary
+
+Set Details of a project reference
+
+#### Signature
+
 ```php
 public function setDocumentProcuringProject(string $id, string $name = 'Project Reference'): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Set Details of a project reference
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2085,6 +2705,12 @@ Set Details of a project reference
 | name | string | :x: |  Project Name
 
 ### addDocumentUltimateCustomerOrderReferencedDocument
+
+#### Summary
+
+Add a reference of the ultimate customer order
+
+#### Signature
 
 ```php
 public function addDocumentUltimateCustomerOrderReferencedDocument(
@@ -2094,7 +2720,7 @@ public function addDocumentUltimateCustomerOrderReferencedDocument(
 }
 
 ```
-Add a reference of the ultimate customer order
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2103,19 +2729,31 @@ Add a reference of the ultimate customer order
 
 ### setDocumentSupplyChainEvent
 
+#### Summary
+
+Set detailed information on the actual delivery
+
+#### Signature
+
 ```php
 public function setDocumentSupplyChainEvent(?DateTime $date): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Set detailed information on the actual delivery
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | date | DateTime | :heavy_check_mark: | __BT-72, From BASIC WL__ Actual delivery time
 
 ### setDocumentDespatchAdviceReferencedDocument
+
+#### Summary
+
+Set detailed information on the associated shipping notification
+
+#### Signature
 
 ```php
 public function setDocumentDespatchAdviceReferencedDocument(
@@ -2125,7 +2763,7 @@ public function setDocumentDespatchAdviceReferencedDocument(
 }
 
 ```
-Set detailed information on the associated shipping notification
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2133,6 +2771,12 @@ Set detailed information on the associated shipping notification
 | issueddate | DateTime | :heavy_check_mark: |  Shipping notification date
 
 ### setDocumentReceivingAdviceReferencedDocument
+
+#### Summary
+
+Set detailed information on the associated goods receipt notification
+
+#### Signature
 
 ```php
 public function setDocumentReceivingAdviceReferencedDocument(
@@ -2142,7 +2786,7 @@ public function setDocumentReceivingAdviceReferencedDocument(
 }
 
 ```
-Set detailed information on the associated goods receipt notification
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2150,6 +2794,14 @@ Set detailed information on the associated goods receipt notification
 | issueddate | DateTime | :heavy_check_mark: |  Goods receipt date
 
 ### setDocumentDeliveryNoteReferencedDocument
+
+#### Summary
+
+Set detailed information on the associated delivery note
+
+__Notes__<br/>- This is only available in the EXTENDED profile
+
+#### Signature
 
 ```php
 public function setDocumentDeliveryNoteReferencedDocument(
@@ -2159,9 +2811,7 @@ public function setDocumentDeliveryNoteReferencedDocument(
 }
 
 ```
-Set detailed information on the associated delivery note
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2169,6 +2819,14 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 | issueddate | DateTime | :heavy_check_mark: | Delivery receipt date
 
 ### addDocumentPaymentMean
+
+#### Summary
+
+Add detailed information on the payment method
+
+__Notes__<br/>- The SpecifiedTradeSettlementPaymentMeans element can only be repeated for each bank account if<br/>  several bank accounts are to be transferred for transfers. The code for the payment method in the Typecode<br/>  element must therefore not differ in the repetitions. The elements ApplicableTradeSettlementFinancialCard<br/>  and PayerPartyDebtorFinancialAccount must not be specified for bank transfers.
+
+#### Signature
 
 ```php
 public function addDocumentPaymentMean(
@@ -2186,9 +2844,7 @@ public function addDocumentPaymentMean(
 }
 
 ```
-Add detailed information on the payment method
-
-__Notes__<br/>- The SpecifiedTradeSettlementPaymentMeans element can only be repeated for each bank account if<br/>  several bank accounts are to be transferred for transfers. The code for the payment method in the Typecode<br/>  element must therefore not differ in the repetitions. The elements ApplicableTradeSettlementFinancialCard<br/>  and PayerPartyDebtorFinancialAccount must not be specified for bank transfers.
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2205,6 +2861,12 @@ __Notes__<br/>- The SpecifiedTradeSettlementPaymentMeans element can only be rep
 
 ### addDocumentPaymentMeanToCreditTransfer
 
+#### Summary
+
+Sets the document payment means to _SEPA Credit Transfer_<br/>German translation: _Überweisung_
+
+#### Signature
+
 ```php
 public function addDocumentPaymentMeanToCreditTransfer(
 	string $payeeIban,
@@ -2216,7 +2878,7 @@ public function addDocumentPaymentMeanToCreditTransfer(
 }
 
 ```
-Sets the document payment means to _SEPA Credit Transfer_<br/>German translation: _Überweisung_
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2228,6 +2890,12 @@ Sets the document payment means to _SEPA Credit Transfer_<br/>German translation
 
 ### addDocumentPaymentMeanToDirectDebit
 
+#### Summary
+
+Sets the document payment means to _SEPA Direct Debit_
+
+#### Signature
+
 ```php
 public function addDocumentPaymentMeanToDirectDebit(
 	string $buyerIban,
@@ -2236,7 +2904,7 @@ public function addDocumentPaymentMeanToDirectDebit(
 }
 
 ```
-Sets the document payment means to _SEPA Direct Debit_
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2244,6 +2912,12 @@ Sets the document payment means to _SEPA Direct Debit_
 | creditorReferenceID | string | :heavy_check_mark: | Identifier of the creditor (German: "Gläubiger ID").<br/>It can also be set using `setDocumentGeneralPaymentInformation()`.
 
 ### addDocumentPaymentMeanToPaymentCard
+
+#### Summary
+
+Sets the document payment means to _Payment card_
+
+#### Signature
 
 ```php
 public function addDocumentPaymentMeanToPaymentCard(
@@ -2254,7 +2928,7 @@ public function addDocumentPaymentMeanToPaymentCard(
 }
 
 ```
-Sets the document payment means to _Payment card_
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2263,6 +2937,12 @@ Sets the document payment means to _Payment card_
 | cardHolderName | string | :heavy_check_mark: | Name of the payment card holder
 
 ### addDocumentTax
+
+#### Summary
+
+Add a VAT breakdown (at document level)
+
+#### Signature
 
 ```php
 public function addDocumentTax(
@@ -2281,7 +2961,7 @@ public function addDocumentTax(
 }
 
 ```
-Add a VAT breakdown (at document level)
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2299,6 +2979,12 @@ Add a VAT breakdown (at document level)
 
 ### addDocumentTaxSimple
 
+#### Summary
+
+Add a VAT breakdown (at document level) in a more simple way
+
+#### Signature
+
 ```php
 public function addDocumentTaxSimple(
 	string $categoryCode,
@@ -2310,7 +2996,7 @@ public function addDocumentTaxSimple(
 }
 
 ```
-Add a VAT breakdown (at document level) in a more simple way
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2322,6 +3008,12 @@ Add a VAT breakdown (at document level) in a more simple way
 
 ### setDocumentBillingPeriod
 
+#### Summary
+
+Get detailed information on the billing period
+
+#### Signature
+
 ```php
 public function setDocumentBillingPeriod(
 	?DateTime $startdate,
@@ -2331,7 +3023,7 @@ public function setDocumentBillingPeriod(
 }
 
 ```
-Get detailed information on the billing period
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2340,6 +3032,12 @@ Get detailed information on the billing period
 | description | string | :heavy_check_mark: |  Further information of the billing period
 
 ### addDocumentAllowanceCharge
+
+#### Summary
+
+Add information about surcharges and charges applicable to the bill as a whole, Deductions,<br/>such as for withheld taxes may also be specified in this group
+
+#### Signature
 
 ```php
 public function addDocumentAllowanceCharge(
@@ -2359,7 +3057,7 @@ public function addDocumentAllowanceCharge(
 }
 
 ```
-Add information about surcharges and charges applicable to the bill as a whole, Deductions,<br/>such as for withheld taxes may also be specified in this group
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2378,6 +3076,12 @@ Add information about surcharges and charges applicable to the bill as a whole, 
 
 ### addDocumentLogisticsServiceCharge
 
+#### Summary
+
+Add a logistical service fees (On document level)
+
+#### Signature
+
 ```php
 public function addDocumentLogisticsServiceCharge(
 	string $description,
@@ -2389,7 +3093,7 @@ public function addDocumentLogisticsServiceCharge(
 }
 
 ```
-Add a logistical service fees (On document level)
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2401,6 +3105,12 @@ Add a logistical service fees (On document level)
 
 ### addDocumentPaymentTerm
 
+#### Summary
+
+Add a payment term
+
+#### Signature
+
 ```php
 public function addDocumentPaymentTerm(
 	?string $description = null,
@@ -2410,7 +3120,7 @@ public function addDocumentPaymentTerm(
 }
 
 ```
-Add a payment term
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2419,6 +3129,12 @@ Add a payment term
 | directDebitMandateID | string | :heavy_check_mark: | __BT-89, From BASIC WL__ Unique identifier assigned by the payee to reference the direct debit authorization.<br/>__Note:__ Used to inform the buyer in advance about a SEPA direct debit. __Synonym:__ mandate reference for SEPA
 
 ### addDiscountTermsToPaymentTerms
+
+#### Summary
+
+Add discount Terms to last added payment term
+
+#### Signature
 
 ```php
 public function addDiscountTermsToPaymentTerms(
@@ -2432,7 +3148,7 @@ public function addDiscountTermsToPaymentTerms(
 }
 
 ```
-Add discount Terms to last added payment term
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2445,6 +3161,12 @@ Add discount Terms to last added payment term
 
 ### addDocumentReceivableSpecifiedTradeAccountingAccount
 
+#### Summary
+
+Add an AccountingAccount<br/>Detailinformationen zur Buchungsreferenz
+
+#### Signature
+
 ```php
 public function addDocumentReceivableSpecifiedTradeAccountingAccount(
 	?string $id,
@@ -2453,7 +3175,7 @@ public function addDocumentReceivableSpecifiedTradeAccountingAccount(
 }
 
 ```
-Add an AccountingAccount<br/>Detailinformationen zur Buchungsreferenz
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2461,6 +3183,12 @@ Add an AccountingAccount<br/>Detailinformationen zur Buchungsreferenz
 | typeCode | string | :heavy_check_mark: | __BT-X-290, From EXTENDED__ Type of the posting reference<br/>Allowed values:<br/>- 1 Financial<br/>- 2 Subsidiary<br/>- 3 Budget<br/>- 4 Cost Accounting<br/>- 5 Payable<br/>- 6 Job Cose Accounting
 
 ### addNewPosition
+
+#### Summary
+
+Adds a new position (line) to document
+
+#### Signature
 
 ```php
 public function addNewPosition(
@@ -2471,7 +3199,7 @@ public function addNewPosition(
 }
 
 ```
-Adds a new position (line) to document
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2480,6 +3208,12 @@ Adds a new position (line) to document
 | lineStatusReasonCode | string | :heavy_check_mark: | __BT-??, From BASIC__ Adds the type to specify whether the invoice line is:<br/>- detail (normal position)<br/>- Subtotal<br/>- Information only<br/><br/>If the $lineStatusCode field is used, the LineStatusReasonCode field must use the following codes:<br/>- detail<br/>- grouping<br/>- information
 
 ### addNewTextPosition
+
+#### Summary
+
+Adds a new text-only position (line) to document
+
+#### Signature
 
 ```php
 public function addNewTextPosition(
@@ -2490,7 +3224,7 @@ public function addNewTextPosition(
 }
 
 ```
-Adds a new text-only position (line) to document
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2499,6 +3233,12 @@ Adds a new text-only position (line) to document
 | lineStatusReasonCode | string | :heavy_check_mark: | Adds the type to specify whether the invoice line is:<br/> - detail (normal position)<br/> - Subtotal<br/> - Information only<br/>If the $lineStatusCode field is used, the LineStatusReasonCode field must use the following codes:<br/> - detail<br/> - grouping<br/> - information
 
 ### setDocumentPositionNote
+
+#### Summary
+
+Add detailed information on the free text on the position
+
+#### Signature
 
 ```php
 public function setDocumentPositionNote(
@@ -2509,7 +3249,7 @@ public function setDocumentPositionNote(
 }
 
 ```
-Add detailed information on the free text on the position
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2518,6 +3258,12 @@ Add detailed information on the free text on the position
 | subjectCode | string | :heavy_check_mark: |  Free text for the position (code for the type)<br/>__Codelist:__ UNTDID 4451
 
 ### setDocumentPositionProductDetails
+
+#### Summary
+
+Adds product details to the last created position (line) in the document
+
+#### Signature
 
 ```php
 public function setDocumentPositionProductDetails(
@@ -2536,7 +3282,7 @@ public function setDocumentPositionProductDetails(
 }
 
 ```
-Adds product details to the last created position (line) in the document
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2554,6 +3300,14 @@ Adds product details to the last created position (line) in the document
 
 ### addDocumentPositionProductCharacteristic
 
+#### Summary
+
+Add extra characteristics to the formerly added product.
+
+Contains information about the characteristics of the goods and services invoiced
+
+#### Signature
+
 ```php
 public function addDocumentPositionProductCharacteristic(
 	string $description,
@@ -2565,9 +3319,7 @@ public function addDocumentPositionProductCharacteristic(
 }
 
 ```
-Add extra characteristics to the formerly added product.
-
-Contains information about the characteristics of the goods and services invoiced
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2579,6 +3331,12 @@ Contains information about the characteristics of the goods and services invoice
 
 ### addDocumentPositionProductClassification
 
+#### Summary
+
+Add detailed information on product classification
+
+#### Signature
+
 ```php
 public function addDocumentPositionProductClassification(
 	string $classCode,
@@ -2589,7 +3347,7 @@ public function addDocumentPositionProductClassification(
 }
 
 ```
-Add detailed information on product classification
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2600,19 +3358,31 @@ Add detailed information on product classification
 
 ### setDocumentPositionProductOriginTradeCountry
 
+#### Summary
+
+Sets the detailed information on the product origin
+
+#### Signature
+
 ```php
 public function setDocumentPositionProductOriginTradeCountry(string $country): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Sets the detailed information on the product origin
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | country | string | :x: | __BT-159, From EN 16931__ The code indicating the country the goods came from<br/>__Note__: The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”.
 
 ### addDocumentPositionReferencedProduct
+
+#### Summary
+
+Add detailed information on included products. This information relates to the<br/>product that has just been added
+
+#### Signature
 
 ```php
 public function addDocumentPositionReferencedProduct(
@@ -2628,7 +3398,7 @@ public function addDocumentPositionReferencedProduct(
 }
 
 ```
-Add detailed information on included products. This information relates to the<br/>product that has just been added
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2643,6 +3413,12 @@ Add detailed information on included products. This information relates to the<b
 
 ### setDocumentPositionBuyerOrderReferencedDocument
 
+#### Summary
+
+Set details of the related buyer order position
+
+#### Signature
+
 ```php
 public function setDocumentPositionBuyerOrderReferencedDocument(
 	string $issuerassignedid,
@@ -2652,7 +3428,7 @@ public function setDocumentPositionBuyerOrderReferencedDocument(
 }
 
 ```
-Set details of the related buyer order position
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2661,6 +3437,12 @@ Set details of the related buyer order position
 | issueddate | DateTime | :heavy_check_mark: |  Date of order
 
 ### setDocumentPositionContractReferencedDocument
+
+#### Summary
+
+Set details of the related contract position
+
+#### Signature
 
 ```php
 public function setDocumentPositionContractReferencedDocument(
@@ -2671,7 +3453,7 @@ public function setDocumentPositionContractReferencedDocument(
 }
 
 ```
-Set details of the related contract position
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2680,6 +3462,14 @@ Set details of the related contract position
 | issueddate | DateTime | :heavy_check_mark: | Contract date
 
 ### addDocumentPositionAdditionalReferencedDocument
+
+#### Summary
+
+Add an additional Document reference on a position
+
+__Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
+
+#### Signature
 
 ```php
 public function addDocumentPositionAdditionalReferencedDocument(
@@ -2695,9 +3485,7 @@ public function addDocumentPositionAdditionalReferencedDocument(
 }
 
 ```
-Add an additional Document reference on a position
-
-__Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2712,6 +3500,12 @@ __Notes__<br/>- The documents justifying the invoice can be used to reference a 
 
 ### addDocumentPositionUltimateCustomerOrderReferencedDocument
 
+#### Summary
+
+Add a referennce to a ultimate customer order referenced document
+
+#### Signature
+
 ```php
 public function addDocumentPositionUltimateCustomerOrderReferencedDocument(
 	string $issuerassignedid,
@@ -2721,7 +3515,7 @@ public function addDocumentPositionUltimateCustomerOrderReferencedDocument(
 }
 
 ```
-Add a referennce to a ultimate customer order referenced document
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2730,6 +3524,12 @@ Add a referennce to a ultimate customer order referenced document
 | issueddate | DateTime | :heavy_check_mark: |
 
 ### setDocumentPositionGrossPrice
+
+#### Summary
+
+Set the unit price excluding sales tax before deduction of the discount on the item price.
+
+#### Signature
 
 ```php
 public function setDocumentPositionGrossPrice(
@@ -2740,7 +3540,7 @@ public function setDocumentPositionGrossPrice(
 }
 
 ```
-Set the unit price excluding sales tax before deduction of the discount on the item price.
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2749,6 +3549,12 @@ Set the unit price excluding sales tax before deduction of the discount on the i
 | basisQuantityUnitCode | string | :heavy_check_mark: | __BT-150-1, From BASIC__ The unit code of the number of item units for which the price applies (price base quantity)
 
 ### addDocumentPositionGrossPriceAllowanceCharge
+
+#### Summary
+
+Detailed information on surcharges and discounts on item gross price
+
+#### Signature
 
 ```php
 public function addDocumentPositionGrossPriceAllowanceCharge(
@@ -2768,7 +3574,7 @@ public function addDocumentPositionGrossPriceAllowanceCharge(
 }
 
 ```
-Detailed information on surcharges and discounts on item gross price
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2787,6 +3593,12 @@ Detailed information on surcharges and discounts on item gross price
 
 ### setDocumentPositionNetPrice
 
+#### Summary
+
+Set detailed information on the net price of the item
+
+#### Signature
+
 ```php
 public function setDocumentPositionNetPrice(
 	float $amount,
@@ -2796,7 +3608,7 @@ public function setDocumentPositionNetPrice(
 }
 
 ```
-Set detailed information on the net price of the item
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2805,6 +3617,12 @@ Set detailed information on the net price of the item
 | basisQuantityUnitCode | string | :heavy_check_mark: | __BT-150, From BASIC__ Code of the unit of measurement of the base quantity at the item price
 
 ### setDocumentPositionNetPriceTax
+
+#### Summary
+
+Tax included for B2C on position level
+
+#### Signature
 
 ```php
 public function setDocumentPositionNetPriceTax(
@@ -2818,7 +3636,7 @@ public function setDocumentPositionNetPriceTax(
 }
 
 ```
-Tax included for B2C on position level
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2830,6 +3648,12 @@ Tax included for B2C on position level
 | exemptionReasonCode | string | :heavy_check_mark: |  Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
 
 ### setDocumentPositionQuantity
+
+#### Summary
+
+Set the position Quantity
+
+#### Signature
 
 ```php
 public function setDocumentPositionQuantity(
@@ -2843,7 +3667,7 @@ public function setDocumentPositionQuantity(
 }
 
 ```
-Set the position Quantity
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2856,6 +3680,12 @@ Set the position Quantity
 
 ### setDocumentPositionShipTo
 
+#### Summary
+
+Set detailed information on the different ship-to party at item level
+
+#### Signature
+
 ```php
 public function setDocumentPositionShipTo(
 	string $name,
@@ -2865,7 +3695,7 @@ public function setDocumentPositionShipTo(
 }
 
 ```
-Set detailed information on the different ship-to party at item level
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2875,6 +3705,12 @@ Set detailed information on the different ship-to party at item level
 
 ### addDocumentPositionShipToGlobalId
 
+#### Summary
+
+Add a global id for the Ship-to Trade Party
+
+#### Signature
+
 ```php
 public function addDocumentPositionShipToGlobalId(
 	?string $globalID = null,
@@ -2883,7 +3719,7 @@ public function addDocumentPositionShipToGlobalId(
 }
 
 ```
-Add a global id for the Ship-to Trade Party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2891,6 +3727,14 @@ Add a global id for the Ship-to Trade Party
 | globalIDType | string | :heavy_check_mark: | If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentPositionShipToTaxRegistration
+
+#### Summary
+
+Add Tax registration to Ship-To Trade party
+
+The local identification (defined by the party's address) of the party for tax purposes or a reference that enables the party<br/>to indicate his reporting status for tax purposes The sales tax identification number of the party<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the party is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>party. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
+
+#### Signature
 
 ```php
 public function addDocumentPositionShipToTaxRegistration(
@@ -2900,9 +3744,7 @@ public function addDocumentPositionShipToTaxRegistration(
 }
 
 ```
-Add Tax registration to Ship-To Trade party
-
-The local identification (defined by the party's address) of the party for tax purposes or a reference that enables the party<br/>to indicate his reporting status for tax purposes The sales tax identification number of the party<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the party is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>party. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2910,6 +3752,12 @@ The local identification (defined by the party's address) of the party for tax p
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentPositionShipToAddress
+
+#### Summary
+
+Sets the postal address of the Ship-To party
+
+#### Signature
 
 ```php
 public function setDocumentPositionShipToAddress(
@@ -2924,7 +3772,7 @@ public function setDocumentPositionShipToAddress(
 }
 
 ```
-Sets the postal address of the Ship-To party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2938,6 +3786,12 @@ Sets the postal address of the Ship-To party
 
 ### setDocumentPositionShipToLegalOrganisation
 
+#### Summary
+
+Set legal organisation of the Ship-To party on item level
+
+#### Signature
+
 ```php
 public function setDocumentPositionShipToLegalOrganisation(
 	?string $legalorgid,
@@ -2947,7 +3801,7 @@ public function setDocumentPositionShipToLegalOrganisation(
 }
 
 ```
-Set legal organisation of the Ship-To party on item level
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2956,6 +3810,12 @@ Set legal organisation of the Ship-To party on item level
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name<br/>(also known as the company name)
 
 ### setDocumentPositionShipToContact
+
+#### Summary
+
+Set contact of the Ship-To party
+
+#### Signature
 
 ```php
 public function setDocumentPositionShipToContact(
@@ -2968,7 +3828,7 @@ public function setDocumentPositionShipToContact(
 }
 
 ```
-Set contact of the Ship-To party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -2979,6 +3839,12 @@ Set contact of the Ship-To party
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
 ### addDocumentPositionShipToContact
+
+#### Summary
+
+Add an additional contact to the Ship-To party
+
+#### Signature
 
 ```php
 public function addDocumentPositionShipToContact(
@@ -2991,7 +3857,7 @@ public function addDocumentPositionShipToContact(
 }
 
 ```
-Add an additional contact to the Ship-To party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3003,6 +3869,12 @@ Add an additional contact to the Ship-To party
 
 ### setDocumentPositionUltimateShipTo
 
+#### Summary
+
+Detailed information on the different end recipient
+
+#### Signature
+
 ```php
 public function setDocumentPositionUltimateShipTo(
 	string $name,
@@ -3012,7 +3884,7 @@ public function setDocumentPositionUltimateShipTo(
 }
 
 ```
-Detailed information on the different end recipient
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3022,6 +3894,12 @@ Detailed information on the different end recipient
 
 ### addDocumentPositionUltimateShipToGlobalId
 
+#### Summary
+
+Add a global id for the Ship-to Trade Party
+
+#### Signature
+
 ```php
 public function addDocumentPositionUltimateShipToGlobalId(
 	?string $globalID = null,
@@ -3030,7 +3908,7 @@ public function addDocumentPositionUltimateShipToGlobalId(
 }
 
 ```
-Add a global id for the Ship-to Trade Party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3038,6 +3916,12 @@ Add a global id for the Ship-to Trade Party
 | globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentPositionUltimateShipToTaxRegistration
+
+#### Summary
+
+Add Tax registration to Ship-To Trade party
+
+#### Signature
 
 ```php
 public function addDocumentPositionUltimateShipToTaxRegistration(
@@ -3047,7 +3931,7 @@ public function addDocumentPositionUltimateShipToTaxRegistration(
 }
 
 ```
-Add Tax registration to Ship-To Trade party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3055,6 +3939,12 @@ Add Tax registration to Ship-To Trade party
 | taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
 
 ### setDocumentPositionUltimateShipToAddress
+
+#### Summary
+
+Sets the postal address of the Ship-To party
+
+#### Signature
 
 ```php
 public function setDocumentPositionUltimateShipToAddress(
@@ -3069,7 +3959,7 @@ public function setDocumentPositionUltimateShipToAddress(
 }
 
 ```
-Sets the postal address of the Ship-To party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3083,6 +3973,12 @@ Sets the postal address of the Ship-To party
 
 ### setDocumentPositionUltimateShipToLegalOrganisation
 
+#### Summary
+
+Set legal organisation of the Ship-To party
+
+#### Signature
+
 ```php
 public function setDocumentPositionUltimateShipToLegalOrganisation(
 	?string $legalorgid,
@@ -3092,7 +3988,7 @@ public function setDocumentPositionUltimateShipToLegalOrganisation(
 }
 
 ```
-Set legal organisation of the Ship-To party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3101,6 +3997,12 @@ Set legal organisation of the Ship-To party
 | legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name<br/>(also known as the company name)
 
 ### setDocumentPositionUltimateShipToContact
+
+#### Summary
+
+Set contact of the Ship-To party
+
+#### Signature
 
 ```php
 public function setDocumentPositionUltimateShipToContact(
@@ -3113,7 +4015,7 @@ public function setDocumentPositionUltimateShipToContact(
 }
 
 ```
-Set contact of the Ship-To party
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3124,6 +4026,12 @@ Set contact of the Ship-To party
 | contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
 
 ### addDocumentPositionUltimateShipToContact
+
+#### Summary
+
+Add an additional contact of the Ship-To party. This is only supported in the<br/>EXTENDED profile
+
+#### Signature
 
 ```php
 public function addDocumentPositionUltimateShipToContact(
@@ -3136,7 +4044,7 @@ public function addDocumentPositionUltimateShipToContact(
 }
 
 ```
-Add an additional contact of the Ship-To party. This is only supported in the<br/>EXTENDED profile
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3148,19 +4056,31 @@ Add an additional contact of the Ship-To party. This is only supported in the<br
 
 ### setDocumentPositionSupplyChainEvent
 
+#### Summary
+
+Detailed information on the actual delivery on item level
+
+#### Signature
+
 ```php
 public function setDocumentPositionSupplyChainEvent(?DateTime $date): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Detailed information on the actual delivery on item level
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | date | DateTime | :heavy_check_mark: |
 
 ### setDocumentPositionDespatchAdviceReferencedDocument
+
+#### Summary
+
+Detailed information on the associated shipping notification on item level
+
+#### Signature
 
 ```php
 public function setDocumentPositionDespatchAdviceReferencedDocument(
@@ -3171,7 +4091,7 @@ public function setDocumentPositionDespatchAdviceReferencedDocument(
 }
 
 ```
-Detailed information on the associated shipping notification on item level
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3180,6 +4100,12 @@ Detailed information on the associated shipping notification on item level
 | issueddate | DateTime | :heavy_check_mark: |
 
 ### setDocumentPositionReceivingAdviceReferencedDocument
+
+#### Summary
+
+Detailed information on the associated shipping notification on item level
+
+#### Signature
 
 ```php
 public function setDocumentPositionReceivingAdviceReferencedDocument(
@@ -3190,7 +4116,7 @@ public function setDocumentPositionReceivingAdviceReferencedDocument(
 }
 
 ```
-Detailed information on the associated shipping notification on item level
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3199,6 +4125,12 @@ Detailed information on the associated shipping notification on item level
 | issueddate | DateTime | :heavy_check_mark: |
 
 ### setDocumentPositionDeliveryNoteReferencedDocument
+
+#### Summary
+
+Detailed information on the associated delivery note on item level
+
+#### Signature
 
 ```php
 public function setDocumentPositionDeliveryNoteReferencedDocument(
@@ -3209,7 +4141,7 @@ public function setDocumentPositionDeliveryNoteReferencedDocument(
 }
 
 ```
-Detailed information on the associated delivery note on item level
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3218,6 +4150,12 @@ Detailed information on the associated delivery note on item level
 | issueddate | DateTime | :heavy_check_mark: |
 
 ### addDocumentPositionTax
+
+#### Summary
+
+Add information about the sales tax that applies to the goods and services invoiced<br/>in the relevant invoice line
+
+#### Signature
 
 ```php
 public function addDocumentPositionTax(
@@ -3231,7 +4169,7 @@ public function addDocumentPositionTax(
 }
 
 ```
-Add information about the sales tax that applies to the goods and services invoiced<br/>in the relevant invoice line
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3244,15 +4182,21 @@ Add information about the sales tax that applies to the goods and services invoi
 
 ### setDocumentPositionBillingPeriod
 
+#### Summary
+
+Set information about the period relevant for the invoice item.
+
+Note: Also known as the invoice line delivery period.
+
+#### Signature
+
 ```php
 public function setDocumentPositionBillingPeriod(?DateTime $startdate, ?DateTime $endDate): \ZugferdDocumentBuilder
 {
 }
 
 ```
-Set information about the period relevant for the invoice item.
-
-Note: Also known as the invoice line delivery period.
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3260,6 +4204,12 @@ Note: Also known as the invoice line delivery period.
 | endDate | DateTime | :heavy_check_mark: | __BT-135, From BASIC__ End of the billing period
 
 ### addDocumentPositionAllowanceCharge
+
+#### Summary
+
+Add surcharges and discounts on position level
+
+#### Signature
 
 ```php
 public function addDocumentPositionAllowanceCharge(
@@ -3273,7 +4223,7 @@ public function addDocumentPositionAllowanceCharge(
 }
 
 ```
-Add surcharges and discounts on position level
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3286,6 +4236,12 @@ Add surcharges and discounts on position level
 
 ### setDocumentPositionLineSummation
 
+#### Summary
+
+Set information on item totals
+
+#### Signature
+
 ```php
 public function setDocumentPositionLineSummation(
 	float $lineTotalAmount,
@@ -3294,7 +4250,7 @@ public function setDocumentPositionLineSummation(
 }
 
 ```
-Set information on item totals
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3302,6 +4258,12 @@ Set information on item totals
 | totalAllowanceChargeAmount | float | :heavy_check_mark: |  Total amount of item surcharges and discounts
 
 ### addDocumentPositionReceivableSpecifiedTradeAccountingAccount
+
+#### Summary
+
+Add an AccountingAccount on item level<br/>Detailinformationen zur Buchungsreferenz
+
+#### Signature
 
 ```php
 public function addDocumentPositionReceivableSpecifiedTradeAccountingAccount(
@@ -3311,7 +4273,7 @@ public function addDocumentPositionReceivableSpecifiedTradeAccountingAccount(
 }
 
 ```
-Add an AccountingAccount on item level<br/>Detailinformationen zur Buchungsreferenz
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3320,16 +4282,26 @@ Add an AccountingAccount on item level<br/>Detailinformationen zur Buchungsrefer
 
 ### getProfileId
 
+#### Summary
+
+Returns the selected profile id
+
+#### Signature
+
 ```php
 public function getProfileId(): int
 {
 }
 
 ```
-Returns the selected profile id
-
 
 ### getProfileDefinition
+
+#### Summary
+
+Returns the profile definition
+
+#### Signature
 
 ```php
 public function getProfileDefinition(): array
@@ -3337,10 +4309,14 @@ public function getProfileDefinition(): array
 }
 
 ```
-Returns the profile definition
-
 
 ### getProfileDefinitionParameter
+
+#### Summary
+
+Get a parameter from profile definition
+
+#### Signature
 
 ```php
 public function getProfileDefinitionParameter(string $parameterName): mixed
@@ -3348,7 +4324,7 @@ public function getProfileDefinitionParameter(string $parameterName): mixed
 }
 
 ```
-Get a parameter from profile definition
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3356,13 +4332,19 @@ Get a parameter from profile definition
 
 ### deserialize
 
+#### Summary
+
+Deserialize XML content to internal invoice object
+
+#### Signature
+
 ```php
 public function deserialize(mixed $xmlContent): \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice
 {
 }
 
 ```
-Deserialize XML content to internal invoice object
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -3370,16 +4352,26 @@ Deserialize XML content to internal invoice object
 
 ### serializeAsXml
 
+#### Summary
+
+Serialize internal invoice object as XML
+
+#### Signature
+
 ```php
 public function serializeAsXml(): string
 {
 }
 
 ```
-Serialize internal invoice object as XML
-
 
 ### serializeAsJson
+
+#### Summary
+
+Serialize internal invoice object as JSON
+
+#### Signature
 
 ```php
 public function serializeAsJson(): string
@@ -3387,5 +4379,3 @@ public function serializeAsJson(): string
 }
 
 ```
-Serialize internal invoice object as JSON
-

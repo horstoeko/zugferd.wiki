@@ -6,13 +6,19 @@ Class representing the document reader for incoming PDF/A-Documents with<br/>att
 
 ### readAndGuessFromFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Load a PDF file (ZUGFeRD/Factur-X)
+
+#### Signature
+
 ```php
 public static function readAndGuessFromFile(string $pdfFilename): \ZugferdDocumentReader
 {
 }
 
 ```
-Load a PDF file (ZUGFeRD/Factur-X)
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -20,13 +26,19 @@ Load a PDF file (ZUGFeRD/Factur-X)
 
 ### readAndGuessFromContent <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Tries to load an attachment content from PDF and return a ZugferdDocumentReader
+
+#### Signature
+
 ```php
 public static function readAndGuessFromContent(string $pdfContent): \ZugferdDocumentReader
 {
 }
 
 ```
-Tries to load an attachment content from PDF and return a ZugferdDocumentReader
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -34,13 +46,19 @@ Tries to load an attachment content from PDF and return a ZugferdDocumentReader
 
 ### getXmlFromFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Returns a XML content from a PDF file
+
+#### Signature
+
 ```php
 public static function getXmlFromFile(string $pdfFilename): string
 {
 }
 
 ```
-Returns a XML content from a PDF file
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
@@ -48,13 +66,19 @@ Returns a XML content from a PDF file
 
 ### getXmlFromContent <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
+#### Summary
+
+Returns a XML content from a PDF binary stream (string)
+
+#### Signature
+
 ```php
 public static function getXmlFromContent(string $pdfContent): string
 {
 }
 
 ```
-Returns a XML content from a PDF binary stream (string)
+#### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
