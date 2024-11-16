@@ -1,5 +1,9 @@
 ## General
 
+- [General](#general)
+  - [Frequently used classes](#frequently-used-classes)
+  - [Validation](#validation)
+
 ### Frequently used classes
 
 - [ZugferdDocumentSettings](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdSettings)
