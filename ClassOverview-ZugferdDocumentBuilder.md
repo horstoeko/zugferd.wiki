@@ -15,7 +15,7 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| profileId | int | :x: | 
+| profileId | int | :x: |
 
 ## initNewDocument
 
@@ -53,7 +53,7 @@ __Returns__ \ZugferdDocument
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| xmlfilename | string | :x: | 
+| xmlfilename | string | :x: |
 
 ## setDocumentInformation
 
@@ -140,7 +140,7 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | foreignCurrencyCode | string | :x: | __BT-6, From BASIC WL__ Foreign currency code
-| foreignTaxAmount | float | :x: | __BT-, From __ Required from EXTENDED Tax total amount in the foreign currency
+| foreignTaxAmount | float | :x: |  Required from EXTENDED Tax total amount in the foreign currency
 | exchangeRate | float | :heavy_check_mark: | __BT-X-260, From EXTENDED __ Exchange Rate
 
 ## addDocumentNote
@@ -152,7 +152,7 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | content | string | :x: | __BT-22, From BASIC WL__ Free text on the invoice
-| contentCode | string | :heavy_check_mark: | __BT-, From __ Free text at document level
+| contentCode | string | :heavy_check_mark: |  Free text at document level
 | subjectCode | string | :heavy_check_mark: | __BT-21, From BASIC WL__ Code to qualify the free text for the invoice
 
 ## setDocumentBuyerReference
@@ -177,7 +177,7 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| routingId | string | :x: | __BT-, From __ The routing ID
+| routingId | string | :x: |  The routing ID
 
 ## setDocumentSeller
 
@@ -264,9 +264,9 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | __BT-41, From EN 16931__ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-, From __ Contact point for a legal entity, such as a name of the department or office
+| contactdepartmentname | string | :heavy_check_mark: |  Contact point for a legal entity, such as a name of the department or office
 | contactphoneno | string | :heavy_check_mark: | __BT-42, From EN 16931__ Detailed information on the seller's phone number
-| contactfaxno | string | :heavy_check_mark: | __BT-, From __ Detailed information on the seller's fax number
+| contactfaxno | string | :heavy_check_mark: |  Detailed information on the seller's fax number
 | contactemailadd | string | :heavy_check_mark: | __BT-43, From __ Detailed information on the seller's email address
 
 ## addDocumentSellerContact
@@ -277,11 +277,11 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-, From __ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-, From __ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-, From __ Detailed information on the seller's phone number
-| contactfaxno | string | :heavy_check_mark: | __BT-, From __ Detailed information on the seller's fax number
-| contactemailadd | string | :heavy_check_mark: | __BT-, From __ Detailed information on the seller's email address
+| contactpersonname | string | :heavy_check_mark: |  Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: |  Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: |  Detailed information on the seller's phone number
+| contactfaxno | string | :heavy_check_mark: |  Detailed information on the seller's fax number
+| contactemailadd | string | :heavy_check_mark: |  Detailed information on the seller's email address
 
 ## setDocumentSellerCommunication
 
@@ -304,7 +304,7 @@ __Returns__ \ZugferdDocumentBuilder
 | :------ | :------ | :-----: | :------
 | name | string | :x: | __BT-44, From MINIMUM__ The full name of the buyer
 | id | string | :heavy_check_mark: | __BT-46, From BASIC WL__ An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
-| description | string | :heavy_check_mark: | __BT-, From __  Further legal information about the buyer
+| description | string | :heavy_check_mark: |   Further legal information about the buyer
 
 ## addDocumentBuyerId
 
@@ -377,9 +377,9 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | __BT-56, From EN 16931__ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-, From __ Contact point for a legal entity, such as a name of the department or office
+| contactdepartmentname | string | :heavy_check_mark: |  Contact point for a legal entity, such as a name of the department or office
 | contactphoneno | string | :heavy_check_mark: | __BT-57, From EN 16931__ Detailed information on the buyer's phone number
-| contactfaxno | string | :heavy_check_mark: | __BT-, From __ Detailed information on the buyer's fax number
+| contactfaxno | string | :heavy_check_mark: |  Detailed information on the buyer's fax number
 | contactemailadd | string | :heavy_check_mark: | __BT-58, From EN 16931__ Detailed information on the buyer's email address
 
 ## addDocumentBuyerContact
@@ -390,11 +390,11 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-, From __ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-, From __ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-, From __ Detailed information on the buyer's phone number
-| contactfaxno | string | :heavy_check_mark: | __BT-, From __ Detailed information on the buyer's fax number
-| contactemailadd | string | :heavy_check_mark: | __BT-, From __ Detailed information on the buyer's email address
+| contactpersonname | string | :heavy_check_mark: |  Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: |  Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: |  Detailed information on the buyer's phone number
+| contactfaxno | string | :heavy_check_mark: |  Detailed information on the buyer's fax number
+| contactemailadd | string | :heavy_check_mark: |  Detailed information on the buyer's email address
 
 ## setDocumentBuyerCommunication
 
@@ -416,8 +416,8 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | name | string | :x: | __BT-62, From BASIC WL__ The full name of the seller's tax agent
-| id | string | :heavy_check_mark: | __BT-, From __ An identifier of the sellers tax agent.
-| description | string | :heavy_check_mark: | __BT-, From __ Further legal information that is relevant for the sellers tax agent
+| id | string | :heavy_check_mark: |  An identifier of the sellers tax agent.
+| description | string | :heavy_check_mark: |  Further legal information that is relevant for the sellers tax agent
 
 ## addDocumentSellerTaxRepresentativeGlobalId
 
@@ -599,7 +599,7 @@ __Returns__ \ZugferdDocumentBuilder
 | :------ | :------ | :-----: | :------
 | name | string | :heavy_check_mark: | __BT-70, From BASIC WL__ The name of the party to whom the goods are being delivered or for whom the services are being performed. Must be used if the recipient of the goods or services is not the same as the buyer.
 | id | string | :heavy_check_mark: | __BT-71, From BASIC WL__ An identifier for the place where the goods are delivered or where the services are provided. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
-| description | string | :heavy_check_mark: | __BT-, From __ Further legal information that is relevant for the party
+| description | string | :heavy_check_mark: |  Further legal information that is relevant for the party
 
 ## addDocumentShipTolId
 
@@ -630,8 +630,8 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: | __BT-, From __ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: | __BT-, From __ Tax number of the seller or sales tax identification number of the seller
+| taxregtype | string | :heavy_check_mark: |  Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
+| taxregid | string | :heavy_check_mark: |  Tax number of the seller or sales tax identification number of the seller
 
 ## setDocumentShipToAddress
 
@@ -1151,7 +1151,7 @@ __Returns__ \ZugferdDocumentBuilder
 | :------ | :------ | :-----: | :------
 | name | string | :x: | __BT-59, From BASIC WL__ The name of the party. Must be used if the payee is not the same as the seller. However, the name of the payee may match the name of the seller.
 | id | string | :heavy_check_mark: | __BT-60, From BASIC WL__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
-| description | string | :heavy_check_mark: | __BT-, From __ Further legal information that is relevant for the party
+| description | string | :heavy_check_mark: |  Further legal information that is relevant for the party
 
 ## addDocumentPayeeId
 
@@ -1182,7 +1182,7 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: | __BT-, From BASIC WL__ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
+| taxregtype | string | :heavy_check_mark: | __BT-??, From BASIC WL__ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
 | taxregid | string | :heavy_check_mark: | __BT-60, From BASIC WL__ Tax number of the seller or sales tax identification number of the seller
 
 ## setDocumentPayeeAddress
@@ -1210,8 +1210,8 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | legalorgid | string | :heavy_check_mark: | __BT-61, From BASIC WL__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | __BT-, From __ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | __BT-, From __ A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgtype | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: |  A name by which the party is known, if different from the party's name (also known as the company name)
 
 ## setDocumentPayeeContact
 
@@ -1251,7 +1251,7 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| code | string | :heavy_check_mark: | 
+| code | string | :heavy_check_mark: |
 
 ## setDocumentSellerOrderReferencedDocument
 
@@ -1262,7 +1262,7 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-14, From EN 16931__ An identifier issued by the seller for a referenced sales order (Order confirmation number)
-| issueddate | DateTime | :heavy_check_mark: | __BT-, From __ Order confirmation date
+| issueddate | DateTime | :heavy_check_mark: |  Order confirmation date
 
 ## setDocumentBuyerOrderReferencedDocument
 
@@ -1273,7 +1273,7 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :heavy_check_mark: | __BT-13, From MINIMUM__ An identifier issued by the buyer for a referenced order (order number)
-| issueddate | DateTime | :heavy_check_mark: | __BT-, From __ Date of order
+| issueddate | DateTime | :heavy_check_mark: |  Date of order
 
 ## setDocumentContractReferencedDocument
 
@@ -1284,7 +1284,7 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :heavy_check_mark: | __BT-12, From BASIC WL__ The contract reference should be assigned once in the context of the specific trade relationship and for a defined period of time (contract number)
-| issueddate | DateTime | :heavy_check_mark: | __BT-, From __ Contract date
+| issueddate | DateTime | :heavy_check_mark: |  Contract date
 
 ## addDocumentAdditionalReferencedDocument
 
@@ -1341,7 +1341,7 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-11, From EN 16931__ Project Data
-| name | string | :x: | __BT-, From __ Project Name
+| name | string | :x: |  Project Name
 
 ## addDocumentUltimateCustomerOrderReferencedDocument
 
@@ -1351,8 +1351,8 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :x: | 
-| issueddate | DateTime | :heavy_check_mark: | 
+| issuerassignedid | string | :x: |
+| issueddate | DateTime | :heavy_check_mark: |
 
 ## setDocumentSupplyChainEvent
 
@@ -1373,7 +1373,7 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :heavy_check_mark: | __BT-16, From BASIC WL__ Shipping notification reference
-| issueddate | DateTime | :heavy_check_mark: | __BT-, From __ Shipping notification date
+| issueddate | DateTime | :heavy_check_mark: |  Shipping notification date
 
 ## setDocumentReceivingAdviceReferencedDocument
 
@@ -1384,7 +1384,7 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-15, From EN 16931__ An identifier for a referenced goods receipt notification (Goods receipt number)
-| issueddate | DateTime | :heavy_check_mark: | __BT-, From __ Goods receipt date
+| issueddate | DateTime | :heavy_check_mark: |  Goods receipt date
 
 ## setDocumentDeliveryNoteReferencedDocument
 
@@ -1411,14 +1411,14 @@ __Returns__ \ZugferdDocumentBuilder
 | :------ | :------ | :-----: | :------
 | typecode | string | :x: | __BT-81, From BASIC WL__ The expected or used means of payment, expressed as a code. The entries from the UNTDID 4461 code list must be used. A distinction should be made between SEPA and non-SEPA payments as well as between credit payments, direct debits, card payments and other means of payment In particular, the following codes can be used: - 10: cash - 20: check - 30: transfer - 42: Payment to bank account - 48: Card payment - 49: direct debit - 57: Standing order - 58: SEPA Credit Transfer - 59: SEPA Direct Debit - 97: Report
 | information | string | :heavy_check_mark: | __BT-82, From EN 16931__ The expected or used means of payment expressed in text form, e.g. cash, bank transfer, direct debit, credit card, etc.
-| cardType | string | :heavy_check_mark: | __BT-, From __ The type of the card
+| cardType | string | :heavy_check_mark: |  The type of the card
 | cardId | string | :heavy_check_mark: | __BT-84, From BASIC WL__ The primary account number (PAN) to which the card used for payment belongs. In accordance with card payment security standards, an invoice should never contain a full payment card master account number. The following specification of the PCI Security Standards Council currently applies: The first 6 and last 4 digits at most are to be displayed
-| cardHolderName | string | :heavy_check_mark: | __BT-, From __ Name of the payment card holder
+| cardHolderName | string | :heavy_check_mark: |  Name of the payment card holder
 | buyerIban | string | :heavy_check_mark: | __BT-91, From BASIC WL__ Direct debit: ID of the account to be debited
-| payeeIban | string | :heavy_check_mark: | __BT-, From __ Transfer: A unique identifier for the financial account held with a payment service provider to which the payment should be made, e.g. Use an IBAN (in the case of a SEPA payment) for a national ProprietaryID account number
-| payeeAccountName | string | :heavy_check_mark: | __BT-, From __ The name of the payment account held with a payment service provider to which the payment should be made. Information only required if different from the name of the payee / seller
-| payeePropId | string | :heavy_check_mark: | __BT-, From __ National account number (not for SEPA)
-| payeeBic | string | :heavy_check_mark: | __BT-, From __ Seller's banking institution, An identifier for the payment service provider with whom the payment account is managed, such as the BIC or a national bank code, if required. No identification scheme is to be used.
+| payeeIban | string | :heavy_check_mark: |  Transfer: A unique identifier for the financial account held with a payment service provider to which the payment should be made, e.g. Use an IBAN (in the case of a SEPA payment) for a national ProprietaryID account number
+| payeeAccountName | string | :heavy_check_mark: |  The name of the payment account held with a payment service provider to which the payment should be made. Information only required if different from the name of the payee / seller
+| payeePropId | string | :heavy_check_mark: |  National account number (not for SEPA)
+| payeeBic | string | :heavy_check_mark: |  Seller's banking institution, An identifier for the payment service provider with whom the payment account is managed, such as the BIC or a national bank code, if required. No identification scheme is to be used.
 
 ## addDocumentPaymentMeanToCreditTransfer
 
@@ -1472,9 +1472,9 @@ __Returns__ \ZugferdDocumentBuilder
 | rateApplicablePercent | float | :heavy_check_mark: | __BT-119, From BASIC WL__ The sales tax rate, expressed as the percentage applicable to the sales tax category in question. Note: The code of the sales tax category and the category-specific sales tax rate must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
 | exemptionReason | string | :heavy_check_mark: | __BT-120, From BASIC WL__ Reason for tax exemption (free text)
 | exemptionReasonCode | string | :heavy_check_mark: | __BT-121, From BASIC WL__ Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
-| lineTotalBasisAmount | float | :heavy_check_mark: | __BT-, From __ Tax rate goods amount
-| allowanceChargeBasisAmount | float | :heavy_check_mark: | __BT-, From __ Total amount of surcharges and deductions of the tax rate at document level
-| taxPointDate | DateTime | :heavy_check_mark: | __BT-, From __ Specification of a date, in accordance with the sales tax guideline, on which the sales tax for the seller and for the buyer becomes relevant for accounting, insofar as this date can be determined and differs from the invoice date Note: The tax collection date for VAT purposes is usually the date the goods were delivered or the service was completed (the base tax date). There are a few variations. For further information, please refer to Article 226 (7) of Council Directive 2006/112 / EC. This element is required if the date set for the sales tax return differs from the invoice date. Both the buyer and the seller should use the delivery date for VAT returns, if provided by the seller. This is not used in Germany. Instead, the delivery and service date must be specified.
+| lineTotalBasisAmount | float | :heavy_check_mark: |  Tax rate goods amount
+| allowanceChargeBasisAmount | float | :heavy_check_mark: |  Total amount of surcharges and deductions of the tax rate at document level
+| taxPointDate | DateTime | :heavy_check_mark: |  Specification of a date, in accordance with the sales tax guideline, on which the sales tax for the seller and for the buyer becomes relevant for accounting, insofar as this date can be determined and differs from the invoice date Note: The tax collection date for VAT purposes is usually the date the goods were delivered or the service was completed (the base tax date). There are a few variations. For further information, please refer to Article 226 (7) of Council Directive 2006/112 / EC. This element is required if the date set for the sales tax return differs from the invoice date. Both the buyer and the seller should use the delivery date for VAT returns, if provided by the seller. This is not used in Germany. Instead, the delivery and service date must be specified.
 | dueDateTypeCode | string | :heavy_check_mark: | __BT-8, From BASIC WL__ The code for the date on which sales tax becomes relevant for the seller and the buyer. The code must distinguish between the following entries from UNTDID 2005: - date of issue of the invoice document - actual delivery date - Date of payment. The VAT Collection Date Code is used when the VAT Collection Date is not known for VAT purposes when the invoice is issued. The semantic values cited in the standard, which are represented by the values 3, 35, 432 in UNTDID2005, are mapped to the following values of UNTDID2475, which is the relevant code list supported by CII 16B: - 5: date of issue of the invoice - 29: Delivery date, current status - 72: Paid to date In Germany, the date of delivery and service is decisive.
 
 ## addDocumentTaxSimple
@@ -1501,7 +1501,7 @@ __Returns__ \ZugferdDocumentBuilder
 | :------ | :------ | :-----: | :------
 | startdate | DateTime | :heavy_check_mark: | __BT-73, From BASIC WL__ Start of the billing period
 | endDate | DateTime | :heavy_check_mark: | __BT-74, From BASIC WL__ End of the billing period
-| description | string | :heavy_check_mark: | __BT-, From __ Further information of the billing period
+| description | string | :heavy_check_mark: |  Further information of the billing period
 
 ## addDocumentAllowanceCharge
 
@@ -1516,11 +1516,11 @@ __Returns__ \ZugferdDocumentBuilder
 | taxCategoryCode | string | :x: | __BT-95/BT-102, From BASIC WL__ A coded indication of which sales tax category applies to the surcharge or deduction at document level The following entries from UNTDID 5305 are used (details in brackets): - Standard rate (sales tax is due according to the normal procedure) - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero) - Tax exempt (USt./IGIC/IPSI) - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries) - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU) - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax applies) - IPSI (tax for Ceuta / Melilla) applies. The codes for the VAT category are as follows: - S = sales tax is due at the normal rate - Z = goods to be taxed according to the zero rate - E = tax exempt - AE = reversal of tax liability - K = VAT is not shown for intra-community deliveries - G = tax not levied due to export outside the EU - O = Outside the tax scope - L = IGIC (Canary Islands) - M = IPSI (Ceuta/Melilla)
 | taxTypeCode | string | :x: | __BT-95-0/BT-102-0, From BASIC WL__ Code for the VAT category of the surcharge or charge at document level. Note: Fixed value = "VAT"
 | rateApplicablePercent | float | :heavy_check_mark: | __BT-96/BT-103, From BASIC WL__ VAT rate for the surcharge or discount on document level. Note: The code of the sales tax category and the category-specific sales tax rate must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
-| sequence | float | :heavy_check_mark: | __BT-, From __ Calculation order
+| sequence | float | :heavy_check_mark: |  Calculation order
 | calculationPercent | float | :heavy_check_mark: | __BT-94/BT-101, From BASIC WL__ Percentage surcharge or discount at document level
 | basisAmount | float | :heavy_check_mark: | __BT-93/BT-100, From BASIC WL__ The base amount that may be used in conjunction with the percentage of the surcharge or discount at document level to calculate the amount of the discount at document level
-| basisQuantity | float | :heavy_check_mark: | __BT-, From __ Basismenge des Rabatts
-| basisQuantityUnitCode | string | :heavy_check_mark: | __BT-, From __ Einheit der Preisbasismenge - Codeliste: Rec. N°20 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass beide Listen kombiniert anzuwenden sind. - Codeliste: Rec. N°21 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass beide Listen kombiniert anzuwenden sind.
+| basisQuantity | float | :heavy_check_mark: |  Basismenge des Rabatts
+| basisQuantityUnitCode | string | :heavy_check_mark: |  Einheit der Preisbasismenge - Codeliste: Rec. N°20 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass beide Listen kombiniert anzuwenden sind. - Codeliste: Rec. N°21 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass beide Listen kombiniert anzuwenden sind.
 | reasonCode | string | :heavy_check_mark: | __BT-98/BT-105, From BASIC WL__ The reason given as a code for the surcharge or discount at document level. Note: Use entries from the UNTDID 5189 code list. The code of the reason for the surcharge or discount at document level and the reason for the surcharge or discount at document level must correspond to each other Code list: UNTDID 7161 Complete list, code list: UNTDID 5189 Restricted Include PEPPOL subset: - 41 - Bonus for works ahead of schedule - 42 - Other bonus - 60 - Manufacturer’s consumer discount - 62 - Due to military status - 63 - Due to work accident - 64 - Special agreement - 65 - Production error discount - 66 - New outlet discount - 67 - Sample discount - 68 - End-of-range discount - 70 - Incoterm discount - 71 - Point of sales threshold allowance - 88 - Material surcharge/deduction - 95 - Discount - 100 - Special rebate - 102 - Fixed long term - 103 - Temporary - 104 - Standard - 105 - Yearly turnover
 | reason | string | :heavy_check_mark: | __BT-97/BT-104, From BASIC WL__ The reason given in text form for the surcharge or discount at document level
 
@@ -1585,8 +1585,8 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | lineid | string | :x: | __BT-126, From BASIC__ A unique identifier for the relevant item within the invoice (item number)
-| lineStatusCode | string | :heavy_check_mark: | __BT-, From BASIC__ Indicates whether the invoice item contains prices that must be taken into account when calculating the invoice amount, or whether it only contains information. The following code should be used: TYPE_LINE
-| lineStatusReasonCode | string | :heavy_check_mark: | __BT-, From BASIC__ Adds the type to specify whether the invoice line is: - detail (normal position) - Subtotal - Information only  If the $lineStatusCode field is used, the LineStatusReasonCode field must use the following codes: - detail - grouping - information
+| lineStatusCode | string | :heavy_check_mark: | __BT-??, From BASIC__ Indicates whether the invoice item contains prices that must be taken into account when calculating the invoice amount, or whether it only contains information. The following code should be used: TYPE_LINE
+| lineStatusReasonCode | string | :heavy_check_mark: | __BT-??, From BASIC__ Adds the type to specify whether the invoice line is: - detail (normal position) - Subtotal - Information only  If the $lineStatusCode field is used, the LineStatusReasonCode field must use the following codes: - detail - grouping - information
 
 ## addNewTextPosition
 
@@ -1609,8 +1609,8 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | content | string | :heavy_check_mark: | __BT-127, From BASIC__ A free text that contains unstructured information that is relevant to the invoice item
-| contentCode | string | :heavy_check_mark: | __BT-, From __ Text modules agreed bilaterally, which are transmitted here as code.
-| subjectCode | string | :heavy_check_mark: | __BT-, From __ Free text for the position (code for the type) __Codelist:__ UNTDID 4451
+| contentCode | string | :heavy_check_mark: |  Text modules agreed bilaterally, which are transmitted here as code.
+| subjectCode | string | :heavy_check_mark: |  Free text for the position (code for the type) __Codelist:__ UNTDID 4451
 
 ## setDocumentPositionProductDetails
 
@@ -1698,7 +1698,7 @@ __Returns__ \ZugferdDocumentBuilder
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-13, From MINIMUM__ An identifier issued by the buyer for a referenced order (order number)
 | lineid | string | :x: | __BT-132, From EN 16931__ An identifier for a position within an order placed by the buyer. Note: Reference is made to the order reference at the document level.
-| issueddate | DateTime | :heavy_check_mark: | __BT-, From __ Date of order
+| issueddate | DateTime | :heavy_check_mark: |  Date of order
 
 ## setDocumentPositionContractReferencedDocument
 
@@ -1739,9 +1739,9 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :x: | 
-| lineid | string | :x: | 
-| issueddate | DateTime | :heavy_check_mark: | 
+| issuerassignedid | string | :x: |
+| lineid | string | :x: |
+| issueddate | DateTime | :heavy_check_mark: |
 
 ## setDocumentPositionGrossPrice
 
@@ -1765,16 +1765,16 @@ __Returns__ \ZugferdDocumentBuilder
 | :------ | :------ | :-----: | :------
 | actualAmount | float | :x: | __BT-147, From BASIC__ Discount on the item price. The total discount subtracted from the gross price to calculate the net price. Note: Only applies if the discount is given per unit and is not included in the gross price.
 | isCharge | bool | :x: | __BT-147-02, From BASIC__ Switch for surcharge/discount, if true then its an charge
-| calculationPercent | float | :heavy_check_mark: | __BT-, From BASIC__Discount/surcharge in percent. Up to level EN16931, only the final result of the discount (ActualAmount) is transferred
-| basisAmount | float | :heavy_check_mark: | __BT-, From BASIC__ Base amount of the discount/surcharge
-| reason | string | :heavy_check_mark: | __BT-, From BASIC__ Reason for surcharge/discount (free text)
-| taxTypeCode | string | :heavy_check_mark: | __BT-, From BASIC__
-| taxCategoryCode | string | :heavy_check_mark: | __BT-, From BASIC__
-| rateApplicablePercent | float | :heavy_check_mark: | __BT-, From BASIC__
-| sequence | float | :heavy_check_mark: | __BT-, From BASIC__
-| basisQuantity | float | :heavy_check_mark: | __BT-, From BASIC__
-| basisQuantityUnitCode | string | :heavy_check_mark: | __BT-, From BASIC__
-| reasonCode | string | :heavy_check_mark: | __BT-, From BASIC__
+| calculationPercent | float | :heavy_check_mark: | __BT-??, From BASIC__Discount/surcharge in percent. Up to level EN16931, only the final result of the discount (ActualAmount) is transferred
+| basisAmount | float | :heavy_check_mark: | __BT-??, From BASIC__ Base amount of the discount/surcharge
+| reason | string | :heavy_check_mark: | __BT-??, From BASIC__ Reason for surcharge/discount (free text)
+| taxTypeCode | string | :heavy_check_mark: | __BT-??, From BASIC__
+| taxCategoryCode | string | :heavy_check_mark: | __BT-??, From BASIC__
+| rateApplicablePercent | float | :heavy_check_mark: | __BT-??, From BASIC__
+| sequence | float | :heavy_check_mark: | __BT-??, From BASIC__
+| basisQuantity | float | :heavy_check_mark: | __BT-??, From BASIC__
+| basisQuantityUnitCode | string | :heavy_check_mark: | __BT-??, From BASIC__
+| reasonCode | string | :heavy_check_mark: | __BT-??, From BASIC__
 
 ## setDocumentPositionNetPrice
 
@@ -1796,12 +1796,12 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| categoryCode | string | :x: | __BT-, From __ Coded description of a sales tax category  The following entries from UNTDID 5305 are used (details in brackets): - Standard rate (sales tax is due according to the normal procedure) - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero) - Tax exempt (USt./IGIC/IPSI) - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries) - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU) - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax applies) - IPSI (tax for Ceuta / Melilla) applies.  The codes for the VAT category are as follows: - S = sales tax is due at the normal rate - Z = goods to be taxed according to the zero rate - E = tax exempt - AE = reversal of tax liability - K = VAT is not shown for intra-community deliveries - G = tax not levied due to export outside the EU - O = Outside the tax scope - L = IGIC (Canary Islands) - M = IPSI (Ceuta / Melilla)
-| typeCode | string | :x: | __BT-, From __ Coded description of a sales tax category. Note: Fixed value = "VAT"
-| rateApplicablePercent | float | :x: | __BT-, From __ The sales tax rate, expressed as the percentage applicable to the sales tax category in question. Note: The code of the sales tax category and the category-specific sales tax rate must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
-| calculatedAmount | float | :x: | __BT-, From __ The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying the amount to be taxed according to the sales tax category by the sales tax rate applicable for the sales tax category concerned
-| exemptionReason | string | :heavy_check_mark: | __BT-, From __ Reason for tax exemption (free text)
-| exemptionReasonCode | string | :heavy_check_mark: | __BT-, From __ Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
+| categoryCode | string | :x: |  Coded description of a sales tax category  The following entries from UNTDID 5305 are used (details in brackets): - Standard rate (sales tax is due according to the normal procedure) - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero) - Tax exempt (USt./IGIC/IPSI) - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries) - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU) - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax applies) - IPSI (tax for Ceuta / Melilla) applies.  The codes for the VAT category are as follows: - S = sales tax is due at the normal rate - Z = goods to be taxed according to the zero rate - E = tax exempt - AE = reversal of tax liability - K = VAT is not shown for intra-community deliveries - G = tax not levied due to export outside the EU - O = Outside the tax scope - L = IGIC (Canary Islands) - M = IPSI (Ceuta / Melilla)
+| typeCode | string | :x: |  Coded description of a sales tax category. Note: Fixed value = "VAT"
+| rateApplicablePercent | float | :x: |  The sales tax rate, expressed as the percentage applicable to the sales tax category in question. Note: The code of the sales tax category and the category-specific sales tax rate must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
+| calculatedAmount | float | :x: |  The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying the amount to be taxed according to the sales tax category by the sales tax rate applicable for the sales tax category concerned
+| exemptionReason | string | :heavy_check_mark: |  Reason for tax exemption (free text)
+| exemptionReasonCode | string | :heavy_check_mark: |  Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
 
 ## setDocumentPositionQuantity
 
@@ -1813,10 +1813,10 @@ __Returns__ \ZugferdDocumentBuilder
 | :------ | :------ | :-----: | :------
 | billedQuantity | float | :x: | __BT-129, From BASIC__ The quantity of individual items (goods or services) billed in the relevant line
 | billedQuantityUnitCode | string | :x: | __BT-130, From BASIC__ The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from the lists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" and UN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials (with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected. It should be noted that in most cases it is not necessary for buyers and sellers to fully implement these lists in their software. Sellers only need to support the entities necessary for their goods and services; Buyers only need to verify that the units used in the invoice match those in other documents (such as in Contracts, catalogs, orders and shipping notifications) match the units used.
-| chargeFreeQuantity | float | :heavy_check_mark: | __BT-, From __ Quantity, free of charge
-| chargeFreeQuantityUnitCpde | string | :heavy_check_mark: | __BT-, From __ Unit of measure code for the quantity free of charge
-| packageQuantity | float | :heavy_check_mark: | __BT-, From __ Number of packages
-| packageQuantityUnitCode | string | :heavy_check_mark: | __BT-, From __ Unit of measure code for number of packages
+| chargeFreeQuantity | float | :heavy_check_mark: |  Quantity, free of charge
+| chargeFreeQuantityUnitCpde | string | :heavy_check_mark: |  Unit of measure code for the quantity free of charge
+| packageQuantity | float | :heavy_check_mark: |  Number of packages
+| packageQuantityUnitCode | string | :heavy_check_mark: |  Unit of measure code for number of packages
 
 ## setDocumentPositionShipTo
 
@@ -2008,7 +2008,7 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| date | DateTime | :heavy_check_mark: | 
+| date | DateTime | :heavy_check_mark: |
 
 ## setDocumentPositionDespatchAdviceReferencedDocument
 
@@ -2018,9 +2018,9 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :x: | 
-| lineid | string | :heavy_check_mark: | 
-| issueddate | DateTime | :heavy_check_mark: | 
+| issuerassignedid | string | :x: |
+| lineid | string | :heavy_check_mark: |
+| issueddate | DateTime | :heavy_check_mark: |
 
 ## setDocumentPositionReceivingAdviceReferencedDocument
 
@@ -2030,9 +2030,9 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :x: | 
-| lineid | string | :heavy_check_mark: | 
-| issueddate | DateTime | :heavy_check_mark: | 
+| issuerassignedid | string | :x: |
+| lineid | string | :heavy_check_mark: |
+| issueddate | DateTime | :heavy_check_mark: |
 
 ## setDocumentPositionDeliveryNoteReferencedDocument
 
@@ -2042,9 +2042,9 @@ __Returns__ \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :x: | 
-| lineid | string | :heavy_check_mark: | 
-| issueddate | DateTime | :heavy_check_mark: | 
+| issuerassignedid | string | :x: |
+| lineid | string | :heavy_check_mark: |
+| issueddate | DateTime | :heavy_check_mark: |
 
 ## addDocumentPositionTax
 
@@ -2057,9 +2057,9 @@ __Returns__ \ZugferdDocumentBuilder
 | categoryCode | string | :x: | __BT-151, From BASIC__ Coded description of a sales tax category The following entries from UNTDID 5305 are used (details in brackets): - Standard rate (sales tax is due according to the normal procedure) - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero) - Tax exempt (USt./IGIC/IPSI) - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries) - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU) - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax applies) - IPSI (tax for Ceuta / Melilla) applies.  The codes for the VAT category are as follows: - S = sales tax is due at the normal rate - Z = goods to be taxed according to the zero rate - E = tax exempt - AE = reversal of tax liability - K = VAT is not shown for intra-community deliveries - G = tax not levied due to export outside the EU - O = Outside the tax scope - L = IGIC (Canary Islands) - M = IPSI (Ceuta / Melilla)
 | typeCode | string | :x: | __BT-151-0, From BASIC__ In EN 16931 only the tax type “sales tax” with the code “VAT” is supported. Should other types of tax be specified, such as an insurance tax or a mineral oil tax the EXTENDED profile must be used. The code for the tax type must then be taken from the code list UNTDID 5153.
 | rateApplicablePercent | float | :heavy_check_mark: | __BT-152, From BASIC__ The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the sales tax category and the category-specific sales tax rate  must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
-| calculatedAmount | float | :heavy_check_mark: | __BT-, From __ Tax amount. Information only for taxes that are not VAT.
-| exemptionReason | string | :heavy_check_mark: | __BT-, From __ Reason for tax exemption (free text)
-| exemptionReasonCode | string | :heavy_check_mark: | __BT-, From __ Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
+| calculatedAmount | float | :heavy_check_mark: |  Tax amount. Information only for taxes that are not VAT.
+| exemptionReason | string | :heavy_check_mark: |  Reason for tax exemption (free text)
+| exemptionReasonCode | string | :heavy_check_mark: |  Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
 
 ## setDocumentPositionBillingPeriod
 
@@ -2084,8 +2084,8 @@ __Returns__ \ZugferdDocumentBuilder
 | :------ | :------ | :-----: | :------
 | actualAmount | float | :x: | __BT-136/BT-141, From BASIC__ The surcharge/discount amount excluding sales tax
 | isCharge | bool | :x: | __BT-27-1/BT-28-1, From BASIC__ (true for BT-/ and false for /BT-) Switch that indicates whether the following data refer to an allowance or a discount, true means that
-| calculationPercent | float | :heavy_check_mark: | __BT-, From BASIC__ The percentage that may be used in conjunction with the base invoice line discount amount to calculate the invoice line discount amount
-| basisAmount | float | :heavy_check_mark: | __BT-, From BASIC__ The base amount that may be used in conjunction with the invoice line discount percentage to calculate the invoice line discount amount
+| calculationPercent | float | :heavy_check_mark: | __BT-??, From BASIC__ The percentage that may be used in conjunction with the base invoice line discount amount to calculate the invoice line discount amount
+| basisAmount | float | :heavy_check_mark: | __BT-??, From BASIC__ The base amount that may be used in conjunction with the invoice line discount percentage to calculate the invoice line discount amount
 | reasonCode | string | :heavy_check_mark: | __BT-140/BT-145, From BASIC__ The reason given as a code for the invoice line discount __Notes__ - Use entries from the UNTDID 5189 code list (discounts) or the UNTDID 7161 code list (surcharges). The invoice line discount reason code and the invoice line discount reason must match. - In the case of a discount, the code list UNTDID 5189 must be used. - In the event of a surcharge, the code list UNTDID 7161 must be used.  In particular, the following codes can be used: - AA = Advertising - ABL = Additional packaging - ADR = Other services - ADT = Pick-up - FC = Freight service - FI = Financing - LA = Labelling  Include PEPPOL subset: - 41 - Bonus for works ahead of schedule - 42 - Other bonus - 60 - Manufacturer’s consumer discount - 62 - Due to military status - 63 - Due to work accident - 64 - Special agreement - 65 - Production error discount - 66 - New outlet discount - 67 - Sample discount - 68 - End-of-range discount - 70 - Incoterm discount - 71 - Point of sales threshold allowance - 88 - Material surcharge/deduction - 95 - Discount - 100 - Special rebate - 102 - Fixed long term - 103 - Temporary - 104 - Standard - 105 - Yearly turnover  Codelists: UNTDID 7161 (Complete list), UNTDID 5189 (Restricted)
 | reason | string | :heavy_check_mark: | __BT-139/BT-144, From BASIC__ The reason given in text form for the invoice item discount/surcharge __Notes__ - The invoice line discount reason code (BT--140) and the invoice line discount reason (BT--139) must show the same allowance type. - Each line item discount (BG-27) must include a corresponding line discount reason (BT--139) or an appropriate line discount reason code (BT--140), or both. - The code for the reason for the charge at the invoice line level (BT--145) and the reason for the invoice line discount (BT--144) must show the same discount type
 
@@ -2098,7 +2098,7 @@ __Returns__ \ZugferdDocumentBuilder
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | lineTotalAmount | float | :x: | __BT-131, From BASIC__ The total amount of the invoice item. __Note:__ This is the "net" amount, that is, excluding sales tax, but including all surcharges and discounts applicable to the item level, as well as other taxes.
-| totalAllowanceChargeAmount | float | :heavy_check_mark: | __BT-, From __ Total amount of item surcharges and discounts
+| totalAllowanceChargeAmount | float | :heavy_check_mark: |  Total amount of item surcharges and discounts
 
 ## addDocumentPositionReceivableSpecifiedTradeAccountingAccount
 
@@ -2133,7 +2133,7 @@ __Returns__ mixed
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| parameterName | string | :x: | 
+| parameterName | string | :x: |
 
 ## deserialize
 
@@ -2143,7 +2143,7 @@ __Returns__ \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoek
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| xmlContent | mixed | :x: | 
+| xmlContent | mixed | :x: |
 
 ## serializeAsXml
 

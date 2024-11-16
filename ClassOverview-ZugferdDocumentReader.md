@@ -8,7 +8,7 @@ __Returns__ \ZugferdDocumentReader
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| xmlfilename | string | :x: | 
+| xmlfilename | string | :x: |
 
 ## readAndGuessFromContent
 
@@ -28,7 +28,7 @@ __Returns__ \ZugferdDocumentReader
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| binarydatadirectory | string | :x: | 
+| binarydatadirectory | string | :x: |
 
 ## getDocumentInformation
 
@@ -1278,8 +1278,8 @@ __Returns__ \ZugferdDocumentReader
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | 
-| issueddate | DateTime | :heavy_check_mark: | 
+| issuerassignedid | string | :heavy_check_mark: |
+| issueddate | DateTime | :heavy_check_mark: |
 
 ## getDocumentUltimateCustomerOrderReferencedDocuments
 
@@ -1423,7 +1423,7 @@ __Returns__ \ZugferdDocumentReader
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| allowanceCharge | array | :heavy_check_mark: | 
+| allowanceCharge | array | :heavy_check_mark: |
 
 ## firstDocumentAllowanceCharge
 
@@ -1496,7 +1496,7 @@ __Returns__ \ZugferdDocumentReader
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| paymentTerms | array | :heavy_check_mark: | 
+| paymentTerms | array | :heavy_check_mark: |
 
 ## firstDocumentPaymentTerms
 
@@ -1721,13 +1721,13 @@ __Returns__ \ZugferdDocumentReader
 | calculationPercent | float | :heavy_check_mark: | Discount/surcharge in percent. Up to level EN16931, only the final result of the discount (ActualAmount) is transferred
 | basisAmount | float | :heavy_check_mark: | Base amount of the discount/surcharge
 | reason | string | :heavy_check_mark: | Reason for surcharge/discount (free text)
-| taxTypeCode | string | :heavy_check_mark: | 
-| taxCategoryCode | string | :heavy_check_mark: | 
-| rateApplicablePercent | float | :heavy_check_mark: | 
-| sequence | float | :heavy_check_mark: | 
-| basisQuantity | float | :heavy_check_mark: | 
-| basisQuantityUnitCode | string | :heavy_check_mark: | 
-| reasonCode | string | :heavy_check_mark: | 
+| taxTypeCode | string | :heavy_check_mark: |
+| taxCategoryCode | string | :heavy_check_mark: |
+| rateApplicablePercent | float | :heavy_check_mark: |
+| sequence | float | :heavy_check_mark: |
+| basisQuantity | float | :heavy_check_mark: |
+| basisQuantityUnitCode | string | :heavy_check_mark: |
+| reasonCode | string | :heavy_check_mark: |
 
 ## getDocumentPositionNetPrice
 
@@ -1801,9 +1801,9 @@ __Returns__ \ZugferdDocumentReader
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | 
-| lineid | string | :heavy_check_mark: | 
-| issueddate | DateTime | :heavy_check_mark: | 
+| issuerassignedid | string | :heavy_check_mark: |
+| lineid | string | :heavy_check_mark: |
+| issueddate | DateTime | :heavy_check_mark: |
 
 ## getDocumentPositionDeliveryNoteReferencedDocument
 
@@ -1813,9 +1813,9 @@ __Returns__ \ZugferdDocumentReader
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | 
-| lineid | string | :heavy_check_mark: | 
-| issueddate | DateTime | :heavy_check_mark: | 
+| issuerassignedid | string | :heavy_check_mark: |
+| lineid | string | :heavy_check_mark: |
+| issueddate | DateTime | :heavy_check_mark: |
 
 ## firstDocumentPositionTax
 
@@ -2029,7 +2029,7 @@ __Returns__ mixed
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| parameterName | string | :x: | 
+| parameterName | string | :x: |
 
 ## deserialize
 
@@ -2039,7 +2039,7 @@ __Returns__ \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoek
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| xmlContent | mixed | :x: | 
+| xmlContent | mixed | :x: |
 
 ## serializeAsXml
 
