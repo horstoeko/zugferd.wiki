@@ -172,29 +172,6 @@ public function setDocumentBusinessProcess(string $id): \ZugferdDocumentBuilder
 | :------ | :------ | :-----: | :------
 | id | string | :x: | __BT-23, From MINIMUM__ Identifies the context of a business process where the transaction is taking place, thus allowing the buyer to process the invoice in an appropriate manner.<br/>__Note__: These data make it possible to define the purpose of the settlement (invoice of the authorised person, contractual partner, subcontractor, settlement document for a<br/>building contract etc.).
 
-### setDocumentGeneralPaymentInformation
-
-#### Summary
-
-Set general payment information
-
-#### Signature
-
-```php
-public function setDocumentGeneralPaymentInformation(
-	?string $creditorReferenceID = null,
-	?string $paymentReference = null
-): \ZugferdDocumentBuilder {
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| creditorReferenceID | string | :heavy_check_mark: | __BT-90, From BASIC WL__ Identifier of the creditor
-| paymentReference | string | :heavy_check_mark: | __BT-83, From BASIC WL__ Intended use for payment
-
 ### setIsDocumentCopy
 
 #### Summary
@@ -2665,6 +2642,29 @@ public function setDocumentDeliveryNoteReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-X-202, From EXTENDED__ Delivery slip number
 | issueddate | DateTime | :heavy_check_mark: | __BT-X-203, From EXTENDED__ Delivery slip date
+
+### setDocumentGeneralPaymentInformation
+
+#### Summary
+
+Set general payment information
+
+#### Signature
+
+```php
+public function setDocumentGeneralPaymentInformation(
+	?string $creditorReferenceID = null,
+	?string $paymentReference = null
+): \ZugferdDocumentBuilder {
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| creditorReferenceID | string | :heavy_check_mark: | __BT-90, From BASIC WL__ Identifier of the creditor
+| paymentReference | string | :heavy_check_mark: | __BT-83, From BASIC WL__ Intended use for payment
 
 ### addDocumentPaymentMean
 
