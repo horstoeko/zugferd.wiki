@@ -2768,7 +2768,7 @@ public function setDocumentDeliveryNoteReferencedDocument(
 
 Add detailed information on the payment method
 
-__Notes__<br/>- The SpecifiedTradeSettlementPaymentMeans element can only be repeated for each bank account if<br/>  several bank accounts are to be transferred for transfers. The code for the payment method in the Typecode<br/>  element must therefore not differ in the repetitions. The elements ApplicableTradeSettlementFinancialCard<br/>  and PayerPartyDebtorFinancialAccount must not be specified for bank transfers.
+__Notes__<br/><br/>The SpecifiedTradeSettlementPaymentMeans element can only be repeated for each bank account if<br/>several bank accounts are to be transferred for transfers. The code for the payment method in the Typecode<br/>element must therefore not differ in the repetitions. The elements ApplicableTradeSettlementFinancialCard<br/>and PayerPartyDebtorFinancialAccount must not be specified for bank transfers.
 
 #### Signature
 
@@ -2792,22 +2792,22 @@ public function addDocumentPaymentMean(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| typecode | string | :x: | __BT-81, From BASIC WL__ The expected or used means of payment, expressed as a code. The entries from the UNTDID 4461 code list must be used. A distinction should be made between SEPA and non-SEPA payments as well as between credit payments, direct debits, card payments and other means of payment In particular, the following codes can be used:<br/>- 10: cash - 20: check - 30: transfer - 42: Payment to bank account - 48: Card payment - 49: direct debit - 57: Standing order - 58: SEPA Credit Transfer - 59: SEPA Direct Debit - 97: Report
+| typecode | string | :x: | __BT-81, From BASIC WL__ The expected or used means of payment, expressed as a code. The entries from the UNTDID 4461 code list must be used. A distinction should be made between SEPA and non-SEPA payments as well as between credit payments, direct debits, card payments and other means of payment In particular, the following codes can be used:<br/>- 10: cash<br/>- 20: check<br/>- 30: transfer<br/>- 42: Payment to bank account<br/>- 48: Card payment<br/>- 49: direct debit<br/>- 57: Standing order<br/>- 58: SEPA Credit Transfer<br/>- 59: SEPA Direct Debit<br/>- 97: Report
 | information | string | :heavy_check_mark: | __BT-82, From EN 16931__ The expected or used means of payment expressed in text form, e.g. cash, bank transfer, direct debit, credit card, etc.
 | cardType | string | :heavy_check_mark: |  The type of the card
-| cardId | string | :heavy_check_mark: | __BT-84, From BASIC WL__ The primary account number (PAN) to which the card used for payment belongs. In accordance with card payment security standards, an invoice should never contain a full payment card master account number. The following specification of the PCI Security Standards Council currently applies: The first 6 and last 4 digits at most are to be displayed
-| cardHolderName | string | :heavy_check_mark: |  Name of the payment card holder
-| buyerIban | string | :heavy_check_mark: | __BT-91, From BASIC WL__ Direct debit: ID of the account to be debited
-| payeeIban | string | :heavy_check_mark: |  Transfer: A unique identifier for the financial account held with a payment service provider to which the payment should be made, e.g. Use an IBAN (in the case of a SEPA payment) for a national ProprietaryID account number
-| payeeAccountName | string | :heavy_check_mark: |  The name of the payment account held with a payment service provider to which the payment should be made. Information only required if different from the name of the payee / seller
-| payeePropId | string | :heavy_check_mark: |  National account number (not for SEPA)
-| payeeBic | string | :heavy_check_mark: |  Seller's banking institution, An identifier for the payment service provider with whom the payment account is managed, such as the BIC or a national bank code, if required. No identification scheme is to be used.
+| cardId | string | :heavy_check_mark: | __BT-87, From EN 16931__ The primary account number (PAN) to which the card used for payment belongs. In accordance with card payment security standards, an invoice should never contain a full payment card master account number. The following specification of the PCI Security Standards Council currently applies: The first 6 and last 4 digits at most are to be displayed
+| cardHolderName | string | :heavy_check_mark: | __BT-88, From EN 16931__ Name of the payment card holder
+| buyerIban | string | :heavy_check_mark: | __BT-91, From BASIC WL__ The account to be debited by the direct debit
+| payeeIban | string | :heavy_check_mark: | __BT-84, From BASIC WL__ A unique identifier for the financial account held with a payment service provider to which the payment should be made
+| payeeAccountName | string | :heavy_check_mark: | __BT-85, From BASIC WL__ The name of the payment account held with a payment service provider to which the payment should be made
+| payeePropId | string | :heavy_check_mark: | __BT-BT-84-0, From BASIC WL__ National account number (not for SEPA)
+| payeeBic | string | :heavy_check_mark: | __BT-86, From EN 16931__ An identifier for the payment service provider with which the payment account is held
 
 ### addDocumentPaymentMeanToCreditTransfer
 
 #### Summary
 
-Sets the document payment means to _SEPA Credit Transfer_<br/>German translation: _Überweisung_
+Sets the document payment means to _SEPA Credit Transfer_
 
 #### Signature
 
@@ -2826,11 +2826,11 @@ public function addDocumentPaymentMeanToCreditTransfer(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| payeeIban | string | :x: | Transfer: A unique identifier for the financial account held with a payment service provider to which<br/>the payment should be made, e.g. Use an IBAN (in the case of a SEPA payment) for a national ProprietaryID<br/>account number
-| payeeAccountName | string | :heavy_check_mark: | The name of the payment account held with a payment service provider to which the payment should be made.<br/>Information only required if different from the name of the payee / seller
-| payeePropId | string | :heavy_check_mark: | National account number (not for SEPA)
-| payeeBic | string | :heavy_check_mark: | Seller's banking institution, An identifier for the payment service provider with whom the payment account<br/>is managed, such as the BIC or a national bank code, if required. No identification scheme is to be used.
-| paymentReference | string | :heavy_check_mark: | Intended use for payment. It can also be set using `setDocumentGeneralPaymentInformation()`.
+| payeeIban | string | :x: | __BT-84, From BASIC WL__ A unique identifier for the financial account held with a payment service provider to which the payment should be made
+| payeeAccountName | string | :heavy_check_mark: | __BT-85, From BASIC WL__ The name of the payment account held with a payment service provider to which the payment should be made
+| payeePropId | string | :heavy_check_mark: | __BT-BT-84-0, From BASIC WL__ National account number (not for SEPA)
+| payeeBic | string | :heavy_check_mark: | __BT-86, From EN 16931__ An identifier for the payment service provider with which the payment account is held
+| paymentReference | string | :heavy_check_mark: | __BT-83, From BASIC WL__ A text value used to link the payment to the invoice issued by the seller
 
 ### addDocumentPaymentMeanToDirectDebit
 
@@ -2852,8 +2852,8 @@ public function addDocumentPaymentMeanToDirectDebit(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| buyerIban | string | :x: | Direct debit: ID of the account to be debited
-| creditorReferenceID | string | :heavy_check_mark: | Identifier of the creditor (German: "Gläubiger ID").<br/>It can also be set using `setDocumentGeneralPaymentInformation()`.
+| buyerIban | string | :x: | __BT-91, From BASIC WL__ The account to be debited by the direct debit
+| creditorReferenceID | string | :heavy_check_mark: | __BT-90, From BASIC WL__ Unique bank identifier of the payee or the seller assigned by the bank of the payee or the seller
 
 ### addDocumentPaymentMeanToPaymentCard
 
@@ -2876,9 +2876,9 @@ public function addDocumentPaymentMeanToPaymentCard(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| cardType | string | :x: | The type of the card, such as VISA, American Express, Master Card.
-| cardId | string | :x: | The primary account number (PAN) to which the card used for payment belongs. In accordance with card<br/>payment security standards, an invoice should never contain a full payment card master account number.<br/>The following specification of the PCI Security Standards Council currently applies: The first 6 and<br/>last 4 digits at most are to be displayed
-| cardHolderName | string | :heavy_check_mark: | Name of the payment card holder
+| cardType | string | :x: |  The type of the card
+| cardId | string | :x: | __BT-87, From EN 16931__ The primary account number (PAN) to which the card used for payment belongs. In accordance with card payment security standards, an invoice should never contain a full payment card master account number. The following specification of the PCI Security Standards Council currently applies: The first 6 and last 4 digits at most are to be displayed
+| cardHolderName | string | :heavy_check_mark: | __BT-88, From EN 16931__ Name of the payment card holder
 
 ### addDocumentTax
 
@@ -2909,17 +2909,17 @@ public function addDocumentTax(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| categoryCode | string | :x: | __BT-118, From BASIC WL__ Coded description of a sales tax category<br/>The following entries from UNTDID 5305 are used (details in brackets):<br/>- Standard rate (sales tax is due according to the normal procedure)<br/>- Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/>- Tax exempt (USt./IGIC/IPSI)<br/>- Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/>- VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/>- Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/>- Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/>- Canary Islands general indirect tax (IGIC tax applies)<br/>- IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/>- S = sales tax is due at the normal rate<br/>- Z = goods to be taxed according to the zero rate<br/>- E = tax exempt<br/>- AE = reversal of tax liability<br/>- K = VAT is not shown for intra-community deliveries<br/>- G = tax not levied due to export outside the EU<br/>- O = Outside the tax scope<br/>- L = IGIC (Canary Islands)<br/>- M = IPSI (Ceuta / Melilla)
+| categoryCode | string | :x: | __BT-118, From BASIC WL__ Coded description of a sales tax category<br/><br/>                                                  The following entries from UNTDID 5305 are used (details in brackets):<br/>                                                  - Standard rate (sales tax is due according to the normal procedure)<br/>                                                  - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/>                                                  - Tax exempt (USt./IGIC/IPSI)<br/>                                                  - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/>                                                  - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/>                                                  - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/>                                                  - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/>                                                  - Canary Islands general indirect tax (IGIC tax applies)<br/>                                                  - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>                                                  The codes for the VAT category are as follows:<br/>                                                  - S = sales tax is due at the normal rate<br/>                                                  - Z = goods to be taxed according to the zero rate<br/>                                                  - E = tax exempt<br/>                                                  - AE = reversal of tax liability<br/>                                                  - K = VAT is not shown for intra-community deliveries<br/>                                                  - G = tax not levied due to export outside the EU<br/>                                                  - O = Outside the tax scope<br/>                                                  - L = IGIC (Canary Islands)<br/>                                                  - M = IPSI (Ceuta / Melilla<br/>)
 | typeCode | string | :x: | __BT-118-0, From BASIC WL__ Coded description of a sales tax category. Note: Fixed value = "VAT"
 | basisAmount | float | :x: | __BT-116, From BASIC WL__ Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
 | calculatedAmount | float | :x: | __BT-117, From BASIC WL__ The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying the amount to be taxed according to the sales tax category by the sales tax rate applicable for the sales tax category concerned
 | rateApplicablePercent | float | :heavy_check_mark: | __BT-119, From BASIC WL__ The sales tax rate, expressed as the percentage applicable to the sales tax category in question. Note: The code of the sales tax category and the category-specific sales tax rate must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
 | exemptionReason | string | :heavy_check_mark: | __BT-120, From BASIC WL__ Reason for tax exemption (free text)
 | exemptionReasonCode | string | :heavy_check_mark: | __BT-121, From BASIC WL__ Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
-| lineTotalBasisAmount | float | :heavy_check_mark: |  Tax rate goods amount
-| allowanceChargeBasisAmount | float | :heavy_check_mark: |  Total amount of surcharges and deductions of the tax rate at document level
-| taxPointDate | DateTime | :heavy_check_mark: |  Specification of a date, in accordance with the sales tax guideline, on which the sales tax for the seller and for the buyer becomes relevant for accounting, insofar as this date can be determined and differs from the invoice date<br/>Note: The tax collection date for VAT purposes is usually the date the goods were delivered or the service was completed (the base tax date). There are a few variations. For further information, please refer to Article 226 (7) of Council Directive 2006/112 / EC. This element is required if the<br/>date set for the sales tax return differs from the invoice date. Both the buyer and the seller should use the delivery date for VAT returns, if provided by the seller. This is not used in Germany. Instead, the delivery and service date must be specified.
-| dueDateTypeCode | string | :heavy_check_mark: | __BT-8, From BASIC WL__ The code for the date on which sales tax becomes relevant for the seller and the buyer.<br/>The code must distinguish between the following entries from UNTDID 2005:<br/>- date of issue of the invoice document<br/>- actual delivery date<br/>- Date of payment.<br/>The VAT Collection Date Code is used when the VAT Collection Date is not known for VAT purposes<br/>when the invoice is issued.<br/>The semantic values cited in the standard, which are represented by the values 3, 35, 432 in<br/>UNTDID2005, are mapped to the following values of UNTDID2475, which is the relevant code list<br/>supported by CII 16B:<br/>- 5: date of issue of the invoice<br/>- 29: Delivery date, current status<br/>- 72: Paid to date<br/>In Germany, the date of delivery and service is decisive.
+| lineTotalBasisAmount | float | :heavy_check_mark: | __BT-X-262, From EXTENDED__ An amount used as the basis for calculating sales tax, duty or customs duty
+| allowanceChargeBasisAmount | float | :heavy_check_mark: | __BT-X-263, From EXTENDED__ Total amount Additions and deductions to the tax rate at document level
+| taxPointDate | DateTime | :heavy_check_mark: | __BT-7-00, From EN 16931__ Date on which tax is due. This is not used in Germany. Instead, the delivery and service date must be specified.
+| dueDateTypeCode | string | :heavy_check_mark: | __BT-8, From BASIC WL__ The code for the date on which sales tax becomes relevant for the seller and the buyer.<br/><br/>The code must distinguish between the following entries from UNTDID 2005:<br/>- date of issue of the invoice document<br/>- actual delivery date<br/>- Date of payment.<br/><br/>The VAT Collection Date Code is used when the VAT Collection Date is not known for VAT purposes<br/>when the invoice is issued.<br/><br/>The semantic values cited in the standard, which are represented by the values 3, 35, 432 in<br/>UNTDID2005, are mapped to the following values of UNTDID2475, which is the relevant code list<br/>supported by CII 16B:<br/>- 5: date of issue of the invoice<br/>- 29: Delivery date, current status<br/>- 72: Paid to date
 
 ### addDocumentTaxSimple
 
