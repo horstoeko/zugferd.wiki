@@ -225,58 +225,6 @@ public function setIsTestDocument(): \ZugferdDocumentBuilder
 
 ```
 
-### setDocumentSummation
-
-#### Summary
-
-Document money summation
-
-#### Signature
-
-```php
-public function setDocumentSummation(
-	float $grandTotalAmount,
-	float $duePayableAmount,
-	?float $lineTotalAmount = null,
-	?float $chargeTotalAmount = null,
-	?float $allowanceTotalAmount = null,
-	?float $taxBasisTotalAmount = null,
-	?float $taxTotalAmount = null,
-	?float $roundingAmount = null,
-	?float $totalPrepaidAmount = null
-): \ZugferdDocumentBuilder {
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| grandTotalAmount | float | :x: | __BT-112, From MINIMUM__ Total invoice amount including sales tax
-| duePayableAmount | float | :x: | __BT-115, From MINIMUM__ Payment amount due
-| lineTotalAmount | float | :heavy_check_mark: | __BT-106, From BASIC WL__ Sum of the net amounts of all invoice items
-| chargeTotalAmount | float | :heavy_check_mark: | __BT-108, From BASIC WL__ Sum of the surcharges at document level
-| allowanceTotalAmount | float | :heavy_check_mark: | __BT-107, From BASIC WL__ Sum of the discounts at document level
-| taxBasisTotalAmount | float | :heavy_check_mark: | __BT-109, From MINIMUM__ Total invoice amount excluding sales tax
-| taxTotalAmount | float | :heavy_check_mark: | __BT-110/111, From MINIMUM/BASIC WL__ if BT-6 is not null $taxTotalAmount = BT-111. Total amount of the invoice sales tax, Total tax amount in the booking currency
-| roundingAmount | float | :heavy_check_mark: | __BT-114, From EN 16931__ Rounding amount
-| totalPrepaidAmount | float | :heavy_check_mark: | __BT-113, From BASIC WL__ Prepayment amount
-
-### initDocumentSummation
-
-#### Summary
-
-Initilize the main document summation
-
-#### Signature
-
-```php
-public function initDocumentSummation(): \ZugferdDocumentBuilder
-{
-}
-
-```
-
 ### setForeignCurrency
 
 #### Summary
@@ -3125,6 +3073,58 @@ public function addDocumentReceivableSpecifiedTradeAccountingAccount(
 | :------ | :------ | :-----: | :------
 | id | string | :heavy_check_mark: | __BT-19, From BASIC WL__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
 | typeCode | string | :heavy_check_mark: | __BT-X-290, From EXTENDED__ Type of the posting reference<br/><br/>Allowed values:<br/>- 1 Financial<br/>- 2 Subsidiary<br/>- 3 Budget<br/>- 4 Cost Accounting<br/>- 5 Payable<br/>- 6 Job Cose Accounting
+
+### initDocumentSummation
+
+#### Summary
+
+Initilize the main document summation
+
+#### Signature
+
+```php
+public function initDocumentSummation(): \ZugferdDocumentBuilder
+{
+}
+
+```
+
+### setDocumentSummation
+
+#### Summary
+
+Document money summation
+
+#### Signature
+
+```php
+public function setDocumentSummation(
+	float $grandTotalAmount,
+	float $duePayableAmount,
+	?float $lineTotalAmount = null,
+	?float $chargeTotalAmount = null,
+	?float $allowanceTotalAmount = null,
+	?float $taxBasisTotalAmount = null,
+	?float $taxTotalAmount = null,
+	?float $roundingAmount = null,
+	?float $totalPrepaidAmount = null
+): \ZugferdDocumentBuilder {
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| grandTotalAmount | float | :x: | __BT-112, From MINIMUM__ Total invoice amount including sales tax
+| duePayableAmount | float | :x: | __BT-115, From MINIMUM__ Payment amount due
+| lineTotalAmount | float | :heavy_check_mark: | __BT-106, From BASIC WL__ Sum of the net amounts of all invoice items
+| chargeTotalAmount | float | :heavy_check_mark: | __BT-108, From BASIC WL__ Sum of the surcharges at document level
+| allowanceTotalAmount | float | :heavy_check_mark: | __BT-107, From BASIC WL__ Sum of the discounts at document level
+| taxBasisTotalAmount | float | :heavy_check_mark: | __BT-109, From MINIMUM__ Total invoice amount excluding sales tax
+| taxTotalAmount | float | :heavy_check_mark: | __BT-110/111, From MINIMUM/BASIC WL__ if BT-6 is not null $taxTotalAmount = BT-111. Total amount of the invoice sales tax, Total tax amount in the booking currency
+| roundingAmount | float | :heavy_check_mark: | __BT-114, From EN 16931__ Rounding amount
+| totalPrepaidAmount | float | :heavy_check_mark: | __BT-113, From BASIC WL__ Prepayment amount
 
 ### addNewPosition
 
