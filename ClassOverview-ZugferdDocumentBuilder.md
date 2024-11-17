@@ -2909,7 +2909,7 @@ public function addDocumentTax(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| categoryCode | string | :x: | __BT-118, From BASIC WL__ Coded description of a sales tax category<br/><br/>                                                  The following entries from UNTDID 5305 are used (details in brackets):<br/>                                                  - Standard rate (sales tax is due according to the normal procedure)<br/>                                                  - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/>                                                  - Tax exempt (USt./IGIC/IPSI)<br/>                                                  - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/>                                                  - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/>                                                  - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/>                                                  - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/>                                                  - Canary Islands general indirect tax (IGIC tax applies)<br/>                                                  - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>                                                  The codes for the VAT category are as follows:<br/>                                                  - S = sales tax is due at the normal rate<br/>                                                  - Z = goods to be taxed according to the zero rate<br/>                                                  - E = tax exempt<br/>                                                  - AE = reversal of tax liability<br/>                                                  - K = VAT is not shown for intra-community deliveries<br/>                                                  - G = tax not levied due to export outside the EU<br/>                                                  - O = Outside the tax scope<br/>                                                  - L = IGIC (Canary Islands)<br/>                                                  - M = IPSI (Ceuta / Melilla<br/>)
+| categoryCode | string | :x: | __BT-118, From BASIC WL__ Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/>- Standard rate (sales tax is due according to the normal procedure)<br/>- Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/>- Tax exempt (USt./IGIC/IPSI)<br/>- Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/>- VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/>- Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/>- Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/>- Canary Islands general indirect tax (IGIC tax applies)<br/>- IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/>- S = sales tax is due at the normal rate<br/>- Z = goods to be taxed according to the zero rate<br/>- E = tax exempt<br/>- AE = reversal of tax liability<br/>- K = VAT is not shown for intra-community deliveries<br/>- G = tax not levied due to export outside the EU<br/>- O = Outside the tax scope<br/>- L = IGIC (Canary Islands)<br/>- M = IPSI (Ceuta / Melilla)
 | typeCode | string | :x: | __BT-118-0, From BASIC WL__ Coded description of a sales tax category. Note: Fixed value = "VAT"
 | basisAmount | float | :x: | __BT-116, From BASIC WL__ Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
 | calculatedAmount | float | :x: | __BT-117, From BASIC WL__ The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying the amount to be taxed according to the sales tax category by the sales tax rate applicable for the sales tax category concerned
@@ -2944,11 +2944,11 @@ public function addDocumentTaxSimple(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| categoryCode | string | :x: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| typeCode | string | :x: | Coded description of a sales tax category. Note: Fixed value = "VAT"
-| basisAmount | float | :x: | Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
-| calculatedAmount | float | :x: | The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying<br/>the amount to be taxed according to the sales tax category by the sales tax rate applicable<br/>for the sales tax category concerned
-| rateApplicablePercent | float | :heavy_check_mark: | The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
+| categoryCode | string | :x: | __BT-118, From BASIC WL__ Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/>- Standard rate (sales tax is due according to the normal procedure)<br/>- Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/>- Tax exempt (USt./IGIC/IPSI)<br/>- Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/>- VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/>- Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/>- Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/>- Canary Islands general indirect tax (IGIC tax applies)<br/>- IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/>- S = sales tax is due at the normal rate<br/>- Z = goods to be taxed according to the zero rate<br/>- E = tax exempt<br/>- AE = reversal of tax liability<br/>- K = VAT is not shown for intra-community deliveries<br/>- G = tax not levied due to export outside the EU<br/>- O = Outside the tax scope<br/>- L = IGIC (Canary Islands)<br/>- M = IPSI (Ceuta / Melilla)
+| typeCode | string | :x: | __BT-118-0, From BASIC WL__ Coded description of a sales tax category. Note: Fixed value = "VAT"
+| basisAmount | float | :x: | __BT-116, From BASIC WL__ Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
+| calculatedAmount | float | :x: | __BT-117, From BASIC WL__ The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying the amount to be taxed according to the sales tax category by the sales tax rate applicable for the sales tax category concerned
+| rateApplicablePercent | float | :heavy_check_mark: | __BT-119, From BASIC WL__ The sales tax rate, expressed as the percentage applicable to the sales tax category in question. Note: The code of the sales tax category and the category-specific sales tax rate must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
 
 ### setDocumentBillingPeriod
 
@@ -2973,7 +2973,7 @@ public function setDocumentBillingPeriod(
 | :------ | :------ | :-----: | :------
 | startdate | DateTime | :heavy_check_mark: | __BT-73, From BASIC WL__ Start of the billing period
 | endDate | DateTime | :heavy_check_mark: | __BT-74, From BASIC WL__ End of the billing period
-| description | string | :heavy_check_mark: |  Further information of the billing period
+| description | string | :heavy_check_mark: |  Further information of the billing period (Obsolete)
 
 ### addDocumentAllowanceCharge
 
@@ -3007,22 +3007,22 @@ public function addDocumentAllowanceCharge(
 | :------ | :------ | :-----: | :------
 | actualAmount | float | :x: | __BT-92/BT-99, From BASIC WL__ Amount of the surcharge or discount at document level
 | isCharge | bool | :x: | __BT-20-1/BT-21-1, From BASIC WL__ Switch that indicates whether the following data refer to an surcharge or a discount, true means that this an charge
-| taxCategoryCode | string | :x: | __BT-95/BT-102, From BASIC WL__ A coded indication of which sales tax category applies to the surcharge or deduction at document level<br/>The following entries from UNTDID 5305 are used (details in brackets):<br/>- Standard rate (sales tax is due according to the normal procedure)<br/>- Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/>- Tax exempt (USt./IGIC/IPSI)<br/>- Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/>- VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/>- Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/>- Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/>- Canary Islands general indirect tax (IGIC tax applies)<br/>- IPSI (tax for Ceuta / Melilla) applies.<br/>The codes for the VAT category are as follows:<br/>- S = sales tax is due at the normal rate<br/>- Z = goods to be taxed according to the zero rate<br/>- E = tax exempt<br/>- AE = reversal of tax liability<br/>- K = VAT is not shown for intra-community deliveries<br/>- G = tax not levied due to export outside the EU<br/>- O = Outside the tax scope<br/>- L = IGIC (Canary Islands)<br/>- M = IPSI (Ceuta/Melilla)
+| taxCategoryCode | string | :x: | __BT-95/BT-102, From BASIC WL__ A coded indication of which sales tax category applies to the surcharge or deduction at document level<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/>- Standard rate (sales tax is due according to the normal procedure)<br/>- Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/>- Tax exempt (USt./IGIC/IPSI)<br/>- Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/>- VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/>- Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/>- Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/>- Canary Islands general indirect tax (IGIC tax applies)<br/>- IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/>- S = sales tax is due at the normal rate<br/>- Z = goods to be taxed according to the zero rate<br/>- E = tax exempt<br/>- AE = reversal of tax liability<br/>- K = VAT is not shown for intra-community deliveries<br/>- G = tax not levied due to export outside the EU<br/>- O = Outside the tax scope<br/>- L = IGIC (Canary Islands)<br/>- M = IPSI (Ceuta/Melilla)
 | taxTypeCode | string | :x: | __BT-95-0/BT-102-0, From BASIC WL__ Code for the VAT category of the surcharge or charge at document level. Note: Fixed value = "VAT"
 | rateApplicablePercent | float | :heavy_check_mark: | __BT-96/BT-103, From BASIC WL__ VAT rate for the surcharge or discount on document level. Note: The code of the sales tax category and the category-specific sales tax rate must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
-| sequence | float | :heavy_check_mark: |  Calculation order
+| sequence | float | :heavy_check_mark: | __BT-X-265, From EXTENDED__ Calculation order
 | calculationPercent | float | :heavy_check_mark: | __BT-94/BT-101, From BASIC WL__ Percentage surcharge or discount at document level
 | basisAmount | float | :heavy_check_mark: | __BT-93/BT-100, From BASIC WL__ The base amount that may be used in conjunction with the percentage of the surcharge or discount at document level to calculate the amount of the discount at document level
-| basisQuantity | float | :heavy_check_mark: |  Basismenge des Rabatts
-| basisQuantityUnitCode | string | :heavy_check_mark: |  Einheit der Preisbasismenge<br/>- Codeliste: Rec. N°20 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>beide Listen kombiniert anzuwenden sind.<br/>- Codeliste: Rec. N°21 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>beide Listen kombiniert anzuwenden sind.
-| reasonCode | string | :heavy_check_mark: | __BT-98/BT-105, From BASIC WL__ The reason given as a code for the surcharge or discount at document level. Note: Use entries from the UNTDID 5189 code list. The code of the reason for the surcharge or discount at document level and the reason for the surcharge or discount at document level must correspond to each other<br/>Code list: UNTDID 7161 Complete list, code list: UNTDID 5189 Restricted<br/>Include PEPPOL subset:<br/>- 41 - Bonus for works ahead of schedule<br/>- 42 - Other bonus<br/>- 60 - Manufacturer’s consumer discount<br/>- 62 - Due to military status<br/>- 63 - Due to work accident<br/>- 64 - Special agreement<br/>- 65 - Production error discount<br/>- 66 - New outlet discount<br/>- 67 - Sample discount<br/>- 68 - End-of-range discount<br/>- 70 - Incoterm discount<br/>- 71 - Point of sales threshold allowance<br/>- 88 - Material surcharge/deduction<br/>- 95 - Discount<br/>- 100 - Special rebate<br/>- 102 - Fixed long term<br/>- 103 - Temporary<br/>- 104 - Standard<br/>- 105 - Yearly turnover
+| basisQuantity | float | :heavy_check_mark: | __BT-X-266, From EXTENDED__ Base quantity of the discount
+| basisQuantityUnitCode | string | :heavy_check_mark: | __BT-X-267, From EXTENDED__ Unit of the price base quantity
+| reasonCode | string | :heavy_check_mark: | __BT-98/BT-105, From BASIC WL__ The reason given as a code for the surcharge or discount at document level. Note: Use entries from the UNTDID 5189 code list. The code of the reason for the surcharge or discount at document level and the reason for the surcharge or discount at document level must correspond to each other<br/><br/>Code list: UNTDID 7161 Complete list, code list: UNTDID 5189 Restricted<br/>Include PEPPOL subset:<br/>- 41 - Bonus for works ahead of schedule<br/>- 42 - Other bonus<br/>- 60 - Manufacturer’s consumer discount<br/>- 62 - Due to military status<br/>- 63 - Due to work accident<br/>- 64 - Special agreement<br/>- 65 - Production error discount<br/>- 66 - New outlet discount<br/>- 67 - Sample discount<br/>- 68 - End-of-range discount<br/>- 70 - Incoterm discount<br/>- 71 - Point of sales threshold allowance<br/>- 88 - Material surcharge/deduction<br/>- 95 - Discount<br/>- 100 - Special rebate<br/>- 102 - Fixed long term<br/>- 103 - Temporary<br/>- 104 - Standard<br/>- 105 - Yearly turnover
 | reason | string | :heavy_check_mark: | __BT-97/BT-104, From BASIC WL__ The reason given in text form for the surcharge or discount at document level
 
 ### addDocumentLogisticsServiceCharge
 
 #### Summary
 
-Add a logistical service fees (On document level)
+Add detailed information on logistics service fees
 
 #### Signature
 
@@ -3041,11 +3041,11 @@ public function addDocumentLogisticsServiceCharge(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| description | string | :x: | Identification of the service fee
-| appliedAmount | float | :x: | Amount of the service fee
-| taxTypeCodes | array | :heavy_check_mark: | Coded description of a sales tax category. Note: Fixed value = "VAT"
-| taxCategoryCodes | array | :heavy_check_mark: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| rateApplicablePercents | array | :heavy_check_mark: | The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
+| description | string | :x: | __BT-X-271, From EXTENDED__ Identification of the service fee
+| appliedAmount | float | :x: | __BT-X-272, From EXTENDED__ Amount of the service fee
+| taxTypeCodes | array | :heavy_check_mark: | __BT-X-273-0, From EXTENDED__ Code of the Tax type. Note: Fixed value = "VAT"
+| taxCategoryCodes | array | :heavy_check_mark: | __BT-X-273, From EXTENDED__ Code of the VAT category
+| rateApplicablePercents | array | :heavy_check_mark: | __BT-X-274, From EXTENDED__ The sales tax rate, expressed as the percentage applicable to the sales tax category in question. Note: The code of the sales tax category and the category-specific sales tax rate must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
 
 ### addDocumentPaymentTerm
 
@@ -3070,7 +3070,7 @@ public function addDocumentPaymentTerm(
 | :------ | :------ | :-----: | :------
 | description | string | :heavy_check_mark: | __BT-20, From _BASIC WL__ A text description of the payment terms that apply to the payment amount due (including a description of possible penalties). Note: This element can contain multiple lines and multiple conditions.
 | dueDate | DateTime | :heavy_check_mark: | __BT-9, From BASIC WL__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT-20.
-| directDebitMandateID | string | :heavy_check_mark: | __BT-89, From BASIC WL__ Unique identifier assigned by the payee to reference the direct debit authorization.<br/>__Note:__ Used to inform the buyer in advance about a SEPA direct debit. __Synonym:__ mandate reference for SEPA
+| directDebitMandateID | string | :heavy_check_mark: | __BT-89, From BASIC WL__ Unique identifier assigned by the payee to reference the direct debit authorization.
 
 ### addDiscountTermsToPaymentTerms
 
@@ -3096,12 +3096,12 @@ public function addDiscountTermsToPaymentTerms(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| calculationPercent | float | :heavy_check_mark: | Percentage of the down payment
-| basisDateTime | DateTime | :heavy_check_mark: | Due date reference date
-| basisPeriodMeasureValue | float | :heavy_check_mark: | Due period
-| basisPeriodMeasureUnitCode | string | :heavy_check_mark: | Due period, unit
-| basisAmount | float | :heavy_check_mark: | Base amount of the down payment
-| actualDiscountAmount | float | :heavy_check_mark: | Amount of the down payment
+| calculationPercent | float | :heavy_check_mark: | __BT-X-286, From EXTENDED__ Percentage of the down payment
+| basisDateTime | DateTime | :heavy_check_mark: | __BT-X-282, From EXTENDED__ Due date reference date
+| basisPeriodMeasureValue | float | :heavy_check_mark: | __BT-X-284, From EXTENDED__ Maturity period (basis)
+| basisPeriodMeasureUnitCode | string | :heavy_check_mark: | __BT-X-284, From EXTENDED__ Maturity period (unit)
+| basisAmount | float | :heavy_check_mark: | __BT-X-284, From EXTENDED__ Base amount of the payment discount
+| actualDiscountAmount | float | :heavy_check_mark: | __BT-X-287, From EXTENDED__ Amount of the payment discount
 
 ### addDocumentReceivableSpecifiedTradeAccountingAccount
 
@@ -3124,7 +3124,7 @@ public function addDocumentReceivableSpecifiedTradeAccountingAccount(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | id | string | :heavy_check_mark: | __BT-19, From BASIC WL__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
-| typeCode | string | :heavy_check_mark: | __BT-X-290, From EXTENDED__ Type of the posting reference<br/>Allowed values:<br/>- 1 Financial<br/>- 2 Subsidiary<br/>- 3 Budget<br/>- 4 Cost Accounting<br/>- 5 Payable<br/>- 6 Job Cose Accounting
+| typeCode | string | :heavy_check_mark: | __BT-X-290, From EXTENDED__ Type of the posting reference<br/><br/>Allowed values:<br/>- 1 Financial<br/>- 2 Subsidiary<br/>- 3 Budget<br/>- 4 Cost Accounting<br/>- 5 Payable<br/>- 6 Job Cose Accounting
 
 ### addNewPosition
 
