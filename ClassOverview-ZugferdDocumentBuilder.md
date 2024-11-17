@@ -2919,7 +2919,7 @@ public function addDocumentTax(
 | lineTotalBasisAmount | float | :heavy_check_mark: | __BT-X-262, From EXTENDED__ An amount used as the basis for calculating sales tax, duty or customs duty
 | allowanceChargeBasisAmount | float | :heavy_check_mark: | __BT-X-263, From EXTENDED__ Total amount Additions and deductions to the tax rate at document level
 | taxPointDate | DateTime | :heavy_check_mark: | __BT-7-00, From EN 16931__ Date on which tax is due. This is not used in Germany. Instead, the delivery and service date must be specified.
-| dueDateTypeCode | string | :heavy_check_mark: | __BT-8, From BASIC WL__ The code for the date on which sales tax becomes relevant for the seller and the buyer.<br/><br/>The code must distinguish between the following entries from UNTDID 2005:<br/>- date of issue of the invoice document<br/>- actual delivery date<br/>- Date of payment.<br/><br/>The VAT Collection Date Code is used when the VAT Collection Date is not known for VAT purposes<br/>when the invoice is issued.<br/><br/>The semantic values cited in the standard, which are represented by the values 3, 35, 432 in<br/>UNTDID2005, are mapped to the following values of UNTDID2475, which is the relevant code list<br/>supported by CII 16B:<br/>- 5: date of issue of the invoice<br/>- 29: Delivery date, current status<br/>- 72: Paid to date
+| dueDateTypeCode | string | :heavy_check_mark: | __BT-8, From BASIC WL__ The code for the date on which the VAT becomes relevant for settlement for the seller and for the buyer<br/><br/>The code must distinguish between the following entries from UNTDID 2005:<br/>- 5 - date of issue of the invoice document<br/>- 29 - actual delivery date<br/>- 72 - Date of payment.
 
 ### addDocumentTaxSimple
 
