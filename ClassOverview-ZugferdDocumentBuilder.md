@@ -557,7 +557,7 @@ public function setDocumentSellerContact(
 
 #### Summary
 
-Add detailed information on the seller's contact person (EXTENDED Profile only)
+Add an (additional) contact to the seller party (EXTENDED Profile only)
 
 #### Signature
 
@@ -693,8 +693,8 @@ public function addDocumentBuyerTaxRegistration(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: | __BT-48-0, From BASIC WL__ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: | __BT-48, From BASIC WL__ Tax number of the seller or sales tax identification number of the seller. Tax number of the seller or sales tax identification number of the (FC = Tax number, VA = Sales tax number)
+| taxregtype | string | :heavy_check_mark: | __BT-48-0, From BASIC WL__ Type of tax number (FC = Tax number, VA = Sales tax identification number)
+| taxregid | string | :heavy_check_mark: | __BT-48, From BASIC WL__ Tax number or sales tax identification number
 
 ### setDocumentBuyerAddress
 
@@ -779,15 +779,15 @@ public function setDocumentBuyerContact(
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | __BT-56, From EN 16931__ Contact point for a legal entity, such as a personal name of the contact person
 | contactdepartmentname | string | :heavy_check_mark: | __BT-56-0, From EN 16931__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-57, From EN 16931__ Detailed information on the buyer's phone number
-| contactfaxno | string | :heavy_check_mark: | __BT-X-115, From EXTENDED__ Detailed information on the buyer's fax number
-| contactemailadd | string | :heavy_check_mark: | __BT-58, From EN 16931__ Detailed information on the buyer's email address
+| contactphoneno | string | :heavy_check_mark: | __BT-57, From EN 16931__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-115, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-58, From EN 16931__ An e-mail address of the contact point
 
 ### addDocumentBuyerContact
 
 #### Summary
 
-Add detailed information on the buyers's contact person (EXTENDED Profile only)
+Add an (additional) contact to the buyer party contact person (EXTENDED Profile only)
 
 #### Signature
 
@@ -808,9 +808,9 @@ public function addDocumentBuyerContact(
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | __BT-56, From EN 16931__ Contact point for a legal entity, such as a personal name of the contact person
 | contactdepartmentname | string | :heavy_check_mark: | __BT-56-0, From EN 16931__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-57, From EN 16931__ Detailed information on the buyer's phone number
-| contactfaxno | string | :heavy_check_mark: | __BT-X-115, From EXTENDED__ Detailed information on the buyer's fax number
-| contactemailadd | string | :heavy_check_mark: | __BT-58, From EN 16931__ Detailed information on the buyer's email address
+| contactphoneno | string | :heavy_check_mark: | __BT-57, From EN 16931__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-115, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-58, From EN 16931__ An e-mail address of the contact point
 
 ### setDocumentBuyerCommunication
 
@@ -901,8 +901,8 @@ public function addDocumentSellerTaxRepresentativeTaxRegistration(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: | __BT-63-0, From BASIC WL__ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: | __BT-63, From BASIC WL__ Tax number of the seller or sales tax identification number of the seller
+| taxregtype | string | :heavy_check_mark: | __BT-63-0, From BASIC WL__ Type of tax number (FC = Tax number, VA = Sales tax identification number)
+| taxregid | string | :heavy_check_mark: | __BT-63, From BASIC WL__ Tax number or sales tax identification number
 
 ### setDocumentSellerTaxRepresentativeAddress
 
@@ -995,7 +995,7 @@ public function setDocumentSellerTaxRepresentativeContact(
 
 #### Summary
 
-Add detailed information on the seller's tax representative party contact person (EXTENDED Profile only)
+Add an (additional) contact to the seller's tax representative party (EXTENDED Profile only)
 
 #### Signature
 
@@ -1088,8 +1088,8 @@ public function addDocumentProductEndUserTaxRegistration(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: |  Type of tax number of the product end user (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: |  Tax number of the product end user or sales tax identification number of the product end user
+| taxregtype | string | :heavy_check_mark: |  Type of tax number (FC = Tax number, VA = Sales tax identification number)
+| taxregid | string | :heavy_check_mark: |  Tax number or sales tax identification number
 
 ### setDocumentProductEndUserAddress
 
@@ -1174,15 +1174,15 @@ public function setDocumentProductEndUserContact(
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | __BT-X-131, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
 | contactdepartmentname | string | :heavy_check_mark: | __BT-X-132, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-X-133, From EXTENDED__ Detailed information on the product end user's phone number
-| contactfaxno | string | :heavy_check_mark: | __BT-X-134, From EXTENDED__ Detailed information on the product end user's fax number
-| contactemailadd | string | :heavy_check_mark: | __BT-X-135, From EXTENDED__ Detailed information on the product end user's email address
+| contactphoneno | string | :heavy_check_mark: | __BT-X-133, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-134, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-135, From EXTENDED__ An e-mail address of the contact point
 
 ### addDocumentProductEndUserContact
 
 #### Summary
 
-Add contact of the Product Enduser party (EXTENDED Profile only)
+Add an (additional) contact to the Product Enduser party (EXTENDED Profile only)
 
 #### Signature
 
@@ -1203,9 +1203,9 @@ public function addDocumentProductEndUserContact(
 | :------ | :------ | :-----: | :------
 | contactpersonname | string | :heavy_check_mark: | __BT-X-131, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
 | contactdepartmentname | string | :heavy_check_mark: | __BT-X-132, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-X-133, From EXTENDED__ Detailed information on the product end user's phone number
-| contactfaxno | string | :heavy_check_mark: | __BT-X-134, From EXTENDED__ Detailed information on the product end user's fax number
-| contactemailadd | string | :heavy_check_mark: | __BT-X-135, From EXTENDED__ Detailed information on the product end user's email address
+| contactphoneno | string | :heavy_check_mark: | __BT-X-133, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-134, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-135, From EXTENDED__ An e-mail address of the contact point
 
 ### setDocumentShipTo
 
@@ -1272,8 +1272,8 @@ public function addDocumentShipToGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | __BT-71-0, From __ Global identifier of the goods recipient
-| globalIDType | string | :heavy_check_mark: | __BT-71-1, From __ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-71-0, From BASIC WL__ Global identifier of the goods recipient
+| globalIDType | string | :heavy_check_mark: | __BT-71-1, From BASIC WL__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentShipToTaxRegistration
 
@@ -1295,8 +1295,8 @@ public function addDocumentShipToTaxRegistration(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: |  Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: |  Tax number of the seller or sales tax identification number of the seller
+| taxregtype | string | :heavy_check_mark: | __BT-X-161-0, From EXTENDED__ Type of tax number (FC = Tax number, VA = Sales tax identification number)
+| taxregid | string | :heavy_check_mark: | __BT-X-161-, From EXTENDED__ Tax number or sales tax identification number
 
 ### setDocumentShipToAddress
 
@@ -1352,15 +1352,15 @@ public function setDocumentShipToLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal<br/>registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,<br/>0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name<br/>(also known as the company name)
+| legalorgid | string | :heavy_check_mark: | __BT-X-153, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
+| legalorgtype | string | :heavy_check_mark: | __BT-X-153-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | __BT-X-154, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 ### setDocumentShipToContact
 
 #### Summary
 
-Set contact of the Ship-To party. All formerly assigned contacts will be<br/>overwritten
+Set contact of the Ship-To party
 
 #### Signature
 
@@ -1379,17 +1379,17 @@ public function setDocumentShipToContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-155, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-156, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-157, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-158, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-159, From EXTENDED__ An e-mail address of the contact point
 
 ### addDocumentShipToContact
 
 #### Summary
 
-Add a contact to the Ship-To party. This is actually only possible in<br/>the EXTENDED profile
+Add an (additional) contact to the Ship-To party
 
 #### Signature
 
@@ -1408,19 +1408,17 @@ public function addDocumentShipToContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-155, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-156, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-157, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-158, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-159, From EXTENDED__ An e-mail address of the contact point
 
 ### setDocumentUltimateShipTo
 
 #### Summary
 
 Detailed information on the different end recipient
-
-__Notes__<br/>- This is only available in the EXTENDED profile
 
 #### Signature
 
@@ -1437,17 +1435,15 @@ public function setDocumentUltimateShipTo(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | Name or company name of the different end recipient
-| id | string | :heavy_check_mark: | Identification of the different end recipient. Multiple IDs can be assigned or specified. They can be<br/>differentiated by using different identification schemes.
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the different end recipient
+| name | string | :x: | __BT-X-164, From EXTENDED__ Name or company name of the different end recipient
+| id | string | :heavy_check_mark: | __BT-X-162, From EXTENDED__ Identification of the different end recipient. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes.
+| description | string | :heavy_check_mark: |  Further legal information that is relevant for the different end recipient
 
 ### addDocumentUltimateShipToId
 
 #### Summary
 
-Add an id to the different end recipient party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Add an id to the different end recipient
 
 #### Signature
 
@@ -1461,15 +1457,13 @@ public function addDocumentUltimateShipToId(string $id): \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | Identification of the different end recipient. Multiple IDs can be assigned or specified. They can be<br/>differentiated by using different identification schemes.
+| id | string | :x: | __BT-X-162, From EXTENDED__ Identification of the different end recipient. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes.
 
 ### addDocumentUltimateShipToGlobalId
 
 #### Summary
 
-Add a global id for the different end recipient party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Add a global id for the different end recipient
 
 #### Signature
 
@@ -1485,16 +1479,14 @@ public function addDocumentUltimateShipToGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | Global identifier of the goods recipient
-| globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-X-163, From EXTENDED__ Global identifier of the different end recipient
+| globalIDType | string | :heavy_check_mark: | __BT-X-163-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentUltimateShipToTaxRegistration
 
 #### Summary
 
-Add Tax registration to the different end recipient party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Add Tax registration to the different end recipient
 
 #### Signature
 
@@ -1510,16 +1502,14 @@ public function addDocumentUltimateShipToTaxRegistration(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
+| taxregtype | string | :heavy_check_mark: | __BT-X-180-0, From EXTENDED__ Type of tax number (FC = Tax number, VA = Sales tax identification number)
+| taxregid | string | :heavy_check_mark: | __BT-X-180, From EXTENDED__ Tax number or sales tax identification number
 
 ### setDocumentUltimateShipToAddress
 
 #### Summary
 
 Sets the postal address of the different end recipient
-
-__Notes__<br/>- This is only available in the EXTENDED profile
 
 #### Signature
 
@@ -1540,21 +1530,19 @@ public function setDocumentUltimateShipToAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the party's address. This is usually the street name and house number or<br/>the post office box. For major customer addresses, this field must be filled with "-".
-| linetwo | string | :heavy_check_mark: | Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | string | :heavy_check_mark: | The party's state
+| lineone | string | :heavy_check_mark: | __BT-X-173, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box. For major customer addresses, this field must be filled with "-".
+| linetwo | string | :heavy_check_mark: | __BT-X-174, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | __BT-X-175, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | __BT-X-172, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | __BT-X-176, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
+| country | string | :heavy_check_mark: | __BT-X-177, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| subdivision | string | :heavy_check_mark: | __BT-X-178, From EXTENDED__ The party's state
 
 ### setDocumentUltimateShipToLegalOrganisation
 
 #### Summary
 
 Set legal organisation of the different end recipient
-
-__Notes__<br/>- This is only available in the EXTENDED profile
 
 #### Signature
 
@@ -1571,9 +1559,9 @@ public function setDocumentUltimateShipToLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | __BT-X-165, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
+| legalorgtype | string | :heavy_check_mark: | __BT-X-165-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | __BT-X-166, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 ### setDocumentUltimateShipToContact
 
@@ -1598,17 +1586,17 @@ public function setDocumentUltimateShipToContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-167, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-168, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-169, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-170, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-171, From EXTENDED__ An e-mail address of the contact point
 
 ### addDocumentUltimateShipToContact
 
 #### Summary
 
-Add an additional contact to the different end recipient. This is only supported in the<br/>EXTENDED profile
+Add an (additional) contact to the different end recipient.
 
 #### Signature
 
@@ -1627,19 +1615,17 @@ public function addDocumentUltimateShipToContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-167, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-168, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-169, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-170, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-171, From EXTENDED__ An e-mail address of the contact point
 
 ### setDocumentShipFrom
 
 #### Summary
 
 Set detailed information of the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
 
 #### Signature
 
@@ -1656,17 +1642,15 @@ public function setDocumentShipFrom(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | The name of the party
-| id | string | :heavy_check_mark: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the party
+| name | string | :x: | __BT-X-183, From EXTENDED__ The name of the party
+| id | string | :heavy_check_mark: | __BT-X-181, From EXTENDED__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
+| description | string | :heavy_check_mark: |  Further legal information that is relevant for the party
 
 ### addDocumentShipFromId
 
 #### Summary
 
 Add an id to the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
 
 #### Signature
 
@@ -1680,15 +1664,13 @@ public function addDocumentShipFromId(string $id): \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
+| id | string | :x: | __BT-X-181, From EXTENDED__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 
 ### addDocumentShipFromGlobalId
 
 #### Summary
 
 Add a global id for the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
 
 #### Signature
 
@@ -1704,16 +1686,14 @@ public function addDocumentShipFromGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | Global identifier of the goods recipient
-| globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-X-182, From EXTENDED__ Global identifier of the goods recipient
+| globalIDType | string | :heavy_check_mark: | __BT-X-182-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentShipFromTaxRegistration
 
 #### Summary
 
 Add Tax registration to the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
 
 #### Signature
 
@@ -1729,16 +1709,14 @@ public function addDocumentShipFromTaxRegistration(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
+| taxregtype | string | :heavy_check_mark: |  Type of tax number (FC = Tax number, VA = Sales tax identification number)
+| taxregid | string | :heavy_check_mark: |  Tax number or sales tax identification number
 
 ### setDocumentShipFromAddress
 
 #### Summary
 
 Sets the postal address of the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
 
 #### Signature
 
@@ -1759,21 +1737,19 @@ public function setDocumentShipFromAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the party's address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | string | :heavy_check_mark: | The party's state
+| lineone | string | :heavy_check_mark: | __BT-X-192, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
+| linetwo | string | :heavy_check_mark: | __BT-X-193, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | __BT-X-194, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | __BT-X-191, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | __BT-X-195, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
+| country | string | :heavy_check_mark: | __BT-X-196, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| subdivision | string | :heavy_check_mark: | __BT-X-197, From EXTENDED__ The party's state
 
 ### setDocumentShipFromLegalOrganisation
 
 #### Summary
 
 Set legal organisation of the deviating consignor party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
 
 #### Signature
 
@@ -1790,9 +1766,9 @@ public function setDocumentShipFromLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | __BT-X-184, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
+| legalorgtype | string | :heavy_check_mark: | __BT-X-184-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | __BT-X-185, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 ### setDocumentShipFromContact
 
@@ -1817,17 +1793,17 @@ public function setDocumentShipFromContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-186, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-187, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-188, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-189, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-190, From EXTENDED__ An e-mail address of the contact point
 
 ### addDocumentShipFromContact
 
 #### Summary
 
-Add an additional contact to the deviating consignor party. This is only supported in the<br/>EXTENDED profile
+Add an (additional) contact to the deviating consignor party
 
 #### Signature
 
@@ -1846,17 +1822,17 @@ public function addDocumentShipFromContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-186, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-187, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-188, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-189, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-190, From EXTENDED__ An e-mail address of the contact point
 
 ### setDocumentInvoicer
 
 #### Summary
 
-Invoicer (Rechnungssteller)
+Detailed information about the Invoicer Party
 
 #### Signature
 
@@ -1873,17 +1849,15 @@ public function setDocumentInvoicer(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | The name of the party
-| id | string | :heavy_check_mark: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the party
+| name | string | :x: | __BT-X-207, From EXTENDED__ The name of the party
+| id | string | :heavy_check_mark: | __BT-X-205, From EXTENDED__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
+| description | string | :heavy_check_mark: |  Further legal information that is relevant for the party
 
 ### addDocumentInvoicerId
 
 #### Summary
 
-Add an id to the Invoicer Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Add an id to the Invoicer Party
 
 #### Signature
 
@@ -1897,15 +1871,13 @@ public function addDocumentInvoicerId(string $id): \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
+| id | string | :x: | __BT-X-205, From EXTENDED__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 
 ### addDocumentInvoicerGlobalId
 
 #### Summary
 
-Add a global id for the Invoicer Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Add a global id to the Invoicer Party
 
 #### Signature
 
@@ -1921,16 +1893,14 @@ public function addDocumentInvoicerGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | Global identifier of the goods recipient
-| globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-X-206, From EXTENDED__ Global identifier of the goods recipient
+| globalIDType | string | :heavy_check_mark: | __BT-X-206-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentInvoicerTaxRegistration
 
 #### Summary
 
-Add Tax registration to Invoicer Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Add Tax registration to Invoicer Party
 
 #### Signature
 
@@ -1946,16 +1916,14 @@ public function addDocumentInvoicerTaxRegistration(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
+| taxregtype | string | :heavy_check_mark: |  Type of tax number (FC = Tax number, VA = Sales tax identification number)
+| taxregid | string | :heavy_check_mark: |  Tax number or sales tax identification number
 
 ### setDocumentInvoicerAddress
 
 #### Summary
 
-Sets the postal address of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Sets the postal address of the Invoicer Party
 
 #### Signature
 
@@ -1976,21 +1944,19 @@ public function setDocumentInvoicerAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the party's address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | string | :heavy_check_mark: | The party's state
+| lineone | string | :heavy_check_mark: | __BT-X-216, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
+| linetwo | string | :heavy_check_mark: | __BT-X-217, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | __BT-X-218, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | __BT-X-215, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | __BT-X-219, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
+| country | string | :heavy_check_mark: | __BT-X-220, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| subdivision | string | :heavy_check_mark: | __BT-X-221, From EXTENDED__ The party's state
 
 ### setDocumentInvoicerLegalOrganisation
 
 #### Summary
 
-Set legal organisation of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Set legal organisation of the Invoicer Party
 
 #### Signature
 
@@ -2007,17 +1973,15 @@ public function setDocumentInvoicerLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,* 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | __BT-X-208, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
+| legalorgtype | string | :heavy_check_mark: | __BT-X-208-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,* 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | __BT-X-209, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 ### setDocumentInvoicerContact
 
 #### Summary
 
-Set contact of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Set contact of the Invoicer Party
 
 #### Signature
 
@@ -2036,17 +2000,17 @@ public function setDocumentInvoicerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-210, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-211, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-212, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-213, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-214, From EXTENDED__ An e-mail address of the contact point
 
 ### addDocumentInvoicerContact
 
 #### Summary
 
-Add an additional contact to the ultimate Ship-from party
+Add an (additional) contact to the Invoicer Party
 
 #### Signature
 
@@ -2065,19 +2029,17 @@ public function addDocumentInvoicerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-210, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-211, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-212, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-213, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-214, From EXTENDED__ An e-mail address of the contact point
 
 ### setDocumentInvoicee
 
 #### Summary
 
-Set detailed information on the different invoice recipient,
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Set detailed information on the different invoice recipient
 
 #### Signature
 
@@ -2094,17 +2056,15 @@ public function setDocumentInvoicee(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | The name of the party
-| id | string | :heavy_check_mark: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the party
+| name | string | :x: | __BT-X-226, From EXTENDED__ The name of the party
+| id | string | :heavy_check_mark: | __BT-X-224, From EXTENDED__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
+| description | string | :heavy_check_mark: |  Further legal information that is relevant for the party
 
 ### addDocumentInvoiceeId
 
 #### Summary
 
-Add an id to the Invoicee Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Add an id to the Invoicee Party
 
 #### Signature
 
@@ -2118,15 +2078,13 @@ public function addDocumentInvoiceeId(string $id): \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
+| id | string | :x: | __BT-X-224, From EXTENDED__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 
 ### addDocumentInvoiceeGlobalId
 
 #### Summary
 
-Add a global id for the Invoicee Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Add a global id for the Invoicee Party
 
 #### Signature
 
@@ -2142,16 +2100,14 @@ public function addDocumentInvoiceeGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | Global identification number
-| globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-X-225, From EXTENDED__ Global identification number
+| globalIDType | string | :heavy_check_mark: | __BT-X-225-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentInvoiceeTaxRegistration
 
 #### Summary
 
-Add Tax registration to Invoicer Trade Party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Add Tax registration to the Invoicee Party
 
 #### Signature
 
@@ -2167,16 +2123,14 @@ public function addDocumentInvoiceeTaxRegistration(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
+| taxregtype | string | :heavy_check_mark: | __BT-X-242-0, From EXTENDED__ Type of tax number (FC = Tax number, VA = Sales tax identification number)
+| taxregid | string | :heavy_check_mark: | __BT-X-242, From EXTENDED__ Tax number or sales tax identification number
 
 ### setDocumentInvoiceeAddress
 
 #### Summary
 
-Sets the postal address of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Sets the postal address of the Invoicee Party
 
 #### Signature
 
@@ -2197,21 +2151,19 @@ public function setDocumentInvoiceeAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the party's address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | string | :heavy_check_mark: | The party's state
+| lineone | string | :heavy_check_mark: | __BT-X-235, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
+| linetwo | string | :heavy_check_mark: | __BT-X-236, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | __BT-X-237, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | __BT-X-234, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | __BT-X-238, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
+| country | string | :heavy_check_mark: | __BT-X-239, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| subdivision | string | :heavy_check_mark: | __BT-X-240, From EXTENDED__ The party's state
 
 ### setDocumentInvoiceeLegalOrganisation
 
 #### Summary
 
-Set legal organisation of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Set legal organisation of the Invoicee Party
 
 #### Signature
 
@@ -2228,17 +2180,15 @@ public function setDocumentInvoiceeLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | __BT-X-227, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
+| legalorgtype | string | :heavy_check_mark: | __BT-X-227-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | __BT-X-228, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 ### setDocumentInvoiceeContact
 
 #### Summary
 
-Set contact of the ultimate Ship-from party
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Set contact of the Invoicee Party
 
 #### Signature
 
@@ -2257,17 +2207,17 @@ public function setDocumentInvoiceeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-229, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-230, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-231, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-232, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-233, From EXTENDED__ An e-mail address of the contact point
 
 ### addDocumentInvoiceeContact
 
 #### Summary
 
-Add an additional contact to the ultimate Ship-from party. This is only supported in the<br/>EXTENDED profile
+Add an (additional) contact to the Invoicee Party
 
 #### Signature
 
@@ -2286,11 +2236,11 @@ public function addDocumentInvoiceeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-229, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-230, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-231, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-232, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-233, From EXTENDED__ An e-mail address of the contact point
 
 ### setDocumentPayee
 
@@ -2359,8 +2309,8 @@ public function addDocumentPayeeGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | Global identification number
-| globalIDType | string | :heavy_check_mark: | Type of global identification number, must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-60-0, From BASIC WL__ Global identification number
+| globalIDType | string | :heavy_check_mark: | __BT-60-1, From BASIC WL__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentPayeeTaxRegistration
 
@@ -2382,8 +2332,8 @@ public function addDocumentPayeeTaxRegistration(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: | __BT-??, From BASIC WL__ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: | __BT-60, From BASIC WL__ Tax number of the seller or sales tax identification number of the seller
+| taxregtype | string | :heavy_check_mark: | __BT-X-257-0, From EXTENDED__ Type of tax number (FC = Tax number, VA = Sales tax identification number)
+| taxregid | string | :heavy_check_mark: | __BT-X-257, From EXTENDED Tax number or sales tax identification number
 
 ### setDocumentPayeeAddress
 
@@ -2410,13 +2360,13 @@ public function setDocumentPayeeAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the party's address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | string | :heavy_check_mark: | The party's state
+| lineone | string | :heavy_check_mark: | __BT-X-250, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
+| linetwo | string | :heavy_check_mark: | __BT-X-251, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | __BT-X-252, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | __BT-X-249, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | __BT-X-253, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
+| country | string | :heavy_check_mark: | __BT-X-254, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| subdivision | string | :heavy_check_mark: | __BT-X-255, From EXTENDED__ The party's state
 
 ### setDocumentPayeeLegalOrganisation
 
@@ -2440,8 +2390,8 @@ public function setDocumentPayeeLegalOrganisation(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | legalorgid | string | :heavy_check_mark: | __BT-61, From BASIC WL__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: |  A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgtype | string | :heavy_check_mark: | __BT-61-1, From BASIC WL__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | __BT-X-243, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 ### setDocumentPayeeContact
 
@@ -2466,17 +2416,17 @@ public function setDocumentPayeeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-244, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-245, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-246, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-247, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-248, From EXTENDED__ An e-mail address of the contact point
 
 ### addDocumentPayeeContact
 
 #### Summary
 
-Add an additional contact to the payee trade party. Note this is only supported in the<br/>EXTENDED profile
+Add an (additional) contact to the payee trade party
 
 #### Signature
 
@@ -2495,11 +2445,11 @@ public function addDocumentPayeeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-244, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-245, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-246, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-247, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-248, From EXTENDED__ An e-mail address of the contact point
 
 ### setDocumentDeliveryTerms
 
