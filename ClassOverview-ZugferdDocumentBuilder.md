@@ -2457,8 +2457,6 @@ public function addDocumentPayeeContact(
 
 Set information on the delivery conditions
 
-__Note__<br/>- This is only available in the EXTENDED profile
-
 #### Signature
 
 ```php
@@ -2471,7 +2469,7 @@ public function setDocumentDeliveryTerms(?string $code): \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| code | string | :heavy_check_mark: |
+| code | string | :heavy_check_mark: | __BT-X-145, From EXTENDED__ The code indicating the type of delivery for these commercial delivery terms. To be selected from the entries in the list UNTDID 4053 + INCOTERMS
 
 ### setDocumentSellerOrderReferencedDocument
 
@@ -2494,7 +2492,7 @@ public function setDocumentSellerOrderReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-14, From EN 16931__ An identifier issued by the seller for a referenced sales order (Order confirmation number)
-| issueddate | DateTime | :heavy_check_mark: |  Order confirmation date
+| issueddate | DateTime | :heavy_check_mark: | __BT-X-146, From EXTENDED__ Order confirmation date
 
 ### setDocumentBuyerOrderReferencedDocument
 
@@ -2517,7 +2515,7 @@ public function setDocumentBuyerOrderReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :heavy_check_mark: | __BT-13, From MINIMUM__ An identifier issued by the buyer for a referenced order (order number)
-| issueddate | DateTime | :heavy_check_mark: |  Date of order
+| issueddate | DateTime | :heavy_check_mark: | __BT-X-147, From EXTENDED__ Date of order
 
 ### setDocumentContractReferencedDocument
 
@@ -2540,7 +2538,7 @@ public function setDocumentContractReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :heavy_check_mark: | __BT-12, From BASIC WL__ The contract reference should be assigned once in the context of the specific trade relationship and for a defined period of time (contract number)
-| issueddate | DateTime | :heavy_check_mark: |  Contract date
+| issueddate | DateTime | :heavy_check_mark: | __BT-X-26, From EXTENDED__ Contract date
 
 ### addDocumentAdditionalReferencedDocument
 
@@ -2569,13 +2567,13 @@ public function addDocumentAdditionalReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :x: | The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for<br/>an object on which the invoice is based, or an identifier of the document on which the invoice is based.
-| typecode | string | :x: | Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based<br/>- Code 50 "Price / sales catalog response" is used to reference the tender or the lot<br/>- Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
-| uriid | string | :heavy_check_mark: | The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resource<br/>including the primary access method intended for it, e.g. http: // or ftp: //. The location of the external document<br/>must be used if the buyer needs additional information to support the amounts billed. External documents are not part<br/>of the invoice. Access to external documents can involve certain risks.
-| name | mixed | :x: | A description of the document, e.g. Hourly billing, usage or consumption report, etc.
-| reftypecode | string | :heavy_check_mark: | The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the<br/>recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected<br/>from UNTDID 1153 in accordance with the code list entries.
-| issueddate | DateTime | :heavy_check_mark: | Document date
-| binarydatafilename | string | :heavy_check_mark: | Contains a file name of an attachment document embedded as a binary object
+| issuerassignedid | string | :x: | __BT-122, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| typecode | string | :x: | __BT-122-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based<br/>- Code 50 "Price / sales catalog response" is used to reference the tender or the lot<br/>- Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
+| uriid | string | :heavy_check_mark: | __BT-124, From EN 16931__ A means of locating the resource, including the primary access method intended for it, e.g. http:// or ftp://. The storage location of the external document must be used if the buyer requires further information as supporting documents for the invoiced amounts. External documents are not part of the invoice. Invoice processing should be possible without access to external documents. Access to external documents can entail certain risks.
+| name | mixed | :x: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
+| reftypecode | string | :heavy_check_mark: |  The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
+| issueddate | DateTime | :heavy_check_mark: | __BT-X-149, From EXTENDED__ Document date
+| binarydatafilename | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains a file name of an attachment document embedded as a binary object
 
 ### setDocumentInvoiceReferencedDocument
 
@@ -2601,7 +2599,7 @@ public function setDocumentInvoiceReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-25, From BASIC WL__ The identification of an invoice previously sent by the seller
-| typecode | string | :heavy_check_mark: | Type of previous invoice (code)
+| typecode | string | :heavy_check_mark: | __BT-X-555, From EXTENDED__ Type of previous invoice (code)
 | issueddate | DateTime | :heavy_check_mark: | __BT-26, From BASIC WL__ Date of the previous invoice
 
 ### addDocumentInvoiceReferencedDocument
@@ -2628,7 +2626,7 @@ public function addDocumentInvoiceReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-25, From BASIC WL__ The identification of an invoice previously sent by the seller
-| typecode | string | :heavy_check_mark: | Type of previous invoice (code)
+| typecode | string | :heavy_check_mark: | __BT-X-555, From EXTENDED__ Type of previous invoice (code)
 | issueddate | DateTime | :heavy_check_mark: | __BT-26, From BASIC WL__ Date of the previous invoice
 
 ### setDocumentProcuringProject
@@ -2649,14 +2647,14 @@ public function setDocumentProcuringProject(string $id, string $name = 'Project 
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | __BT-11, From EN 16931__ Project Data
-| name | string | :x: |  Project Name
+| id | string | :x: | __BT-11, From EN 16931__ The identifier of the project to which the invoice relates
+| name | string | :x: | __BT-11-0, From EN 16931__  The name of the project to which the invoice relates
 
 ### addDocumentUltimateCustomerOrderReferencedDocument
 
 #### Summary
 
-Add a reference of the ultimate customer order
+Details of the associated end customer order
 
 #### Signature
 
@@ -2672,8 +2670,8 @@ public function addDocumentUltimateCustomerOrderReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :x: |
-| issueddate | DateTime | :heavy_check_mark: |
+| issuerassignedid | string | :x: | __BT-X-150, From EXTENDED__ Order number of the end customer
+| issueddate | DateTime | :heavy_check_mark: | __BT-X-151, From EXTENDED__ Date of the order issued by the end customer
 
 ### setDocumentSupplyChainEvent
 
@@ -2699,7 +2697,7 @@ public function setDocumentSupplyChainEvent(?DateTime $date): \ZugferdDocumentBu
 
 #### Summary
 
-Set detailed information on the associated shipping notification
+Set Detailed information on the actual delivery
 
 #### Signature
 
@@ -2716,7 +2714,7 @@ public function setDocumentDespatchAdviceReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :heavy_check_mark: | __BT-16, From BASIC WL__ Shipping notification reference
-| issueddate | DateTime | :heavy_check_mark: |  Shipping notification date
+| issueddate | DateTime | :heavy_check_mark: | __BT-X-200, From EXTENDED__ Shipping notification date
 
 ### setDocumentReceivingAdviceReferencedDocument
 
@@ -2739,15 +2737,13 @@ public function setDocumentReceivingAdviceReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerassignedid | string | :x: | __BT-15, From EN 16931__ An identifier for a referenced goods receipt notification (Goods receipt number)
-| issueddate | DateTime | :heavy_check_mark: |  Goods receipt date
+| issueddate | DateTime | :heavy_check_mark: | __BT-X-201, From EXTENDED__ Goods receipt date
 
 ### setDocumentDeliveryNoteReferencedDocument
 
 #### Summary
 
-Set detailed information on the associated delivery note
-
-__Notes__<br/>- This is only available in the EXTENDED profile
+Set detailed information on the associated delivery bill
 
 #### Signature
 
@@ -2763,8 +2759,8 @@ public function setDocumentDeliveryNoteReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :x: | Delivery receipt number
-| issueddate | DateTime | :heavy_check_mark: | Delivery receipt date
+| issuerassignedid | string | :x: | __BT-X-202, From EXTENDED__ Delivery slip number
+| issueddate | DateTime | :heavy_check_mark: | __BT-X-203, From EXTENDED__ Delivery slip date
 
 ### addDocumentPaymentMean
 
