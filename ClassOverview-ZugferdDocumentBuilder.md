@@ -275,50 +275,6 @@ public function addDocumentNote(
 | contentCode | string | :heavy_check_mark: | __BT-X-5, From EXTENDED__ A code to classify the content of the free text of the invoice
 | subjectCode | string | :heavy_check_mark: | __BT-21, From BASIC WL__ The qualification of the free text for the invoice from BT-22
 
-### setDocumentBuyerReference
-
-#### Summary
-
-An identifier assigned by the buyer and used for internal routing.
-
-__Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
-
-#### Signature
-
-```php
-public function setDocumentBuyerReference(?string $buyerreference): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| buyerreference | string | :heavy_check_mark: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
-
-### setDocumentRoutingId
-
-#### Summary
-
-Set the routing-id (needed for German XRechnung)<br/>This is an alias-method for setDocumentBuyerReference
-
-__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung.
-
-#### Signature
-
-```php
-public function setDocumentRoutingId(string $routingId): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| routingId | string | :x: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
-
 ### setDocumentSeller
 
 #### Summary
@@ -3073,6 +3029,50 @@ public function addDocumentReceivableSpecifiedTradeAccountingAccount(
 | :------ | :------ | :-----: | :------
 | id | string | :heavy_check_mark: | __BT-19, From BASIC WL__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
 | typeCode | string | :heavy_check_mark: | __BT-X-290, From EXTENDED__ Type of the posting reference<br/><br/>Allowed values:<br/>- 1 Financial<br/>- 2 Subsidiary<br/>- 3 Budget<br/>- 4 Cost Accounting<br/>- 5 Payable<br/>- 6 Job Cose Accounting
+
+### setDocumentBuyerReference
+
+#### Summary
+
+An identifier assigned by the buyer and used for internal routing.
+
+__Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
+
+#### Signature
+
+```php
+public function setDocumentBuyerReference(?string $buyerreference): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| buyerreference | string | :heavy_check_mark: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
+
+### setDocumentRoutingId
+
+#### Summary
+
+Set the routing-id (needed for German XRechnung)<br/>This is an alias-method for setDocumentBuyerReference
+
+__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung.
+
+#### Signature
+
+```php
+public function setDocumentRoutingId(string $routingId): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| routingId | string | :x: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
 
 ### initDocumentSummation
 
