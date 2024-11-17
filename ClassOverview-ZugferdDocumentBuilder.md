@@ -837,7 +837,7 @@ public function setDocumentBuyerCommunication(?string $uriScheme, ?string $uri):
 
 #### Summary
 
-Sets the seller's tax representative trade party
+Sets the Information about the seller's tax representative
 
 #### Signature
 
@@ -855,14 +855,14 @@ public function setDocumentSellerTaxRepresentativeTradeParty(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | name | string | :x: | __BT-62, From BASIC WL__ The full name of the seller's tax agent
-| id | string | :heavy_check_mark: |  An identifier of the sellers tax agent.
+| id | string | :heavy_check_mark: | __BT-X-116, From EXTENDED__ An identifier of the sellers tax agent.
 | description | string | :heavy_check_mark: |  Further legal information that is relevant for the sellers tax agent
 
 ### addDocumentSellerTaxRepresentativeGlobalId
 
 #### Summary
 
-Add a global id for the Tax representative party
+Add a global id for the seller's Tax representative party
 
 #### Signature
 
@@ -878,14 +878,14 @@ public function addDocumentSellerTaxRepresentativeGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | The seller's tax agent identifier identification scheme is an identifier uniquely assigned to a seller by a<br/>global registration organization.
-| globalIDType | string | :heavy_check_mark: | If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-X-117, From EXTENDED__ The seller's tax agent identifier identification scheme is an identifier uniquely assigned to a seller by a global registration organization.
+| globalIDType | string | :heavy_check_mark: | __BT-X-117-1, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentSellerTaxRepresentativeTaxRegistration
 
 #### Summary
 
-Add Tax registration to tax representative party
+Add Tax registration to seller's tax representative party
 
 #### Signature
 
@@ -908,7 +908,7 @@ public function addDocumentSellerTaxRepresentativeTaxRegistration(
 
 #### Summary
 
-Sets the postal address of the tax representative party
+Sets the postal address of the seller's tax representative party
 
 #### Signature
 
@@ -941,7 +941,7 @@ public function setDocumentSellerTaxRepresentativeAddress(
 
 #### Summary
 
-Set legal organisation of the tax representative party
+Set legal organisation of the seller's tax representative party
 
 #### Signature
 
@@ -958,15 +958,15 @@ public function setDocumentSellerTaxRepresentativeLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the seller tax agent as<br/>a legal entity or legal person.
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the sellers tax<br/>agent. If the identification scheme is used, it must be selected from  ISO/IEC 6523 list
-| legalorgname | string | :heavy_check_mark: | A name by which the sellers tax agent is known, if different from the  sellers tax agent<br/>name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: |  An identifier issued by an official registrar that identifies the seller tax agent as a legal entity or legal person.
+| legalorgtype | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration of the sellers tax agent. If the identification scheme is used, it must be selected from  ISO/IEC 6523 list
+| legalorgname | string | :heavy_check_mark: |  A name by which the sellers tax agent is known, if different from the  sellers tax agent name (also known as the company name)
 
 ### setDocumentSellerTaxRepresentativeContact
 
 #### Summary
 
-Set contact of the tax representative party
+Set detailed information on the seller's tax representative party contact person
 
 #### Signature
 
@@ -985,17 +985,17 @@ public function setDocumentSellerTaxRepresentativeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the seller's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the seller's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the seller's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-120, From EXTENDED__ Such as personal name, name of contact person or department or office
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-121, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted.
+| contactphoneno | string | :heavy_check_mark: | __BT-X-122, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-123, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-124, From EXTENDED__ An e-mail address of the contact point
 
 ### addDocumentSellerTaxRepresentativeContact
 
 #### Summary
 
-Add an additional contact to the tax representative party. This is only supported in<br/>EXTENDED profile
+Add detailed information on the seller's tax representative party contact person (EXTENDED Profile only)
 
 #### Signature
 
@@ -1014,17 +1014,17 @@ public function addDocumentSellerTaxRepresentativeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the seller's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the seller's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the seller's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-120, From EXTENDED__ Such as personal name, name of contact person or department or office
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-121, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted.
+| contactphoneno | string | :heavy_check_mark: | __BT-X-122, From EXTENDED__ A telephone number for the contact point
+| contactfaxno | string | :heavy_check_mark: | __BT-X-123, From EXTENDED__ A fax number of the contact point
+| contactemailadd | string | :heavy_check_mark: | __BT-X-124, From EXTENDED__ An e-mail address of the contact point
 
 ### setDocumentProductEndUser
 
 #### Summary
 
-Detailed information on the product end user (general information)
+Detailed information on the deviating end user (general informaton)
 
 #### Signature
 
@@ -1041,15 +1041,15 @@ public function setDocumentProductEndUser(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | The full formal name under which the product end user is registered in the<br/>National Register of Legal Entities, Taxable Person or otherwise acting as person(s)
-| id | string | :heavy_check_mark: | An identifier of the product end user. In many systems, product end user identification<br/>is key information. Multiple product end user IDs can be assigned or specified. They can be differentiated<br/>by using different identification schemes. If no scheme is given, it should be known to all trade<br/>parties, e.g. a previously exchanged
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the product end user
+| name | string | :x: | __BT-X-128, From EXTENDED__ Name/company name of the end user
+| id | string | :heavy_check_mark: | __BT-X-126, From EXTENDED__ An identifier of the product end user
+| description | string | :heavy_check_mark: |  Further legal information that is relevant for the product end user
 
 ### addDocumentProductEndUserGlobalId
 
 #### Summary
 
-Add a global id for the Product Enduser Trade Party
+Add a Global identifier of the deviating end user
 
 #### Signature
 
@@ -1065,16 +1065,14 @@ public function addDocumentProductEndUserGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | The identifier is uniquely assigned to a party by a global registration organization.
-| globalIDType | string | :heavy_check_mark: | If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-X-127, From EXTENDED__ The identifier is uniquely assigned to a party by a global registration organization.
+| globalIDType | string | :heavy_check_mark: | __BT-X-127-9, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 ### addDocumentProductEndUserTaxRegistration
 
 #### Summary
 
-Add Tax registration to Product Enduser Trade Party
-
-The local identification (defined by the party's address) of the party for tax purposes or a reference that enables the party<br/>to indicate his reporting status for tax purposes The sales tax identification number of the party<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the party is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>party. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
+Add Tax registration to the deviating end user
 
 #### Signature
 
@@ -1090,8 +1088,8 @@ public function addDocumentProductEndUserTaxRegistration(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxregtype | string | :heavy_check_mark: | Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: | Tax number of the seller or sales tax identification number of the seller
+| taxregtype | string | :heavy_check_mark: |  Type of tax number of the product end user (FC = Tax number, VA = Sales tax identification number)
+| taxregid | string | :heavy_check_mark: |  Tax number of the product end user or sales tax identification number of the product end user
 
 ### setDocumentProductEndUserAddress
 
@@ -1118,13 +1116,13 @@ public function setDocumentProductEndUserAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the product end users address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the product end users address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the product end users address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the product end users address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | string | :heavy_check_mark: | The product end users state
+| lineone | string | :heavy_check_mark: | __BT-X-397, From EXTENDED__ The main line in the product end users address. This is usually the street name and house number or the post office box
+| linetwo | string | :heavy_check_mark: | __BT-X-398, From EXTENDED__ Line 2 of the product end users address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | __BT-X-399, From EXTENDED__ Line 3 of the product end users address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | __BT-X-396, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | __BT-X-400, From EXTENDED__ Usual name of the city or municipality in which the product end users address is located
+| country | string | :heavy_check_mark: | __BT-X-401, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| subdivision | string | :heavy_check_mark: | __BT-X-402, From EXTENDED__ The product end users state
 
 ### setDocumentProductEndUserLegalOrganisation
 
@@ -1147,9 +1145,9 @@ public function setDocumentProductEndUserLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>product end user as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to all trade parties
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal<br/>registration of the product end user. If the identification scheme is used, it must be selected from<br/>ISO/IEC 6523 list
-| legalorgname | string | :heavy_check_mark: | A name by which the product end user is known, if different from the product<br/>end users name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | __BT-X-129, From EXTENDED__ An identifier issued by an official registrar that identifies the product end user as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to all trade parties
+| legalorgtype | string | :heavy_check_mark: | __BT-X-129-0, From EXTENDED__The identifier for the identification scheme of the legal registration of the product end user. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
+| legalorgname | string | :heavy_check_mark: | __BT-X-130, From EXTENDED__ A name by which the product end user is known, if different from the product end users name (also known as the company name)
 
 ### setDocumentProductEndUserContact
 
@@ -1174,17 +1172,17 @@ public function setDocumentProductEndUserContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the product end user's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the product end user's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the product end user's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-131, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-132, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-133, From EXTENDED__ Detailed information on the product end user's phone number
+| contactfaxno | string | :heavy_check_mark: | __BT-X-134, From EXTENDED__ Detailed information on the product end user's fax number
+| contactemailadd | string | :heavy_check_mark: | __BT-X-135, From EXTENDED__ Detailed information on the product end user's email address
 
 ### addDocumentProductEndUserContact
 
 #### Summary
 
-Add an additional contact to the Product Enduser party. This is only supported in<br/>EXTENDED profile
+Add contact of the Product Enduser party (EXTENDED Profile only)
 
 #### Signature
 
@@ -1203,11 +1201,11 @@ public function addDocumentProductEndUserContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the product end user's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the product end user's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the product end user's email address
+| contactpersonname | string | :heavy_check_mark: | __BT-X-131, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | __BT-X-132, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | __BT-X-133, From EXTENDED__ Detailed information on the product end user's phone number
+| contactfaxno | string | :heavy_check_mark: | __BT-X-134, From EXTENDED__ Detailed information on the product end user's fax number
+| contactemailadd | string | :heavy_check_mark: | __BT-X-135, From EXTENDED__ Detailed information on the product end user's email address
 
 ### setDocumentShipTo
 
