@@ -18,7 +18,6 @@ if (!file_exists($existingXmlFile) || !file_exists($existingPdfFile)) {
 }
 
 (new ZugferdDocumentPdfMerger($existingXmlFile, $existingPdfFile))
-    ->setAdditionalCreatorTool('Contoso ERP 1.0')
     ->generateDocument()
     ->saveDocument($mergeToPdf);
 ```
@@ -37,7 +36,6 @@ if (!file_exists($existingPdfFile)) {
 }
 
 (new ZugferdDocumentPdfMerger($xmlString, $existingPdfFile))
-    ->setAdditionalCreatorTool('Contoso ERP 1.0')
     ->generateDocument()
     ->saveDocument($mergeToPdf);
 ```
@@ -56,7 +54,6 @@ if (!file_exists($existingXmlFile)) {
 }
 
 (new ZugferdDocumentPdfMerger($existingXmlFile, $pdfString))
-    ->setAdditionalCreatorTool('Contoso ERP 1.0')
     ->generateDocument()
     ->saveDocument($mergeToPdf);
 ```
@@ -71,7 +68,6 @@ $pdfString = "%PDF-1.4.....";
 $mergeToPdf = "/tmp/fullpdf.pdf";
 
 (new ZugferdDocumentPdfMerger($xmlString, $pdfString))
-    ->setAdditionalCreatorTool('Contoso ERP 1.0')
     ->generateDocument()
     ->saveDocument($mergeToPdf);
 ```
