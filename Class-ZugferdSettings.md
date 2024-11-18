@@ -1,5 +1,3 @@
-# ZugferdSettings
-
 ## Summary
 
 Class representing the general settings

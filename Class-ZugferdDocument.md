@@ -1,5 +1,3 @@
-# ZugferdDocument
-
 ## Summary
 
 Class representing the document basics

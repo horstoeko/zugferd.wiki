@@ -1,5 +1,3 @@
-# ZugferdDocumentPdfBuilder
-
 ## Summary
 
 Class representing the facillity adding XML data from ZugferdDocumentBuilder<br/>to an existing PDF with conversion to PDF/A

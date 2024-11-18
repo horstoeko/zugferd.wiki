@@ -1,5 +1,3 @@
-# ZugferdDocumentBuilder
-
 ## Summary
 
 Class representing the document builder for outgoing documents

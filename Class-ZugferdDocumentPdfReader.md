@@ -1,5 +1,3 @@
-# ZugferdDocumentPdfReader
-
 ## Summary
 
 Class representing the document reader for incoming PDF/A-Documents with<br/>attached XML data in BASIC-, EN16931- and EXTENDED profile

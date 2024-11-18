@@ -1,5 +1,3 @@
-# ZugferdDocumentValidator
-
 ## Summary
 
 Class representing the document validator for incoming documents

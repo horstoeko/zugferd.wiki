@@ -1,5 +1,3 @@
-# ZugferdKositValidator
-
 ## Summary
 
 Class representing the validator against Schematron (Kosit) for documents
