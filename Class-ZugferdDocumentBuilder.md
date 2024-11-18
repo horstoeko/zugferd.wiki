@@ -111,13 +111,6 @@ public function writeFile(string $xmlfilename): \ZugferdDocument;
 
 _Set main information about this document_
 
-#### Example
-
-```php
-$document = ZugferdDocumentBuilder::CreateNew(ZugferdProfiles::PROFILE_EN16931);
-$document->setDocumentInformation("471102", "380", \DateTime::createFromFormat("Ymd", "20180305"), "EUR");
-```
-
 #### Signature
 
 ```php
@@ -143,6 +136,13 @@ public function setDocumentInformation(
 | documentname | string | :heavy_check_mark: | Document Type. The documenttype (free text)
 | documentlanguage | string | :heavy_check_mark: | Language indicator. The language code in which the document was written
 | effectiveSpecifiedPeriod | DateTime | :heavy_check_mark: | The contractual due date of the invoice
+
+#### Example
+
+```php
+$document = ZugferdDocumentBuilder::CreateNew(ZugferdProfiles::PROFILE_EN16931);
+$document->setDocumentInformation("471102", "380", \DateTime::createFromFormat("Ymd", "20180305"), "EUR");
+```
 
 ### setDocumentBusinessProcess
 
