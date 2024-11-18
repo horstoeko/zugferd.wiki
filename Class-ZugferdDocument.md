@@ -1,4 +1,4 @@
-# horstoeko\zugferd\ZugferdDocument
+# ZugferdDocument
 
 Class representing the document basics
 

@@ -1,4 +1,4 @@
-# horstoeko\zugferd\ZugferdXsdValidator
+# ZugferdXsdValidator
 
 Class representing the validator against XSD for documents
 

@@ -1,4 +1,4 @@
-# horstoeko\zugferd\ZugferdKositValidator
+# ZugferdKositValidator
 
 Class representing the validator against Schematron (Kosit) for documents
 

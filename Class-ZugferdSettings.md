@@ -1,4 +1,4 @@
-# horstoeko\zugferd\ZugferdSettings
+# ZugferdSettings
 
 Class representing the general settings
 

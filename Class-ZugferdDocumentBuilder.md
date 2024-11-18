@@ -1,4 +1,4 @@
-# horstoeko\zugferd\ZugferdDocumentBuilder
+# ZugferdDocumentBuilder
 
 Class representing the document builder for outgoing documents
 
