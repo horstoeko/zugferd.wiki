@@ -111,6 +111,13 @@ public function writeFile(string $xmlfilename): \ZugferdDocument;
 
 _Set main information about this document_
 
+#### Example
+
+```php
+$document = ZugferdDocumentBuilder::CreateNew(ZugferdProfiles::PROFILE_EN16931);
+$document->setDocumentInformation("471102", "380", \DateTime::createFromFormat("Ymd", "20180305"), "EUR");
+```
+
 #### Signature
 
 ```php
