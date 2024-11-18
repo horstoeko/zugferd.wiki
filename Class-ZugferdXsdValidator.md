@@ -37,6 +37,9 @@ public function validate(): \ZugferdXsdValidator;
 
 ### validationPased
 
+> [!CAUTION]
+> Deprecated 1.0.65 Use hasNoValidationErrors instead
+
 #### Summary
 
 Returns true if validation passed otherwise false
@@ -49,6 +52,9 @@ public function validationPased(): bool;
 ```
 
 ### validationFailed
+
+> [!CAUTION]
+> Deprecated 1.0.65 Use hasValidationErrors instead
 
 #### Summary
 

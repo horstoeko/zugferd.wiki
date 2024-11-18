@@ -3003,6 +3003,9 @@ public function addNewPosition(
 
 ### addNewTextPosition
 
+> [!CAUTION]
+> Deprecated 1.0.75
+
 #### Summary
 
 Adds a new text-only position (line) to document
