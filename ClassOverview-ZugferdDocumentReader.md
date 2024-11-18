@@ -68,14 +68,14 @@ Read general information about the document
 
 ```php
 public function getDocumentInformation(
-	?string $documentno,
-	?string $documenttypecode,
-	?DateTime $documentdate,
-	?string $invoiceCurrency,
-	?string $taxCurrency,
-	?string $documentname,
-	?string $documentlanguage,
-	?DateTime $effectiveSpecifiedPeriod
+  ?string $documentno,
+  ?string $documenttypecode,
+  ?DateTime $documentdate,
+  ?string $invoiceCurrency,
+  ?string $taxCurrency,
+  ?string $documentname,
+  ?string $documentlanguage,
+  ?DateTime $effectiveSpecifiedPeriod
 ): \ZugferdDocumentReader;
 
 ```
@@ -102,8 +102,8 @@ Read general payment information
 
 ```php
 public function getDocumentGeneralPaymentInformation(
-	?string $creditorReferenceID,
-	?string $paymentReference
+  ?string $creditorReferenceID,
+  ?string $paymentReference
 ): \ZugferdDocumentReader;
 
 ```
@@ -160,15 +160,15 @@ Read Document money summation
 
 ```php
 public function getDocumentSummation(
-	?float $grandTotalAmount,
-	?float $duePayableAmount,
-	?float $lineTotalAmount,
-	?float $chargeTotalAmount,
-	?float $allowanceTotalAmount,
-	?float $taxBasisTotalAmount,
-	?float $taxTotalAmount,
-	?float $roundingAmount,
-	?float $totalPrepaidAmount
+  ?float $grandTotalAmount,
+  ?float $duePayableAmount,
+  ?float $lineTotalAmount,
+  ?float $chargeTotalAmount,
+  ?float $allowanceTotalAmount,
+  ?float $taxBasisTotalAmount,
+  ?float $taxTotalAmount,
+  ?float $roundingAmount,
+  ?float $totalPrepaidAmount
 ): \ZugferdDocumentReader;
 
 ```
@@ -294,13 +294,13 @@ Get the address of seller trade party
 
 ```php
 public function getDocumentSellerAddress(
-	?string $lineone,
-	?string $linetwo,
-	?string $linethree,
-	?string $postcode,
-	?string $city,
-	?string $country,
-	?array $subdivision
+  ?string $lineone,
+  ?string $linetwo,
+  ?string $linethree,
+  ?string $postcode,
+  ?string $city,
+  ?string $country,
+  ?array $subdivision
 ): \ZugferdDocumentReader;
 
 ```
@@ -326,9 +326,9 @@ Get the legal organisation of seller trade party
 
 ```php
 public function getDocumentSellerLegalOrganisation(
-	?string $legalorgid,
-	?string $legalorgtype,
-	?string $legalorgname
+  ?string $legalorgid,
+  ?string $legalorgtype,
+  ?string $legalorgname
 ): \ZugferdDocumentReader;
 
 ```
@@ -380,11 +380,11 @@ Get detailed information on the seller's contact person
 
 ```php
 public function getDocumentSellerContact(
-	?string $contactpersonname,
-	?string $contactdepartmentname,
-	?string $contactphoneno,
-	?string $contactfaxno,
-	?string $contactemailadd
+  ?string $contactpersonname,
+  ?string $contactdepartmentname,
+  ?string $contactphoneno,
+  ?string $contactfaxno,
+  ?string $contactemailadd
 ): \ZugferdDocumentReader;
 
 ```
@@ -487,13 +487,13 @@ Get the address of buyer trade party
 
 ```php
 public function getDocumentBuyerAddress(
-	?string $lineone,
-	?string $linetwo,
-	?string $linethree,
-	?string $postcode,
-	?string $city,
-	?string $country,
-	?array $subdivision
+  ?string $lineone,
+  ?string $linetwo,
+  ?string $linethree,
+  ?string $postcode,
+  ?string $city,
+  ?string $country,
+  ?array $subdivision
 ): \ZugferdDocumentReader;
 
 ```
@@ -519,9 +519,9 @@ Get the legal organisation of buyer trade party
 
 ```php
 public function getDocumentBuyerLegalOrganisation(
-	?string $legalorgid,
-	?string $legalorgtype,
-	?string $legalorgname
+  ?string $legalorgid,
+  ?string $legalorgtype,
+  ?string $legalorgname
 ): \ZugferdDocumentReader;
 
 ```
@@ -573,11 +573,11 @@ Get contact information of buyer trade party
 
 ```php
 public function getDocumentBuyerContact(
-	?string $contactpersonname,
-	?string $contactdepartmentname,
-	?string $contactphoneno,
-	?string $contactfaxno,
-	?string $contactemailadd
+  ?string $contactpersonname,
+  ?string $contactdepartmentname,
+  ?string $contactphoneno,
+  ?string $contactfaxno,
+  ?string $contactemailadd
 ): \ZugferdDocumentReader;
 
 ```
@@ -620,9 +620,9 @@ Get detailed information about the seller's tax agent
 
 ```php
 public function getDocumentSellerTaxRepresentative(
-	?string $name,
-	?array $id,
-	?string $description
+  ?string $name,
+  ?array $id,
+  ?string $description
 ): \ZugferdDocumentReader;
 
 ```
@@ -682,13 +682,13 @@ Get the address of sellers tax agent
 
 ```php
 public function getDocumentSellerTaxRepresentativeAddress(
-	?string $lineone,
-	?string $linetwo,
-	?string $linethree,
-	?string $postcode,
-	?string $city,
-	?string $country,
-	?array $subdivision
+  ?string $lineone,
+  ?string $linetwo,
+  ?string $linethree,
+  ?string $postcode,
+  ?string $city,
+  ?string $country,
+  ?array $subdivision
 ): \ZugferdDocumentReader;
 
 ```
@@ -714,9 +714,9 @@ Get the legal organisation of sellers tax agent
 
 ```php
 public function getDocumentSellerTaxRepresentativeLegalOrganisation(
-	?string $legalorgid,
-	?string $legalorgtype,
-	?string $legalorgname
+  ?string $legalorgid,
+  ?string $legalorgtype,
+  ?string $legalorgname
 ): \ZugferdDocumentReader;
 
 ```
@@ -768,11 +768,11 @@ Get contact information of sellers tax agent
 
 ```php
 public function getDocumentSellerTaxRepresentativeContact(
-	?string $contactpersonname,
-	?string $contactdepartmentname,
-	?string $contactphoneno,
-	?string $contactfaxno,
-	?string $contactemailadd
+  ?string $contactpersonname,
+  ?string $contactdepartmentname,
+  ?string $contactphoneno,
+  ?string $contactfaxno,
+  ?string $contactemailadd
 ): \ZugferdDocumentReader;
 
 ```
@@ -854,13 +854,13 @@ Get the address of product end user
 
 ```php
 public function getDocumentProductEndUserAddress(
-	?string $lineone,
-	?string $linetwo,
-	?string $linethree,
-	?string $postcode,
-	?string $city,
-	?string $country,
-	?array $subdivision
+  ?string $lineone,
+  ?string $linetwo,
+  ?string $linethree,
+  ?string $postcode,
+  ?string $city,
+  ?string $country,
+  ?array $subdivision
 ): \ZugferdDocumentReader;
 
 ```
@@ -886,9 +886,9 @@ Get the legal organisation of product end user
 
 ```php
 public function getDocumentProductEndUserLegalOrganisation(
-	?string $legalorgid,
-	?string $legalorgtype,
-	?string $legalorgname
+  ?string $legalorgid,
+  ?string $legalorgtype,
+  ?string $legalorgname
 ): \ZugferdDocumentReader;
 
 ```
@@ -940,11 +940,11 @@ Get detailed information on the product end user's contact person
 
 ```php
 public function getDocumentProductEndUserContact(
-	?string $contactpersonname,
-	?string $contactdepartmentname,
-	?string $contactphoneno,
-	?string $contactfaxno,
-	?string $contactemailadd
+  ?string $contactpersonname,
+  ?string $contactdepartmentname,
+  ?string $contactphoneno,
+  ?string $contactfaxno,
+  ?string $contactemailadd
 ): \ZugferdDocumentReader;
 
 ```
@@ -1026,13 +1026,13 @@ __Notes__<br/>- In the event of a collection, the delivery address corresponds t
 
 ```php
 public function getDocumentShipToAddress(
-	?string $lineone,
-	?string $linetwo,
-	?string $linethree,
-	?string $postcode,
-	?string $city,
-	?string $country,
-	?array $subdivision
+  ?string $lineone,
+  ?string $linetwo,
+  ?string $linethree,
+  ?string $postcode,
+  ?string $city,
+  ?string $country,
+  ?array $subdivision
 ): \ZugferdDocumentReader;
 
 ```
@@ -1058,9 +1058,9 @@ Legal organisation of Ship-To trade party
 
 ```php
 public function getDocumentShipToLegalOrganisation(
-	?string $legalorgid,
-	?string $legalorgtype,
-	?string $legalorgname
+  ?string $legalorgid,
+  ?string $legalorgtype,
+  ?string $legalorgname
 ): \ZugferdDocumentReader;
 
 ```
@@ -1112,11 +1112,11 @@ Get detailed information on the contact person of the goods recipient
 
 ```php
 public function getDocumentShipToContact(
-	?string $contactpersonname,
-	?string $contactdepartmentname,
-	?string $contactphoneno,
-	?string $contactfaxno,
-	?string $contactemailadd
+  ?string $contactpersonname,
+  ?string $contactdepartmentname,
+  ?string $contactphoneno,
+  ?string $contactfaxno,
+  ?string $contactemailadd
 ): \ZugferdDocumentReader;
 
 ```
@@ -1204,13 +1204,13 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentUltimateShipToAddress(
-	?string $lineone,
-	?string $linetwo,
-	?string $linethree,
-	?string $postcode,
-	?string $city,
-	?string $country,
-	?array $subdivision
+  ?string $lineone,
+  ?string $linetwo,
+  ?string $linethree,
+  ?string $postcode,
+  ?string $city,
+  ?string $country,
+  ?array $subdivision
 ): \ZugferdDocumentReader;
 
 ```
@@ -1238,9 +1238,9 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentUltimateShipToLegalOrganisation(
-	?string $legalorgid,
-	?string $legalorgtype,
-	?string $legalorgname
+  ?string $legalorgid,
+  ?string $legalorgtype,
+  ?string $legalorgname
 ): \ZugferdDocumentReader;
 
 ```
@@ -1292,11 +1292,11 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentUltimateShipToContact(
-	?string $contactpersonname,
-	?string $contactdepartmentname,
-	?string $contactphoneno,
-	?string $contactfaxno,
-	?string $contactemailadd
+  ?string $contactpersonname,
+  ?string $contactdepartmentname,
+  ?string $contactphoneno,
+  ?string $contactfaxno,
+  ?string $contactemailadd
 ): \ZugferdDocumentReader;
 
 ```
@@ -1384,13 +1384,13 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentShipFromAddress(
-	?string $lineone,
-	?string $linetwo,
-	?string $linethree,
-	?string $postcode,
-	?string $city,
-	?string $country,
-	?array $subdivision
+  ?string $lineone,
+  ?string $linetwo,
+  ?string $linethree,
+  ?string $postcode,
+  ?string $city,
+  ?string $country,
+  ?array $subdivision
 ): \ZugferdDocumentReader;
 
 ```
@@ -1418,9 +1418,9 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentShipFromLegalOrganisation(
-	?string $legalorgid,
-	?string $legalorgtype,
-	?string $legalorgname
+  ?string $legalorgid,
+  ?string $legalorgtype,
+  ?string $legalorgname
 ): \ZugferdDocumentReader;
 
 ```
@@ -1474,11 +1474,11 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentShipFromContact(
-	?string $contactpersonname,
-	?string $contactdepartmentname,
-	?string $contactphoneno,
-	?string $contactfaxno,
-	?string $contactemailadd
+  ?string $contactpersonname,
+  ?string $contactdepartmentname,
+  ?string $contactphoneno,
+  ?string $contactfaxno,
+  ?string $contactemailadd
 ): \ZugferdDocumentReader;
 
 ```
@@ -1566,13 +1566,13 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentInvoicerAddress(
-	?string $lineone,
-	?string $linetwo,
-	?string $linethree,
-	?string $postcode,
-	?string $city,
-	?string $country,
-	?array $subdivision
+  ?string $lineone,
+  ?string $linetwo,
+  ?string $linethree,
+  ?string $postcode,
+  ?string $city,
+  ?string $country,
+  ?array $subdivision
 ): \ZugferdDocumentReader;
 
 ```
@@ -1600,9 +1600,9 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentInvoicerLegalOrganisation(
-	?string $legalorgid,
-	?string $legalorgtype,
-	?string $legalorgname
+  ?string $legalorgid,
+  ?string $legalorgtype,
+  ?string $legalorgname
 ): \ZugferdDocumentReader;
 
 ```
@@ -1656,11 +1656,11 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentInvoicerContact(
-	?string $contactpersonname,
-	?string $contactdepartmentname,
-	?string $contactphoneno,
-	?string $contactfaxno,
-	?string $contactemailadd
+  ?string $contactpersonname,
+  ?string $contactdepartmentname,
+  ?string $contactphoneno,
+  ?string $contactfaxno,
+  ?string $contactemailadd
 ): \ZugferdDocumentReader;
 
 ```
@@ -1748,13 +1748,13 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentInvoiceeAddress(
-	?string $lineone,
-	?string $linetwo,
-	?string $linethree,
-	?string $postcode,
-	?string $city,
-	?string $country,
-	?array $subdivision
+  ?string $lineone,
+  ?string $linetwo,
+  ?string $linethree,
+  ?string $postcode,
+  ?string $city,
+  ?string $country,
+  ?array $subdivision
 ): \ZugferdDocumentReader;
 
 ```
@@ -1782,9 +1782,9 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentInvoiceeLegalOrganisation(
-	?string $legalorgid,
-	?string $legalorgtype,
-	?string $legalorgname
+  ?string $legalorgid,
+  ?string $legalorgtype,
+  ?string $legalorgname
 ): \ZugferdDocumentReader;
 
 ```
@@ -1838,11 +1838,11 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentInvoiceeContact(
-	?string $contactpersonname,
-	?string $contactdepartmentname,
-	?string $contactphoneno,
-	?string $contactfaxno,
-	?string $contactemailadd
+  ?string $contactpersonname,
+  ?string $contactdepartmentname,
+  ?string $contactphoneno,
+  ?string $contactfaxno,
+  ?string $contactemailadd
 ): \ZugferdDocumentReader;
 
 ```
@@ -1924,13 +1924,13 @@ Get Detailed information on the address of the payee party
 
 ```php
 public function getDocumentPayeeAddress(
-	?string $lineone,
-	?string $linetwo,
-	?string $linethree,
-	?string $postcode,
-	?string $city,
-	?string $country,
-	?array $subdivision
+  ?string $lineone,
+  ?string $linetwo,
+  ?string $linethree,
+  ?string $postcode,
+  ?string $city,
+  ?string $country,
+  ?array $subdivision
 ): \ZugferdDocumentReader;
 
 ```
@@ -1956,9 +1956,9 @@ Get information about the legal organisation of the payee party
 
 ```php
 public function getDocumentPayeeLegalOrganisation(
-	?string $legalorgid,
-	?string $legalorgtype,
-	?string $legalorgname
+  ?string $legalorgid,
+  ?string $legalorgtype,
+  ?string $legalorgname
 ): \ZugferdDocumentReader;
 
 ```
@@ -2010,11 +2010,11 @@ Get contact information of the payee party
 
 ```php
 public function getDocumentPayeeContact(
-	?string $contactpersonname,
-	?string $contactdepartmentname,
-	?string $contactphoneno,
-	?string $contactfaxno,
-	?string $contactemailadd
+  ?string $contactpersonname,
+  ?string $contactdepartmentname,
+  ?string $contactphoneno,
+  ?string $contactfaxno,
+  ?string $contactemailadd
 ): \ZugferdDocumentReader;
 
 ```
@@ -2058,8 +2058,8 @@ Get details of the associated order confirmation
 
 ```php
 public function getDocumentSellerOrderReferencedDocument(
-	?string $issuerassignedid,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -2080,8 +2080,8 @@ Get details of the related buyer order
 
 ```php
 public function getDocumentBuyerOrderReferencedDocument(
-	?string $issuerassignedid,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -2102,8 +2102,8 @@ Get details of the associated contract
 
 ```php
 public function getDocumentContractReferencedDocument(
-	?string $issuerassignedid,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -2152,13 +2152,13 @@ __Notes__<br/>- The documents justifying the invoice can be used to reference a 
 
 ```php
 public function getDocumentAdditionalReferencedDocument(
-	?string $issuerassignedid,
-	?string $typecode,
-	?string $uriid = null,
-	?array $name = null,
-	?string $reftypecode = null,
-	?DateTime $issueddate = null,
-	?string $binarydatafilename = null
+  ?string $issuerassignedid,
+  ?string $typecode,
+  ?string $uriid = null,
+  ?array $name = null,
+  ?string $reftypecode = null,
+  ?DateTime $issueddate = null,
+  ?string $binarydatafilename = null
 ): \ZugferdDocumentReader;
 
 ```
@@ -2228,9 +2228,9 @@ Get reference to the previous invoice
 
 ```php
 public function getDocumentInvoiceReferencedDocument(
-	?string $issuerassignedid,
-	?string $typecode,
-	?DateTime $issueddate = null
+  ?string $issuerassignedid,
+  ?string $typecode,
+  ?DateTime $issueddate = null
 ): void;
 
 ```
@@ -2315,8 +2315,8 @@ Get details of the ultimate customer order
 
 ```php
 public function getDocumentUltimateCustomerOrderReferencedDocument(
-	?string $issuerassignedid,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -2368,8 +2368,8 @@ Get detailed information on the associated shipping notification
 
 ```php
 public function getDocumentDespatchAdviceReferencedDocument(
-	?string $issuerassignedid,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -2390,8 +2390,8 @@ Get detailed information on the associated goods receipt notification
 
 ```php
 public function getDocumentReceivingAdviceReferencedDocument(
-	?string $issuerassignedid,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -2414,8 +2414,8 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 
 ```php
 public function getDocumentDeliveryNoteReferencedDocument(
-	?string $issuerassignedid,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -2466,16 +2466,16 @@ __Notes__<br/>- The SpecifiedTradeSettlementPaymentMeans element can only be rep
 
 ```php
 public function getDocumentPaymentMeans(
-	?string $typecode,
-	?string $information,
-	?string $cardType,
-	?string $cardId,
-	?string $cardHolderName,
-	?string $buyerIban,
-	?string $payeeIban,
-	?string $payeeAccountName,
-	?string $payeePropId,
-	?string $payeeBic
+  ?string $typecode,
+  ?string $information,
+  ?string $cardType,
+  ?string $cardId,
+  ?string $cardHolderName,
+  ?string $buyerIban,
+  ?string $payeeIban,
+  ?string $payeeAccountName,
+  ?string $payeePropId,
+  ?string $payeeBic
 ): \ZugferdDocumentReader;
 
 ```
@@ -2530,17 +2530,17 @@ Get current VAT breakdown (at document level)
 
 ```php
 public function getDocumentTax(
-	?string $categoryCode,
-	?string $typeCode,
-	?float $basisAmount,
-	?float $calculatedAmount,
-	?float $rateApplicablePercent,
-	?string $exemptionReason,
-	?string $exemptionReasonCode,
-	?float $lineTotalBasisAmount,
-	?float $allowanceChargeBasisAmount,
-	?DateTime $taxPointDate,
-	?string $dueDateTypeCode
+  ?string $categoryCode,
+  ?string $typeCode,
+  ?float $basisAmount,
+  ?float $calculatedAmount,
+  ?float $rateApplicablePercent,
+  ?string $exemptionReason,
+  ?string $exemptionReasonCode,
+  ?float $lineTotalBasisAmount,
+  ?float $allowanceChargeBasisAmount,
+  ?DateTime $taxPointDate,
+  ?string $dueDateTypeCode
 ): \ZugferdDocumentReader;
 
 ```
@@ -2633,18 +2633,18 @@ Get information about the currently seeked surcharges and charges applicable to 
 
 ```php
 public function getDocumentAllowanceCharge(
-	?float $actualAmount,
-	?bool $isCharge,
-	?string $taxCategoryCode,
-	?string $taxTypeCode,
-	?float $rateApplicablePercent,
-	?float $sequence,
-	?float $calculationPercent,
-	?float $basisAmount,
-	?float $basisQuantity,
-	?string $basisQuantityUnitCode,
-	?string $reasonCode,
-	?string $reason
+  ?float $actualAmount,
+  ?bool $isCharge,
+  ?string $taxCategoryCode,
+  ?string $taxTypeCode,
+  ?float $rateApplicablePercent,
+  ?float $sequence,
+  ?float $calculationPercent,
+  ?float $basisAmount,
+  ?float $basisQuantity,
+  ?string $basisQuantityUnitCode,
+  ?string $reasonCode,
+  ?string $reason
 ): \ZugferdDocumentReader;
 
 ```
@@ -2701,11 +2701,11 @@ Get currently seeked logistical service fees (On document level)
 
 ```php
 public function getDocumentLogisticsServiceCharge(
-	?string $description,
-	?float $appliedAmount,
-	?array $taxTypeCodes = null,
-	?array $taxCategoryCodes = null,
-	?array $rateApplicablePercents = null
+  ?string $description,
+  ?float $appliedAmount,
+  ?array $taxTypeCodes = null,
+  ?array $taxCategoryCodes = null,
+  ?array $rateApplicablePercents = null
 ): \ZugferdDocumentReader;
 
 ```
@@ -2773,9 +2773,9 @@ Get currently seeked payment term<br/>This controlled by firstDocumentPaymentTer
 
 ```php
 public function getDocumentPaymentTerm(
-	?string $description,
-	?DateTime $dueDate,
-	?string $directDebitMandateID
+  ?string $description,
+  ?DateTime $dueDate,
+  ?string $directDebitMandateID
 ): \ZugferdDocumentReader;
 
 ```
@@ -2797,12 +2797,12 @@ Get detailed information on payment discounts
 
 ```php
 public function getDiscountTermsFromPaymentTerm(
-	?float $calculationPercent,
-	?DateTime $basisDateTime,
-	?float $basisPeriodMeasureValue,
-	?string $basisPeriodMeasureUnitCode,
-	?float $basisAmount,
-	?float $actualDiscountAmount
+  ?float $calculationPercent,
+  ?DateTime $basisDateTime,
+  ?float $basisPeriodMeasureValue,
+  ?string $basisPeriodMeasureUnitCode,
+  ?float $basisAmount,
+  ?float $actualDiscountAmount
 ): \ZugferdDocumentReader;
 
 ```
@@ -2853,9 +2853,9 @@ Get general information of the current position
 
 ```php
 public function getDocumentPositionGenerals(
-	?string $lineid,
-	?string $lineStatusCode,
-	?string $lineStatusReasonCode
+  ?string $lineid,
+  ?string $lineStatusCode,
+  ?string $lineStatusReasonCode
 ): \ZugferdDocumentReader;
 
 ```
@@ -2903,9 +2903,9 @@ Get detailed information on the free text on the position
 
 ```php
 public function getDocumentPositionNote(
-	?string $content,
-	?string $contentCode,
-	?string $subjectCode
+  ?string $content,
+  ?string $contentCode,
+  ?string $subjectCode
 ): \ZugferdDocumentReader;
 
 ```
@@ -2927,12 +2927,12 @@ Get information about the goods and services billed
 
 ```php
 public function getDocumentPositionProductDetails(
-	?string $name,
-	?string $description,
-	?string $sellerAssignedID,
-	?string $buyerAssignedID,
-	?string $globalIDType,
-	?string $globalID
+  ?string $name,
+  ?string $description,
+  ?string $sellerAssignedID,
+  ?string $buyerAssignedID,
+  ?string $globalIDType,
+  ?string $globalID
 ): \ZugferdDocumentReader;
 
 ```
@@ -2957,17 +2957,17 @@ Get information about the goods and services billed (Enhanced, with Model, Brand
 
 ```php
 public function getDocumentPositionProductDetailsExt(
-	?string $name,
-	?string $description,
-	?string $sellerAssignedID,
-	?string $buyerAssignedID,
-	?string $globalIDType,
-	?string $globalID,
-	?string $industryAssignedID,
-	?string $modelID,
-	?string $batchID,
-	?string $brandName,
-	?string $modelName
+  ?string $name,
+  ?string $description,
+  ?string $sellerAssignedID,
+  ?string $buyerAssignedID,
+  ?string $globalIDType,
+  ?string $globalID,
+  ?string $industryAssignedID,
+  ?string $modelID,
+  ?string $batchID,
+  ?string $brandName,
+  ?string $modelName
 ): \ZugferdDocumentReader;
 
 ```
@@ -2997,9 +2997,9 @@ Get details of the related buyer order position
 
 ```php
 public function getDocumentPositionBuyerOrderReferencedDocument(
-	?string $issuerassignedid,
-	?string $lineid,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?string $lineid,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -3021,9 +3021,9 @@ Get details of the related contract position
 
 ```php
 public function getDocumentPositionContractReferencedDocument(
-	?string $issuerassignedid,
-	?string $lineid,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?string $lineid,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -3073,13 +3073,13 @@ __Notes__<br/>- The documents justifying the invoice can be used to reference a 
 
 ```php
 public function getDocumentPositionAdditionalReferencedDocument(
-	?string $issuerassignedid,
-	?string $typecode,
-	?string $uriid,
-	?string $lineid,
-	?string $name,
-	?string $reftypecode,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?string $typecode,
+  ?string $uriid,
+  ?string $lineid,
+  ?string $name,
+  ?string $reftypecode,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -3105,9 +3105,9 @@ Get the unit price excluding sales tax before deduction of the discount on the i
 
 ```php
 public function getDocumentPositionGrossPrice(
-	?float $amount,
-	?float $basisQuantity,
-	?string $basisQuantityUnitCode
+  ?float $amount,
+  ?float $basisQuantity,
+  ?string $basisQuantityUnitCode
 ): \ZugferdDocumentReader;
 
 ```
@@ -3155,18 +3155,18 @@ Get detailed information on surcharges and discounts
 
 ```php
 public function getDocumentPositionGrossPriceAllowanceCharge(
-	?float $actualAmount,
-	?bool $isCharge,
-	?float $calculationPercent,
-	?float $basisAmount,
-	?string $reason,
-	?string $taxTypeCode,
-	?string $taxCategoryCode,
-	?float $rateApplicablePercent,
-	?float $sequence,
-	?float $basisQuantity,
-	?string $basisQuantityUnitCode,
-	?string $reasonCode
+  ?float $actualAmount,
+  ?bool $isCharge,
+  ?float $calculationPercent,
+  ?float $basisAmount,
+  ?string $reason,
+  ?string $taxTypeCode,
+  ?string $taxCategoryCode,
+  ?float $rateApplicablePercent,
+  ?float $sequence,
+  ?float $basisQuantity,
+  ?string $basisQuantityUnitCode,
+  ?string $reasonCode
 ): \ZugferdDocumentReader;
 
 ```
@@ -3197,9 +3197,9 @@ Get detailed information on the net price of the item
 
 ```php
 public function getDocumentPositionNetPrice(
-	?float $amount,
-	?float $basisQuantity,
-	?string $basisQuantityUnitCode
+  ?float $amount,
+  ?float $basisQuantity,
+  ?string $basisQuantityUnitCode
 ): \ZugferdDocumentReader;
 
 ```
@@ -3221,12 +3221,12 @@ Tax included for B2C on position level
 
 ```php
 public function getDocumentPositionNetPriceTax(
-	?string $categoryCode,
-	?string $typeCode,
-	?float $rateApplicablePercent,
-	?float $calculatedAmount,
-	?string $exemptionReason,
-	?string $exemptionReasonCode
+  ?string $categoryCode,
+  ?string $typeCode,
+  ?float $rateApplicablePercent,
+  ?float $calculatedAmount,
+  ?string $exemptionReason,
+  ?string $exemptionReasonCode
 ): \ZugferdDocumentReader;
 
 ```
@@ -3251,12 +3251,12 @@ Get the position Quantity
 
 ```php
 public function getDocumentPositionQuantity(
-	?float $billedQuantity,
-	?string $billedQuantityUnitCode,
-	?float $chargeFreeQuantity,
-	?string $chargeFreeQuantityUnitCpde,
-	?float $packageQuantity,
-	?string $packageQuantityUnitCode
+  ?float $billedQuantity,
+  ?string $billedQuantityUnitCode,
+  ?float $chargeFreeQuantity,
+  ?string $chargeFreeQuantityUnitCpde,
+  ?float $packageQuantity,
+  ?string $packageQuantityUnitCode
 ): \ZugferdDocumentReader;
 
 ```
@@ -3299,9 +3299,9 @@ Get detailed information on the associated shipping notification (on position le
 
 ```php
 public function getDocumentPositionDespatchAdviceReferencedDocument(
-	?string $issuerassignedid,
-	?string $lineid = null,
-	?DateTime $issueddate = null
+  ?string $issuerassignedid,
+  ?string $lineid = null,
+  ?DateTime $issueddate = null
 ): \ZugferdDocumentReader;
 
 ```
@@ -3323,9 +3323,9 @@ Detailed information on the associated shipping notification (on position level)
 
 ```php
 public function getDocumentPositionReceivingAdviceReferencedDocument(
-	?string $issuerassignedid,
-	?string $lineid,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?string $lineid,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -3347,9 +3347,9 @@ Detailed information on the associated delivery note on position level
 
 ```php
 public function getDocumentPositionDeliveryNoteReferencedDocument(
-	?string $issuerassignedid,
-	?string $lineid,
-	?DateTime $issueddate
+  ?string $issuerassignedid,
+  ?string $lineid,
+  ?DateTime $issueddate
 ): \ZugferdDocumentReader;
 
 ```
@@ -3397,12 +3397,12 @@ Get information about the sales tax that applies to the goods and services invoi
 
 ```php
 public function getDocumentPositionTax(
-	?string $categoryCode,
-	?string $typeCode,
-	?float $rateApplicablePercent,
-	?float $calculatedAmount,
-	?string $exemptionReason,
-	?string $exemptionReasonCode
+  ?string $categoryCode,
+  ?string $typeCode,
+  ?float $rateApplicablePercent,
+  ?float $calculatedAmount,
+  ?string $exemptionReason,
+  ?string $exemptionReasonCode
 ): \ZugferdDocumentReader;
 
 ```
@@ -3474,18 +3474,18 @@ Detailed information on currentley seeked surcharges and discounts on position l
 
 ```php
 public function getDocumentPositionAllowanceCharge(
-	?float $actualAmount,
-	?bool $isCharge,
-	?float $calculationPercent,
-	?float $basisAmount,
-	?string $reason,
-	?string $taxTypeCode,
-	?string $taxCategoryCode,
-	?float $rateApplicablePercent,
-	?float $sequence,
-	?float $basisQuantity,
-	?string $basisQuantityUnitCode,
-	?string $reasonCode
+  ?float $actualAmount,
+  ?bool $isCharge,
+  ?float $calculationPercent,
+  ?float $basisAmount,
+  ?string $reason,
+  ?string $taxTypeCode,
+  ?string $taxCategoryCode,
+  ?float $rateApplicablePercent,
+  ?float $sequence,
+  ?float $basisQuantity,
+  ?string $basisQuantityUnitCode,
+  ?string $reasonCode
 ): \ZugferdDocumentReader;
 
 ```
@@ -3516,12 +3516,12 @@ Detailed information on surcharges and discounts on position level (on a simple 
 
 ```php
 public function getDocumentPositionAllowanceCharge2(
-	?float $actualAmount,
-	?bool $isCharge,
-	?float $calculationPercent,
-	?float $basisAmount,
-	?string $reasonCode,
-	?string $reason
+  ?float $actualAmount,
+  ?bool $isCharge,
+  ?float $calculationPercent,
+  ?float $basisAmount,
+  ?string $reasonCode,
+  ?string $reason
 ): \ZugferdDocumentReader;
 
 ```
@@ -3546,8 +3546,8 @@ Get detailed information on item totals
 
 ```php
 public function getDocumentPositionLineSummation(
-	?float $lineTotalAmount,
-	?float $totalAllowanceChargeAmount
+  ?float $lineTotalAmount,
+  ?float $totalAllowanceChargeAmount
 ): \ZugferdDocumentReader;
 
 ```
@@ -3596,11 +3596,11 @@ Contains information about the characteristics of the goods and services invoice
 
 ```php
 public function getDocumentPositionProductCharacteristic(
-	?string $description,
-	?string $value,
-	?string $typecode,
-	?float $valueMeasure,
-	?string $valueMeasureUnitCode
+  ?string $description,
+  ?string $value,
+  ?string $typecode,
+  ?float $valueMeasure,
+  ?string $valueMeasureUnitCode
 ): \ZugferdDocumentReader;
 
 ```
@@ -3650,10 +3650,10 @@ Get detailed information on product classification
 
 ```php
 public function getDocumentPositionProductClassification(
-	?string $classCode,
-	?string $className,
-	?string $listID,
-	?string $listVersionID
+  ?string $classCode,
+  ?string $className,
+  ?string $listID,
+  ?string $listVersionID
 ): \ZugferdDocumentReader;
 
 ```
@@ -3702,13 +3702,13 @@ Get detailed information on included products. This information relates to the<b
 
 ```php
 public function getDocumentPositionReferencedProduct(
-	?string $name,
-	?string $description,
-	?string $sellerAssignedID,
-	?string $buyerAssignedID,
-	?array $globalID,
-	?float $unitQuantity,
-	?string $unitCode
+  ?string $name,
+  ?string $description,
+  ?string $sellerAssignedID,
+  ?string $buyerAssignedID,
+  ?array $globalID,
+  ?float $unitQuantity,
+  ?string $unitCode
 ): \ZugferdDocumentReader;
 
 ```

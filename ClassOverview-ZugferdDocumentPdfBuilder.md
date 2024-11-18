@@ -14,8 +14,8 @@ No summary available.
 
 ```php
 public static function fromPdfFile(
-	horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
-	string $pdfFileName
+  horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
+  string $pdfFileName
 ): void;
 
 ```
@@ -36,8 +36,8 @@ No summary available.
 
 ```php
 public static function fromPdfString(
-	horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
-	string $pdfContent
+  horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
+  string $pdfContent
 ): void;
 
 ```
@@ -245,9 +245,9 @@ Attach an additional file to PDF. The file that is specified in $fullFilename<br
 
 ```php
 public function attachAdditionalFileByRealFile(
-	string $fullFilename,
-	string $displayName = '',
-	string $relationshipType = ''
+  string $fullFilename,
+  string $displayName = '',
+  string $relationshipType = ''
 ): static;
 
 ```
@@ -269,10 +269,10 @@ Attach an additional file to PDF by a content string
 
 ```php
 public function attachAdditionalFileByContent(
-	string $content,
-	string $filename,
-	string $displayName = '',
-	string $relationshipType = ''
+  string $content,
+  string $filename,
+  string $displayName = '',
+  string $relationshipType = ''
 ): static;
 
 ```
