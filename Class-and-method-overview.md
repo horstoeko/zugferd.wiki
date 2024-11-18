@@ -6,15 +6,15 @@
 
 ### Frequently used classes
 
-- [ZugferdDocumentSettings](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdSettings)
-- [ZugferdDocumentReader](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentReader)
-- [ZugferdDocumentBuilder](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentBuilder)
-- [ZugferdDocumentPdfReader](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentPdfReader)
-- [ZugferdDocumentPdfBuilder](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentPdfBuilder)
-- [ZugferdDocumentPdfMerger](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentPdfMerger)
+- [ZugferdDocumentSettings](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdSettings)
+- [ZugferdDocumentReader](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentReader)
+- [ZugferdDocumentBuilder](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentBuilder)
+- [ZugferdDocumentPdfReader](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfReader)
+- [ZugferdDocumentPdfBuilder](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfBuilder)
+- [ZugferdDocumentPdfMerger](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfMerger)
 
 ### Validation
 
-- [ZugferdDocumentValidator](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdDocumentValidator)
-- [ZugferdXsdValidator](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdXsdValidator)
-- [ZugferdKositValidator](https://github.com/horstoeko/zugferd/wiki/ClassOverview-ZugferdKositValidator)
+- [ZugferdDocumentValidator](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentValidator)
+- [ZugferdXsdValidator](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdXsdValidator)
+- [ZugferdKositValidator](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdKositValidator)
