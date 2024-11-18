@@ -8,7 +8,7 @@ Class representing the document builder for outgoing documents
 
 #### Summary
 
-Receive the content as XML string
+_Receive the content as XML string_
 
 #### Signature
 
@@ -21,7 +21,7 @@ public function __toString(): string;
 
 #### Summary
 
-Creates a new ZugferdDocumentBuilder with profile $profile
+_Creates a new ZugferdDocumentBuilder with profile $profile_
 
 #### Signature
 
@@ -39,7 +39,7 @@ public static function createNew(int $profileId): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Initialized a new document with profile settings
+_Initialized a new document with profile settings_
 
 #### Signature
 
@@ -52,7 +52,7 @@ public function initNewDocument(): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Write the content of a CrossIndustryInvoice object to a string
+_Write the content of a CrossIndustryInvoice object to a string_
 
 #### Signature
 
@@ -65,7 +65,7 @@ public function getContent(): string;
 
 #### Summary
 
-Write the content of a invoice object to a DOMDocument instance
+_Write the content of a invoice object to a DOMDocument instance_
 
 #### Signature
 
@@ -78,7 +78,7 @@ public function getContentAsDomDocument(): \DOMDocument;
 
 #### Summary
 
-Write the content of a invoice object to a DOMXpath instance
+_Write the content of a invoice object to a DOMXpath instance_
 
 #### Signature
 
@@ -91,7 +91,7 @@ public function getContentAsDomXPath(): \DOMXpath;
 
 #### Summary
 
-Write the content of a CrossIndustryInvoice object to a file
+_Write the content of a CrossIndustryInvoice object to a file_
 
 #### Signature
 
@@ -109,7 +109,7 @@ public function writeFile(string $xmlfilename): \ZugferdDocument;
 
 #### Summary
 
-Set main information about this document
+_Set main information about this document_
 
 #### Signature
 
@@ -141,7 +141,7 @@ public function setDocumentInformation(
 
 #### Summary
 
-Set grouping of business process information
+_Set grouping of business process information_
 
 #### Signature
 
@@ -159,7 +159,7 @@ public function setDocumentBusinessProcess(string $id): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Mark document as a copy from the original one
+_Mark document as a copy from the original one_
 
 #### Signature
 
@@ -172,7 +172,7 @@ public function setIsDocumentCopy(): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Mark document as a test document
+_Mark document as a test document_
 
 #### Signature
 
@@ -185,7 +185,7 @@ public function setIsTestDocument(): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Sets a foreign currency (code) with the tax amount. The exchange rate<br/>is calculated by tax amounts
+_Sets a foreign currency (code) with the tax amount. The exchange rate<br/>is calculated by tax amounts_
 
 #### Signature
 
@@ -209,7 +209,7 @@ public function setForeignCurrency(
 
 #### Summary
 
-Add a note to the docuzment
+_Add a note to the docuzment_
 
 #### Signature
 
@@ -233,7 +233,7 @@ public function addDocumentNote(
 
 #### Summary
 
-Detailed information about the seller (=service provider)
+_Detailed information about the seller (=service provider)_
 
 #### Signature
 
@@ -257,7 +257,7 @@ public function setDocumentSeller(
 
 #### Summary
 
-Add an id to the document seller
+_Add an id to the document seller_
 
 #### Signature
 
@@ -275,9 +275,9 @@ public function addDocumentSellerId(string $id): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Add a global id for the seller
+_Add a global id for the seller_
 
-__Notes__<br/><br/>- The Seller's ID identification scheme is a unique identifier<br/>  assigned to a seller by a global registration organization
+___Notes__<br/><br/>- The Seller's ID identification scheme is a unique identifier<br/>  assigned to a seller by a global registration organization_
 
 #### Signature
 
@@ -299,9 +299,9 @@ public function addDocumentSellerGlobalId(
 
 #### Summary
 
-Add detailed information on the seller's tax information
+_Add detailed information on the seller's tax information_
 
-The local identification (defined by the seller's address) of the seller for tax purposes or a reference that enables the seller<br/>to indicate his reporting status for tax purposes The sales tax identification number of the seller<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the seller is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>seller. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
+_The local identification (defined by the seller's address) of the seller for tax purposes or a reference that enables the seller<br/>to indicate his reporting status for tax purposes The sales tax identification number of the seller<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the seller is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>seller. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent._
 
 #### Signature
 
@@ -323,7 +323,7 @@ public function addDocumentSellerTaxRegistration(
 
 #### Summary
 
-Sets detailed information on the business address of the seller
+_Sets detailed information on the business address of the seller_
 
 #### Signature
 
@@ -355,7 +355,7 @@ public function setDocumentSellerAddress(
 
 #### Summary
 
-Set Organization details
+_Set Organization details_
 
 #### Signature
 
@@ -379,7 +379,7 @@ public function setDocumentSellerLegalOrganisation(
 
 #### Summary
 
-Set detailed information on the seller's contact person
+_Set detailed information on the seller's contact person_
 
 #### Signature
 
@@ -407,7 +407,7 @@ public function setDocumentSellerContact(
 
 #### Summary
 
-Add an (additional) contact to the seller party (EXTENDED Profile only)
+_Add an (additional) contact to the seller party (EXTENDED Profile only)_
 
 #### Signature
 
@@ -435,7 +435,7 @@ public function addDocumentSellerContact(
 
 #### Summary
 
-Set the seller's electronic communication information
+_Set the seller's electronic communication information_
 
 #### Signature
 
@@ -454,7 +454,7 @@ public function setDocumentSellerCommunication(?string $uriScheme, ?string $uri)
 
 #### Summary
 
-Detailed information about the buyer (service recipient)
+_Detailed information about the buyer (service recipient)_
 
 #### Signature
 
@@ -478,7 +478,7 @@ public function setDocumentBuyer(
 
 #### Summary
 
-Add an id to the document buyer
+_Add an id to the document buyer_
 
 #### Signature
 
@@ -496,7 +496,7 @@ public function addDocumentBuyerId(string $id): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Add a global id for the buyer
+_Add a global id for the buyer_
 
 #### Signature
 
@@ -518,9 +518,9 @@ public function addDocumentBuyerGlobalId(
 
 #### Summary
 
-Add detailed information on the buyers's tax information
+_Add detailed information on the buyers's tax information_
 
-The local identification (defined by the buyers's address) of the buyers for tax purposes or a reference that enables the buyers<br/>to indicate his reporting status for tax purposes The sales tax identification number of the buyers<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the buyers is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>buyers. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent.
+_The local identification (defined by the buyers's address) of the buyers for tax purposes or a reference that enables the buyers<br/>to indicate his reporting status for tax purposes The sales tax identification number of the buyers<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the buyers is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>buyers. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent._
 
 #### Signature
 
@@ -542,7 +542,7 @@ public function addDocumentBuyerTaxRegistration(
 
 #### Summary
 
-Sets detailed information on the business address of the buyer
+_Sets detailed information on the business address of the buyer_
 
 #### Signature
 
@@ -574,7 +574,7 @@ public function setDocumentBuyerAddress(
 
 #### Summary
 
-Set legal organisation of the buyer party
+_Set legal organisation of the buyer party_
 
 #### Signature
 
@@ -598,7 +598,7 @@ public function setDocumentBuyerLegalOrganisation(
 
 #### Summary
 
-Set contact of the buyer party
+_Set contact of the buyer party_
 
 #### Signature
 
@@ -626,7 +626,7 @@ public function setDocumentBuyerContact(
 
 #### Summary
 
-Add an (additional) contact to the buyer party contact person (EXTENDED Profile only)
+_Add an (additional) contact to the buyer party contact person (EXTENDED Profile only)_
 
 #### Signature
 
@@ -654,7 +654,7 @@ public function addDocumentBuyerContact(
 
 #### Summary
 
-Set the buyers's electronic communication information
+_Set the buyers's electronic communication information_
 
 #### Signature
 
@@ -673,7 +673,7 @@ public function setDocumentBuyerCommunication(?string $uriScheme, ?string $uri):
 
 #### Summary
 
-Sets the Information about the seller's tax representative
+_Sets the Information about the seller's tax representative_
 
 #### Signature
 
@@ -697,7 +697,7 @@ public function setDocumentSellerTaxRepresentativeTradeParty(
 
 #### Summary
 
-Add a global id for the seller's Tax representative party
+_Add a global id for the seller's Tax representative party_
 
 #### Signature
 
@@ -719,7 +719,7 @@ public function addDocumentSellerTaxRepresentativeGlobalId(
 
 #### Summary
 
-Add Tax registration to seller's tax representative party
+_Add Tax registration to seller's tax representative party_
 
 #### Signature
 
@@ -741,7 +741,7 @@ public function addDocumentSellerTaxRepresentativeTaxRegistration(
 
 #### Summary
 
-Sets the postal address of the seller's tax representative party
+_Sets the postal address of the seller's tax representative party_
 
 #### Signature
 
@@ -773,7 +773,7 @@ public function setDocumentSellerTaxRepresentativeAddress(
 
 #### Summary
 
-Set legal organisation of the seller's tax representative party
+_Set legal organisation of the seller's tax representative party_
 
 #### Signature
 
@@ -797,7 +797,7 @@ public function setDocumentSellerTaxRepresentativeLegalOrganisation(
 
 #### Summary
 
-Set detailed information on the seller's tax representative party contact person
+_Set detailed information on the seller's tax representative party contact person_
 
 #### Signature
 
@@ -825,7 +825,7 @@ public function setDocumentSellerTaxRepresentativeContact(
 
 #### Summary
 
-Add an (additional) contact to the seller's tax representative party (EXTENDED Profile only)
+_Add an (additional) contact to the seller's tax representative party (EXTENDED Profile only)_
 
 #### Signature
 
@@ -853,7 +853,7 @@ public function addDocumentSellerTaxRepresentativeContact(
 
 #### Summary
 
-Detailed information on the deviating end user (general informaton)
+_Detailed information on the deviating end user (general informaton)_
 
 #### Signature
 
@@ -877,7 +877,7 @@ public function setDocumentProductEndUser(
 
 #### Summary
 
-Add a Global identifier of the deviating end user
+_Add a Global identifier of the deviating end user_
 
 #### Signature
 
@@ -899,7 +899,7 @@ public function addDocumentProductEndUserGlobalId(
 
 #### Summary
 
-Add Tax registration to the deviating end user
+_Add Tax registration to the deviating end user_
 
 #### Signature
 
@@ -921,7 +921,7 @@ public function addDocumentProductEndUserTaxRegistration(
 
 #### Summary
 
-Sets the postal address of the Product Enduser party
+_Sets the postal address of the Product Enduser party_
 
 #### Signature
 
@@ -953,7 +953,7 @@ public function setDocumentProductEndUserAddress(
 
 #### Summary
 
-Set legal organisation of the Product Enduser party
+_Set legal organisation of the Product Enduser party_
 
 #### Signature
 
@@ -977,7 +977,7 @@ public function setDocumentProductEndUserLegalOrganisation(
 
 #### Summary
 
-Set contact of the Product Enduser party
+_Set contact of the Product Enduser party_
 
 #### Signature
 
@@ -1005,7 +1005,7 @@ public function setDocumentProductEndUserContact(
 
 #### Summary
 
-Add an (additional) contact to the Product Enduser party (EXTENDED Profile only)
+_Add an (additional) contact to the Product Enduser party (EXTENDED Profile only)_
 
 #### Signature
 
@@ -1033,7 +1033,7 @@ public function addDocumentProductEndUserContact(
 
 #### Summary
 
-Ship-To
+_Ship-To_
 
 #### Signature
 
@@ -1057,7 +1057,7 @@ public function setDocumentShipTo(
 
 #### Summary
 
-Add an id to the Ship-to Trade Party
+_Add an id to the Ship-to Trade Party_
 
 #### Signature
 
@@ -1075,7 +1075,7 @@ public function addDocumentShipTolId(string $id): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Add a global id for the Ship-to Trade Party
+_Add a global id for the Ship-to Trade Party_
 
 #### Signature
 
@@ -1097,7 +1097,7 @@ public function addDocumentShipToGlobalId(
 
 #### Summary
 
-Add Tax registration to Ship-To Trade party
+_Add Tax registration to Ship-To Trade party_
 
 #### Signature
 
@@ -1119,7 +1119,7 @@ public function addDocumentShipToTaxRegistration(
 
 #### Summary
 
-Sets the postal address of the Ship-To party
+_Sets the postal address of the Ship-To party_
 
 #### Signature
 
@@ -1151,7 +1151,7 @@ public function setDocumentShipToAddress(
 
 #### Summary
 
-Set legal organisation of the Ship-To party
+_Set legal organisation of the Ship-To party_
 
 #### Signature
 
@@ -1175,7 +1175,7 @@ public function setDocumentShipToLegalOrganisation(
 
 #### Summary
 
-Set contact of the Ship-To party
+_Set contact of the Ship-To party_
 
 #### Signature
 
@@ -1203,7 +1203,7 @@ public function setDocumentShipToContact(
 
 #### Summary
 
-Add an (additional) contact to the Ship-To party
+_Add an (additional) contact to the Ship-To party_
 
 #### Signature
 
@@ -1231,7 +1231,7 @@ public function addDocumentShipToContact(
 
 #### Summary
 
-Detailed information on the different end recipient
+_Detailed information on the different end recipient_
 
 #### Signature
 
@@ -1255,7 +1255,7 @@ public function setDocumentUltimateShipTo(
 
 #### Summary
 
-Add an id to the different end recipient
+_Add an id to the different end recipient_
 
 #### Signature
 
@@ -1273,7 +1273,7 @@ public function addDocumentUltimateShipToId(string $id): \ZugferdDocumentBuilder
 
 #### Summary
 
-Add a global id for the different end recipient
+_Add a global id for the different end recipient_
 
 #### Signature
 
@@ -1295,7 +1295,7 @@ public function addDocumentUltimateShipToGlobalId(
 
 #### Summary
 
-Add Tax registration to the different end recipient
+_Add Tax registration to the different end recipient_
 
 #### Signature
 
@@ -1317,7 +1317,7 @@ public function addDocumentUltimateShipToTaxRegistration(
 
 #### Summary
 
-Sets the postal address of the different end recipient
+_Sets the postal address of the different end recipient_
 
 #### Signature
 
@@ -1349,7 +1349,7 @@ public function setDocumentUltimateShipToAddress(
 
 #### Summary
 
-Set legal organisation of the different end recipient
+_Set legal organisation of the different end recipient_
 
 #### Signature
 
@@ -1373,7 +1373,7 @@ public function setDocumentUltimateShipToLegalOrganisation(
 
 #### Summary
 
-Set contact of the different end recipient
+_Set contact of the different end recipient_
 
 #### Signature
 
@@ -1401,7 +1401,7 @@ public function setDocumentUltimateShipToContact(
 
 #### Summary
 
-Add an (additional) contact to the different end recipient.
+_Add an (additional) contact to the different end recipient._
 
 #### Signature
 
@@ -1429,7 +1429,7 @@ public function addDocumentUltimateShipToContact(
 
 #### Summary
 
-Set detailed information of the deviating consignor party
+_Set detailed information of the deviating consignor party_
 
 #### Signature
 
@@ -1453,7 +1453,7 @@ public function setDocumentShipFrom(
 
 #### Summary
 
-Add an id to the deviating consignor party
+_Add an id to the deviating consignor party_
 
 #### Signature
 
@@ -1471,7 +1471,7 @@ public function addDocumentShipFromId(string $id): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Add a global id for the deviating consignor party
+_Add a global id for the deviating consignor party_
 
 #### Signature
 
@@ -1493,7 +1493,7 @@ public function addDocumentShipFromGlobalId(
 
 #### Summary
 
-Add Tax registration to the deviating consignor party
+_Add Tax registration to the deviating consignor party_
 
 #### Signature
 
@@ -1515,7 +1515,7 @@ public function addDocumentShipFromTaxRegistration(
 
 #### Summary
 
-Sets the postal address of the deviating consignor party
+_Sets the postal address of the deviating consignor party_
 
 #### Signature
 
@@ -1547,7 +1547,7 @@ public function setDocumentShipFromAddress(
 
 #### Summary
 
-Set legal organisation of the deviating consignor party
+_Set legal organisation of the deviating consignor party_
 
 #### Signature
 
@@ -1571,7 +1571,7 @@ public function setDocumentShipFromLegalOrganisation(
 
 #### Summary
 
-Set contact of the deviating consignor party
+_Set contact of the deviating consignor party_
 
 #### Signature
 
@@ -1599,7 +1599,7 @@ public function setDocumentShipFromContact(
 
 #### Summary
 
-Add an (additional) contact to the deviating consignor party
+_Add an (additional) contact to the deviating consignor party_
 
 #### Signature
 
@@ -1627,7 +1627,7 @@ public function addDocumentShipFromContact(
 
 #### Summary
 
-Detailed information about the Invoicer Party
+_Detailed information about the Invoicer Party_
 
 #### Signature
 
@@ -1651,7 +1651,7 @@ public function setDocumentInvoicer(
 
 #### Summary
 
-Add an id to the Invoicer Party
+_Add an id to the Invoicer Party_
 
 #### Signature
 
@@ -1669,7 +1669,7 @@ public function addDocumentInvoicerId(string $id): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Add a global id to the Invoicer Party
+_Add a global id to the Invoicer Party_
 
 #### Signature
 
@@ -1691,7 +1691,7 @@ public function addDocumentInvoicerGlobalId(
 
 #### Summary
 
-Add Tax registration to Invoicer Party
+_Add Tax registration to Invoicer Party_
 
 #### Signature
 
@@ -1713,7 +1713,7 @@ public function addDocumentInvoicerTaxRegistration(
 
 #### Summary
 
-Sets the postal address of the Invoicer Party
+_Sets the postal address of the Invoicer Party_
 
 #### Signature
 
@@ -1745,7 +1745,7 @@ public function setDocumentInvoicerAddress(
 
 #### Summary
 
-Set legal organisation of the Invoicer Party
+_Set legal organisation of the Invoicer Party_
 
 #### Signature
 
@@ -1769,7 +1769,7 @@ public function setDocumentInvoicerLegalOrganisation(
 
 #### Summary
 
-Set contact of the Invoicer Party
+_Set contact of the Invoicer Party_
 
 #### Signature
 
@@ -1797,7 +1797,7 @@ public function setDocumentInvoicerContact(
 
 #### Summary
 
-Add an (additional) contact to the Invoicer Party
+_Add an (additional) contact to the Invoicer Party_
 
 #### Signature
 
@@ -1825,7 +1825,7 @@ public function addDocumentInvoicerContact(
 
 #### Summary
 
-Set detailed information on the different invoice recipient
+_Set detailed information on the different invoice recipient_
 
 #### Signature
 
@@ -1849,7 +1849,7 @@ public function setDocumentInvoicee(
 
 #### Summary
 
-Add an id to the Invoicee Party
+_Add an id to the Invoicee Party_
 
 #### Signature
 
@@ -1867,7 +1867,7 @@ public function addDocumentInvoiceeId(string $id): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Add a global id for the Invoicee Party
+_Add a global id for the Invoicee Party_
 
 #### Signature
 
@@ -1889,7 +1889,7 @@ public function addDocumentInvoiceeGlobalId(
 
 #### Summary
 
-Add Tax registration to the Invoicee Party
+_Add Tax registration to the Invoicee Party_
 
 #### Signature
 
@@ -1911,7 +1911,7 @@ public function addDocumentInvoiceeTaxRegistration(
 
 #### Summary
 
-Sets the postal address of the Invoicee Party
+_Sets the postal address of the Invoicee Party_
 
 #### Signature
 
@@ -1943,7 +1943,7 @@ public function setDocumentInvoiceeAddress(
 
 #### Summary
 
-Set legal organisation of the Invoicee Party
+_Set legal organisation of the Invoicee Party_
 
 #### Signature
 
@@ -1967,7 +1967,7 @@ public function setDocumentInvoiceeLegalOrganisation(
 
 #### Summary
 
-Set contact of the Invoicee Party
+_Set contact of the Invoicee Party_
 
 #### Signature
 
@@ -1995,7 +1995,7 @@ public function setDocumentInvoiceeContact(
 
 #### Summary
 
-Add an (additional) contact to the Invoicee Party
+_Add an (additional) contact to the Invoicee Party_
 
 #### Signature
 
@@ -2023,9 +2023,9 @@ public function addDocumentInvoiceeContact(
 
 #### Summary
 
-Set detailed information about the payee, i.e. about the place that receives the payment.
+_Set detailed information about the payee, i.e. about the place that receives the payment._
 
-The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service.
+_The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service._
 
 #### Signature
 
@@ -2049,7 +2049,7 @@ public function setDocumentPayee(
 
 #### Summary
 
-Add an id to the payee trade party
+_Add an id to the payee trade party_
 
 #### Signature
 
@@ -2067,7 +2067,7 @@ public function addDocumentPayeeId(string $id): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Add a global id for the payee trade party
+_Add a global id for the payee trade party_
 
 #### Signature
 
@@ -2089,7 +2089,7 @@ public function addDocumentPayeeGlobalId(
 
 #### Summary
 
-Add Tax registration to payee trade party
+_Add Tax registration to payee trade party_
 
 #### Signature
 
@@ -2111,7 +2111,7 @@ public function addDocumentPayeeTaxRegistration(
 
 #### Summary
 
-Sets the postal address of the payee trade party
+_Sets the postal address of the payee trade party_
 
 #### Signature
 
@@ -2143,7 +2143,7 @@ public function setDocumentPayeeAddress(
 
 #### Summary
 
-Set legal organisation of the payee trade party
+_Set legal organisation of the payee trade party_
 
 #### Signature
 
@@ -2167,7 +2167,7 @@ public function setDocumentPayeeLegalOrganisation(
 
 #### Summary
 
-Set contact of the payee trade party
+_Set contact of the payee trade party_
 
 #### Signature
 
@@ -2195,7 +2195,7 @@ public function setDocumentPayeeContact(
 
 #### Summary
 
-Add an (additional) contact to the payee trade party
+_Add an (additional) contact to the payee trade party_
 
 #### Signature
 
@@ -2223,7 +2223,7 @@ public function addDocumentPayeeContact(
 
 #### Summary
 
-Set information on the delivery conditions
+_Set information on the delivery conditions_
 
 #### Signature
 
@@ -2241,7 +2241,7 @@ public function setDocumentDeliveryTerms(?string $code): \ZugferdDocumentBuilder
 
 #### Summary
 
-Set details of the associated order confirmation
+_Set details of the associated order confirmation_
 
 #### Signature
 
@@ -2263,7 +2263,7 @@ public function setDocumentSellerOrderReferencedDocument(
 
 #### Summary
 
-Set details of the related buyer order
+_Set details of the related buyer order_
 
 #### Signature
 
@@ -2285,7 +2285,7 @@ public function setDocumentBuyerOrderReferencedDocument(
 
 #### Summary
 
-Set details of the associated contract
+_Set details of the associated contract_
 
 #### Signature
 
@@ -2307,9 +2307,9 @@ public function setDocumentContractReferencedDocument(
 
 #### Summary
 
-Set information about billing documents that provide evidence of claims made in the bill
+_Set information about billing documents that provide evidence of claims made in the bill_
 
-__Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
+___Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents_
 
 #### Signature
 
@@ -2341,9 +2341,9 @@ public function addDocumentAdditionalReferencedDocument(
 
 #### Summary
 
-Set a Reference to the previous invoice
+_Set a Reference to the previous invoice_
 
-To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *
+_To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *_
 
 #### Signature
 
@@ -2367,9 +2367,9 @@ public function setDocumentInvoiceReferencedDocument(
 
 #### Summary
 
-Add a Reference to the previous invoice
+_Add a Reference to the previous invoice_
 
-To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *
+_To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *_
 
 #### Signature
 
@@ -2393,7 +2393,7 @@ public function addDocumentInvoiceReferencedDocument(
 
 #### Summary
 
-Set Details of a project reference
+_Set Details of a project reference_
 
 #### Signature
 
@@ -2412,7 +2412,7 @@ public function setDocumentProcuringProject(string $id, string $name = 'Project 
 
 #### Summary
 
-Details of the associated end customer order
+_Details of the associated end customer order_
 
 #### Signature
 
@@ -2434,7 +2434,7 @@ public function addDocumentUltimateCustomerOrderReferencedDocument(
 
 #### Summary
 
-Set detailed information on the actual delivery
+_Set detailed information on the actual delivery_
 
 #### Signature
 
@@ -2452,7 +2452,7 @@ public function setDocumentSupplyChainEvent(?DateTime $date): \ZugferdDocumentBu
 
 #### Summary
 
-Set Detailed information on the actual delivery
+_Set Detailed information on the actual delivery_
 
 #### Signature
 
@@ -2474,7 +2474,7 @@ public function setDocumentDespatchAdviceReferencedDocument(
 
 #### Summary
 
-Set detailed information on the associated goods receipt notification
+_Set detailed information on the associated goods receipt notification_
 
 #### Signature
 
@@ -2496,7 +2496,7 @@ public function setDocumentReceivingAdviceReferencedDocument(
 
 #### Summary
 
-Set detailed information on the associated delivery bill
+_Set detailed information on the associated delivery bill_
 
 #### Signature
 
@@ -2518,7 +2518,7 @@ public function setDocumentDeliveryNoteReferencedDocument(
 
 #### Summary
 
-Set general payment information
+_Set general payment information_
 
 #### Signature
 
@@ -2540,9 +2540,9 @@ public function setDocumentGeneralPaymentInformation(
 
 #### Summary
 
-Add detailed information on the payment method
+_Add detailed information on the payment method_
 
-__Notes__<br/><br/>The SpecifiedTradeSettlementPaymentMeans element can only be repeated for each bank account if<br/>several bank accounts are to be transferred for transfers. The code for the payment method in the Typecode<br/>element must therefore not differ in the repetitions. The elements ApplicableTradeSettlementFinancialCard<br/>and PayerPartyDebtorFinancialAccount must not be specified for bank transfers.
+___Notes__<br/><br/>The SpecifiedTradeSettlementPaymentMeans element can only be repeated for each bank account if<br/>several bank accounts are to be transferred for transfers. The code for the payment method in the Typecode<br/>element must therefore not differ in the repetitions. The elements ApplicableTradeSettlementFinancialCard<br/>and PayerPartyDebtorFinancialAccount must not be specified for bank transfers._
 
 #### Signature
 
@@ -2580,7 +2580,7 @@ public function addDocumentPaymentMean(
 
 #### Summary
 
-Sets the document payment means to _SEPA Credit Transfer_
+_Sets the document payment means to _SEPA Credit Transfer__
 
 #### Signature
 
@@ -2608,7 +2608,7 @@ public function addDocumentPaymentMeanToCreditTransfer(
 
 #### Summary
 
-Sets the document payment means to _SEPA Direct Debit_
+_Sets the document payment means to _SEPA Direct Debit__
 
 #### Signature
 
@@ -2630,7 +2630,7 @@ public function addDocumentPaymentMeanToDirectDebit(
 
 #### Summary
 
-Sets the document payment means to _Payment card_
+_Sets the document payment means to _Payment card__
 
 #### Signature
 
@@ -2654,7 +2654,7 @@ public function addDocumentPaymentMeanToPaymentCard(
 
 #### Summary
 
-Add a VAT breakdown (at document level)
+_Add a VAT breakdown (at document level)_
 
 #### Signature
 
@@ -2694,7 +2694,7 @@ public function addDocumentTax(
 
 #### Summary
 
-Add a VAT breakdown (at document level) in a more simple way
+_Add a VAT breakdown (at document level) in a more simple way_
 
 #### Signature
 
@@ -2722,7 +2722,7 @@ public function addDocumentTaxSimple(
 
 #### Summary
 
-Get detailed information on the billing period
+_Get detailed information on the billing period_
 
 #### Signature
 
@@ -2746,7 +2746,7 @@ public function setDocumentBillingPeriod(
 
 #### Summary
 
-Add information about surcharges and charges applicable to the bill as a whole, Deductions,<br/>such as for withheld taxes may also be specified in this group
+_Add information about surcharges and charges applicable to the bill as a whole, Deductions,<br/>such as for withheld taxes may also be specified in this group_
 
 #### Signature
 
@@ -2788,7 +2788,7 @@ public function addDocumentAllowanceCharge(
 
 #### Summary
 
-Add detailed information on logistics service fees
+_Add detailed information on logistics service fees_
 
 #### Signature
 
@@ -2816,7 +2816,7 @@ public function addDocumentLogisticsServiceCharge(
 
 #### Summary
 
-Add a payment term
+_Add a payment term_
 
 #### Signature
 
@@ -2840,7 +2840,7 @@ public function addDocumentPaymentTerm(
 
 #### Summary
 
-Add discount Terms to last added payment term
+_Add discount Terms to last added payment term_
 
 #### Signature
 
@@ -2870,7 +2870,7 @@ public function addDiscountTermsToPaymentTerms(
 
 #### Summary
 
-Add information on the booking reference
+_Add information on the booking reference_
 
 #### Signature
 
@@ -2892,9 +2892,9 @@ public function addDocumentReceivableSpecifiedTradeAccountingAccount(
 
 #### Summary
 
-An identifier assigned by the buyer and used for internal routing.
+_An identifier assigned by the buyer and used for internal routing._
 
-__Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII).
+___Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII)._
 
 #### Signature
 
@@ -2912,9 +2912,9 @@ public function setDocumentBuyerReference(?string $buyerreference): \ZugferdDocu
 
 #### Summary
 
-Set the routing-id (needed for German XRechnung)<br/>This is an alias-method for setDocumentBuyerReference
+_Set the routing-id (needed for German XRechnung)<br/>This is an alias-method for setDocumentBuyerReference_
 
-__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung.
+___Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung._
 
 #### Signature
 
@@ -2932,7 +2932,7 @@ public function setDocumentRoutingId(string $routingId): \ZugferdDocumentBuilder
 
 #### Summary
 
-Initilize the main document summation
+_Initilize the main document summation_
 
 #### Signature
 
@@ -2945,7 +2945,7 @@ public function initDocumentSummation(): \ZugferdDocumentBuilder;
 
 #### Summary
 
-Document money summation
+_Document money summation_
 
 #### Signature
 
@@ -2981,7 +2981,7 @@ public function setDocumentSummation(
 
 #### Summary
 
-Adds a new position (line) to document
+_Adds a new position (line) to document_
 
 #### Signature
 
@@ -3008,7 +3008,7 @@ public function addNewPosition(
 
 #### Summary
 
-Adds a new text-only position (line) to document
+_Adds a new text-only position (line) to document_
 
 #### Signature
 
@@ -3032,7 +3032,7 @@ public function addNewTextPosition(
 
 #### Summary
 
-Add detailed information on the free text on the position
+_Add detailed information on the free text on the position_
 
 #### Signature
 
@@ -3056,7 +3056,7 @@ public function setDocumentPositionNote(
 
 #### Summary
 
-Adds product details to the last created position (line) in the document
+_Adds product details to the last created position (line) in the document_
 
 #### Signature
 
@@ -3096,9 +3096,9 @@ public function setDocumentPositionProductDetails(
 
 #### Summary
 
-Add extra characteristics to the formerly added product.
+_Add extra characteristics to the formerly added product._
 
-Contains information about the characteristics of the goods and services invoiced
+_Contains information about the characteristics of the goods and services invoiced_
 
 #### Signature
 
@@ -3126,7 +3126,7 @@ public function addDocumentPositionProductCharacteristic(
 
 #### Summary
 
-Add detailed information on product classification
+_Add detailed information on product classification_
 
 #### Signature
 
@@ -3152,7 +3152,7 @@ public function addDocumentPositionProductClassification(
 
 #### Summary
 
-Sets the detailed information on the product origin
+_Sets the detailed information on the product origin_
 
 #### Signature
 
@@ -3170,7 +3170,7 @@ public function setDocumentPositionProductOriginTradeCountry(string $country): \
 
 #### Summary
 
-Add detailed information on included products. This information relates to the product that has just been added
+_Add detailed information on included products. This information relates to the product that has just been added_
 
 #### Signature
 
@@ -3204,7 +3204,7 @@ public function addDocumentPositionReferencedProduct(
 
 #### Summary
 
-Set details of the related buyer order position
+_Set details of the related buyer order position_
 
 #### Signature
 
@@ -3228,7 +3228,7 @@ public function setDocumentPositionBuyerOrderReferencedDocument(
 
 #### Summary
 
-Set details of the related contract position
+_Set details of the related contract position_
 
 #### Signature
 
@@ -3252,9 +3252,9 @@ public function setDocumentPositionContractReferencedDocument(
 
 #### Summary
 
-Add an additional Document reference on a position
+_Add an additional Document reference on a position_
 
-- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
+_- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents_
 
 #### Signature
 
@@ -3288,7 +3288,7 @@ public function addDocumentPositionAdditionalReferencedDocument(
 
 #### Summary
 
-Add a referennce of a associated end customer order
+_Add a referennce of a associated end customer order_
 
 #### Signature
 
@@ -3312,7 +3312,7 @@ public function addDocumentPositionUltimateCustomerOrderReferencedDocument(
 
 #### Summary
 
-Set the unit price excluding sales tax before deduction of the discount on the item price.
+_Set the unit price excluding sales tax before deduction of the discount on the item price._
 
 #### Signature
 
@@ -3336,7 +3336,7 @@ public function setDocumentPositionGrossPrice(
 
 #### Summary
 
-Detailed information on surcharges and discounts on item gross price
+_Detailed information on surcharges and discounts on item gross price_
 
 #### Signature
 
@@ -3378,7 +3378,7 @@ public function addDocumentPositionGrossPriceAllowanceCharge(
 
 #### Summary
 
-Set detailed information on the net price of the item
+_Set detailed information on the net price of the item_
 
 #### Signature
 
@@ -3402,7 +3402,7 @@ public function setDocumentPositionNetPrice(
 
 #### Summary
 
-Tax included for B2C on position level
+_Tax included for B2C on position level_
 
 #### Signature
 
@@ -3432,7 +3432,7 @@ public function setDocumentPositionNetPriceTax(
 
 #### Summary
 
-Set the position Quantity
+_Set the position Quantity_
 
 #### Signature
 
@@ -3462,7 +3462,7 @@ public function setDocumentPositionQuantity(
 
 #### Summary
 
-Set detailed information on the different ship-to party at position level
+_Set detailed information on the different ship-to party at position level_
 
 #### Signature
 
@@ -3486,7 +3486,7 @@ public function setDocumentPositionShipTo(
 
 #### Summary
 
-Add a global id for the Ship-to Trade Party at position level
+_Add a global id for the Ship-to Trade Party at position level_
 
 #### Signature
 
@@ -3508,7 +3508,7 @@ public function addDocumentPositionShipToGlobalId(
 
 #### Summary
 
-Add Tax registration to Ship-To Trade party at position level
+_Add Tax registration to Ship-To Trade party at position level_
 
 #### Signature
 
@@ -3530,7 +3530,7 @@ public function addDocumentPositionShipToTaxRegistration(
 
 #### Summary
 
-Sets the postal address of the Ship-To party at position level
+_Sets the postal address of the Ship-To party at position level_
 
 #### Signature
 
@@ -3562,7 +3562,7 @@ public function setDocumentPositionShipToAddress(
 
 #### Summary
 
-Set legal organisation of the Ship-To party on position level
+_Set legal organisation of the Ship-To party on position level_
 
 #### Signature
 
@@ -3586,7 +3586,7 @@ public function setDocumentPositionShipToLegalOrganisation(
 
 #### Summary
 
-Set contact of the Ship-To party on position level
+_Set contact of the Ship-To party on position level_
 
 #### Signature
 
@@ -3614,7 +3614,7 @@ public function setDocumentPositionShipToContact(
 
 #### Summary
 
-Add an additional contact to the Ship-To party on position level
+_Add an additional contact to the Ship-To party on position level_
 
 #### Signature
 
@@ -3642,7 +3642,7 @@ public function addDocumentPositionShipToContact(
 
 #### Summary
 
-Detailed information on the different end recipient on position level
+_Detailed information on the different end recipient on position level_
 
 #### Signature
 
@@ -3666,7 +3666,7 @@ public function setDocumentPositionUltimateShipTo(
 
 #### Summary
 
-Add a global id for the Ship-to Trade Party on position level
+_Add a global id for the Ship-to Trade Party on position level_
 
 #### Signature
 
@@ -3688,7 +3688,7 @@ public function addDocumentPositionUltimateShipToGlobalId(
 
 #### Summary
 
-Add Tax registration to Ship-To Trade party on position level
+_Add Tax registration to Ship-To Trade party on position level_
 
 #### Signature
 
@@ -3710,7 +3710,7 @@ public function addDocumentPositionUltimateShipToTaxRegistration(
 
 #### Summary
 
-Sets the postal address of the Ship-To party on position level
+_Sets the postal address of the Ship-To party on position level_
 
 #### Signature
 
@@ -3742,7 +3742,7 @@ public function setDocumentPositionUltimateShipToAddress(
 
 #### Summary
 
-Set legal organisation of the Ship-To party on position level
+_Set legal organisation of the Ship-To party on position level_
 
 #### Signature
 
@@ -3766,7 +3766,7 @@ public function setDocumentPositionUltimateShipToLegalOrganisation(
 
 #### Summary
 
-Set contact of the Ship-To party on position level
+_Set contact of the Ship-To party on position level_
 
 #### Signature
 
@@ -3794,7 +3794,7 @@ public function setDocumentPositionUltimateShipToContact(
 
 #### Summary
 
-Add an additional contact of the Ship-To party on position level
+_Add an additional contact of the Ship-To party on position level_
 
 #### Signature
 
@@ -3822,7 +3822,7 @@ public function addDocumentPositionUltimateShipToContact(
 
 #### Summary
 
-Detailed information on the actual delivery on item level
+_Detailed information on the actual delivery on item level_
 
 #### Signature
 
@@ -3840,7 +3840,7 @@ public function setDocumentPositionSupplyChainEvent(?DateTime $date): \ZugferdDo
 
 #### Summary
 
-Detailed information on the associated shipping notification on item level
+_Detailed information on the associated shipping notification on item level_
 
 #### Signature
 
@@ -3864,7 +3864,7 @@ public function setDocumentPositionDespatchAdviceReferencedDocument(
 
 #### Summary
 
-Detailed information on the associated goods receipt notification
+_Detailed information on the associated goods receipt notification_
 
 #### Signature
 
@@ -3888,7 +3888,7 @@ public function setDocumentPositionReceivingAdviceReferencedDocument(
 
 #### Summary
 
-Detailed information on the associated delivery bill on item level
+_Detailed information on the associated delivery bill on item level_
 
 #### Signature
 
@@ -3912,7 +3912,7 @@ public function setDocumentPositionDeliveryNoteReferencedDocument(
 
 #### Summary
 
-Add information about the sales tax that applies to the goods and services invoiced<br/>in the relevant invoice line
+_Add information about the sales tax that applies to the goods and services invoiced<br/>in the relevant invoice line_
 
 #### Signature
 
@@ -3942,9 +3942,9 @@ public function addDocumentPositionTax(
 
 #### Summary
 
-Set information about the period relevant for the invoice item.
+_Set information about the period relevant for the invoice item._
 
-Note: Also known as the invoice line delivery period.
+_Note: Also known as the invoice line delivery period._
 
 #### Signature
 
@@ -3963,7 +3963,7 @@ public function setDocumentPositionBillingPeriod(?DateTime $startdate, ?DateTime
 
 #### Summary
 
-Add surcharges and discounts on position level
+_Add surcharges and discounts on position level_
 
 #### Signature
 
@@ -3993,7 +3993,7 @@ public function addDocumentPositionAllowanceCharge(
 
 #### Summary
 
-Set information on item totals
+_Set information on item totals_
 
 #### Signature
 
@@ -4011,7 +4011,7 @@ public function setDocumentPositionLineSummation(float $lineTotalAmount): \Zugfe
 
 #### Summary
 
-Add an AccountingAccount on position level
+_Add an AccountingAccount on position level_
 
 #### Signature
 
@@ -4033,7 +4033,7 @@ public function addDocumentPositionReceivableSpecifiedTradeAccountingAccount(
 
 #### Summary
 
-Returns the selected profile id
+_Returns the selected profile id_
 
 #### Signature
 
@@ -4046,7 +4046,7 @@ public function getProfileId(): int;
 
 #### Summary
 
-Returns the profile definition
+_Returns the profile definition_
 
 #### Signature
 
@@ -4059,7 +4059,7 @@ public function getProfileDefinition(): array;
 
 #### Summary
 
-Get a parameter from profile definition
+_Get a parameter from profile definition_
 
 #### Signature
 
@@ -4077,7 +4077,7 @@ public function getProfileDefinitionParameter(string $parameterName): mixed;
 
 #### Summary
 
-Deserialize XML content to internal invoice object
+_Deserialize XML content to internal invoice object_
 
 #### Signature
 
@@ -4095,7 +4095,7 @@ public function deserialize(mixed $xmlContent): \horstoeko\zugferd\entities\basi
 
 #### Summary
 
-Serialize internal invoice object as XML
+_Serialize internal invoice object as XML_
 
 #### Signature
 
@@ -4108,7 +4108,7 @@ public function serializeAsXml(): string;
 
 #### Summary
 
-Serialize internal invoice object as JSON
+_Serialize internal invoice object as JSON_
 
 #### Signature
 

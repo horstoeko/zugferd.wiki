@@ -8,7 +8,7 @@ Class representing the document reader for incoming PDF/A-Documents with<br/>att
 
 #### Summary
 
-Load a PDF file (ZUGFeRD/Factur-X)
+_Load a PDF file (ZUGFeRD/Factur-X)_
 
 #### Signature
 
@@ -26,7 +26,7 @@ public static function readAndGuessFromFile(string $pdfFilename): \ZugferdDocume
 
 #### Summary
 
-Tries to load an attachment content from PDF and return a ZugferdDocumentReader
+_Tries to load an attachment content from PDF and return a ZugferdDocumentReader_
 
 #### Signature
 
@@ -44,7 +44,7 @@ public static function readAndGuessFromContent(string $pdfContent): \ZugferdDocu
 
 #### Summary
 
-Returns a XML content from a PDF file
+_Returns a XML content from a PDF file_
 
 #### Signature
 
@@ -62,7 +62,7 @@ public static function getXmlFromFile(string $pdfFilename): string;
 
 #### Summary
 
-Returns a XML content from a PDF binary stream (string)
+_Returns a XML content from a PDF binary stream (string)_
 
 #### Signature
 

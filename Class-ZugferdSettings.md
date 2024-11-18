@@ -8,7 +8,7 @@ Class representing the general settings
 
 #### Summary
 
-Get the number of decimals to use for amount values
+_Get the number of decimals to use for amount values_
 
 #### Signature
 
@@ -21,7 +21,7 @@ public static function getAmountDecimals(): int;
 
 #### Summary
 
-Set the number of decimals to use for amount values
+_Set the number of decimals to use for amount values_
 
 #### Signature
 
@@ -39,7 +39,7 @@ public static function setAmountDecimals(int $amountDecimals): void;
 
 #### Summary
 
-Get the number of decimals to use for amount values
+_Get the number of decimals to use for amount values_
 
 #### Signature
 
@@ -52,7 +52,7 @@ public static function getQuantityDecimals(): int;
 
 #### Summary
 
-Set the number of decimals to use for quantity values
+_Set the number of decimals to use for quantity values_
 
 #### Signature
 
@@ -70,7 +70,7 @@ public static function setQuantityDecimals(int $quantityDecimals): void;
 
 #### Summary
 
-Get the number of decimals to use for percent values
+_Get the number of decimals to use for percent values_
 
 #### Signature
 
@@ -83,7 +83,7 @@ public static function getPercentDecimals(): int;
 
 #### Summary
 
-Set the number of decimals to use for percent values
+_Set the number of decimals to use for percent values_
 
 #### Signature
 
@@ -101,7 +101,7 @@ public static function setPercentDecimals(int $percentDecimals): void;
 
 #### Summary
 
-Get the number of decimals to use for measure values
+_Get the number of decimals to use for measure values_
 
 #### Signature
 
@@ -114,7 +114,7 @@ public static function getMeasureDecimals(): int;
 
 #### Summary
 
-Set the number of decimals to use for measure values
+_Set the number of decimals to use for measure values_
 
 #### Signature
 
@@ -132,7 +132,7 @@ public static function setMeasureDecimals(int $measureDecimals): void;
 
 #### Summary
 
-Get the decimal separator
+_Get the decimal separator_
 
 #### Signature
 
@@ -145,7 +145,7 @@ public static function getDecimalSeparator(): string;
 
 #### Summary
 
-Set the decimal separator
+_Set the decimal separator_
 
 #### Signature
 
@@ -163,7 +163,7 @@ public static function setDecimalSeparator(string $decimalSeparator): void;
 
 #### Summary
 
-Get the thousands separator
+_Get the thousands separator_
 
 #### Signature
 
@@ -176,7 +176,7 @@ public static function getThousandsSeparator(): string;
 
 #### Summary
 
-Set the thousands separator
+_Set the thousands separator_
 
 #### Signature
 
@@ -194,7 +194,7 @@ public static function setThousandsSeparator(string $thousandsSeparator): void;
 
 #### Summary
 
-Get the filename of the ICC Profile
+_Get the filename of the ICC Profile_
 
 #### Signature
 
@@ -207,7 +207,7 @@ public static function getIccProfileFilename(): string;
 
 #### Summary
 
-Set the filename of the ICC Profile
+_Set the filename of the ICC Profile_
 
 #### Signature
 
@@ -225,7 +225,7 @@ public static function setIccProfileFilename(string $iccProfileFilename): void;
 
 #### Summary
 
-Get the filename for the XMP meta data
+_Get the filename for the XMP meta data_
 
 #### Signature
 
@@ -238,7 +238,7 @@ public static function getXmpMetaDataFilename(): string;
 
 #### Summary
 
-Set the filename for the XMP meta data
+_Set the filename for the XMP meta data_
 
 #### Signature
 
@@ -256,7 +256,7 @@ public static function setXmpMetaDataFilename(string $xmpMetaDataFilename): void
 
 #### Summary
 
-Returns a list of node paths which have a special number of decimal places
+_Returns a list of node paths which have a special number of decimal places_
 
 #### Signature
 
@@ -269,7 +269,7 @@ public static function getSpecialDecimalPlacesMaps(): array;
 
 #### Summary
 
-Get a specific map for node paths with a special number of decimal places. If not map<br/>is found then the default value is returns
+_Get a specific map for node paths with a special number of decimal places. If not map<br/>is found then the default value is returns_
 
 #### Signature
 
@@ -288,7 +288,7 @@ public static function getSpecialDecimalPlacesMap(string $nodePath, int $default
 
 #### Summary
 
-Update the map of node paths which have a special number of decimal places
+_Update the map of node paths which have a special number of decimal places_
 
 #### Signature
 
@@ -306,7 +306,7 @@ public static function setSpecialDecimalPlacesMaps(array $specialDecimalPlacesMa
 
 #### Summary
 
-Add a new map for a node path with a special number of decimal places
+_Add a new map for a node path with a special number of decimal places_
 
 #### Signature
 
@@ -325,7 +325,7 @@ public static function addSpecialDecimalPlacesMap(string $nodePath, int $default
 
 #### Summary
 
-Set the number of decimals to use for unit single amount (unit prices) values
+_Set the number of decimals to use for unit single amount (unit prices) values_
 
 #### Signature
 
@@ -343,7 +343,7 @@ public static function setUnitAmountDecimals(int $amountDecimals): void;
 
 #### Summary
 
-Get root directory
+_Get root directory_
 
 #### Signature
 
@@ -356,7 +356,7 @@ public static function getRootDirectory(): string;
 
 #### Summary
 
-Get the directory where all the sources are stored
+_Get the directory where all the sources are stored_
 
 #### Signature
 
@@ -369,7 +369,7 @@ public static function getSourceDirectory(): string;
 
 #### Summary
 
-Get the directory where all the assets are stored
+_Get the directory where all the assets are stored_
 
 #### Signature
 
@@ -382,7 +382,7 @@ public static function getAssetDirectory(): string;
 
 #### Summary
 
-Get the directory where all the assets are stored
+_Get the directory where all the assets are stored_
 
 #### Signature
 
@@ -395,7 +395,7 @@ public static function getYamlDirectory(): string;
 
 #### Summary
 
-Get the directory where all the validation files are located
+_Get the directory where all the validation files are located_
 
 #### Signature
 
@@ -408,7 +408,7 @@ public static function getValidationDirectory(): string;
 
 #### Summary
 
-Get the directory where all the schema (XSD) files are located
+_Get the directory where all the schema (XSD) files are located_
 
 #### Signature
 
@@ -421,7 +421,7 @@ public static function getSchemaDirectory(): string;
 
 #### Summary
 
-Get the full filename of the ICC profile to use
+_Get the full filename of the ICC profile to use_
 
 #### Signature
 
@@ -434,7 +434,7 @@ public static function getFullIccProfileFilename(): string;
 
 #### Summary
 
-Get the full filename containg the XNP information to user
+_Get the full filename containg the XNP information to user_
 
 #### Signature
 

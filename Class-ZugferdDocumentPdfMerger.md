@@ -8,7 +8,7 @@ Class representing the facillity adding existing XML data (file or data-string)<
 
 #### Summary
 
-Constructor
+_Constructor_
 
 #### Signature
 
@@ -27,7 +27,7 @@ public function __construct(string $xmlDataOrFilename, string $pdfData): void;
 
 #### Summary
 
-Get a parameter from profile definition
+_Get a parameter from profile definition_
 
 #### Signature
 
@@ -45,7 +45,7 @@ public function getProfileDefinitionParameter(string $parameterName): mixed;
 
 #### Summary
 
-Generates the final document
+_Generates the final document_
 
 #### Signature
 
@@ -58,7 +58,7 @@ public function generateDocument(): static;
 
 #### Summary
 
-Saves the document generated with generateDocument to a file
+_Saves the document generated with generateDocument to a file_
 
 #### Signature
 
@@ -76,7 +76,7 @@ public function saveDocument(string $toFilename): static;
 
 #### Summary
 
-Returns the PDF as an inline file
+_Returns the PDF as an inline file_
 
 #### Signature
 
@@ -94,7 +94,7 @@ public function saveDocumentInline(string $toFilename): string;
 
 #### Summary
 
-Returns the PDF as a string
+_Returns the PDF as a string_
 
 #### Signature
 
@@ -112,7 +112,7 @@ public function downloadString(string $toFilename): string;
 
 #### Summary
 
-Sets an additional creator tool (e.g. the ERP software that called the PHP library)
+_Sets an additional creator tool (e.g. the ERP software that called the PHP library)_
 
 #### Signature
 
@@ -130,7 +130,7 @@ public function setAdditionalCreatorTool(string $additionalCreatorTool): static;
 
 #### Summary
 
-Returns the creator tool name (the PHP library, and if given also the additional creator tool)
+_Returns the creator tool name (the PHP library, and if given also the additional creator tool)_
 
 #### Signature
 
@@ -143,7 +143,7 @@ public function getCreatorToolName(): string;
 
 #### Summary
 
-Set the type of relationship for the XML attachment. Allowed<br/>types are 'Data', 'Alternative'
+_Set the type of relationship for the XML attachment. Allowed<br/>types are 'Data', 'Alternative'_
 
 #### Signature
 
@@ -161,7 +161,7 @@ public function setAttachmentRelationshipType(string $relationshipType): static;
 
 #### Summary
 
-Returns the relationship type for the XML attachment. This<br/>can return 'Data', 'Alternative'
+_Returns the relationship type for the XML attachment. This<br/>can return 'Data', 'Alternative'_
 
 #### Signature
 
@@ -174,7 +174,7 @@ public function getAttachmentRelationshipType(): string;
 
 #### Summary
 
-Set the type of relationship for the XML attachment to "Data"
+_Set the type of relationship for the XML attachment to "Data"_
 
 #### Signature
 
@@ -187,7 +187,7 @@ public function setAttachmentRelationshipTypeToData(): static;
 
 #### Summary
 
-Set the type of relationship for the XML attachment to "Alternative"
+_Set the type of relationship for the XML attachment to "Alternative"_
 
 #### Signature
 
@@ -200,7 +200,7 @@ public function setAttachmentRelationshipTypeToAlternative(): static;
 
 #### Summary
 
-Set the type of relationship for the XML attachment to "Source"
+_Set the type of relationship for the XML attachment to "Source"_
 
 #### Signature
 
@@ -213,7 +213,7 @@ public function setAttachmentRelationshipTypeToSource(): static;
 
 #### Summary
 
-Attach an additional file to PDF. The file that is specified in $fullFilename<br/>must exists
+_Attach an additional file to PDF. The file that is specified in $fullFilename<br/>must exists_
 
 #### Signature
 
@@ -237,7 +237,7 @@ public function attachAdditionalFileByRealFile(
 
 #### Summary
 
-Attach an additional file to PDF by a content string
+_Attach an additional file to PDF by a content string_
 
 #### Signature
 

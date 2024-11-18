@@ -8,7 +8,7 @@ Class representing the document basics
 
 #### Summary
 
-Returns the selected profile id
+_Returns the selected profile id_
 
 #### Signature
 
@@ -21,7 +21,7 @@ public function getProfileId(): int;
 
 #### Summary
 
-Returns the profile definition
+_Returns the profile definition_
 
 #### Signature
 
@@ -34,7 +34,7 @@ public function getProfileDefinition(): array;
 
 #### Summary
 
-Get a parameter from profile definition
+_Get a parameter from profile definition_
 
 #### Signature
 
@@ -52,7 +52,7 @@ public function getProfileDefinitionParameter(string $parameterName): mixed;
 
 #### Summary
 
-Deserialize XML content to internal invoice object
+_Deserialize XML content to internal invoice object_
 
 #### Signature
 
@@ -70,7 +70,7 @@ public function deserialize(mixed $xmlContent): \horstoeko\zugferd\entities\basi
 
 #### Summary
 
-Serialize internal invoice object as XML
+_Serialize internal invoice object as XML_
 
 #### Signature
 
@@ -83,7 +83,7 @@ public function serializeAsXml(): string;
 
 #### Summary
 
-Serialize internal invoice object as JSON
+_Serialize internal invoice object as JSON_
 
 #### Signature
 

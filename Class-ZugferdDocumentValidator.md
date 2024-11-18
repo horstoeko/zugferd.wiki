@@ -8,7 +8,7 @@ Class representing the document validator for incoming documents
 
 #### Summary
 
-Constructor
+_Constructor_
 
 #### Signature
 
@@ -26,7 +26,7 @@ public function __construct(horstoeko\zugferd\ZugferdDocument $document): void;
 
 #### Summary
 
-Perform the validation of the document
+_Perform the validation of the document_
 
 #### Signature
 

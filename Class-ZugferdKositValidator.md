@@ -8,7 +8,7 @@ Class representing the validator against Schematron (Kosit) for documents
 
 #### Summary
 
-Constructor
+_Constructor_
 
 #### Signature
 
@@ -26,7 +26,7 @@ public function __construct(?horstoeko\zugferd\ZugferdDocument $document = null)
 
 #### Summary
 
-Set the ZugferdDocument instance to validate
+_Set the ZugferdDocument instance to validate_
 
 #### Signature
 
@@ -44,7 +44,7 @@ public function setDocument(horstoeko\zugferd\ZugferdDocument $document): \Zugfe
 
 #### Summary
 
-Setup the base directory. In the base directory all files will be downloaded<br/>and created
+_Setup the base directory. In the base directory all files will be downloaded<br/>and created_
 
 #### Signature
 
@@ -62,7 +62,7 @@ public function setBaseDirectory(string $newBaseDirectory): \ZugferdKositValidat
 
 #### Summary
 
-Setup the KOSIT validator application download url
+_Setup the KOSIT validator application download url_
 
 #### Signature
 
@@ -80,7 +80,7 @@ public function setValidatorDownloadUrl(string $newValidatorDownloadUrl): \Zugfe
 
 #### Summary
 
-Setup the KOSIT validator scenario download url
+_Setup the KOSIT validator scenario download url_
 
 #### Signature
 
@@ -98,7 +98,7 @@ public function setValidatorScenarioDownloadUrl(string $newValidatorScenarioDown
 
 #### Summary
 
-Set the filename of the ZIP file which contains the validation application
+_Set the filename of the ZIP file which contains the validation application_
 
 #### Signature
 
@@ -116,7 +116,7 @@ public function setValidatorAppZipFilename(string $newValidatorAppZipFilename): 
 
 #### Summary
 
-Set the filename of the ZIP file which contains the validation scenarios
+_Set the filename of the ZIP file which contains the validation scenarios_
 
 #### Signature
 
@@ -134,7 +134,7 @@ public function setValidatorScenarioZipFilename(string $newValidatorScenarioZipF
 
 #### Summary
 
-Set the filename of the applications JAR
+_Set the filename of the applications JAR_
 
 #### Signature
 
@@ -152,7 +152,7 @@ public function setValidatorAppJarFilename(string $newValidatorAppJarFilename): 
 
 #### Summary
 
-Set the filename of the application scenario file
+_Set the filename of the application scenario file_
 
 #### Signature
 
@@ -170,7 +170,7 @@ public function setValidatorAppScenarioFilename(string $newValidatorAppScenarioF
 
 #### Summary
 
-Set the filename of the file which contains the temporary xml data to validate
+_Set the filename of the file which contains the temporary xml data to validate_
 
 #### Signature
 
@@ -188,7 +188,7 @@ public function setFileToValidateFilename(string $newFileToValidateFilename): \Z
 
 #### Summary
 
-Disable cleanup base directory
+_Disable cleanup base directory_
 
 #### Signature
 
@@ -201,7 +201,7 @@ public function disableCleanup(): \ZugferdKositValidator;
 
 #### Summary
 
-Enable cleanup base directory
+_Enable cleanup base directory_
 
 #### Signature
 
@@ -214,7 +214,7 @@ public function enableCleanup(): \ZugferdKositValidator;
 
 #### Summary
 
-Perform validation
+_Perform validation_
 
 #### Signature
 
@@ -227,7 +227,7 @@ public function validate(): \ZugferdKositValidator;
 
 #### Summary
 
-Returns an array of all validation errors
+_Returns an array of all validation errors_
 
 #### Signature
 
@@ -240,7 +240,7 @@ public function getValidationErrors(): array;
 
 #### Summary
 
-Returns true if __no__ validation errors are present otherwise false
+_Returns true if __no__ validation errors are present otherwise false_
 
 #### Signature
 
@@ -253,7 +253,7 @@ public function hasNoValidationErrors(): bool;
 
 #### Summary
 
-Returns true if validation errors are present otherwise false
+_Returns true if validation errors are present otherwise false_
 
 #### Signature
 
@@ -266,7 +266,7 @@ public function hasValidationErrors(): bool;
 
 #### Summary
 
-Returns an array of all validation warnings
+_Returns an array of all validation warnings_
 
 #### Signature
 
@@ -279,7 +279,7 @@ public function getValidationWarnings(): array;
 
 #### Summary
 
-Returns true if __no__ validation warnings are present otherwise false
+_Returns true if __no__ validation warnings are present otherwise false_
 
 #### Signature
 
@@ -292,7 +292,7 @@ public function hasNoValidationWarnings(): bool;
 
 #### Summary
 
-Returns true if validation warnings are present otherwise false
+_Returns true if validation warnings are present otherwise false_
 
 #### Signature
 
@@ -305,7 +305,7 @@ public function hasValidationWarnings(): bool;
 
 #### Summary
 
-Returns an array of all validation information
+_Returns an array of all validation information_
 
 #### Signature
 
@@ -318,7 +318,7 @@ public function getValidationInformation(): array;
 
 #### Summary
 
-Returns true if __no__ validation information are present otherwise false
+_Returns true if __no__ validation information are present otherwise false_
 
 #### Signature
 
@@ -331,7 +331,7 @@ public function hasNoValidationInformation(): bool;
 
 #### Summary
 
-Returns true if validation Information are present otherwise false
+_Returns true if validation Information are present otherwise false_
 
 #### Signature
 
@@ -344,7 +344,7 @@ public function hasValidationInformation(): bool;
 
 #### Summary
 
-Return an array of all internal errors (such as download error or system exceptions)
+_Return an array of all internal errors (such as download error or system exceptions)_
 
 #### Signature
 
@@ -357,7 +357,7 @@ public function getProcessErrors(): array;
 
 #### Summary
 
-Returns true if there are __no__ system errors (e.g. exceptions before the validation app was called)
+_Returns true if there are __no__ system errors (e.g. exceptions before the validation app was called)_
 
 #### Signature
 
@@ -370,7 +370,7 @@ public function hasNoProcessErrors(): bool;
 
 #### Summary
 
-Returns true if there are any system errors (e.g. exceptions before the validation app was called)
+_Returns true if there are any system errors (e.g. exceptions before the validation app was called)_
 
 #### Signature
 
@@ -383,7 +383,7 @@ public function hasProcessErrors(): bool;
 
 #### Summary
 
-Returns an array of all messages from process system (calling external applications)
+_Returns an array of all messages from process system (calling external applications)_
 
 #### Signature
 

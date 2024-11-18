@@ -8,7 +8,7 @@ Class representing the document reader for incoming XML-Documents with<br/>XML d
 
 #### Summary
 
-Guess the profile type of a xml file
+_Guess the profile type of a xml file_
 
 #### Signature
 
@@ -26,7 +26,7 @@ public static function readAndGuessFromFile(string $xmlfilename): \ZugferdDocume
 
 #### Summary
 
-Guess the profile type of the readden xml document
+_Guess the profile type of the readden xml document_
 
 #### Signature
 
@@ -44,7 +44,7 @@ public static function readAndGuessFromContent(string $xmlcontent): \ZugferdDocu
 
 #### Summary
 
-Set the directory where the attached binary data from<br/>additional referenced documents are temporary stored
+_Set the directory where the attached binary data from<br/>additional referenced documents are temporary stored_
 
 #### Signature
 
@@ -62,7 +62,7 @@ public function setBinaryDataDirectory(string $binarydatadirectory): \ZugferdDoc
 
 #### Summary
 
-Read general information about the document
+_Read general information about the document_
 
 #### Signature
 
@@ -96,7 +96,7 @@ public function getDocumentInformation(
 
 #### Summary
 
-Read general payment information
+_Read general payment information_
 
 #### Signature
 
@@ -118,7 +118,7 @@ public function getDocumentGeneralPaymentInformation(
 
 #### Summary
 
-Read copy indicator
+_Read copy indicator_
 
 #### Signature
 
@@ -136,7 +136,7 @@ public function getIsDocumentCopy(?bool $copyindicator): \ZugferdDocumentReader;
 
 #### Summary
 
-Read a test document indicator
+_Read a test document indicator_
 
 #### Signature
 
@@ -154,7 +154,7 @@ public function getIsTestDocument(?bool $testdocumentindicator): \ZugferdDocumen
 
 #### Summary
 
-Read Document money summation
+_Read Document money summation_
 
 #### Signature
 
@@ -190,7 +190,7 @@ public function getDocumentSummation(
 
 #### Summary
 
-Retrieve document notes
+_Retrieve document notes_
 
 #### Signature
 
@@ -208,9 +208,9 @@ public function getDocumentNotes(?array $notes): \ZugferdDocumentReader;
 
 #### Summary
 
-Get the identifier assigned by the buyer and used for internal routing.
+_Get the identifier assigned by the buyer and used for internal routing._
 
-__Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.
+___Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice._
 
 #### Signature
 
@@ -228,7 +228,7 @@ public function getDocumentBuyerReference(?string $buyerreference): \ZugferdDocu
 
 #### Summary
 
-Get detailed information about the seller (=service provider)
+_Get detailed information about the seller (=service provider)_
 
 #### Signature
 
@@ -248,9 +248,9 @@ public function getDocumentSeller(?string $name, ?array $id, ?string $descriptio
 
 #### Summary
 
-Get global identifier of the seller.
+_Get global identifier of the seller._
 
-__Notes__<br/><br/>- The Seller's ID identification scheme is a unique identifier<br/>  assigned to a seller by a global registration organization
+___Notes__<br/><br/>- The Seller's ID identification scheme is a unique identifier<br/>  assigned to a seller by a global registration organization_
 
 #### Signature
 
@@ -268,9 +268,9 @@ public function getDocumentSellerGlobalId(?array $globalID): \ZugferdDocumentRea
 
 #### Summary
 
-Get detailed information on the seller's tax information.
+_Get detailed information on the seller's tax information._
 
-__Notes__<br/>- The local identification (defined by the seller's address) of the seller for tax purposes or a reference that<br/>  enables the seller to indicate his reporting status for tax purposes. This information may have an impact on how the buyer<br/>  pays the bill (such as regarding social security contributions). So e.g. in some countries, if the seller is not reported<br/>  for tax, the buyer will withhold the tax amount and pay it on behalf of the seller
+___Notes__<br/>- The local identification (defined by the seller's address) of the seller for tax purposes or a reference that<br/>  enables the seller to indicate his reporting status for tax purposes. This information may have an impact on how the buyer<br/>  pays the bill (such as regarding social security contributions). So e.g. in some countries, if the seller is not reported<br/>  for tax, the buyer will withhold the tax amount and pay it on behalf of the seller_
 
 #### Signature
 
@@ -288,7 +288,7 @@ public function getDocumentSellerTaxRegistration(?array $taxreg): \ZugferdDocume
 
 #### Summary
 
-Get the address of seller trade party
+_Get the address of seller trade party_
 
 #### Signature
 
@@ -320,7 +320,7 @@ public function getDocumentSellerAddress(
 
 #### Summary
 
-Get the legal organisation of seller trade party
+_Get the legal organisation of seller trade party_
 
 #### Signature
 
@@ -344,9 +344,9 @@ public function getDocumentSellerLegalOrganisation(
 
 #### Summary
 
-Seek to the first seller contact of the document.
+_Seek to the first seller contact of the document._
 
-Returns true if a first seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact
+_Returns true if a first seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
 
 #### Signature
 
@@ -359,9 +359,9 @@ public function firstDocumentSellerContact(): bool;
 
 #### Summary
 
-Seek to the next available first seller contact of the document.
+_Seek to the next available first seller contact of the document._
 
-Returns true if another seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact
+_Returns true if another seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
 
 #### Signature
 
@@ -374,7 +374,7 @@ public function nextDocumentSellerContact(): bool;
 
 #### Summary
 
-Get detailed information on the seller's contact person
+_Get detailed information on the seller's contact person_
 
 #### Signature
 
@@ -402,7 +402,7 @@ public function getDocumentSellerContact(
 
 #### Summary
 
-Get detailed information on the seller's electronic communication information
+_Get detailed information on the seller's electronic communication information_
 
 #### Signature
 
@@ -421,7 +421,7 @@ public function getDocumentSellerCommunication(?string $uriScheme, ?string $uri)
 
 #### Summary
 
-Get detailed information about the buyer (service recipient)
+_Get detailed information about the buyer (service recipient)_
 
 #### Signature
 
@@ -441,9 +441,9 @@ public function getDocumentBuyer(?string $name, ?array $id, ?string $description
 
 #### Summary
 
-Get global identifier of the buyer.
+_Get global identifier of the buyer._
 
-__Notes__<br/>- The buyers's ID identification scheme is a unique identifier<br/>  assigned to a buyer by a global registration organization
+___Notes__<br/>- The buyers's ID identification scheme is a unique identifier<br/>  assigned to a buyer by a global registration organization_
 
 #### Signature
 
@@ -461,9 +461,9 @@ public function getDocumentBuyerGlobalId(?array $globalID): \ZugferdDocumentRead
 
 #### Summary
 
-Get detailed information on the buyer's tax information.
+_Get detailed information on the buyer's tax information._
 
-__Notes__<br/>- The local identification (defined by the buyer's address) of the buyer for tax purposes or a reference that<br/>  enables the buyer to indicate his reporting status for tax purposes.
+___Notes__<br/>- The local identification (defined by the buyer's address) of the buyer for tax purposes or a reference that<br/>  enables the buyer to indicate his reporting status for tax purposes._
 
 #### Signature
 
@@ -481,7 +481,7 @@ public function getDocumentBuyerTaxRegistration(?array $taxreg): \ZugferdDocumen
 
 #### Summary
 
-Get the address of buyer trade party
+_Get the address of buyer trade party_
 
 #### Signature
 
@@ -513,7 +513,7 @@ public function getDocumentBuyerAddress(
 
 #### Summary
 
-Get the legal organisation of buyer trade party
+_Get the legal organisation of buyer trade party_
 
 #### Signature
 
@@ -537,9 +537,9 @@ public function getDocumentBuyerLegalOrganisation(
 
 #### Summary
 
-Seek to the first buyer contact of the document.
+_Seek to the first buyer contact of the document._
 
-Returns true if a first buyer contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentBuyerContact
+_Returns true if a first buyer contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentBuyerContact_
 
 #### Signature
 
@@ -552,9 +552,9 @@ public function firstDocumentBuyerContact(): bool;
 
 #### Summary
 
-Seek to the next available first Buyer contact of the document.
+_Seek to the next available first Buyer contact of the document._
 
-Returns true if another Buyer contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentBuyerContact
+_Returns true if another Buyer contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentBuyerContact_
 
 #### Signature
 
@@ -567,7 +567,7 @@ public function nextDocumentBuyerContact(): bool;
 
 #### Summary
 
-Get contact information of buyer trade party
+_Get contact information of buyer trade party_
 
 #### Signature
 
@@ -595,7 +595,7 @@ public function getDocumentBuyerContact(
 
 #### Summary
 
-Get detailed information on the seller's electronic communication information
+_Get detailed information on the seller's electronic communication information_
 
 #### Signature
 
@@ -614,7 +614,7 @@ public function getDocumentBuyerCommunication(?string $uriScheme, ?string $uri):
 
 #### Summary
 
-Get detailed information about the seller's tax agent
+_Get detailed information about the seller's tax agent_
 
 #### Signature
 
@@ -638,7 +638,7 @@ public function getDocumentSellerTaxRepresentative(
 
 #### Summary
 
-Get document seller tax agent global ids
+_Get document seller tax agent global ids_
 
 #### Signature
 
@@ -656,9 +656,9 @@ public function getDocumentSellerTaxRepresentativeGlobalId(?array $globalID): \Z
 
 #### Summary
 
-Get detailed information on the seller's tax agent tax information.
+_Get detailed information on the seller's tax agent tax information._
 
-__Notes__<br/>- The local identification (defined by the sellers tax agent address) of the tax agent for tax purposes<br/>  or a reference that enables the sellers tax agent to indicate his reporting status for tax purposes.
+___Notes__<br/>- The local identification (defined by the sellers tax agent address) of the tax agent for tax purposes<br/>  or a reference that enables the sellers tax agent to indicate his reporting status for tax purposes._
 
 #### Signature
 
@@ -676,7 +676,7 @@ public function getDocumentSellerTaxRepresentativeTaxRegistration(?array $taxreg
 
 #### Summary
 
-Get the address of sellers tax agent
+_Get the address of sellers tax agent_
 
 #### Signature
 
@@ -708,7 +708,7 @@ public function getDocumentSellerTaxRepresentativeAddress(
 
 #### Summary
 
-Get the legal organisation of sellers tax agent
+_Get the legal organisation of sellers tax agent_
 
 #### Signature
 
@@ -732,9 +732,9 @@ public function getDocumentSellerTaxRepresentativeLegalOrganisation(
 
 #### Summary
 
-Seek to the first Seller Tax Representative contact of the document.
+_Seek to the first Seller Tax Representative contact of the document._
 
-Returns true if a first Seller Tax Representative contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerTaxRepresentativeContact
+_Returns true if a first Seller Tax Representative contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerTaxRepresentativeContact_
 
 #### Signature
 
@@ -747,9 +747,9 @@ public function firstDocumentSellerTaxRepresentativeContact(): bool;
 
 #### Summary
 
-Seek to the next available first seller contact of the document.
+_Seek to the next available first seller contact of the document._
 
-Returns true if another seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact
+_Returns true if another seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
 
 #### Signature
 
@@ -762,7 +762,7 @@ public function nextDocumentSellerTaxRepresentativeContact(): bool;
 
 #### Summary
 
-Get contact information of sellers tax agent
+_Get contact information of sellers tax agent_
 
 #### Signature
 
@@ -790,7 +790,7 @@ public function getDocumentSellerTaxRepresentativeContact(
 
 #### Summary
 
-Get detailed information on the product end user (general information)
+_Get detailed information on the product end user (general information)_
 
 #### Signature
 
@@ -810,9 +810,9 @@ public function getDocumentProductEndUser(?string $name, ?array $id, ?string $de
 
 #### Summary
 
-Get global identifier of the product end user.
+_Get global identifier of the product end user._
 
-__Notes__<br/>- The product end users ID identification scheme is a unique identifier<br/>  assigned to a product end user by a global registration organization
+___Notes__<br/>- The product end users ID identification scheme is a unique identifier<br/>  assigned to a product end user by a global registration organization_
 
 #### Signature
 
@@ -830,7 +830,7 @@ public function getDocumentProductEndUserGlobalId(?array $globalID): \ZugferdDoc
 
 #### Summary
 
-Get detailed information on the tax number of the product end user
+_Get detailed information on the tax number of the product end user_
 
 #### Signature
 
@@ -848,7 +848,7 @@ public function getDocumentProductEndUserTaxRegistration(?array $taxreg): \Zugfe
 
 #### Summary
 
-Get the address of product end user
+_Get the address of product end user_
 
 #### Signature
 
@@ -880,7 +880,7 @@ public function getDocumentProductEndUserAddress(
 
 #### Summary
 
-Get the legal organisation of product end user
+_Get the legal organisation of product end user_
 
 #### Signature
 
@@ -904,9 +904,9 @@ public function getDocumentProductEndUserLegalOrganisation(
 
 #### Summary
 
-Seek to the first product end-user contact of the document.
+_Seek to the first product end-user contact of the document._
 
-Returns true if a first product end-user contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentProductEndUserContact
+_Returns true if a first product end-user contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentProductEndUserContact_
 
 #### Signature
 
@@ -919,9 +919,9 @@ public function firstDocumentProductEndUserContactContact(): bool;
 
 #### Summary
 
-Seek to the next available first product end-user contact of the document.
+_Seek to the next available first product end-user contact of the document._
 
-Returns true if another product end-user contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentProductEndUserContact
+_Returns true if another product end-user contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentProductEndUserContact_
 
 #### Signature
 
@@ -934,7 +934,7 @@ public function nextDocumentProductEndUserContactContact(): bool;
 
 #### Summary
 
-Get detailed information on the product end user's contact person
+_Get detailed information on the product end user's contact person_
 
 #### Signature
 
@@ -962,7 +962,7 @@ public function getDocumentProductEndUserContact(
 
 #### Summary
 
-Get detailed information on the different ship-to party
+_Get detailed information on the different ship-to party_
 
 #### Signature
 
@@ -982,7 +982,7 @@ public function getDocumentShipTo(?string $name, ?array $id, ?string $descriptio
 
 #### Summary
 
-Get global identifier for the delivery location
+_Get global identifier for the delivery location_
 
 #### Signature
 
@@ -1000,7 +1000,7 @@ public function getDocumentShipToGlobalId(?array $globalID): \ZugferdDocumentRea
 
 #### Summary
 
-Get detailed information on tax details of the goods recipient
+_Get detailed information on tax details of the goods recipient_
 
 #### Signature
 
@@ -1018,9 +1018,9 @@ public function getDocumentShipToTaxRegistration(?array $taxreg): \ZugferdDocume
 
 #### Summary
 
-Get the address to which the invoiced goods are delivered or to which the invoiced services are provided.
+_Get the address to which the invoiced goods are delivered or to which the invoiced services are provided._
 
-__Notes__<br/>- In the event of a collection, the delivery address corresponds to the collection address. In order<br/>  to meet the legal requirements, a sufficient number of components of the address must be entered.
+___Notes__<br/>- In the event of a collection, the delivery address corresponds to the collection address. In order<br/>  to meet the legal requirements, a sufficient number of components of the address must be entered._
 
 #### Signature
 
@@ -1052,7 +1052,7 @@ public function getDocumentShipToAddress(
 
 #### Summary
 
-Legal organisation of Ship-To trade party
+_Legal organisation of Ship-To trade party_
 
 #### Signature
 
@@ -1076,9 +1076,9 @@ public function getDocumentShipToLegalOrganisation(
 
 #### Summary
 
-Seek to the first Ship-To contact of the document.
+_Seek to the first Ship-To contact of the document._
 
-Returns true if a first ship-to contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipToContact
+_Returns true if a first ship-to contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipToContact_
 
 #### Signature
 
@@ -1091,9 +1091,9 @@ public function firstDocumentShipToContact(): bool;
 
 #### Summary
 
-Seek to the next available first ship-to contact of the document.
+_Seek to the next available first ship-to contact of the document._
 
-Returns true if another ship-to contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipToContact
+_Returns true if another ship-to contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipToContact_
 
 #### Signature
 
@@ -1106,7 +1106,7 @@ public function nextDocumentShipToContact(): bool;
 
 #### Summary
 
-Get detailed information on the contact person of the goods recipient
+_Get detailed information on the contact person of the goods recipient_
 
 #### Signature
 
@@ -1134,9 +1134,9 @@ public function getDocumentShipToContact(
 
 #### Summary
 
-Get detailed information on the different end recipient party
+_Get detailed information on the different end recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1156,9 +1156,9 @@ public function getDocumentUltimateShipTo(?string $name, ?array $id, ?string $de
 
 #### Summary
 
-Get global identifiers of the different end recipient party
+_Get global identifiers of the different end recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1176,9 +1176,9 @@ public function getDocumentUltimateShipToGlobalId(?array $globalID): \ZugferdDoc
 
 #### Summary
 
-Get detailed information on tax details of the different end recipient party
+_Get detailed information on tax details of the different end recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1196,9 +1196,9 @@ public function getDocumentUltimateShipToTaxRegistration(?array $taxreg): \Zugfe
 
 #### Summary
 
-Get detailed information on the address of the different end recipient party
+_Get detailed information on the address of the different end recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1230,9 +1230,9 @@ public function getDocumentUltimateShipToAddress(
 
 #### Summary
 
-Get detailed information about the Legal organisation of the different end recipient party
+_Get detailed information about the Legal organisation of the different end recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1256,7 +1256,7 @@ public function getDocumentUltimateShipToLegalOrganisation(
 
 #### Summary
 
-Seek to the first contact person of the different end recipient party<br/>Returns true if a first contact person of the different end recipient party<br/>is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentUltimateShipToContact
+_Seek to the first contact person of the different end recipient party<br/>Returns true if a first contact person of the different end recipient party<br/>is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentUltimateShipToContact_
 
 #### Signature
 
@@ -1269,9 +1269,9 @@ public function firstDocumentUltimateShipToContact(): bool;
 
 #### Summary
 
-Seek to the next available contact person of the different end recipient party.
+_Seek to the next available contact person of the different end recipient party._
 
-Returns true if another contact person of the different end recipient party<br/>is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentUltimateShipToContact
+_Returns true if another contact person of the different end recipient party<br/>is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentUltimateShipToContact_
 
 #### Signature
 
@@ -1284,9 +1284,9 @@ public function nextDocumentUltimateShipToContact(): bool;
 
 #### Summary
 
-Get detailed information on the contact person of the different end recipient party
+_Get detailed information on the contact person of the different end recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1314,9 +1314,9 @@ public function getDocumentUltimateShipToContact(
 
 #### Summary
 
-Get detailed information of the deviating consignor party
+_Get detailed information of the deviating consignor party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1336,9 +1336,9 @@ public function getDocumentShipFrom(?string $name, ?array $id, ?string $descript
 
 #### Summary
 
-Get global identifier of the deviating consignor party
+_Get global identifier of the deviating consignor party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1356,9 +1356,9 @@ public function getDocumentShipFromGlobalId(?array $globalID): \ZugferdDocumentR
 
 #### Summary
 
-Get detailed information on tax details of the deviating consignor party
+_Get detailed information on tax details of the deviating consignor party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1376,9 +1376,9 @@ public function getDocumentShipFromTaxRegistration(?array $taxreg): \ZugferdDocu
 
 #### Summary
 
-Get Detailed information on the address of the deviating consignor party
+_Get Detailed information on the address of the deviating consignor party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1410,9 +1410,9 @@ public function getDocumentShipFromAddress(
 
 #### Summary
 
-Get information about the legal organisation of the deviating consignor party
+_Get information about the legal organisation of the deviating consignor party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1436,9 +1436,9 @@ public function getDocumentShipFromLegalOrganisation(
 
 #### Summary
 
-Seek to the first contact information of the deviating consignor party of the document.
+_Seek to the first contact information of the deviating consignor party of the document._
 
-Returns true if a first contact information of the deviating consignor party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipFromContact
+_Returns true if a first contact information of the deviating consignor party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipFromContact_
 
 #### Signature
 
@@ -1451,9 +1451,9 @@ public function firstDocumentShipFromContact(): bool;
 
 #### Summary
 
-Seek to the next available first contact information of the deviating consignor party of the document.
+_Seek to the next available first contact information of the deviating consignor party of the document._
 
-Returns true if another contact information of the deviating consignor party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipFromContact
+_Returns true if another contact information of the deviating consignor party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipFromContact_
 
 #### Signature
 
@@ -1466,9 +1466,9 @@ public function nextDocumentShipFromContact(): bool;
 
 #### Summary
 
-Get contact information of the deviating consignor party
+_Get contact information of the deviating consignor party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1496,9 +1496,9 @@ public function getDocumentShipFromContact(
 
 #### Summary
 
-Get detailed information of the invoicer party
+_Get detailed information of the invoicer party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1518,9 +1518,9 @@ public function getDocumentInvoicer(?string $name, ?array $id, ?string $descript
 
 #### Summary
 
-Get global identifier of the invoicer party
+_Get global identifier of the invoicer party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1538,9 +1538,9 @@ public function getDocumentInvoicerGlobalId(?array $globalID): \ZugferdDocumentR
 
 #### Summary
 
-Get detailed information on tax details of the invoicer party
+_Get detailed information on tax details of the invoicer party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1558,9 +1558,9 @@ public function getDocumentInvoicerTaxRegistration(?array $taxreg): \ZugferdDocu
 
 #### Summary
 
-Get Detailed information on the address of the invoicer party
+_Get Detailed information on the address of the invoicer party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1592,9 +1592,9 @@ public function getDocumentInvoicerAddress(
 
 #### Summary
 
-Get information about the legal organisation of the invoicer party
+_Get information about the legal organisation of the invoicer party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1618,9 +1618,9 @@ public function getDocumentInvoicerLegalOrganisation(
 
 #### Summary
 
-Seek to the first contact information of the invoicer party of the document.
+_Seek to the first contact information of the invoicer party of the document._
 
-Returns true if a first contact information of the invoicer party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoicerContact
+_Returns true if a first contact information of the invoicer party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoicerContact_
 
 #### Signature
 
@@ -1633,9 +1633,9 @@ public function firstDocumentInvoicerContact(): bool;
 
 #### Summary
 
-Seek to the next available contact information of the invoicer party of the document.
+_Seek to the next available contact information of the invoicer party of the document._
 
-Returns true if another contact information of the invoicer party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoicerContact
+_Returns true if another contact information of the invoicer party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoicerContact_
 
 #### Signature
 
@@ -1648,9 +1648,9 @@ public function nextDocumentInvoicerContact(): bool;
 
 #### Summary
 
-Get contact information of the invoicer party
+_Get contact information of the invoicer party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1678,9 +1678,9 @@ public function getDocumentInvoicerContact(
 
 #### Summary
 
-Get detailed information on the different invoice recipient party
+_Get detailed information on the different invoice recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1700,9 +1700,9 @@ public function getDocumentInvoicee(?string $name, ?array $id, ?string $descript
 
 #### Summary
 
-Get global identifier of the different invoice recipient party
+_Get global identifier of the different invoice recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1720,9 +1720,9 @@ public function getDocumentInvoiceeGlobalId(?array $globalID): \ZugferdDocumentR
 
 #### Summary
 
-Get detailed information on tax details of the different invoice recipient party
+_Get detailed information on tax details of the different invoice recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1740,9 +1740,9 @@ public function getDocumentInvoiceeTaxRegistration(?array $taxreg): \ZugferdDocu
 
 #### Summary
 
-Get Detailed information on the address of the different invoice recipient party
+_Get Detailed information on the address of the different invoice recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1774,9 +1774,9 @@ public function getDocumentInvoiceeAddress(
 
 #### Summary
 
-Get information about the legal organisation of the different invoice recipient party
+_Get information about the legal organisation of the different invoice recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1800,9 +1800,9 @@ public function getDocumentInvoiceeLegalOrganisation(
 
 #### Summary
 
-Seek to the first contact information of the different invoice recipient party of the document.
+_Seek to the first contact information of the different invoice recipient party of the document._
 
-Returns true if a first contact information of the different invoice recipient party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoiceeContact
+_Returns true if a first contact information of the different invoice recipient party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoiceeContact_
 
 #### Signature
 
@@ -1815,9 +1815,9 @@ public function firstDocumentInvoiceeContact(): bool;
 
 #### Summary
 
-Seek to the next available first contact information of the different invoice recipient party of the document.
+_Seek to the next available first contact information of the different invoice recipient party of the document._
 
-Returns true if another contact information of the different invoice recipient party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoiceeContact
+_Returns true if another contact information of the different invoice recipient party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoiceeContact_
 
 #### Signature
 
@@ -1830,9 +1830,9 @@ public function nextDocumentInvoiceeContact(): bool;
 
 #### Summary
 
-Get contact information of the different invoice recipient party
+_Get contact information of the different invoice recipient party_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -1860,9 +1860,9 @@ public function getDocumentInvoiceeContact(
 
 #### Summary
 
-Get detailed information about the payee, i.e. about the place that receives the payment.
+_Get detailed information about the payee, i.e. about the place that receives the payment._
 
-The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service.
+_The role of the payee may also be performed by a party other than the seller, e.g. by a factoring service._
 
 #### Signature
 
@@ -1882,7 +1882,7 @@ public function getDocumentPayee(?string $name, ?array $id, ?string $description
 
 #### Summary
 
-Get global identifier of the payee party
+_Get global identifier of the payee party_
 
 #### Signature
 
@@ -1900,7 +1900,7 @@ public function getDocumentPayeeGlobalId(?array $globalID): \ZugferdDocumentRead
 
 #### Summary
 
-Get detailed information on tax details of the payee party
+_Get detailed information on tax details of the payee party_
 
 #### Signature
 
@@ -1918,7 +1918,7 @@ public function getDocumentPayeeTaxRegistration(?array $taxreg): \ZugferdDocumen
 
 #### Summary
 
-Get Detailed information on the address of the payee party
+_Get Detailed information on the address of the payee party_
 
 #### Signature
 
@@ -1950,7 +1950,7 @@ public function getDocumentPayeeAddress(
 
 #### Summary
 
-Get information about the legal organisation of the payee party
+_Get information about the legal organisation of the payee party_
 
 #### Signature
 
@@ -1974,9 +1974,9 @@ public function getDocumentPayeeLegalOrganisation(
 
 #### Summary
 
-Seek to the first contact information of the payee party of the document.
+_Seek to the first contact information of the payee party of the document._
 
-Returns true if a first contact information of the payee party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPayeeContact
+_Returns true if a first contact information of the payee party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPayeeContact_
 
 #### Signature
 
@@ -1989,9 +1989,9 @@ public function firstDocumentPayeeContact(): bool;
 
 #### Summary
 
-Seek to the next available first contact information of the payee party of the document.
+_Seek to the next available first contact information of the payee party of the document._
 
-Returns true if another contact information of the payee party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPayeeContact
+_Returns true if another contact information of the payee party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPayeeContact_
 
 #### Signature
 
@@ -2004,7 +2004,7 @@ public function nextDocumentPayeeContact(): bool;
 
 #### Summary
 
-Get contact information of the payee party
+_Get contact information of the payee party_
 
 #### Signature
 
@@ -2032,9 +2032,9 @@ public function getDocumentPayeeContact(
 
 #### Summary
 
-Get detailed information on the delivery conditions
+_Get detailed information on the delivery conditions_
 
-__Note__<br/>- This is only available in the EXTENDED profile
+___Note__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -2052,7 +2052,7 @@ public function getDocumentDeliveryTerms(?string $code): \ZugferdDocumentReader;
 
 #### Summary
 
-Get details of the associated order confirmation
+_Get details of the associated order confirmation_
 
 #### Signature
 
@@ -2074,7 +2074,7 @@ public function getDocumentSellerOrderReferencedDocument(
 
 #### Summary
 
-Get details of the related buyer order
+_Get details of the related buyer order_
 
 #### Signature
 
@@ -2096,7 +2096,7 @@ public function getDocumentBuyerOrderReferencedDocument(
 
 #### Summary
 
-Get details of the associated contract
+_Get details of the associated contract_
 
 #### Signature
 
@@ -2118,7 +2118,7 @@ public function getDocumentContractReferencedDocument(
 
 #### Summary
 
-Get first additional referenced document for the document<br/>Returns true if an additional referenced document is available, otherwise false
+_Get first additional referenced document for the document<br/>Returns true if an additional referenced document is available, otherwise false_
 
 #### Signature
 
@@ -2131,7 +2131,7 @@ public function firstDocumentAdditionalReferencedDocument(): bool;
 
 #### Summary
 
-Get next additional referenced document for the document<br/>Returns true when another additional referenced document is available, otherwise false
+_Get next additional referenced document for the document<br/>Returns true when another additional referenced document is available, otherwise false_
 
 #### Signature
 
@@ -2144,9 +2144,9 @@ public function nextDocumentAdditionalReferencedDocument(): bool;
 
 #### Summary
 
-Get information about billing documents that provide evidence of claims made in the bill
+_Get information about billing documents that provide evidence of claims made in the bill_
 
-__Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
+___Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents_
 
 #### Signature
 
@@ -2178,7 +2178,7 @@ public function getDocumentAdditionalReferencedDocument(
 
 #### Summary
 
-Get all additional referenced documents
+_Get all additional referenced documents_
 
 #### Signature
 
@@ -2196,7 +2196,7 @@ public function getDocumentAdditionalReferencedDocuments(?array $refdocs): \Zugf
 
 #### Summary
 
-Get first reference to the previous invoice<br/>Returns true if an invoice reference document is available, otherwise false
+_Get first reference to the previous invoice<br/>Returns true if an invoice reference document is available, otherwise false_
 
 #### Signature
 
@@ -2209,7 +2209,7 @@ public function firstDocumentInvoiceReferencedDocument(): bool;
 
 #### Summary
 
-Get next reference to the previous invoice<br/>Returns true when another invoice reference document is available, otherwise false
+_Get next reference to the previous invoice<br/>Returns true when another invoice reference document is available, otherwise false_
 
 #### Signature
 
@@ -2222,7 +2222,7 @@ public function nextDocumentInvoiceReferencedDocument(): bool;
 
 #### Summary
 
-Get reference to the previous invoice
+_Get reference to the previous invoice_
 
 #### Signature
 
@@ -2246,7 +2246,7 @@ public function getDocumentInvoiceReferencedDocument(
 
 #### Summary
 
-Get all references to the previous invoice
+_Get all references to the previous invoice_
 
 #### Signature
 
@@ -2264,7 +2264,7 @@ public function getDocumentInvoiceReferencedDocuments(?array $invoiceRefDocs): \
 
 #### Summary
 
-Get Details of a project reference
+_Get Details of a project reference_
 
 #### Signature
 
@@ -2283,7 +2283,7 @@ public function getDocumentProcuringProject(?string $id, ?string $name): \Zugfer
 
 #### Summary
 
-Get first additional referenced document for the document<br/>Returns true if the first position is available, otherwise false
+_Get first additional referenced document for the document<br/>Returns true if the first position is available, otherwise false_
 
 #### Signature
 
@@ -2296,7 +2296,7 @@ public function firstDocumentUltimateCustomerOrderReferencedDocument(): bool;
 
 #### Summary
 
-Get next additional referenced document for the document<br/>Returns true if the first position is available, otherwise false
+_Get next additional referenced document for the document<br/>Returns true if the first position is available, otherwise false_
 
 #### Signature
 
@@ -2309,7 +2309,7 @@ public function nextDocumentUltimateCustomerOrderReferencedDocument(): bool;
 
 #### Summary
 
-Get details of the ultimate customer order
+_Get details of the ultimate customer order_
 
 #### Signature
 
@@ -2331,7 +2331,7 @@ public function getDocumentUltimateCustomerOrderReferencedDocument(
 
 #### Summary
 
-Details of the ultimate customer order
+_Details of the ultimate customer order_
 
 #### Signature
 
@@ -2344,7 +2344,7 @@ public function getDocumentUltimateCustomerOrderReferencedDocuments(): \ZugferdD
 
 #### Summary
 
-Get detailed information on the actual delivery
+_Get detailed information on the actual delivery_
 
 #### Signature
 
@@ -2362,7 +2362,7 @@ public function getDocumentSupplyChainEvent(?DateTime $date): \ZugferdDocumentRe
 
 #### Summary
 
-Get detailed information on the associated shipping notification
+_Get detailed information on the associated shipping notification_
 
 #### Signature
 
@@ -2384,7 +2384,7 @@ public function getDocumentDespatchAdviceReferencedDocument(
 
 #### Summary
 
-Get detailed information on the associated goods receipt notification
+_Get detailed information on the associated goods receipt notification_
 
 #### Signature
 
@@ -2406,9 +2406,9 @@ public function getDocumentReceivingAdviceReferencedDocument(
 
 #### Summary
 
-Get detailed information on the associated delivery note
+_Get detailed information on the associated delivery note_
 
-__Notes__<br/>- This is only available in the EXTENDED profile
+___Notes__<br/>- This is only available in the EXTENDED profile_
 
 #### Signature
 
@@ -2430,9 +2430,9 @@ public function getDocumentDeliveryNoteReferencedDocument(
 
 #### Summary
 
-Seek to the first payment means of the document.
+_Seek to the first payment means of the document._
 
-Returns true if a first payment mean is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPaymentMeans
+_Returns true if a first payment mean is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPaymentMeans_
 
 #### Signature
 
@@ -2445,7 +2445,7 @@ public function firstGetDocumentPaymentMeans(): bool;
 
 #### Summary
 
-Seek to the next payment means of the document<br/>Returns true if another payment mean is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPaymentMeans
+_Seek to the next payment means of the document<br/>Returns true if another payment mean is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPaymentMeans_
 
 #### Signature
 
@@ -2458,9 +2458,9 @@ public function nextGetDocumentPaymentMeans(): bool;
 
 #### Summary
 
-Get detailed information on the payment method
+_Get detailed information on the payment method_
 
-__Notes__<br/>- The SpecifiedTradeSettlementPaymentMeans element can only be repeated for each bank account if<br/>  several bank accounts are to be transferred for transfers. The code for the payment method in the Typecode<br/>  element must therefore not differ in the repetitions. The elements ApplicableTradeSettlementFinancialCard<br/>  and PayerPartyDebtorFinancialAccount must not be specified for bank transfers.
+___Notes__<br/>- The SpecifiedTradeSettlementPaymentMeans element can only be repeated for each bank account if<br/>  several bank accounts are to be transferred for transfers. The code for the payment method in the Typecode<br/>  element must therefore not differ in the repetitions. The elements ApplicableTradeSettlementFinancialCard<br/>  and PayerPartyDebtorFinancialAccount must not be specified for bank transfers._
 
 #### Signature
 
@@ -2498,7 +2498,7 @@ public function getDocumentPaymentMeans(
 
 #### Summary
 
-Seek to the first document tax<br/>Returns true if a first tax (at document level) is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentTax
+_Seek to the first document tax<br/>Returns true if a first tax (at document level) is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentTax_
 
 #### Signature
 
@@ -2511,7 +2511,7 @@ public function firstDocumentTax(): bool;
 
 #### Summary
 
-Seek to the next document tax<br/>Returns true if another tax (at document level) is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentTax
+_Seek to the next document tax<br/>Returns true if another tax (at document level) is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentTax_
 
 #### Signature
 
@@ -2524,7 +2524,7 @@ public function nextDocumentTax(): bool;
 
 #### Summary
 
-Get current VAT breakdown (at document level)
+_Get current VAT breakdown (at document level)_
 
 #### Signature
 
@@ -2564,7 +2564,7 @@ public function getDocumentTax(
 
 #### Summary
 
-Get detailed information on the billing period
+_Get detailed information on the billing period_
 
 #### Signature
 
@@ -2583,7 +2583,7 @@ public function getDocumentBillingPeriod(?DateTime $startdate, ?DateTime $endDat
 
 #### Summary
 
-Get information about surcharges and charges applicable to the bill as a whole, Deductions, such as for<br/>withheld taxes may also be specified in this group
+_Get information about surcharges and charges applicable to the bill as a whole, Deductions, such as for<br/>withheld taxes may also be specified in this group_
 
 #### Signature
 
@@ -2601,7 +2601,7 @@ public function getDocumentAllowanceCharges(?array $allowanceCharge): \ZugferdDo
 
 #### Summary
 
-Seek to the first documents allowance charge. Returns true if the first position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentAllowanceCharge
+_Seek to the first documents allowance charge. Returns true if the first position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentAllowanceCharge_
 
 #### Signature
 
@@ -2614,7 +2614,7 @@ public function firstDocumentAllowanceCharge(): bool;
 
 #### Summary
 
-Seek to the next documents allowance charge. Returns true if a other position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentAllowanceCharge
+_Seek to the next documents allowance charge. Returns true if a other position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentAllowanceCharge_
 
 #### Signature
 
@@ -2627,7 +2627,7 @@ public function nextDocumentAllowanceCharge(): bool;
 
 #### Summary
 
-Get information about the currently seeked surcharges and charges applicable to the<br/>bill as a whole, Deductions, such as for withheld taxes may also be specified in this group
+_Get information about the currently seeked surcharges and charges applicable to the<br/>bill as a whole, Deductions, such as for withheld taxes may also be specified in this group_
 
 #### Signature
 
@@ -2669,7 +2669,7 @@ public function getDocumentAllowanceCharge(
 
 #### Summary
 
-Seek to the first documents service charge position<br/>Returns true if the first position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentLogisticsServiceCharge
+_Seek to the first documents service charge position<br/>Returns true if the first position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentLogisticsServiceCharge_
 
 #### Signature
 
@@ -2682,7 +2682,7 @@ public function firstDocumentLogisticsServiceCharge(): bool;
 
 #### Summary
 
-Seek to the next documents service charge position<br/>Returns true if a other position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentLogisticsServiceCharge
+_Seek to the next documents service charge position<br/>Returns true if a other position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentLogisticsServiceCharge_
 
 #### Signature
 
@@ -2695,7 +2695,7 @@ public function nextDocumentLogisticsServiceCharge(): bool;
 
 #### Summary
 
-Get currently seeked logistical service fees (On document level)
+_Get currently seeked logistical service fees (On document level)_
 
 #### Signature
 
@@ -2723,7 +2723,7 @@ public function getDocumentLogisticsServiceCharge(
 
 #### Summary
 
-Get all documents payment terms
+_Get all documents payment terms_
 
 #### Signature
 
@@ -2741,7 +2741,7 @@ public function getDocumentPaymentTerms(?array $paymentTerms): \ZugferdDocumentR
 
 #### Summary
 
-Seek to the first documents payment terms position<br/>Returns true if the first position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPaymentTerm
+_Seek to the first documents payment terms position<br/>Returns true if the first position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPaymentTerm_
 
 #### Signature
 
@@ -2754,7 +2754,7 @@ public function firstDocumentPaymentTerms(): bool;
 
 #### Summary
 
-Seek to the next documents payment terms position<br/>Returns true if a other position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPaymentTerm
+_Seek to the next documents payment terms position<br/>Returns true if a other position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPaymentTerm_
 
 #### Signature
 
@@ -2767,7 +2767,7 @@ public function nextDocumentPaymentTerms(): bool;
 
 #### Summary
 
-Get currently seeked payment term<br/>This controlled by firstDocumentPaymentTerms and nextDocumentPaymentTerms methods
+_Get currently seeked payment term<br/>This controlled by firstDocumentPaymentTerms and nextDocumentPaymentTerms methods_
 
 #### Signature
 
@@ -2791,7 +2791,7 @@ public function getDocumentPaymentTerm(
 
 #### Summary
 
-Get detailed information on payment discounts
+_Get detailed information on payment discounts_
 
 #### Signature
 
@@ -2821,7 +2821,7 @@ public function getDiscountTermsFromPaymentTerm(
 
 #### Summary
 
-Seek to the first document position<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionGenerals
+_Seek to the first document position<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionGenerals_
 
 #### Signature
 
@@ -2834,7 +2834,7 @@ public function firstDocumentPosition(): bool;
 
 #### Summary
 
-Seek to the next document position<br/>Returns true if another position is available, otherwise false<br/>You may use it together with getDocumentPositionGenerals
+_Seek to the next document position<br/>Returns true if another position is available, otherwise false<br/>You may use it together with getDocumentPositionGenerals_
 
 #### Signature
 
@@ -2847,7 +2847,7 @@ public function nextDocumentPosition(): bool;
 
 #### Summary
 
-Get general information of the current position
+_Get general information of the current position_
 
 #### Signature
 
@@ -2871,7 +2871,7 @@ public function getDocumentPositionGenerals(
 
 #### Summary
 
-Seek to the first document position<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionNote
+_Seek to the first document position<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionNote_
 
 #### Signature
 
@@ -2884,7 +2884,7 @@ public function firstDocumentPositionNote(): bool;
 
 #### Summary
 
-Seek to the next document position<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionNote
+_Seek to the next document position<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionNote_
 
 #### Signature
 
@@ -2897,7 +2897,7 @@ public function nextDocumentPositionNote(): bool;
 
 #### Summary
 
-Get detailed information on the free text on the position
+_Get detailed information on the free text on the position_
 
 #### Signature
 
@@ -2921,7 +2921,7 @@ public function getDocumentPositionNote(
 
 #### Summary
 
-Get information about the goods and services billed
+_Get information about the goods and services billed_
 
 #### Signature
 
@@ -2951,7 +2951,7 @@ public function getDocumentPositionProductDetails(
 
 #### Summary
 
-Get information about the goods and services billed (Enhanced, with Model, Brand, etc.)
+_Get information about the goods and services billed (Enhanced, with Model, Brand, etc.)_
 
 #### Signature
 
@@ -2991,7 +2991,7 @@ public function getDocumentPositionProductDetailsExt(
 
 #### Summary
 
-Get details of the related buyer order position
+_Get details of the related buyer order position_
 
 #### Signature
 
@@ -3015,7 +3015,7 @@ public function getDocumentPositionBuyerOrderReferencedDocument(
 
 #### Summary
 
-Get details of the related contract position
+_Get details of the related contract position_
 
 #### Signature
 
@@ -3039,7 +3039,7 @@ public function getDocumentPositionContractReferencedDocument(
 
 #### Summary
 
-Seek to the first documents position additional referenced document<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionAdditionalReferencedDocument
+_Seek to the first documents position additional referenced document<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionAdditionalReferencedDocument_
 
 #### Signature
 
@@ -3052,7 +3052,7 @@ public function firstDocumentPositionAdditionalReferencedDocument(): bool;
 
 #### Summary
 
-Seek to the next documents position additional referenced document<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionAdditionalReferencedDocument
+_Seek to the next documents position additional referenced document<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionAdditionalReferencedDocument_
 
 #### Signature
 
@@ -3065,9 +3065,9 @@ public function nextDocumentPositionAdditionalReferencedDocument(): bool;
 
 #### Summary
 
-Details of an additional Document reference (on position level)
+_Details of an additional Document reference (on position level)_
 
-__Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents
+___Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents_
 
 #### Signature
 
@@ -3099,7 +3099,7 @@ public function getDocumentPositionAdditionalReferencedDocument(
 
 #### Summary
 
-Get the unit price excluding sales tax before deduction of the discount on the item price.
+_Get the unit price excluding sales tax before deduction of the discount on the item price._
 
 #### Signature
 
@@ -3123,7 +3123,7 @@ public function getDocumentPositionGrossPrice(
 
 #### Summary
 
-Seek to the first documents position gross price allowance charge position<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionGrossPriceAllowanceCharge
+_Seek to the first documents position gross price allowance charge position<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionGrossPriceAllowanceCharge_
 
 #### Signature
 
@@ -3136,7 +3136,7 @@ public function firstDocumentPositionGrossPriceAllowanceCharge(): bool;
 
 #### Summary
 
-Seek to the next documents position gross price allowance charge position<br/>Returns true if a other position is available, otherwise false<br/>You may use it together with getDocumentPositionGrossPriceAllowanceCharge
+_Seek to the next documents position gross price allowance charge position<br/>Returns true if a other position is available, otherwise false<br/>You may use it together with getDocumentPositionGrossPriceAllowanceCharge_
 
 #### Signature
 
@@ -3149,7 +3149,7 @@ public function nextDocumentPositionGrossPriceAllowanceCharge(): bool;
 
 #### Summary
 
-Get detailed information on surcharges and discounts
+_Get detailed information on surcharges and discounts_
 
 #### Signature
 
@@ -3191,7 +3191,7 @@ public function getDocumentPositionGrossPriceAllowanceCharge(
 
 #### Summary
 
-Get detailed information on the net price of the item
+_Get detailed information on the net price of the item_
 
 #### Signature
 
@@ -3215,7 +3215,7 @@ public function getDocumentPositionNetPrice(
 
 #### Summary
 
-Tax included for B2C on position level
+_Tax included for B2C on position level_
 
 #### Signature
 
@@ -3245,7 +3245,7 @@ public function getDocumentPositionNetPriceTax(
 
 #### Summary
 
-Get the position Quantity
+_Get the position Quantity_
 
 #### Signature
 
@@ -3275,7 +3275,7 @@ public function getDocumentPositionQuantity(
 
 #### Summary
 
-Get detailed information on the actual delivery (on position level)
+_Get detailed information on the actual delivery (on position level)_
 
 #### Signature
 
@@ -3293,7 +3293,7 @@ public function getDocumentPositionSupplyChainEvent(?DateTime $date): \ZugferdDo
 
 #### Summary
 
-Get detailed information on the associated shipping notification (on position level)
+_Get detailed information on the associated shipping notification (on position level)_
 
 #### Signature
 
@@ -3317,7 +3317,7 @@ public function getDocumentPositionDespatchAdviceReferencedDocument(
 
 #### Summary
 
-Detailed information on the associated shipping notification (on position level)
+_Detailed information on the associated shipping notification (on position level)_
 
 #### Signature
 
@@ -3341,7 +3341,7 @@ public function getDocumentPositionReceivingAdviceReferencedDocument(
 
 #### Summary
 
-Detailed information on the associated delivery note on position level
+_Detailed information on the associated delivery note on position level_
 
 #### Signature
 
@@ -3365,7 +3365,7 @@ public function getDocumentPositionDeliveryNoteReferencedDocument(
 
 #### Summary
 
-Seek to the first document position tax<br/>Returns true if the first tax position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionTax
+_Seek to the first document position tax<br/>Returns true if the first tax position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionTax_
 
 #### Signature
 
@@ -3378,7 +3378,7 @@ public function firstDocumentPositionTax(): bool;
 
 #### Summary
 
-Seek to the next document position tax<br/>Returns true if another tax position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionTax
+_Seek to the next document position tax<br/>Returns true if another tax position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionTax_
 
 #### Signature
 
@@ -3391,7 +3391,7 @@ public function nextDocumentPositionTax(): bool;
 
 #### Summary
 
-Get information about the sales tax that applies to the goods and services invoiced<br/>in the relevant invoice line
+_Get information about the sales tax that applies to the goods and services invoiced<br/>in the relevant invoice line_
 
 #### Signature
 
@@ -3421,9 +3421,9 @@ public function getDocumentPositionTax(
 
 #### Summary
 
-Get information about the period relevant for the invoice item.
+_Get information about the period relevant for the invoice item._
 
-Note: Also known as the invoice line delivery period.
+_Note: Also known as the invoice line delivery period._
 
 #### Signature
 
@@ -3442,7 +3442,7 @@ public function getDocumentPositionBillingPeriod(?DateTime $startdate, ?DateTime
 
 #### Summary
 
-Seek to the first allowance charge (on position level)<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionAllowanceCharge
+_Seek to the first allowance charge (on position level)<br/>Returns true if the first position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionAllowanceCharge_
 
 #### Signature
 
@@ -3455,7 +3455,7 @@ public function firstDocumentPositionAllowanceCharge(): bool;
 
 #### Summary
 
-Seek to the next allowance charge (on position level)<br/>Returns true if another position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionAllowanceCharge
+_Seek to the next allowance charge (on position level)<br/>Returns true if another position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionAllowanceCharge_
 
 #### Signature
 
@@ -3468,7 +3468,7 @@ public function nextDocumentPositionAllowanceCharge(): bool;
 
 #### Summary
 
-Detailed information on currentley seeked surcharges and discounts on position level
+_Detailed information on currentley seeked surcharges and discounts on position level_
 
 #### Signature
 
@@ -3510,7 +3510,7 @@ public function getDocumentPositionAllowanceCharge(
 
 #### Summary
 
-Detailed information on surcharges and discounts on position level (on a simple way)<br/>This is the simplified version of ZugferdDocumentReader::getDocumentPositionAllowanceCharge
+_Detailed information on surcharges and discounts on position level (on a simple way)<br/>This is the simplified version of ZugferdDocumentReader::getDocumentPositionAllowanceCharge_
 
 #### Signature
 
@@ -3540,7 +3540,7 @@ public function getDocumentPositionAllowanceCharge2(
 
 #### Summary
 
-Get detailed information on item totals
+_Get detailed information on item totals_
 
 #### Signature
 
@@ -3562,7 +3562,7 @@ public function getDocumentPositionLineSummation(
 
 #### Summary
 
-Seek to the first document position's product characteristic<br/>Returns true if the first position propduct characteristic is available, otherwise false<br/>You may use it together with getDocumentPositionProductCharacteristic
+_Seek to the first document position's product characteristic<br/>Returns true if the first position propduct characteristic is available, otherwise false<br/>You may use it together with getDocumentPositionProductCharacteristic_
 
 #### Signature
 
@@ -3575,7 +3575,7 @@ public function firstDocumentPositionProductCharacteristic(): bool;
 
 #### Summary
 
-Seek to the next document position's product characteristic<br/>Returns true if more position propduct characteristics are available, otherwise false<br/>You may use it together with getDocumentPositionProductCharacteristic
+_Seek to the next document position's product characteristic<br/>Returns true if more position propduct characteristics are available, otherwise false<br/>You may use it together with getDocumentPositionProductCharacteristic_
 
 #### Signature
 
@@ -3588,9 +3588,9 @@ public function nextDocumentPositionProductCharacteristic(): bool;
 
 #### Summary
 
-Get extra characteristics to the formerly added product.
+_Get extra characteristics to the formerly added product._
 
-Contains information about the characteristics of the goods and services invoiced
+_Contains information about the characteristics of the goods and services invoiced_
 
 #### Signature
 
@@ -3618,7 +3618,7 @@ public function getDocumentPositionProductCharacteristic(
 
 #### Summary
 
-Seek to the first document position's product classification<br/>Returns true if the first position propduct classification is available, otherwise false<br/>You may use it together with getDocumentPositionProductClassification
+_Seek to the first document position's product classification<br/>Returns true if the first position propduct classification is available, otherwise false<br/>You may use it together with getDocumentPositionProductClassification_
 
 #### Signature
 
@@ -3631,7 +3631,7 @@ public function firstDocumentPositionProductClassification(): bool;
 
 #### Summary
 
-Seek to the next document position's product classification<br/>Returns true if more position propduct classifications are available, otherwise false<br/>You may use it together with getDocumentPositionProductClassification
+_Seek to the next document position's product classification<br/>Returns true if more position propduct classifications are available, otherwise false<br/>You may use it together with getDocumentPositionProductClassification_
 
 #### Signature
 
@@ -3644,7 +3644,7 @@ public function nextDocumentPositionProductClassification(): bool;
 
 #### Summary
 
-Get detailed information on product classification
+_Get detailed information on product classification_
 
 #### Signature
 
@@ -3670,7 +3670,7 @@ public function getDocumentPositionProductClassification(
 
 #### Summary
 
-Seek to the first document position's referenced product<br/>Returns true if the first position referenced product is available, otherwise false<br/>You may use it together with getDocumentPositionReferencedProduct
+_Seek to the first document position's referenced product<br/>Returns true if the first position referenced product is available, otherwise false<br/>You may use it together with getDocumentPositionReferencedProduct_
 
 #### Signature
 
@@ -3683,7 +3683,7 @@ public function firstDocumentPositionReferencedProduct(): bool;
 
 #### Summary
 
-Seek to the next document position's referenced product<br/>Returns true if more position referenced products are available, otherwise false<br/>You may use it together with getDocumentPositionReferencedProduct
+_Seek to the next document position's referenced product<br/>Returns true if more position referenced products are available, otherwise false<br/>You may use it together with getDocumentPositionReferencedProduct_
 
 #### Signature
 
@@ -3696,7 +3696,7 @@ public function nextDocumentPositionReferencedProduct(): bool;
 
 #### Summary
 
-Get detailed information on included products. This information relates to the<br/>product that has just been added
+_Get detailed information on included products. This information relates to the<br/>product that has just been added_
 
 #### Signature
 
@@ -3728,7 +3728,7 @@ public function getDocumentPositionReferencedProduct(
 
 #### Summary
 
-Returns the selected profile id
+_Returns the selected profile id_
 
 #### Signature
 
@@ -3741,7 +3741,7 @@ public function getProfileId(): int;
 
 #### Summary
 
-Returns the profile definition
+_Returns the profile definition_
 
 #### Signature
 
@@ -3754,7 +3754,7 @@ public function getProfileDefinition(): array;
 
 #### Summary
 
-Get a parameter from profile definition
+_Get a parameter from profile definition_
 
 #### Signature
 
@@ -3772,7 +3772,7 @@ public function getProfileDefinitionParameter(string $parameterName): mixed;
 
 #### Summary
 
-Deserialize XML content to internal invoice object
+_Deserialize XML content to internal invoice object_
 
 #### Signature
 
@@ -3790,7 +3790,7 @@ public function deserialize(mixed $xmlContent): \horstoeko\zugferd\entities\basi
 
 #### Summary
 
-Serialize internal invoice object as XML
+_Serialize internal invoice object as XML_
 
 #### Signature
 
@@ -3803,7 +3803,7 @@ public function serializeAsXml(): string;
 
 #### Summary
 
-Serialize internal invoice object as JSON
+_Serialize internal invoice object as JSON_
 
 #### Signature
 

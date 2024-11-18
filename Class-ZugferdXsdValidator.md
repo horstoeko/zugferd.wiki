@@ -8,7 +8,7 @@ Class representing the validator against XSD for documents
 
 #### Summary
 
-Constructor
+_Constructor_
 
 #### Signature
 
@@ -26,7 +26,7 @@ public function __construct(horstoeko\zugferd\ZugferdDocument $document): void;
 
 #### Summary
 
-Perform validation of document
+_Perform validation of document_
 
 #### Signature
 
@@ -42,7 +42,7 @@ public function validate(): \ZugferdXsdValidator;
 
 #### Summary
 
-Returns true if validation passed otherwise false
+_Returns true if validation passed otherwise false_
 
 #### Signature
 
@@ -58,7 +58,7 @@ public function validationPased(): bool;
 
 #### Summary
 
-Returns true if validation failed otherwise false
+_Returns true if validation failed otherwise false_
 
 #### Signature
 
@@ -71,7 +71,7 @@ public function validationFailed(): bool;
 
 #### Summary
 
-Returns true if validation passed otherwise false
+_Returns true if validation passed otherwise false_
 
 #### Signature
 
@@ -84,7 +84,7 @@ public function hasNoValidationErrors(): bool;
 
 #### Summary
 
-Returns true if validation errors are present otherwise false
+_Returns true if validation errors are present otherwise false_
 
 #### Signature
 
@@ -97,7 +97,7 @@ public function hasValidationErrors(): bool;
 
 #### Summary
 
-Returns an array of all validation errors
+_Returns an array of all validation errors_
 
 #### Signature
 
