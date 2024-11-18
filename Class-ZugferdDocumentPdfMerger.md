@@ -1,5 +1,7 @@
 # ZugferdDocumentPdfMerger
 
+## Summary
+
 Class representing the facillity adding existing XML data (file or data-string)<br/>to an existing PDF with conversion to PDF/A
 
 ## Methods

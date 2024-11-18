@@ -1,5 +1,7 @@
 # ZugferdDocumentReader
 
+## Summary
+
 Class representing the document reader for incoming XML-Documents with<br/>XML data in BASIC-, EN16931- and EXTENDED profile
 
 ## Methods
