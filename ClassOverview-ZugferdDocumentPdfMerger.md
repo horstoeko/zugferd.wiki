@@ -13,9 +13,7 @@ Constructor
 #### Signature
 
 ```php
-public function __construct(string $xmlDataOrFilename, string $pdfData): void
-{
-}
+public function __construct(string $xmlDataOrFilename, string $pdfData): void;
 
 ```
 #### Parameters
@@ -34,9 +32,7 @@ Get a parameter from profile definition
 #### Signature
 
 ```php
-public function getProfileDefinitionParameter(string $parameterName): mixed
-{
-}
+public function getProfileDefinitionParameter(string $parameterName): mixed;
 
 ```
 #### Parameters
@@ -54,9 +50,7 @@ Generates the final document
 #### Signature
 
 ```php
-public function generateDocument(): static
-{
-}
+public function generateDocument(): static;
 
 ```
 
@@ -69,9 +63,7 @@ Saves the document generated with generateDocument to a file
 #### Signature
 
 ```php
-public function saveDocument(string $toFilename): static
-{
-}
+public function saveDocument(string $toFilename): static;
 
 ```
 #### Parameters
@@ -89,9 +81,7 @@ Returns the PDF as an inline file
 #### Signature
 
 ```php
-public function saveDocumentInline(string $toFilename): string
-{
-}
+public function saveDocumentInline(string $toFilename): string;
 
 ```
 #### Parameters
@@ -109,9 +99,7 @@ Returns the PDF as a string
 #### Signature
 
 ```php
-public function downloadString(string $toFilename): string
-{
-}
+public function downloadString(string $toFilename): string;
 
 ```
 #### Parameters
@@ -129,9 +117,7 @@ Sets an additional creator tool (e.g. the ERP software that called the PHP libra
 #### Signature
 
 ```php
-public function setAdditionalCreatorTool(string $additionalCreatorTool): static
-{
-}
+public function setAdditionalCreatorTool(string $additionalCreatorTool): static;
 
 ```
 #### Parameters
@@ -149,9 +135,7 @@ Returns the creator tool name (the PHP library, and if given also the additional
 #### Signature
 
 ```php
-public function getCreatorToolName(): string
-{
-}
+public function getCreatorToolName(): string;
 
 ```
 
@@ -164,9 +148,7 @@ Set the type of relationship for the XML attachment. Allowed<br/>types are 'Data
 #### Signature
 
 ```php
-public function setAttachmentRelationshipType(string $relationshipType): static
-{
-}
+public function setAttachmentRelationshipType(string $relationshipType): static;
 
 ```
 #### Parameters
@@ -184,9 +166,7 @@ Returns the relationship type for the XML attachment. This<br/>can return 'Data'
 #### Signature
 
 ```php
-public function getAttachmentRelationshipType(): string
-{
-}
+public function getAttachmentRelationshipType(): string;
 
 ```
 
@@ -199,9 +179,7 @@ Set the type of relationship for the XML attachment to "Data"
 #### Signature
 
 ```php
-public function setAttachmentRelationshipTypeToData(): static
-{
-}
+public function setAttachmentRelationshipTypeToData(): static;
 
 ```
 
@@ -214,9 +192,7 @@ Set the type of relationship for the XML attachment to "Alternative"
 #### Signature
 
 ```php
-public function setAttachmentRelationshipTypeToAlternative(): static
-{
-}
+public function setAttachmentRelationshipTypeToAlternative(): static;
 
 ```
 
@@ -229,9 +205,7 @@ Set the type of relationship for the XML attachment to "Source"
 #### Signature
 
 ```php
-public function setAttachmentRelationshipTypeToSource(): static
-{
-}
+public function setAttachmentRelationshipTypeToSource(): static;
 
 ```
 
@@ -248,8 +222,7 @@ public function attachAdditionalFileByRealFile(
 	string $fullFilename,
 	string $displayName = '',
 	string $relationshipType = ''
-): static {
-}
+): static;
 
 ```
 #### Parameters
@@ -274,8 +247,7 @@ public function attachAdditionalFileByContent(
 	string $filename,
 	string $displayName = '',
 	string $relationshipType = ''
-): static {
-}
+): static;
 
 ```
 #### Parameters

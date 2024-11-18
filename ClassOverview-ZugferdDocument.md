@@ -13,9 +13,7 @@ Returns the selected profile id
 #### Signature
 
 ```php
-public function getProfileId(): int
-{
-}
+public function getProfileId(): int;
 
 ```
 
@@ -28,9 +26,7 @@ Returns the profile definition
 #### Signature
 
 ```php
-public function getProfileDefinition(): array
-{
-}
+public function getProfileDefinition(): array;
 
 ```
 
@@ -43,9 +39,7 @@ Get a parameter from profile definition
 #### Signature
 
 ```php
-public function getProfileDefinitionParameter(string $parameterName): mixed
-{
-}
+public function getProfileDefinitionParameter(string $parameterName): mixed;
 
 ```
 #### Parameters
@@ -63,9 +57,7 @@ Deserialize XML content to internal invoice object
 #### Signature
 
 ```php
-public function deserialize(mixed $xmlContent): \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice
-{
-}
+public function deserialize(mixed $xmlContent): \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice;
 
 ```
 #### Parameters
@@ -83,9 +75,7 @@ Serialize internal invoice object as XML
 #### Signature
 
 ```php
-public function serializeAsXml(): string
-{
-}
+public function serializeAsXml(): string;
 
 ```
 
@@ -98,8 +88,6 @@ Serialize internal invoice object as JSON
 #### Signature
 
 ```php
-public function serializeAsJson(): string
-{
-}
+public function serializeAsJson(): string;
 
 ```

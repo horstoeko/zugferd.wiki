@@ -13,9 +13,7 @@ Guess the profile type of a xml file
 #### Signature
 
 ```php
-public static function readAndGuessFromFile(string $xmlfilename): \ZugferdDocumentReader
-{
-}
+public static function readAndGuessFromFile(string $xmlfilename): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -33,9 +31,7 @@ Guess the profile type of the readden xml document
 #### Signature
 
 ```php
-public static function readAndGuessFromContent(string $xmlcontent): \ZugferdDocumentReader
-{
-}
+public static function readAndGuessFromContent(string $xmlcontent): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -53,9 +49,7 @@ Set the directory where the attached binary data from<br/>additional referenced 
 #### Signature
 
 ```php
-public function setBinaryDataDirectory(string $binarydatadirectory): \ZugferdDocumentReader
-{
-}
+public function setBinaryDataDirectory(string $binarydatadirectory): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -82,8 +76,7 @@ public function getDocumentInformation(
 	?string $documentname,
 	?string $documentlanguage,
 	?DateTime $effectiveSpecifiedPeriod
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -111,8 +104,7 @@ Read general payment information
 public function getDocumentGeneralPaymentInformation(
 	?string $creditorReferenceID,
 	?string $paymentReference
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -131,9 +123,7 @@ Read copy indicator
 #### Signature
 
 ```php
-public function getIsDocumentCopy(?bool $copyindicator): \ZugferdDocumentReader
-{
-}
+public function getIsDocumentCopy(?bool $copyindicator): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -151,9 +141,7 @@ Read a test document indicator
 #### Signature
 
 ```php
-public function getIsTestDocument(?bool $testdocumentindicator): \ZugferdDocumentReader
-{
-}
+public function getIsTestDocument(?bool $testdocumentindicator): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -181,8 +169,7 @@ public function getDocumentSummation(
 	?float $taxTotalAmount,
 	?float $roundingAmount,
 	?float $totalPrepaidAmount
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -208,9 +195,7 @@ Retrieve document notes
 #### Signature
 
 ```php
-public function getDocumentNotes(?array $notes): \ZugferdDocumentReader
-{
-}
+public function getDocumentNotes(?array $notes): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -230,9 +215,7 @@ __Note__: The reference is specified by the buyer (e.g. contact details, departm
 #### Signature
 
 ```php
-public function getDocumentBuyerReference(?string $buyerreference): \ZugferdDocumentReader
-{
-}
+public function getDocumentBuyerReference(?string $buyerreference): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -250,9 +233,7 @@ Get detailed information about the seller (=service provider)
 #### Signature
 
 ```php
-public function getDocumentSeller(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
-{
-}
+public function getDocumentSeller(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -274,9 +255,7 @@ __Notes__<br/><br/>- The Seller's ID identification scheme is a unique identifie
 #### Signature
 
 ```php
-public function getDocumentSellerGlobalId(?array $globalID): \ZugferdDocumentReader
-{
-}
+public function getDocumentSellerGlobalId(?array $globalID): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -296,9 +275,7 @@ __Notes__<br/>- The local identification (defined by the seller's address) of th
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRegistration(?array $taxreg): \ZugferdDocumentReader
-{
-}
+public function getDocumentSellerTaxRegistration(?array $taxreg): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -324,8 +301,7 @@ public function getDocumentSellerAddress(
 	?string $city,
 	?string $country,
 	?array $subdivision
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -353,8 +329,7 @@ public function getDocumentSellerLegalOrganisation(
 	?string $legalorgid,
 	?string $legalorgtype,
 	?string $legalorgname
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -376,9 +351,7 @@ Returns true if a first seller contact is available, otherwise false<br/>You may
 #### Signature
 
 ```php
-public function firstDocumentSellerContact(): bool
-{
-}
+public function firstDocumentSellerContact(): bool;
 
 ```
 
@@ -393,9 +366,7 @@ Returns true if another seller contact is available, otherwise false<br/>You may
 #### Signature
 
 ```php
-public function nextDocumentSellerContact(): bool
-{
-}
+public function nextDocumentSellerContact(): bool;
 
 ```
 
@@ -414,8 +385,7 @@ public function getDocumentSellerContact(
 	?string $contactphoneno,
 	?string $contactfaxno,
 	?string $contactemailadd
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -437,9 +407,7 @@ Get detailed information on the seller's electronic communication information
 #### Signature
 
 ```php
-public function getDocumentSellerCommunication(?string $uriScheme, ?string $uri): \ZugferdDocumentReader
-{
-}
+public function getDocumentSellerCommunication(?string $uriScheme, ?string $uri): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -458,9 +426,7 @@ Get detailed information about the buyer (service recipient)
 #### Signature
 
 ```php
-public function getDocumentBuyer(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
-{
-}
+public function getDocumentBuyer(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -482,9 +448,7 @@ __Notes__<br/>- The buyers's ID identification scheme is a unique identifier<br/
 #### Signature
 
 ```php
-public function getDocumentBuyerGlobalId(?array $globalID): \ZugferdDocumentReader
-{
-}
+public function getDocumentBuyerGlobalId(?array $globalID): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -504,9 +468,7 @@ __Notes__<br/>- The local identification (defined by the buyer's address) of the
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRegistration(?array $taxreg): \ZugferdDocumentReader
-{
-}
+public function getDocumentBuyerTaxRegistration(?array $taxreg): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -532,8 +494,7 @@ public function getDocumentBuyerAddress(
 	?string $city,
 	?string $country,
 	?array $subdivision
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -561,8 +522,7 @@ public function getDocumentBuyerLegalOrganisation(
 	?string $legalorgid,
 	?string $legalorgtype,
 	?string $legalorgname
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -584,9 +544,7 @@ Returns true if a first buyer contact is available, otherwise false<br/>You may 
 #### Signature
 
 ```php
-public function firstDocumentBuyerContact(): bool
-{
-}
+public function firstDocumentBuyerContact(): bool;
 
 ```
 
@@ -601,9 +559,7 @@ Returns true if another Buyer contact is available, otherwise false<br/>You may 
 #### Signature
 
 ```php
-public function nextDocumentBuyerContact(): bool
-{
-}
+public function nextDocumentBuyerContact(): bool;
 
 ```
 
@@ -622,8 +578,7 @@ public function getDocumentBuyerContact(
 	?string $contactphoneno,
 	?string $contactfaxno,
 	?string $contactemailadd
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -645,9 +600,7 @@ Get detailed information on the seller's electronic communication information
 #### Signature
 
 ```php
-public function getDocumentBuyerCommunication(?string $uriScheme, ?string $uri): \ZugferdDocumentReader
-{
-}
+public function getDocumentBuyerCommunication(?string $uriScheme, ?string $uri): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -670,8 +623,7 @@ public function getDocumentSellerTaxRepresentative(
 	?string $name,
 	?array $id,
 	?string $description
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -691,9 +643,7 @@ Get document seller tax agent global ids
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeGlobalId(?array $globalID): \ZugferdDocumentReader
-{
-}
+public function getDocumentSellerTaxRepresentativeGlobalId(?array $globalID): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -713,9 +663,7 @@ __Notes__<br/>- The local identification (defined by the sellers tax agent addre
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeTaxRegistration(?array $taxreg): \ZugferdDocumentReader
-{
-}
+public function getDocumentSellerTaxRepresentativeTaxRegistration(?array $taxreg): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -741,8 +689,7 @@ public function getDocumentSellerTaxRepresentativeAddress(
 	?string $city,
 	?string $country,
 	?array $subdivision
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -770,8 +717,7 @@ public function getDocumentSellerTaxRepresentativeLegalOrganisation(
 	?string $legalorgid,
 	?string $legalorgtype,
 	?string $legalorgname
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -793,9 +739,7 @@ Returns true if a first Seller Tax Representative contact is available, otherwis
 #### Signature
 
 ```php
-public function firstDocumentSellerTaxRepresentativeContact(): bool
-{
-}
+public function firstDocumentSellerTaxRepresentativeContact(): bool;
 
 ```
 
@@ -810,9 +754,7 @@ Returns true if another seller contact is available, otherwise false<br/>You may
 #### Signature
 
 ```php
-public function nextDocumentSellerTaxRepresentativeContact(): bool
-{
-}
+public function nextDocumentSellerTaxRepresentativeContact(): bool;
 
 ```
 
@@ -831,8 +773,7 @@ public function getDocumentSellerTaxRepresentativeContact(
 	?string $contactphoneno,
 	?string $contactfaxno,
 	?string $contactemailadd
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -854,9 +795,7 @@ Get detailed information on the product end user (general information)
 #### Signature
 
 ```php
-public function getDocumentProductEndUser(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
-{
-}
+public function getDocumentProductEndUser(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -878,9 +817,7 @@ __Notes__<br/>- The product end users ID identification scheme is a unique ident
 #### Signature
 
 ```php
-public function getDocumentProductEndUserGlobalId(?array $globalID): \ZugferdDocumentReader
-{
-}
+public function getDocumentProductEndUserGlobalId(?array $globalID): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -898,9 +835,7 @@ Get detailed information on the tax number of the product end user
 #### Signature
 
 ```php
-public function getDocumentProductEndUserTaxRegistration(?array $taxreg): \ZugferdDocumentReader
-{
-}
+public function getDocumentProductEndUserTaxRegistration(?array $taxreg): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -926,8 +861,7 @@ public function getDocumentProductEndUserAddress(
 	?string $city,
 	?string $country,
 	?array $subdivision
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -955,8 +889,7 @@ public function getDocumentProductEndUserLegalOrganisation(
 	?string $legalorgid,
 	?string $legalorgtype,
 	?string $legalorgname
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -978,9 +911,7 @@ Returns true if a first product end-user contact is available, otherwise false<b
 #### Signature
 
 ```php
-public function firstDocumentProductEndUserContactContact(): bool
-{
-}
+public function firstDocumentProductEndUserContactContact(): bool;
 
 ```
 
@@ -995,9 +926,7 @@ Returns true if another product end-user contact is available, otherwise false<b
 #### Signature
 
 ```php
-public function nextDocumentProductEndUserContactContact(): bool
-{
-}
+public function nextDocumentProductEndUserContactContact(): bool;
 
 ```
 
@@ -1016,8 +945,7 @@ public function getDocumentProductEndUserContact(
 	?string $contactphoneno,
 	?string $contactfaxno,
 	?string $contactemailadd
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1039,9 +967,7 @@ Get detailed information on the different ship-to party
 #### Signature
 
 ```php
-public function getDocumentShipTo(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
-{
-}
+public function getDocumentShipTo(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1061,9 +987,7 @@ Get global identifier for the delivery location
 #### Signature
 
 ```php
-public function getDocumentShipToGlobalId(?array $globalID): \ZugferdDocumentReader
-{
-}
+public function getDocumentShipToGlobalId(?array $globalID): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1081,9 +1005,7 @@ Get detailed information on tax details of the goods recipient
 #### Signature
 
 ```php
-public function getDocumentShipToTaxRegistration(?array $taxreg): \ZugferdDocumentReader
-{
-}
+public function getDocumentShipToTaxRegistration(?array $taxreg): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1111,8 +1033,7 @@ public function getDocumentShipToAddress(
 	?string $city,
 	?string $country,
 	?array $subdivision
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1140,8 +1061,7 @@ public function getDocumentShipToLegalOrganisation(
 	?string $legalorgid,
 	?string $legalorgtype,
 	?string $legalorgname
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1163,9 +1083,7 @@ Returns true if a first ship-to contact is available, otherwise false<br/>You ma
 #### Signature
 
 ```php
-public function firstDocumentShipToContact(): bool
-{
-}
+public function firstDocumentShipToContact(): bool;
 
 ```
 
@@ -1180,9 +1098,7 @@ Returns true if another ship-to contact is available, otherwise false<br/>You ma
 #### Signature
 
 ```php
-public function nextDocumentShipToContact(): bool
-{
-}
+public function nextDocumentShipToContact(): bool;
 
 ```
 
@@ -1201,8 +1117,7 @@ public function getDocumentShipToContact(
 	?string $contactphoneno,
 	?string $contactfaxno,
 	?string $contactemailadd
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1226,9 +1141,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentUltimateShipTo(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
-{
-}
+public function getDocumentUltimateShipTo(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1250,9 +1163,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToGlobalId(?array $globalID): \ZugferdDocumentReader
-{
-}
+public function getDocumentUltimateShipToGlobalId(?array $globalID): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1272,9 +1183,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToTaxRegistration(?array $taxreg): \ZugferdDocumentReader
-{
-}
+public function getDocumentUltimateShipToTaxRegistration(?array $taxreg): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1302,8 +1211,7 @@ public function getDocumentUltimateShipToAddress(
 	?string $city,
 	?string $country,
 	?array $subdivision
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1333,8 +1241,7 @@ public function getDocumentUltimateShipToLegalOrganisation(
 	?string $legalorgid,
 	?string $legalorgtype,
 	?string $legalorgname
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1354,9 +1261,7 @@ Seek to the first contact person of the different end recipient party<br/>Return
 #### Signature
 
 ```php
-public function firstDocumentUltimateShipToContact(): bool
-{
-}
+public function firstDocumentUltimateShipToContact(): bool;
 
 ```
 
@@ -1371,9 +1276,7 @@ Returns true if another contact person of the different end recipient party<br/>
 #### Signature
 
 ```php
-public function nextDocumentUltimateShipToContact(): bool
-{
-}
+public function nextDocumentUltimateShipToContact(): bool;
 
 ```
 
@@ -1394,8 +1297,7 @@ public function getDocumentUltimateShipToContact(
 	?string $contactphoneno,
 	?string $contactfaxno,
 	?string $contactemailadd
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1419,9 +1321,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentShipFrom(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
-{
-}
+public function getDocumentShipFrom(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1443,9 +1343,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentShipFromGlobalId(?array $globalID): \ZugferdDocumentReader
-{
-}
+public function getDocumentShipFromGlobalId(?array $globalID): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1465,9 +1363,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentShipFromTaxRegistration(?array $taxreg): \ZugferdDocumentReader
-{
-}
+public function getDocumentShipFromTaxRegistration(?array $taxreg): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1495,8 +1391,7 @@ public function getDocumentShipFromAddress(
 	?string $city,
 	?string $country,
 	?array $subdivision
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1526,8 +1421,7 @@ public function getDocumentShipFromLegalOrganisation(
 	?string $legalorgid,
 	?string $legalorgtype,
 	?string $legalorgname
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1549,9 +1443,7 @@ Returns true if a first contact information of the deviating consignor party is 
 #### Signature
 
 ```php
-public function firstDocumentShipFromContact(): bool
-{
-}
+public function firstDocumentShipFromContact(): bool;
 
 ```
 
@@ -1566,9 +1458,7 @@ Returns true if another contact information of the deviating consignor party is 
 #### Signature
 
 ```php
-public function nextDocumentShipFromContact(): bool
-{
-}
+public function nextDocumentShipFromContact(): bool;
 
 ```
 
@@ -1589,8 +1479,7 @@ public function getDocumentShipFromContact(
 	?string $contactphoneno,
 	?string $contactfaxno,
 	?string $contactemailadd
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1614,9 +1503,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentInvoicer(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
-{
-}
+public function getDocumentInvoicer(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1638,9 +1525,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentInvoicerGlobalId(?array $globalID): \ZugferdDocumentReader
-{
-}
+public function getDocumentInvoicerGlobalId(?array $globalID): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1660,9 +1545,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentInvoicerTaxRegistration(?array $taxreg): \ZugferdDocumentReader
-{
-}
+public function getDocumentInvoicerTaxRegistration(?array $taxreg): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1690,8 +1573,7 @@ public function getDocumentInvoicerAddress(
 	?string $city,
 	?string $country,
 	?array $subdivision
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1721,8 +1603,7 @@ public function getDocumentInvoicerLegalOrganisation(
 	?string $legalorgid,
 	?string $legalorgtype,
 	?string $legalorgname
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1744,9 +1625,7 @@ Returns true if a first contact information of the invoicer party is available, 
 #### Signature
 
 ```php
-public function firstDocumentInvoicerContact(): bool
-{
-}
+public function firstDocumentInvoicerContact(): bool;
 
 ```
 
@@ -1761,9 +1640,7 @@ Returns true if another contact information of the invoicer party is available, 
 #### Signature
 
 ```php
-public function nextDocumentInvoicerContact(): bool
-{
-}
+public function nextDocumentInvoicerContact(): bool;
 
 ```
 
@@ -1784,8 +1661,7 @@ public function getDocumentInvoicerContact(
 	?string $contactphoneno,
 	?string $contactfaxno,
 	?string $contactemailadd
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1809,9 +1685,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentInvoicee(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
-{
-}
+public function getDocumentInvoicee(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1833,9 +1707,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentInvoiceeGlobalId(?array $globalID): \ZugferdDocumentReader
-{
-}
+public function getDocumentInvoiceeGlobalId(?array $globalID): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1855,9 +1727,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentInvoiceeTaxRegistration(?array $taxreg): \ZugferdDocumentReader
-{
-}
+public function getDocumentInvoiceeTaxRegistration(?array $taxreg): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1885,8 +1755,7 @@ public function getDocumentInvoiceeAddress(
 	?string $city,
 	?string $country,
 	?array $subdivision
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1916,8 +1785,7 @@ public function getDocumentInvoiceeLegalOrganisation(
 	?string $legalorgid,
 	?string $legalorgtype,
 	?string $legalorgname
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -1939,9 +1807,7 @@ Returns true if a first contact information of the different invoice recipient p
 #### Signature
 
 ```php
-public function firstDocumentInvoiceeContact(): bool
-{
-}
+public function firstDocumentInvoiceeContact(): bool;
 
 ```
 
@@ -1956,9 +1822,7 @@ Returns true if another contact information of the different invoice recipient p
 #### Signature
 
 ```php
-public function nextDocumentInvoiceeContact(): bool
-{
-}
+public function nextDocumentInvoiceeContact(): bool;
 
 ```
 
@@ -1979,8 +1843,7 @@ public function getDocumentInvoiceeContact(
 	?string $contactphoneno,
 	?string $contactfaxno,
 	?string $contactemailadd
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2004,9 +1867,7 @@ The role of the payee may also be performed by a party other than the seller, e.
 #### Signature
 
 ```php
-public function getDocumentPayee(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
-{
-}
+public function getDocumentPayee(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2026,9 +1887,7 @@ Get global identifier of the payee party
 #### Signature
 
 ```php
-public function getDocumentPayeeGlobalId(?array $globalID): \ZugferdDocumentReader
-{
-}
+public function getDocumentPayeeGlobalId(?array $globalID): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2046,9 +1905,7 @@ Get detailed information on tax details of the payee party
 #### Signature
 
 ```php
-public function getDocumentPayeeTaxRegistration(?array $taxreg): \ZugferdDocumentReader
-{
-}
+public function getDocumentPayeeTaxRegistration(?array $taxreg): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2074,8 +1931,7 @@ public function getDocumentPayeeAddress(
 	?string $city,
 	?string $country,
 	?array $subdivision
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2103,8 +1959,7 @@ public function getDocumentPayeeLegalOrganisation(
 	?string $legalorgid,
 	?string $legalorgtype,
 	?string $legalorgname
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2126,9 +1981,7 @@ Returns true if a first contact information of the payee party is available, oth
 #### Signature
 
 ```php
-public function firstDocumentPayeeContact(): bool
-{
-}
+public function firstDocumentPayeeContact(): bool;
 
 ```
 
@@ -2143,9 +1996,7 @@ Returns true if another contact information of the payee party is available, oth
 #### Signature
 
 ```php
-public function nextDocumentPayeeContact(): bool
-{
-}
+public function nextDocumentPayeeContact(): bool;
 
 ```
 
@@ -2164,8 +2015,7 @@ public function getDocumentPayeeContact(
 	?string $contactphoneno,
 	?string $contactfaxno,
 	?string $contactemailadd
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2189,9 +2039,7 @@ __Note__<br/>- This is only available in the EXTENDED profile
 #### Signature
 
 ```php
-public function getDocumentDeliveryTerms(?string $code): \ZugferdDocumentReader
-{
-}
+public function getDocumentDeliveryTerms(?string $code): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2212,8 +2060,7 @@ Get details of the associated order confirmation
 public function getDocumentSellerOrderReferencedDocument(
 	?string $issuerassignedid,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2235,8 +2082,7 @@ Get details of the related buyer order
 public function getDocumentBuyerOrderReferencedDocument(
 	?string $issuerassignedid,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2258,8 +2104,7 @@ Get details of the associated contract
 public function getDocumentContractReferencedDocument(
 	?string $issuerassignedid,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2278,9 +2123,7 @@ Get first additional referenced document for the document<br/>Returns true if an
 #### Signature
 
 ```php
-public function firstDocumentAdditionalReferencedDocument(): bool
-{
-}
+public function firstDocumentAdditionalReferencedDocument(): bool;
 
 ```
 
@@ -2293,9 +2136,7 @@ Get next additional referenced document for the document<br/>Returns true when a
 #### Signature
 
 ```php
-public function nextDocumentAdditionalReferencedDocument(): bool
-{
-}
+public function nextDocumentAdditionalReferencedDocument(): bool;
 
 ```
 
@@ -2318,8 +2159,7 @@ public function getDocumentAdditionalReferencedDocument(
 	?string $reftypecode = null,
 	?DateTime $issueddate = null,
 	?string $binarydatafilename = null
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2343,9 +2183,7 @@ Get all additional referenced documents
 #### Signature
 
 ```php
-public function getDocumentAdditionalReferencedDocuments(?array $refdocs): \ZugferdDocumentReader
-{
-}
+public function getDocumentAdditionalReferencedDocuments(?array $refdocs): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2363,9 +2201,7 @@ Get first reference to the previous invoice<br/>Returns true if an invoice refer
 #### Signature
 
 ```php
-public function firstDocumentInvoiceReferencedDocument(): bool
-{
-}
+public function firstDocumentInvoiceReferencedDocument(): bool;
 
 ```
 
@@ -2378,9 +2214,7 @@ Get next reference to the previous invoice<br/>Returns true when another invoice
 #### Signature
 
 ```php
-public function nextDocumentInvoiceReferencedDocument(): bool
-{
-}
+public function nextDocumentInvoiceReferencedDocument(): bool;
 
 ```
 
@@ -2397,8 +2231,7 @@ public function getDocumentInvoiceReferencedDocument(
 	?string $issuerassignedid,
 	?string $typecode,
 	?DateTime $issueddate = null
-): void {
-}
+): void;
 
 ```
 #### Parameters
@@ -2418,9 +2251,7 @@ Get all references to the previous invoice
 #### Signature
 
 ```php
-public function getDocumentInvoiceReferencedDocuments(?array $invoiceRefDocs): \ZugferdDocumentReader
-{
-}
+public function getDocumentInvoiceReferencedDocuments(?array $invoiceRefDocs): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2438,9 +2269,7 @@ Get Details of a project reference
 #### Signature
 
 ```php
-public function getDocumentProcuringProject(?string $id, ?string $name): \ZugferdDocumentReader
-{
-}
+public function getDocumentProcuringProject(?string $id, ?string $name): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2459,9 +2288,7 @@ Get first additional referenced document for the document<br/>Returns true if th
 #### Signature
 
 ```php
-public function firstDocumentUltimateCustomerOrderReferencedDocument(): bool
-{
-}
+public function firstDocumentUltimateCustomerOrderReferencedDocument(): bool;
 
 ```
 
@@ -2474,9 +2301,7 @@ Get next additional referenced document for the document<br/>Returns true if the
 #### Signature
 
 ```php
-public function nextDocumentUltimateCustomerOrderReferencedDocument(): bool
-{
-}
+public function nextDocumentUltimateCustomerOrderReferencedDocument(): bool;
 
 ```
 
@@ -2492,8 +2317,7 @@ Get details of the ultimate customer order
 public function getDocumentUltimateCustomerOrderReferencedDocument(
 	?string $issuerassignedid,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2512,9 +2336,7 @@ Details of the ultimate customer order
 #### Signature
 
 ```php
-public function getDocumentUltimateCustomerOrderReferencedDocuments(): \ZugferdDocumentReader
-{
-}
+public function getDocumentUltimateCustomerOrderReferencedDocuments(): \ZugferdDocumentReader;
 
 ```
 
@@ -2527,9 +2349,7 @@ Get detailed information on the actual delivery
 #### Signature
 
 ```php
-public function getDocumentSupplyChainEvent(?DateTime $date): \ZugferdDocumentReader
-{
-}
+public function getDocumentSupplyChainEvent(?DateTime $date): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2550,8 +2370,7 @@ Get detailed information on the associated shipping notification
 public function getDocumentDespatchAdviceReferencedDocument(
 	?string $issuerassignedid,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2573,8 +2392,7 @@ Get detailed information on the associated goods receipt notification
 public function getDocumentReceivingAdviceReferencedDocument(
 	?string $issuerassignedid,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2598,8 +2416,7 @@ __Notes__<br/>- This is only available in the EXTENDED profile
 public function getDocumentDeliveryNoteReferencedDocument(
 	?string $issuerassignedid,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2620,9 +2437,7 @@ Returns true if a first payment mean is available, otherwise false<br/>You may u
 #### Signature
 
 ```php
-public function firstGetDocumentPaymentMeans(): bool
-{
-}
+public function firstGetDocumentPaymentMeans(): bool;
 
 ```
 
@@ -2635,9 +2450,7 @@ Seek to the next payment means of the document<br/>Returns true if another payme
 #### Signature
 
 ```php
-public function nextGetDocumentPaymentMeans(): bool
-{
-}
+public function nextGetDocumentPaymentMeans(): bool;
 
 ```
 
@@ -2663,8 +2476,7 @@ public function getDocumentPaymentMeans(
 	?string $payeeAccountName,
 	?string $payeePropId,
 	?string $payeeBic
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2691,9 +2503,7 @@ Seek to the first document tax<br/>Returns true if a first tax (at document leve
 #### Signature
 
 ```php
-public function firstDocumentTax(): bool
-{
-}
+public function firstDocumentTax(): bool;
 
 ```
 
@@ -2706,9 +2516,7 @@ Seek to the next document tax<br/>Returns true if another tax (at document level
 #### Signature
 
 ```php
-public function nextDocumentTax(): bool
-{
-}
+public function nextDocumentTax(): bool;
 
 ```
 
@@ -2733,8 +2541,7 @@ public function getDocumentTax(
 	?float $allowanceChargeBasisAmount,
 	?DateTime $taxPointDate,
 	?string $dueDateTypeCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2762,9 +2569,7 @@ Get detailed information on the billing period
 #### Signature
 
 ```php
-public function getDocumentBillingPeriod(?DateTime $startdate, ?DateTime $endDate): \ZugferdDocumentReader
-{
-}
+public function getDocumentBillingPeriod(?DateTime $startdate, ?DateTime $endDate): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2783,9 +2588,7 @@ Get information about surcharges and charges applicable to the bill as a whole, 
 #### Signature
 
 ```php
-public function getDocumentAllowanceCharges(?array $allowanceCharge): \ZugferdDocumentReader
-{
-}
+public function getDocumentAllowanceCharges(?array $allowanceCharge): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2803,9 +2606,7 @@ Seek to the first documents allowance charge. Returns true if the first position
 #### Signature
 
 ```php
-public function firstDocumentAllowanceCharge(): bool
-{
-}
+public function firstDocumentAllowanceCharge(): bool;
 
 ```
 
@@ -2818,9 +2619,7 @@ Seek to the next documents allowance charge. Returns true if a other position is
 #### Signature
 
 ```php
-public function nextDocumentAllowanceCharge(): bool
-{
-}
+public function nextDocumentAllowanceCharge(): bool;
 
 ```
 
@@ -2846,8 +2645,7 @@ public function getDocumentAllowanceCharge(
 	?string $basisQuantityUnitCode,
 	?string $reasonCode,
 	?string $reason
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2876,9 +2674,7 @@ Seek to the first documents service charge position<br/>Returns true if the firs
 #### Signature
 
 ```php
-public function firstDocumentLogisticsServiceCharge(): bool
-{
-}
+public function firstDocumentLogisticsServiceCharge(): bool;
 
 ```
 
@@ -2891,9 +2687,7 @@ Seek to the next documents service charge position<br/>Returns true if a other p
 #### Signature
 
 ```php
-public function nextDocumentLogisticsServiceCharge(): bool
-{
-}
+public function nextDocumentLogisticsServiceCharge(): bool;
 
 ```
 
@@ -2912,8 +2706,7 @@ public function getDocumentLogisticsServiceCharge(
 	?array $taxTypeCodes = null,
 	?array $taxCategoryCodes = null,
 	?array $rateApplicablePercents = null
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2935,9 +2728,7 @@ Get all documents payment terms
 #### Signature
 
 ```php
-public function getDocumentPaymentTerms(?array $paymentTerms): \ZugferdDocumentReader
-{
-}
+public function getDocumentPaymentTerms(?array $paymentTerms): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -2955,9 +2746,7 @@ Seek to the first documents payment terms position<br/>Returns true if the first
 #### Signature
 
 ```php
-public function firstDocumentPaymentTerms(): bool
-{
-}
+public function firstDocumentPaymentTerms(): bool;
 
 ```
 
@@ -2970,9 +2759,7 @@ Seek to the next documents payment terms position<br/>Returns true if a other po
 #### Signature
 
 ```php
-public function nextDocumentPaymentTerms(): bool
-{
-}
+public function nextDocumentPaymentTerms(): bool;
 
 ```
 
@@ -2989,8 +2776,7 @@ public function getDocumentPaymentTerm(
 	?string $description,
 	?DateTime $dueDate,
 	?string $directDebitMandateID
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3017,8 +2803,7 @@ public function getDiscountTermsFromPaymentTerm(
 	?string $basisPeriodMeasureUnitCode,
 	?float $basisAmount,
 	?float $actualDiscountAmount
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3041,9 +2826,7 @@ Seek to the first document position<br/>Returns true if the first position is av
 #### Signature
 
 ```php
-public function firstDocumentPosition(): bool
-{
-}
+public function firstDocumentPosition(): bool;
 
 ```
 
@@ -3056,9 +2839,7 @@ Seek to the next document position<br/>Returns true if another position is avail
 #### Signature
 
 ```php
-public function nextDocumentPosition(): bool
-{
-}
+public function nextDocumentPosition(): bool;
 
 ```
 
@@ -3075,8 +2856,7 @@ public function getDocumentPositionGenerals(
 	?string $lineid,
 	?string $lineStatusCode,
 	?string $lineStatusReasonCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3096,9 +2876,7 @@ Seek to the first document position<br/>Returns true if the first position is av
 #### Signature
 
 ```php
-public function firstDocumentPositionNote(): bool
-{
-}
+public function firstDocumentPositionNote(): bool;
 
 ```
 
@@ -3111,9 +2889,7 @@ Seek to the next document position<br/>Returns true if the first position is ava
 #### Signature
 
 ```php
-public function nextDocumentPositionNote(): bool
-{
-}
+public function nextDocumentPositionNote(): bool;
 
 ```
 
@@ -3130,8 +2906,7 @@ public function getDocumentPositionNote(
 	?string $content,
 	?string $contentCode,
 	?string $subjectCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3158,8 +2933,7 @@ public function getDocumentPositionProductDetails(
 	?string $buyerAssignedID,
 	?string $globalIDType,
 	?string $globalID
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3194,8 +2968,7 @@ public function getDocumentPositionProductDetailsExt(
 	?string $batchID,
 	?string $brandName,
 	?string $modelName
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3227,8 +3000,7 @@ public function getDocumentPositionBuyerOrderReferencedDocument(
 	?string $issuerassignedid,
 	?string $lineid,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3252,8 +3024,7 @@ public function getDocumentPositionContractReferencedDocument(
 	?string $issuerassignedid,
 	?string $lineid,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3273,9 +3044,7 @@ Seek to the first documents position additional referenced document<br/>Returns 
 #### Signature
 
 ```php
-public function firstDocumentPositionAdditionalReferencedDocument(): bool
-{
-}
+public function firstDocumentPositionAdditionalReferencedDocument(): bool;
 
 ```
 
@@ -3288,9 +3057,7 @@ Seek to the next documents position additional referenced document<br/>Returns t
 #### Signature
 
 ```php
-public function nextDocumentPositionAdditionalReferencedDocument(): bool
-{
-}
+public function nextDocumentPositionAdditionalReferencedDocument(): bool;
 
 ```
 
@@ -3313,8 +3080,7 @@ public function getDocumentPositionAdditionalReferencedDocument(
 	?string $name,
 	?string $reftypecode,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3342,8 +3108,7 @@ public function getDocumentPositionGrossPrice(
 	?float $amount,
 	?float $basisQuantity,
 	?string $basisQuantityUnitCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3363,9 +3128,7 @@ Seek to the first documents position gross price allowance charge position<br/>R
 #### Signature
 
 ```php
-public function firstDocumentPositionGrossPriceAllowanceCharge(): bool
-{
-}
+public function firstDocumentPositionGrossPriceAllowanceCharge(): bool;
 
 ```
 
@@ -3378,9 +3141,7 @@ Seek to the next documents position gross price allowance charge position<br/>Re
 #### Signature
 
 ```php
-public function nextDocumentPositionGrossPriceAllowanceCharge(): bool
-{
-}
+public function nextDocumentPositionGrossPriceAllowanceCharge(): bool;
 
 ```
 
@@ -3406,8 +3167,7 @@ public function getDocumentPositionGrossPriceAllowanceCharge(
 	?float $basisQuantity,
 	?string $basisQuantityUnitCode,
 	?string $reasonCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3440,8 +3200,7 @@ public function getDocumentPositionNetPrice(
 	?float $amount,
 	?float $basisQuantity,
 	?string $basisQuantityUnitCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3468,8 +3227,7 @@ public function getDocumentPositionNetPriceTax(
 	?float $calculatedAmount,
 	?string $exemptionReason,
 	?string $exemptionReasonCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3499,8 +3257,7 @@ public function getDocumentPositionQuantity(
 	?string $chargeFreeQuantityUnitCpde,
 	?float $packageQuantity,
 	?string $packageQuantityUnitCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3523,9 +3280,7 @@ Get detailed information on the actual delivery (on position level)
 #### Signature
 
 ```php
-public function getDocumentPositionSupplyChainEvent(?DateTime $date): \ZugferdDocumentReader
-{
-}
+public function getDocumentPositionSupplyChainEvent(?DateTime $date): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3547,8 +3302,7 @@ public function getDocumentPositionDespatchAdviceReferencedDocument(
 	?string $issuerassignedid,
 	?string $lineid = null,
 	?DateTime $issueddate = null
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3572,8 +3326,7 @@ public function getDocumentPositionReceivingAdviceReferencedDocument(
 	?string $issuerassignedid,
 	?string $lineid,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3597,8 +3350,7 @@ public function getDocumentPositionDeliveryNoteReferencedDocument(
 	?string $issuerassignedid,
 	?string $lineid,
 	?DateTime $issueddate
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3618,9 +3370,7 @@ Seek to the first document position tax<br/>Returns true if the first tax positi
 #### Signature
 
 ```php
-public function firstDocumentPositionTax(): bool
-{
-}
+public function firstDocumentPositionTax(): bool;
 
 ```
 
@@ -3633,9 +3383,7 @@ Seek to the next document position tax<br/>Returns true if another tax position 
 #### Signature
 
 ```php
-public function nextDocumentPositionTax(): bool
-{
-}
+public function nextDocumentPositionTax(): bool;
 
 ```
 
@@ -3655,8 +3403,7 @@ public function getDocumentPositionTax(
 	?float $calculatedAmount,
 	?string $exemptionReason,
 	?string $exemptionReasonCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3681,9 +3428,7 @@ Note: Also known as the invoice line delivery period.
 #### Signature
 
 ```php
-public function getDocumentPositionBillingPeriod(?DateTime $startdate, ?DateTime $endDate): \ZugferdDocumentReader
-{
-}
+public function getDocumentPositionBillingPeriod(?DateTime $startdate, ?DateTime $endDate): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3702,9 +3447,7 @@ Seek to the first allowance charge (on position level)<br/>Returns true if the f
 #### Signature
 
 ```php
-public function firstDocumentPositionAllowanceCharge(): bool
-{
-}
+public function firstDocumentPositionAllowanceCharge(): bool;
 
 ```
 
@@ -3717,9 +3460,7 @@ Seek to the next allowance charge (on position level)<br/>Returns true if anothe
 #### Signature
 
 ```php
-public function nextDocumentPositionAllowanceCharge(): bool
-{
-}
+public function nextDocumentPositionAllowanceCharge(): bool;
 
 ```
 
@@ -3745,8 +3486,7 @@ public function getDocumentPositionAllowanceCharge(
 	?float $basisQuantity,
 	?string $basisQuantityUnitCode,
 	?string $reasonCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3782,8 +3522,7 @@ public function getDocumentPositionAllowanceCharge2(
 	?float $basisAmount,
 	?string $reasonCode,
 	?string $reason
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3809,8 +3548,7 @@ Get detailed information on item totals
 public function getDocumentPositionLineSummation(
 	?float $lineTotalAmount,
 	?float $totalAllowanceChargeAmount
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3829,9 +3567,7 @@ Seek to the first document position's product characteristic<br/>Returns true if
 #### Signature
 
 ```php
-public function firstDocumentPositionProductCharacteristic(): bool
-{
-}
+public function firstDocumentPositionProductCharacteristic(): bool;
 
 ```
 
@@ -3844,9 +3580,7 @@ Seek to the next document position's product characteristic<br/>Returns true if 
 #### Signature
 
 ```php
-public function nextDocumentPositionProductCharacteristic(): bool
-{
-}
+public function nextDocumentPositionProductCharacteristic(): bool;
 
 ```
 
@@ -3867,8 +3601,7 @@ public function getDocumentPositionProductCharacteristic(
 	?string $typecode,
 	?float $valueMeasure,
 	?string $valueMeasureUnitCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3890,9 +3623,7 @@ Seek to the first document position's product classification<br/>Returns true if
 #### Signature
 
 ```php
-public function firstDocumentPositionProductClassification(): bool
-{
-}
+public function firstDocumentPositionProductClassification(): bool;
 
 ```
 
@@ -3905,9 +3636,7 @@ Seek to the next document position's product classification<br/>Returns true if 
 #### Signature
 
 ```php
-public function nextDocumentPositionProductClassification(): bool
-{
-}
+public function nextDocumentPositionProductClassification(): bool;
 
 ```
 
@@ -3925,8 +3654,7 @@ public function getDocumentPositionProductClassification(
 	?string $className,
 	?string $listID,
 	?string $listVersionID
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -3947,9 +3675,7 @@ Seek to the first document position's referenced product<br/>Returns true if the
 #### Signature
 
 ```php
-public function firstDocumentPositionReferencedProduct(): bool
-{
-}
+public function firstDocumentPositionReferencedProduct(): bool;
 
 ```
 
@@ -3962,9 +3688,7 @@ Seek to the next document position's referenced product<br/>Returns true if more
 #### Signature
 
 ```php
-public function nextDocumentPositionReferencedProduct(): bool
-{
-}
+public function nextDocumentPositionReferencedProduct(): bool;
 
 ```
 
@@ -3985,8 +3709,7 @@ public function getDocumentPositionReferencedProduct(
 	?array $globalID,
 	?float $unitQuantity,
 	?string $unitCode
-): \ZugferdDocumentReader {
-}
+): \ZugferdDocumentReader;
 
 ```
 #### Parameters
@@ -4010,9 +3733,7 @@ Returns the selected profile id
 #### Signature
 
 ```php
-public function getProfileId(): int
-{
-}
+public function getProfileId(): int;
 
 ```
 
@@ -4025,9 +3746,7 @@ Returns the profile definition
 #### Signature
 
 ```php
-public function getProfileDefinition(): array
-{
-}
+public function getProfileDefinition(): array;
 
 ```
 
@@ -4040,9 +3759,7 @@ Get a parameter from profile definition
 #### Signature
 
 ```php
-public function getProfileDefinitionParameter(string $parameterName): mixed
-{
-}
+public function getProfileDefinitionParameter(string $parameterName): mixed;
 
 ```
 #### Parameters
@@ -4060,9 +3777,7 @@ Deserialize XML content to internal invoice object
 #### Signature
 
 ```php
-public function deserialize(mixed $xmlContent): \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice
-{
-}
+public function deserialize(mixed $xmlContent): \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice;
 
 ```
 #### Parameters
@@ -4080,9 +3795,7 @@ Serialize internal invoice object as XML
 #### Signature
 
 ```php
-public function serializeAsXml(): string
-{
-}
+public function serializeAsXml(): string;
 
 ```
 
@@ -4095,8 +3808,6 @@ Serialize internal invoice object as JSON
 #### Signature
 
 ```php
-public function serializeAsJson(): string
-{
-}
+public function serializeAsJson(): string;
 
 ```
