@@ -202,7 +202,7 @@ public function setForeignCurrency(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | foreignCurrencyCode | string | :x: | __BT-6, From BASIC WL__ Foreign currency code
-| foreignTaxAmount | float | :x: |  Required from EXTENDED Tax total amount in the foreign currency
+| foreignTaxAmount | float | :x: | __BT-X-260, From EXTENDED__ Tax total amount in the foreign currency
 | exchangeRate | float | :heavy_check_mark: | __BT-X-260, From EXTENDED__ Exchange Rate
 
 ### addDocumentNote
