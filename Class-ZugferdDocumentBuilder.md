@@ -4009,14 +4009,14 @@ _Note: Also known as the invoice line delivery period._
 #### Signature
 
 ```php
-public function setDocumentPositionBillingPeriod(?DateTime $startdate, ?DateTime $endDate): \ZugferdDocumentBuilder;
+public function setDocumentPositionBillingPeriod(?DateTime $startDate, ?DateTime $endDate): \ZugferdDocumentBuilder;
 
 ```
 #### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| startdate | DateTime | :heavy_check_mark: | __BT-134, From BASIC__ Start of the billing period
+| startDate | DateTime | :heavy_check_mark: | __BT-134, From BASIC__ Start of the billing period
 | endDate | DateTime | :heavy_check_mark: | __BT-135, From BASIC__ End of the billing period
 
 ### addDocumentPositionAllowanceCharge

@@ -3428,14 +3428,14 @@ _Note: Also known as the invoice line delivery period._
 #### Signature
 
 ```php
-public function getDocumentPositionBillingPeriod(?DateTime $startdate, ?DateTime $endDate): \ZugferdDocumentReader;
+public function getDocumentPositionBillingPeriod(?DateTime $startDate, ?DateTime $endDate): \ZugferdDocumentReader;
 
 ```
 #### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| startdate | DateTime | :heavy_check_mark: | Start of the billing period
+| startDate | DateTime | :heavy_check_mark: | Start of the billing period
 | endDate | DateTime | :heavy_check_mark: | End of the billing period
 
 ### firstDocumentPositionAllowanceCharge
