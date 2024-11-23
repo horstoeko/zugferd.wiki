@@ -17,6 +17,10 @@ public static function getAmountDecimals(): int;
 
 ```
 
+#### Returns
+
+Returns a value of type __int__
+
 ### setAmountDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -47,6 +51,10 @@ _Get the number of decimals to use for amount values_
 public static function getQuantityDecimals(): int;
 
 ```
+
+#### Returns
+
+Returns a value of type __int__
 
 ### setQuantityDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -79,6 +87,10 @@ public static function getPercentDecimals(): int;
 
 ```
 
+#### Returns
+
+Returns a value of type __int__
+
 ### setPercentDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -109,6 +121,10 @@ _Get the number of decimals to use for measure values_
 public static function getMeasureDecimals(): int;
 
 ```
+
+#### Returns
+
+Returns a value of type __int__
 
 ### setMeasureDecimals <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -141,6 +157,10 @@ public static function getDecimalSeparator(): string;
 
 ```
 
+#### Returns
+
+Returns a value of type __string__
+
 ### setDecimalSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -171,6 +191,10 @@ _Get the thousands separator_
 public static function getThousandsSeparator(): string;
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### setThousandsSeparator <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -203,6 +227,10 @@ public static function getIccProfileFilename(): string;
 
 ```
 
+#### Returns
+
+Returns a value of type __string__
+
 ### setIccProfileFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -233,6 +261,10 @@ _Get the filename for the XMP meta data_
 public static function getXmpMetaDataFilename(): string;
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### setXmpMetaDataFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -265,6 +297,10 @@ public static function getSpecialDecimalPlacesMaps(): array;
 
 ```
 
+#### Returns
+
+Returns a value of type __array__
+
 ### getSpecialDecimalPlacesMap <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -283,6 +319,10 @@ public static function getSpecialDecimalPlacesMap(string $nodePath, int $default
 | :------ | :------ | :-----: | :------
 | nodePath | string | :x: |
 | defaultDecimalPlaces | int | :x: |
+
+#### Returns
+
+Returns a value of type __int__
 
 ### setSpecialDecimalPlacesMaps <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -352,6 +392,10 @@ public static function getRootDirectory(): string;
 
 ```
 
+#### Returns
+
+Returns a value of type __string__
+
 ### getSourceDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -364,6 +408,10 @@ _Get the directory where all the sources are stored_
 public static function getSourceDirectory(): string;
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### getAssetDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -378,6 +426,10 @@ public static function getAssetDirectory(): string;
 
 ```
 
+#### Returns
+
+Returns a value of type __string__
+
 ### getYamlDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -390,6 +442,10 @@ _Get the directory where all the assets are stored_
 public static function getYamlDirectory(): string;
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### getValidationDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -404,6 +460,10 @@ public static function getValidationDirectory(): string;
 
 ```
 
+#### Returns
+
+Returns a value of type __string__
+
 ### getSchemaDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -416,6 +476,10 @@ _Get the directory where all the schema (XSD) files are located_
 public static function getSchemaDirectory(): string;
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### getFullIccProfileFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -430,6 +494,10 @@ public static function getFullIccProfileFilename(): string;
 
 ```
 
+#### Returns
+
+Returns a value of type __string__
+
 ### getFullXmpMetaDataFilename <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -442,3 +510,7 @@ _Get the full filename containg the XNP information to user_
 public static function getFullXmpMetaDataFilename(): string;
 
 ```
+
+#### Returns
+
+Returns a value of type __string__

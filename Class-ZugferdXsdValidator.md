@@ -35,6 +35,10 @@ public function validate(): \ZugferdXsdValidator;
 
 ```
 
+#### Returns
+
+Returns a value of type __\ZugferdXsdValidator__
+
 ### validationPased
 
 > [!CAUTION]
@@ -50,6 +54,10 @@ _Returns true if validation passed otherwise false_
 public function validationPased(): bool;
 
 ```
+
+#### Returns
+
+Returns a value of type __bool__
 
 ### validationFailed
 
@@ -67,6 +75,10 @@ public function validationFailed(): bool;
 
 ```
 
+#### Returns
+
+Returns a value of type __bool__
+
 ### hasNoValidationErrors
 
 #### Summary
@@ -79,6 +91,10 @@ _Returns true if validation passed otherwise false_
 public function hasNoValidationErrors(): bool;
 
 ```
+
+#### Returns
+
+Returns a value of type __bool__
 
 ### hasValidationErrors
 
@@ -93,6 +109,10 @@ public function hasValidationErrors(): bool;
 
 ```
 
+#### Returns
+
+Returns a value of type __bool__
+
 ### validationErrors
 
 #### Summary
@@ -105,3 +125,7 @@ _Returns an array of all validation errors_
 public function validationErrors(): array;
 
 ```
+
+#### Returns
+
+Returns a value of type __array__

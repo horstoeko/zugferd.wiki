@@ -112,6 +112,10 @@ public function getProfileDefinitionParameter(string $parameterName): mixed;
 | :------ | :------ | :-----: | :------
 | parameterName | string | :x: |
 
+#### Returns
+
+Returns a value of type __mixed__
+
 ### generateDocument
 
 #### Summary
@@ -124,6 +128,10 @@ _Generates the final document_
 public function generateDocument(): static;
 
 ```
+
+#### Returns
+
+Returns a value of type __static__
 
 ### saveDocument
 
@@ -143,6 +151,10 @@ public function saveDocument(string $toFilename): static;
 | :------ | :------ | :-----: | :------
 | toFilename | string | :x: | The full qualified filename to which the generated PDF (with attachment)<br/>is stored
 
+#### Returns
+
+Returns a value of type __static__
+
 ### saveDocumentInline
 
 #### Summary
@@ -160,6 +172,10 @@ public function saveDocumentInline(string $toFilename): string;
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | toFilename | string | :x: |
+
+#### Returns
+
+Returns a value of type __string__
 
 ### downloadString
 
@@ -179,6 +195,10 @@ public function downloadString(string $toFilename): string;
 | :------ | :------ | :-----: | :------
 | toFilename | string | :x: |
 
+#### Returns
+
+Returns a value of type __string__
+
 ### setAdditionalCreatorTool
 
 #### Summary
@@ -197,6 +217,10 @@ public function setAdditionalCreatorTool(string $additionalCreatorTool): static;
 | :------ | :------ | :-----: | :------
 | additionalCreatorTool | string | :x: | The name of the creator
 
+#### Returns
+
+Returns a value of type __static__
+
 ### getCreatorToolName
 
 #### Summary
@@ -209,6 +233,10 @@ _Returns the creator tool name (the PHP library, and if given also the additiona
 public function getCreatorToolName(): string;
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### setAttachmentRelationshipType
 
@@ -228,6 +256,10 @@ public function setAttachmentRelationshipType(string $relationshipType): static;
 | :------ | :------ | :-----: | :------
 | relationshipType | string | :x: |
 
+#### Returns
+
+Returns a value of type __static__
+
 ### getAttachmentRelationshipType
 
 #### Summary
@@ -240,6 +272,10 @@ _Returns the relationship type for the XML attachment. This<br/>can return 'Data
 public function getAttachmentRelationshipType(): string;
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### setAttachmentRelationshipTypeToData
 
@@ -254,6 +290,10 @@ public function setAttachmentRelationshipTypeToData(): static;
 
 ```
 
+#### Returns
+
+Returns a value of type __static__
+
 ### setAttachmentRelationshipTypeToAlternative
 
 #### Summary
@@ -267,6 +307,10 @@ public function setAttachmentRelationshipTypeToAlternative(): static;
 
 ```
 
+#### Returns
+
+Returns a value of type __static__
+
 ### setAttachmentRelationshipTypeToSource
 
 #### Summary
@@ -279,6 +323,10 @@ _Set the type of relationship for the XML attachment to "Source"_
 public function setAttachmentRelationshipTypeToSource(): static;
 
 ```
+
+#### Returns
+
+Returns a value of type __static__
 
 ### attachAdditionalFileByRealFile
 
@@ -303,6 +351,10 @@ public function attachAdditionalFileByRealFile(
 | fullFilename | string | :x: |
 | displayName | string | :x: |
 | relationshipType | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
 
 ### attachAdditionalFileByContent
 
@@ -329,3 +381,7 @@ public function attachAdditionalFileByContent(
 | filename | string | :x: |
 | displayName | string | :x: |
 | relationshipType | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__

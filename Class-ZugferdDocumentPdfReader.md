@@ -22,6 +22,10 @@ public static function readAndGuessFromFile(string $pdfFilename): \ZugferdDocume
 | :------ | :------ | :-----: | :------
 | pdfFilename | string | :x: | Contains a full-qualified filename which must exist and must be readable
 
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
 ### readAndGuessFromContent <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -39,6 +43,10 @@ public static function readAndGuessFromContent(string $pdfContent): \ZugferdDocu
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | pdfContent | string | :x: | String containing the binary pdf data
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
 
 ### getXmlFromFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -58,6 +66,10 @@ public static function getXmlFromFile(string $pdfFilename): string;
 | :------ | :------ | :-----: | :------
 | pdfFilename | string | :x: | Contains a full-qualified filename which must exist and must be readable
 
+#### Returns
+
+Returns a value of type __string__
+
 ### getXmlFromContent <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -75,3 +87,7 @@ public static function getXmlFromContent(string $pdfContent): string;
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | pdfContent | string | :x: |
+
+#### Returns
+
+Returns a value of type __string__

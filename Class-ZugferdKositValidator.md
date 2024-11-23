@@ -79,6 +79,10 @@ public function setDocument(horstoeko\zugferd\ZugferdDocument $document): \Zugfe
 | :------ | :------ | :-----: | :------
 | document | horstoeko\zugferd\ZugferdDocument | :x: |
 
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
 ### setBaseDirectory
 
 #### Summary
@@ -96,6 +100,10 @@ public function setBaseDirectory(string $newBaseDirectory): \ZugferdKositValidat
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newBaseDirectory | string | :x: |
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
 
 ### setValidatorDownloadUrl
 
@@ -115,6 +123,10 @@ public function setValidatorDownloadUrl(string $newValidatorDownloadUrl): \Zugfe
 | :------ | :------ | :-----: | :------
 | newValidatorDownloadUrl | string | :x: |
 
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
 ### setValidatorScenarioDownloadUrl
 
 #### Summary
@@ -132,6 +144,10 @@ public function setValidatorScenarioDownloadUrl(string $newValidatorScenarioDown
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newValidatorScenarioDownloadUrl | string | :x: |
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
 
 ### setValidatorAppZipFilename
 
@@ -151,6 +167,10 @@ public function setValidatorAppZipFilename(string $newValidatorAppZipFilename): 
 | :------ | :------ | :-----: | :------
 | newValidatorAppZipFilename | string | :x: |
 
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
 ### setValidatorScenarioZipFilename
 
 #### Summary
@@ -168,6 +188,10 @@ public function setValidatorScenarioZipFilename(string $newValidatorScenarioZipF
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newValidatorScenarioZipFilename | string | :x: |
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
 
 ### setValidatorAppJarFilename
 
@@ -187,6 +211,10 @@ public function setValidatorAppJarFilename(string $newValidatorAppJarFilename): 
 | :------ | :------ | :-----: | :------
 | newValidatorAppJarFilename | string | :x: |
 
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
 ### setValidatorAppScenarioFilename
 
 #### Summary
@@ -204,6 +232,10 @@ public function setValidatorAppScenarioFilename(string $newValidatorAppScenarioF
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newValidatorAppScenarioFilename | string | :x: |
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
 
 ### setFileToValidateFilename
 
@@ -223,6 +255,10 @@ public function setFileToValidateFilename(string $newFileToValidateFilename): \Z
 | :------ | :------ | :-----: | :------
 | newFileToValidateFilename | string | :x: |
 
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
 ### disableCleanup
 
 #### Summary
@@ -235,6 +271,10 @@ _Disable cleanup base directory_
 public function disableCleanup(): \ZugferdKositValidator;
 
 ```
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
 
 ### enableCleanup
 
@@ -249,6 +289,10 @@ public function enableCleanup(): \ZugferdKositValidator;
 
 ```
 
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
 ### validate
 
 #### Summary
@@ -261,6 +305,10 @@ _Perform validation_
 public function validate(): \ZugferdKositValidator;
 
 ```
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
 
 ### getValidationErrors
 
@@ -275,6 +323,10 @@ public function getValidationErrors(): array;
 
 ```
 
+#### Returns
+
+Returns a value of type __array__
+
 ### hasNoValidationErrors
 
 #### Summary
@@ -287,6 +339,10 @@ _Returns true if __no__ validation errors are present otherwise false_
 public function hasNoValidationErrors(): bool;
 
 ```
+
+#### Returns
+
+Returns a value of type __bool__
 
 ### hasValidationErrors
 
@@ -301,6 +357,10 @@ public function hasValidationErrors(): bool;
 
 ```
 
+#### Returns
+
+Returns a value of type __bool__
+
 ### getValidationWarnings
 
 #### Summary
@@ -313,6 +373,10 @@ _Returns an array of all validation warnings_
 public function getValidationWarnings(): array;
 
 ```
+
+#### Returns
+
+Returns a value of type __array__
 
 ### hasNoValidationWarnings
 
@@ -327,6 +391,10 @@ public function hasNoValidationWarnings(): bool;
 
 ```
 
+#### Returns
+
+Returns a value of type __bool__
+
 ### hasValidationWarnings
 
 #### Summary
@@ -339,6 +407,10 @@ _Returns true if validation warnings are present otherwise false_
 public function hasValidationWarnings(): bool;
 
 ```
+
+#### Returns
+
+Returns a value of type __bool__
 
 ### getValidationInformation
 
@@ -353,6 +425,10 @@ public function getValidationInformation(): array;
 
 ```
 
+#### Returns
+
+Returns a value of type __array__
+
 ### hasNoValidationInformation
 
 #### Summary
@@ -365,6 +441,10 @@ _Returns true if __no__ validation information are present otherwise false_
 public function hasNoValidationInformation(): bool;
 
 ```
+
+#### Returns
+
+Returns a value of type __bool__
 
 ### hasValidationInformation
 
@@ -379,6 +459,10 @@ public function hasValidationInformation(): bool;
 
 ```
 
+#### Returns
+
+Returns a value of type __bool__
+
 ### getProcessErrors
 
 #### Summary
@@ -391,6 +475,10 @@ _Return an array of all internal errors (such as download error or system except
 public function getProcessErrors(): array;
 
 ```
+
+#### Returns
+
+Returns a value of type __array__
 
 ### hasNoProcessErrors
 
@@ -405,6 +493,10 @@ public function hasNoProcessErrors(): bool;
 
 ```
 
+#### Returns
+
+Returns a value of type __bool__
+
 ### hasProcessErrors
 
 #### Summary
@@ -418,6 +510,10 @@ public function hasProcessErrors(): bool;
 
 ```
 
+#### Returns
+
+Returns a value of type __bool__
+
 ### getProcessOutput
 
 #### Summary
@@ -430,3 +526,7 @@ _Returns an array of all messages from process system (calling external applicat
 public function getProcessOutput(): array;
 
 ```
+
+#### Returns
+
+Returns a value of type __array__

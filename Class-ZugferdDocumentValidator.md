@@ -34,3 +34,7 @@ _Perform the validation of the document_
 public function validateDocument(): \ConstraintViolationListInterface;
 
 ```
+
+#### Returns
+
+Returns a value of type __\ConstraintViolationListInterface__

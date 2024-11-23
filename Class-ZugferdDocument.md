@@ -17,6 +17,10 @@ public function getProfileId(): int;
 
 ```
 
+#### Returns
+
+Returns a value of type __int__
+
 ### getProfileDefinition
 
 #### Summary
@@ -29,6 +33,10 @@ _Returns the profile definition_
 public function getProfileDefinition(): array;
 
 ```
+
+#### Returns
+
+Returns a value of type __array__
 
 ### getProfileDefinitionParameter
 
@@ -48,6 +56,10 @@ public function getProfileDefinitionParameter(string $parameterName): mixed;
 | :------ | :------ | :-----: | :------
 | parameterName | string | :x: |
 
+#### Returns
+
+Returns a value of type __mixed__
+
 ### deserialize
 
 #### Summary
@@ -66,6 +78,10 @@ public function deserialize(mixed $xmlContent): \horstoeko\zugferd\entities\basi
 | :------ | :------ | :-----: | :------
 | xmlContent | mixed | :x: |
 
+#### Returns
+
+Returns a value of type __\horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice__
+
 ### serializeAsXml
 
 #### Summary
@@ -79,6 +95,10 @@ public function serializeAsXml(): string;
 
 ```
 
+#### Returns
+
+Returns a value of type __string__
+
 ### serializeAsJson
 
 #### Summary
@@ -91,3 +111,7 @@ _Serialize internal invoice object as JSON_
 public function serializeAsJson(): string;
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
