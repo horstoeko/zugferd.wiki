@@ -2,45 +2,6 @@
 
 Class representing the validator against Schematron (Kosit) for documents
 
-## Example
-
-### Validation of a document read by ZugferdDocumentPdfReader
-
-```php
-$kositValidator = new ZugferdKositValidator();
-
-$document = ZugferdDocumentPdfReader::readAndGuessFromFile("/tmp/invoice.pdf");
-$kositValidator->setDocument($document)->disableCleanup()->validate();
-
-if ($kositValidator->hasValidationErrors()) {
-    echo "Validation failed";
-    foreach ($kositValidator->getValidationErrors() as $validationError) {
-        echo " - " . $validationError . PHP_EOL;
-    }
-} else {
-    echo "mValidation passed";
-}
-```
-
-### Validation of a document read by ZugferdDocumentReader
-
-```php
-$kositValidator = new ZugferdKositValidator();
-
-$document = ZugferdDocumentReader::readAndGuessFromFile("/tmp/factur-x.xml");
-$kositValidator->setDocument($document)->disableCleanup()->validate();
-
-if ($kositValidator->hasValidationErrors()) {
-    echo "Validation failed";
-    foreach ($kositValidator->getValidationErrors() as $validationError) {
-        echo " - " . $validationError . PHP_EOL;
-    }
-} else {
-    echo "mValidation passed";
-}
-```
-
-
 ## Methods
 
 ### __construct
@@ -52,7 +13,9 @@ _Constructor_
 #### Signature
 
 ```php
-public function __construct(?horstoeko\zugferd\ZugferdDocument $document = null): void;
+public function __construct(?horstoeko\zugferd\ZugferdDocument $document = null): void
+{
+}
 
 ```
 #### Parameters
@@ -70,7 +33,9 @@ _Set the ZugferdDocument instance to validate_
 #### Signature
 
 ```php
-public function setDocument(horstoeko\zugferd\ZugferdDocument $document): \ZugferdKositValidator;
+public function setDocument(horstoeko\zugferd\ZugferdDocument $document): \ZugferdKositValidator
+{
+}
 
 ```
 #### Parameters
@@ -92,7 +57,9 @@ _Setup the base directory. In the base directory all files will be downloaded<br
 #### Signature
 
 ```php
-public function setBaseDirectory(string $newBaseDirectory): \ZugferdKositValidator;
+public function setBaseDirectory(string $newBaseDirectory): \ZugferdKositValidator
+{
+}
 
 ```
 #### Parameters
@@ -114,7 +81,9 @@ _Setup the KOSIT validator application download url_
 #### Signature
 
 ```php
-public function setValidatorDownloadUrl(string $newValidatorDownloadUrl): \ZugferdKositValidator;
+public function setValidatorDownloadUrl(string $newValidatorDownloadUrl): \ZugferdKositValidator
+{
+}
 
 ```
 #### Parameters
@@ -136,7 +105,9 @@ _Setup the KOSIT validator scenario download url_
 #### Signature
 
 ```php
-public function setValidatorScenarioDownloadUrl(string $newValidatorScenarioDownloadUrl): \ZugferdKositValidator;
+public function setValidatorScenarioDownloadUrl(string $newValidatorScenarioDownloadUrl): \ZugferdKositValidator
+{
+}
 
 ```
 #### Parameters
@@ -158,7 +129,9 @@ _Set the filename of the ZIP file which contains the validation application_
 #### Signature
 
 ```php
-public function setValidatorAppZipFilename(string $newValidatorAppZipFilename): \ZugferdKositValidator;
+public function setValidatorAppZipFilename(string $newValidatorAppZipFilename): \ZugferdKositValidator
+{
+}
 
 ```
 #### Parameters
@@ -180,7 +153,9 @@ _Set the filename of the ZIP file which contains the validation scenarios_
 #### Signature
 
 ```php
-public function setValidatorScenarioZipFilename(string $newValidatorScenarioZipFilename): \ZugferdKositValidator;
+public function setValidatorScenarioZipFilename(string $newValidatorScenarioZipFilename): \ZugferdKositValidator
+{
+}
 
 ```
 #### Parameters
@@ -202,7 +177,9 @@ _Set the filename of the applications JAR_
 #### Signature
 
 ```php
-public function setValidatorAppJarFilename(string $newValidatorAppJarFilename): \ZugferdKositValidator;
+public function setValidatorAppJarFilename(string $newValidatorAppJarFilename): \ZugferdKositValidator
+{
+}
 
 ```
 #### Parameters
@@ -224,7 +201,9 @@ _Set the filename of the application scenario file_
 #### Signature
 
 ```php
-public function setValidatorAppScenarioFilename(string $newValidatorAppScenarioFilename): \ZugferdKositValidator;
+public function setValidatorAppScenarioFilename(string $newValidatorAppScenarioFilename): \ZugferdKositValidator
+{
+}
 
 ```
 #### Parameters
@@ -246,7 +225,9 @@ _Set the filename of the file which contains the temporary xml data to validate_
 #### Signature
 
 ```php
-public function setFileToValidateFilename(string $newFileToValidateFilename): \ZugferdKositValidator;
+public function setFileToValidateFilename(string $newFileToValidateFilename): \ZugferdKositValidator
+{
+}
 
 ```
 #### Parameters
@@ -268,7 +249,9 @@ _Disable cleanup base directory_
 #### Signature
 
 ```php
-public function disableCleanup(): \ZugferdKositValidator;
+public function disableCleanup(): \ZugferdKositValidator
+{
+}
 
 ```
 
@@ -285,7 +268,9 @@ _Enable cleanup base directory_
 #### Signature
 
 ```php
-public function enableCleanup(): \ZugferdKositValidator;
+public function enableCleanup(): \ZugferdKositValidator
+{
+}
 
 ```
 
@@ -302,7 +287,9 @@ _Perform validation_
 #### Signature
 
 ```php
-public function validate(): \ZugferdKositValidator;
+public function validate(): \ZugferdKositValidator
+{
+}
 
 ```
 
@@ -319,7 +306,9 @@ _Returns an array of all validation errors_
 #### Signature
 
 ```php
-public function getValidationErrors(): array;
+public function getValidationErrors(): array
+{
+}
 
 ```
 
@@ -336,7 +325,9 @@ _Returns true if __no__ validation errors are present otherwise false_
 #### Signature
 
 ```php
-public function hasNoValidationErrors(): bool;
+public function hasNoValidationErrors(): bool
+{
+}
 
 ```
 
@@ -353,7 +344,9 @@ _Returns true if validation errors are present otherwise false_
 #### Signature
 
 ```php
-public function hasValidationErrors(): bool;
+public function hasValidationErrors(): bool
+{
+}
 
 ```
 
@@ -370,7 +363,9 @@ _Returns an array of all validation warnings_
 #### Signature
 
 ```php
-public function getValidationWarnings(): array;
+public function getValidationWarnings(): array
+{
+}
 
 ```
 
@@ -387,7 +382,9 @@ _Returns true if __no__ validation warnings are present otherwise false_
 #### Signature
 
 ```php
-public function hasNoValidationWarnings(): bool;
+public function hasNoValidationWarnings(): bool
+{
+}
 
 ```
 
@@ -404,7 +401,9 @@ _Returns true if validation warnings are present otherwise false_
 #### Signature
 
 ```php
-public function hasValidationWarnings(): bool;
+public function hasValidationWarnings(): bool
+{
+}
 
 ```
 
@@ -421,7 +420,9 @@ _Returns an array of all validation information_
 #### Signature
 
 ```php
-public function getValidationInformation(): array;
+public function getValidationInformation(): array
+{
+}
 
 ```
 
@@ -438,7 +439,9 @@ _Returns true if __no__ validation information are present otherwise false_
 #### Signature
 
 ```php
-public function hasNoValidationInformation(): bool;
+public function hasNoValidationInformation(): bool
+{
+}
 
 ```
 
@@ -455,7 +458,9 @@ _Returns true if validation Information are present otherwise false_
 #### Signature
 
 ```php
-public function hasValidationInformation(): bool;
+public function hasValidationInformation(): bool
+{
+}
 
 ```
 
@@ -472,7 +477,9 @@ _Return an array of all internal errors (such as download error or system except
 #### Signature
 
 ```php
-public function getProcessErrors(): array;
+public function getProcessErrors(): array
+{
+}
 
 ```
 
@@ -489,7 +496,9 @@ _Returns true if there are __no__ system errors (e.g. exceptions before the vali
 #### Signature
 
 ```php
-public function hasNoProcessErrors(): bool;
+public function hasNoProcessErrors(): bool
+{
+}
 
 ```
 
@@ -506,7 +515,9 @@ _Returns true if there are any system errors (e.g. exceptions before the validat
 #### Signature
 
 ```php
-public function hasProcessErrors(): bool;
+public function hasProcessErrors(): bool
+{
+}
 
 ```
 
@@ -523,7 +534,9 @@ _Returns an array of all messages from process system (calling external applicat
 #### Signature
 
 ```php
-public function getProcessOutput(): array;
+public function getProcessOutput(): array
+{
+}
 
 ```
 

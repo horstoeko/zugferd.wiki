@@ -13,7 +13,9 @@ _Load a PDF file (ZUGFeRD/Factur-X)_
 #### Signature
 
 ```php
-public static function readAndGuessFromFile(string $pdfFilename): \ZugferdDocumentReader;
+public static function readAndGuessFromFile(string $pdfFilename): \ZugferdDocumentReader
+{
+}
 
 ```
 #### Parameters
@@ -35,7 +37,9 @@ _Tries to load an attachment content from PDF and return a ZugferdDocumentReader
 #### Signature
 
 ```php
-public static function readAndGuessFromContent(string $pdfContent): \ZugferdDocumentReader;
+public static function readAndGuessFromContent(string $pdfContent): \ZugferdDocumentReader
+{
+}
 
 ```
 #### Parameters
@@ -57,7 +61,9 @@ _Returns a XML content from a PDF file_
 #### Signature
 
 ```php
-public static function getXmlFromFile(string $pdfFilename): string;
+public static function getXmlFromFile(string $pdfFilename): string
+{
+}
 
 ```
 #### Parameters
@@ -79,7 +85,9 @@ _Returns a XML content from a PDF binary stream (string)_
 #### Signature
 
 ```php
-public static function getXmlFromContent(string $pdfContent): string;
+public static function getXmlFromContent(string $pdfContent): string
+{
+}
 
 ```
 #### Parameters

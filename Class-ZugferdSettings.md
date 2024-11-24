@@ -13,7 +13,9 @@ _Get the number of decimals to use for amount values_
 #### Signature
 
 ```php
-public static function getAmountDecimals(): int;
+public static function getAmountDecimals(): int
+{
+}
 
 ```
 
@@ -30,7 +32,9 @@ _Set the number of decimals to use for amount values_
 #### Signature
 
 ```php
-public static function setAmountDecimals(int $amountDecimals): void;
+public static function setAmountDecimals(int $amountDecimals): void
+{
+}
 
 ```
 #### Parameters
@@ -48,7 +52,9 @@ _Get the number of decimals to use for amount values_
 #### Signature
 
 ```php
-public static function getQuantityDecimals(): int;
+public static function getQuantityDecimals(): int
+{
+}
 
 ```
 
@@ -65,7 +71,9 @@ _Set the number of decimals to use for quantity values_
 #### Signature
 
 ```php
-public static function setQuantityDecimals(int $quantityDecimals): void;
+public static function setQuantityDecimals(int $quantityDecimals): void
+{
+}
 
 ```
 #### Parameters
@@ -83,7 +91,9 @@ _Get the number of decimals to use for percent values_
 #### Signature
 
 ```php
-public static function getPercentDecimals(): int;
+public static function getPercentDecimals(): int
+{
+}
 
 ```
 
@@ -100,7 +110,9 @@ _Set the number of decimals to use for percent values_
 #### Signature
 
 ```php
-public static function setPercentDecimals(int $percentDecimals): void;
+public static function setPercentDecimals(int $percentDecimals): void
+{
+}
 
 ```
 #### Parameters
@@ -118,7 +130,9 @@ _Get the number of decimals to use for measure values_
 #### Signature
 
 ```php
-public static function getMeasureDecimals(): int;
+public static function getMeasureDecimals(): int
+{
+}
 
 ```
 
@@ -135,7 +149,9 @@ _Set the number of decimals to use for measure values_
 #### Signature
 
 ```php
-public static function setMeasureDecimals(int $measureDecimals): void;
+public static function setMeasureDecimals(int $measureDecimals): void
+{
+}
 
 ```
 #### Parameters
@@ -153,7 +169,9 @@ _Get the decimal separator_
 #### Signature
 
 ```php
-public static function getDecimalSeparator(): string;
+public static function getDecimalSeparator(): string
+{
+}
 
 ```
 
@@ -170,7 +188,9 @@ _Set the decimal separator_
 #### Signature
 
 ```php
-public static function setDecimalSeparator(string $decimalSeparator): void;
+public static function setDecimalSeparator(string $decimalSeparator): void
+{
+}
 
 ```
 #### Parameters
@@ -188,7 +208,9 @@ _Get the thousands separator_
 #### Signature
 
 ```php
-public static function getThousandsSeparator(): string;
+public static function getThousandsSeparator(): string
+{
+}
 
 ```
 
@@ -205,7 +227,9 @@ _Set the thousands separator_
 #### Signature
 
 ```php
-public static function setThousandsSeparator(string $thousandsSeparator): void;
+public static function setThousandsSeparator(string $thousandsSeparator): void
+{
+}
 
 ```
 #### Parameters
@@ -223,7 +247,9 @@ _Get the filename of the ICC Profile_
 #### Signature
 
 ```php
-public static function getIccProfileFilename(): string;
+public static function getIccProfileFilename(): string
+{
+}
 
 ```
 
@@ -240,7 +266,9 @@ _Set the filename of the ICC Profile_
 #### Signature
 
 ```php
-public static function setIccProfileFilename(string $iccProfileFilename): void;
+public static function setIccProfileFilename(string $iccProfileFilename): void
+{
+}
 
 ```
 #### Parameters
@@ -258,7 +286,9 @@ _Get the filename for the XMP meta data_
 #### Signature
 
 ```php
-public static function getXmpMetaDataFilename(): string;
+public static function getXmpMetaDataFilename(): string
+{
+}
 
 ```
 
@@ -275,7 +305,9 @@ _Set the filename for the XMP meta data_
 #### Signature
 
 ```php
-public static function setXmpMetaDataFilename(string $xmpMetaDataFilename): void;
+public static function setXmpMetaDataFilename(string $xmpMetaDataFilename): void
+{
+}
 
 ```
 #### Parameters
@@ -293,7 +325,9 @@ _Returns a list of node paths which have a special number of decimal places_
 #### Signature
 
 ```php
-public static function getSpecialDecimalPlacesMaps(): array;
+public static function getSpecialDecimalPlacesMaps(): array
+{
+}
 
 ```
 
@@ -310,7 +344,9 @@ _Get a specific map for node paths with a special number of decimal places. If n
 #### Signature
 
 ```php
-public static function getSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces): int;
+public static function getSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces): int
+{
+}
 
 ```
 #### Parameters
@@ -333,7 +369,9 @@ _Update the map of node paths which have a special number of decimal places_
 #### Signature
 
 ```php
-public static function setSpecialDecimalPlacesMaps(array $specialDecimalPlacesMaps): void;
+public static function setSpecialDecimalPlacesMaps(array $specialDecimalPlacesMaps): void
+{
+}
 
 ```
 #### Parameters
@@ -351,7 +389,9 @@ _Add a new map for a node path with a special number of decimal places_
 #### Signature
 
 ```php
-public static function addSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces): void;
+public static function addSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces): void
+{
+}
 
 ```
 #### Parameters
@@ -370,7 +410,9 @@ _Set the number of decimals to use for unit single amount (unit prices) values_
 #### Signature
 
 ```php
-public static function setUnitAmountDecimals(int $amountDecimals): void;
+public static function setUnitAmountDecimals(int $amountDecimals): void
+{
+}
 
 ```
 #### Parameters
@@ -388,7 +430,9 @@ _Get root directory_
 #### Signature
 
 ```php
-public static function getRootDirectory(): string;
+public static function getRootDirectory(): string
+{
+}
 
 ```
 
@@ -405,7 +449,9 @@ _Get the directory where all the sources are stored_
 #### Signature
 
 ```php
-public static function getSourceDirectory(): string;
+public static function getSourceDirectory(): string
+{
+}
 
 ```
 
@@ -422,7 +468,9 @@ _Get the directory where all the assets are stored_
 #### Signature
 
 ```php
-public static function getAssetDirectory(): string;
+public static function getAssetDirectory(): string
+{
+}
 
 ```
 
@@ -439,7 +487,9 @@ _Get the directory where all the assets are stored_
 #### Signature
 
 ```php
-public static function getYamlDirectory(): string;
+public static function getYamlDirectory(): string
+{
+}
 
 ```
 
@@ -456,7 +506,9 @@ _Get the directory where all the validation files are located_
 #### Signature
 
 ```php
-public static function getValidationDirectory(): string;
+public static function getValidationDirectory(): string
+{
+}
 
 ```
 
@@ -473,7 +525,9 @@ _Get the directory where all the schema (XSD) files are located_
 #### Signature
 
 ```php
-public static function getSchemaDirectory(): string;
+public static function getSchemaDirectory(): string
+{
+}
 
 ```
 
@@ -490,7 +544,9 @@ _Get the full filename of the ICC profile to use_
 #### Signature
 
 ```php
-public static function getFullIccProfileFilename(): string;
+public static function getFullIccProfileFilename(): string
+{
+}
 
 ```
 
@@ -507,7 +563,9 @@ _Get the full filename containg the XNP information to user_
 #### Signature
 
 ```php
-public static function getFullXmpMetaDataFilename(): string;
+public static function getFullXmpMetaDataFilename(): string
+{
+}
 
 ```
 

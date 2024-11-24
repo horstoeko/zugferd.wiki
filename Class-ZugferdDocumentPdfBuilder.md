@@ -15,8 +15,10 @@ _No summary available._
 ```php
 public static function fromPdfFile(
   horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
-  string $pdfFileName
-): void;
+  string $pdfFileName,
+): void
+{
+}
 
 ```
 #### Parameters
@@ -37,8 +39,10 @@ _No summary available._
 ```php
 public static function fromPdfString(
   horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
-  string $pdfContent
-): void;
+  string $pdfContent,
+): void
+{
+}
 
 ```
 #### Parameters
@@ -57,15 +61,17 @@ _Constructor_
 #### Signature
 
 ```php
-public function __construct(horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder, string $pdfData): void;
+public function __construct(horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder, string $pdfData): void
+{
+}
 
 ```
 #### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: | The instance of the document builder. Needed to get the XML data
-| pdfData | string | :x: | The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by a ERP system)
+| documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: | <br/>The instance of the document builder. Needed to get the XML data
+| pdfData | string | :x: | <br/>The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by a ERP system)
 
 ### generateDocument
 
@@ -76,7 +82,9 @@ _Generates the final document_
 #### Signature
 
 ```php
-public function generateDocument(): static;
+public function generateDocument(): static
+{
+}
 
 ```
 
@@ -93,14 +101,16 @@ _Saves the document generated with generateDocument to a file_
 #### Signature
 
 ```php
-public function saveDocument(string $toFilename): static;
+public function saveDocument(string $toFilename): static
+{
+}
 
 ```
 #### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| toFilename | string | :x: | The full qualified filename to which the generated PDF (with attachment)<br/>is stored
+| toFilename | string | :x: | <br/>The full qualified filename to which the generated PDF (with attachment)<br/>is stored
 
 #### Returns
 
@@ -115,7 +125,9 @@ _Returns the PDF as an inline file_
 #### Signature
 
 ```php
-public function saveDocumentInline(string $toFilename): string;
+public function saveDocumentInline(string $toFilename): string
+{
+}
 
 ```
 #### Parameters
@@ -137,7 +149,9 @@ _Returns the PDF as a string_
 #### Signature
 
 ```php
-public function downloadString(string $toFilename): string;
+public function downloadString(string $toFilename): string
+{
+}
 
 ```
 #### Parameters
@@ -159,14 +173,16 @@ _Sets an additional creator tool (e.g. the ERP software that called the PHP libr
 #### Signature
 
 ```php
-public function setAdditionalCreatorTool(string $additionalCreatorTool): static;
+public function setAdditionalCreatorTool(string $additionalCreatorTool): static
+{
+}
 
 ```
 #### Parameters
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| additionalCreatorTool | string | :x: | The name of the creator
+| additionalCreatorTool | string | :x: | <br/>The name of the creator
 
 #### Returns
 
@@ -181,7 +197,9 @@ _Returns the creator tool name (the PHP library, and if given also the additiona
 #### Signature
 
 ```php
-public function getCreatorToolName(): string;
+public function getCreatorToolName(): string
+{
+}
 
 ```
 
@@ -198,7 +216,9 @@ _Set the type of relationship for the XML attachment. Allowed<br/>types are 'Dat
 #### Signature
 
 ```php
-public function setAttachmentRelationshipType(string $relationshipType): static;
+public function setAttachmentRelationshipType(string $relationshipType): static
+{
+}
 
 ```
 #### Parameters
@@ -220,7 +240,9 @@ _Returns the relationship type for the XML attachment. This<br/>can return 'Data
 #### Signature
 
 ```php
-public function getAttachmentRelationshipType(): string;
+public function getAttachmentRelationshipType(): string
+{
+}
 
 ```
 
@@ -237,7 +259,9 @@ _Set the type of relationship for the XML attachment to "Data"_
 #### Signature
 
 ```php
-public function setAttachmentRelationshipTypeToData(): static;
+public function setAttachmentRelationshipTypeToData(): static
+{
+}
 
 ```
 
@@ -254,7 +278,9 @@ _Set the type of relationship for the XML attachment to "Alternative"_
 #### Signature
 
 ```php
-public function setAttachmentRelationshipTypeToAlternative(): static;
+public function setAttachmentRelationshipTypeToAlternative(): static
+{
+}
 
 ```
 
@@ -271,7 +297,9 @@ _Set the type of relationship for the XML attachment to "Source"_
 #### Signature
 
 ```php
-public function setAttachmentRelationshipTypeToSource(): static;
+public function setAttachmentRelationshipTypeToSource(): static
+{
+}
 
 ```
 
@@ -291,8 +319,10 @@ _Attach an additional file to PDF. The file that is specified in $fullFilename<b
 public function attachAdditionalFileByRealFile(
   string $fullFilename,
   string $displayName = '',
-  string $relationshipType = ''
-): static;
+  string $relationshipType = '',
+): static
+{
+}
 
 ```
 #### Parameters
@@ -320,8 +350,10 @@ public function attachAdditionalFileByContent(
   string $content,
   string $filename,
   string $displayName = '',
-  string $relationshipType = ''
-): static;
+  string $relationshipType = '',
+): static
+{
+}
 
 ```
 #### Parameters

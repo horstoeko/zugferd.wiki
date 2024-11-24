@@ -13,7 +13,9 @@ _Constructor_
 #### Signature
 
 ```php
-public function __construct(horstoeko\zugferd\ZugferdDocument $document): void;
+public function __construct(horstoeko\zugferd\ZugferdDocument $document): void
+{
+}
 
 ```
 #### Parameters
@@ -31,7 +33,9 @@ _Perform validation of document_
 #### Signature
 
 ```php
-public function validate(): \ZugferdXsdValidator;
+public function validate(): \ZugferdXsdValidator
+{
+}
 
 ```
 
@@ -51,7 +55,9 @@ _Returns true if validation passed otherwise false_
 #### Signature
 
 ```php
-public function validationPased(): bool;
+public function validationPased(): bool
+{
+}
 
 ```
 
@@ -71,7 +77,9 @@ _Returns true if validation failed otherwise false_
 #### Signature
 
 ```php
-public function validationFailed(): bool;
+public function validationFailed(): bool
+{
+}
 
 ```
 
@@ -88,7 +96,9 @@ _Returns true if validation passed otherwise false_
 #### Signature
 
 ```php
-public function hasNoValidationErrors(): bool;
+public function hasNoValidationErrors(): bool
+{
+}
 
 ```
 
@@ -105,7 +115,9 @@ _Returns true if validation errors are present otherwise false_
 #### Signature
 
 ```php
-public function hasValidationErrors(): bool;
+public function hasValidationErrors(): bool
+{
+}
 
 ```
 
@@ -122,7 +134,9 @@ _Returns an array of all validation errors_
 #### Signature
 
 ```php
-public function validationErrors(): array;
+public function validationErrors(): array
+{
+}
 
 ```
 

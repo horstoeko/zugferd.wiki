@@ -13,7 +13,9 @@ _Constructor_
 #### Signature
 
 ```php
-public function __construct(horstoeko\zugferd\ZugferdDocument $document): void;
+public function __construct(horstoeko\zugferd\ZugferdDocument $document): void
+{
+}
 
 ```
 #### Parameters
@@ -31,7 +33,9 @@ _Perform the validation of the document_
 #### Signature
 
 ```php
-public function validateDocument(): \ConstraintViolationListInterface;
+public function validateDocument(): \ConstraintViolationListInterface
+{
+}
 
 ```
 
