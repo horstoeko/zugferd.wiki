@@ -93,8 +93,9 @@ public function getDocumentInformation(
   ?string $taxCurrency,
   ?string $documentname,
   ?string $documentlanguage,
-  ?DateTime $effectiveSpecifiedPeriod
-): \ZugferdDocumentReader {
+  ?DateTime $effectiveSpecifiedPeriod,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -126,8 +127,9 @@ _Read general payment information_
 ```php
 public function getDocumentGeneralPaymentInformation(
   ?string $creditorReferenceID,
-  ?string $paymentReference
-): \ZugferdDocumentReader {
+  ?string $paymentReference,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -135,8 +137,8 @@ public function getDocumentGeneralPaymentInformation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| creditorReferenceID | string | :heavy_check_mark: | Returns the identifier of the creditor (SEPA)
-| paymentReference | string | :heavy_check_mark: | Returns the Usage (SEPA)
+| creditorReferenceID | string | :heavy_check_mark: | <br/>Returns the identifier of the creditor (SEPA)
+| paymentReference | string | :heavy_check_mark: | <br/>Returns the Usage (SEPA)
 
 #### Returns
 
@@ -160,7 +162,7 @@ public function getIsDocumentCopy(?bool $copyindicator): \ZugferdDocumentReader
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| copyindicator | bool | :heavy_check_mark: | Returns true if this document is a copy from the original document
+| copyindicator | bool | :heavy_check_mark: | <br/>Returns true if this document is a copy from the original document
 
 #### Returns
 
@@ -184,7 +186,7 @@ public function getIsTestDocument(?bool $testdocumentindicator): \ZugferdDocumen
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| testdocumentindicator | bool | :heavy_check_mark: | Returns true if this document is only for test purposes
+| testdocumentindicator | bool | :heavy_check_mark: | <br/>Returns true if this document is only for test purposes
 
 #### Returns
 
@@ -208,8 +210,9 @@ public function getDocumentSummation(
   ?float $taxBasisTotalAmount,
   ?float $taxTotalAmount,
   ?float $roundingAmount,
-  ?float $totalPrepaidAmount
-): \ZugferdDocumentReader {
+  ?float $totalPrepaidAmount,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -217,15 +220,15 @@ public function getDocumentSummation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| grandTotalAmount | float | :heavy_check_mark: | Returns the total invoice amount including sales tax
-| duePayableAmount | float | :heavy_check_mark: | Returns the Payment amount due
-| lineTotalAmount | float | :heavy_check_mark: | Returns the sum of the net amounts of all invoice lines
-| chargeTotalAmount | float | :heavy_check_mark: | Returns the sum of the surcharges at document level
-| allowanceTotalAmount | float | :heavy_check_mark: | Returns the sum of the discounts at document level
-| taxBasisTotalAmount | float | :heavy_check_mark: | Returns the total invoice amount excluding sales tax
-| taxTotalAmount | float | :heavy_check_mark: | Returns the total amount of the invoice sales tax, total tax amount in the booking currency
-| roundingAmount | float | :heavy_check_mark: | Returns the rounding amount
-| totalPrepaidAmount | float | :heavy_check_mark: | Returns the alreay payed amout
+| grandTotalAmount | float | :heavy_check_mark: | <br/>Returns the total invoice amount including sales tax
+| duePayableAmount | float | :heavy_check_mark: | <br/>Returns the Payment amount due
+| lineTotalAmount | float | :heavy_check_mark: | <br/>Returns the sum of the net amounts of all invoice lines
+| chargeTotalAmount | float | :heavy_check_mark: | <br/>Returns the sum of the surcharges at document level
+| allowanceTotalAmount | float | :heavy_check_mark: | <br/>Returns the sum of the discounts at document level
+| taxBasisTotalAmount | float | :heavy_check_mark: | <br/>Returns the total invoice amount excluding sales tax
+| taxTotalAmount | float | :heavy_check_mark: | <br/>Returns the total amount of the invoice sales tax, total tax amount in the booking currency
+| roundingAmount | float | :heavy_check_mark: | <br/>Returns the rounding amount
+| totalPrepaidAmount | float | :heavy_check_mark: | <br/>Returns the alreay payed amout
 
 #### Returns
 
@@ -275,7 +278,7 @@ public function getDocumentBuyerReference(?string $buyerreference): \ZugferdDocu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| buyerreference | string | :heavy_check_mark: | An identifier assigned by the buyer and used for internal routing
+| buyerreference | string | :heavy_check_mark: | <br/>An identifier assigned by the buyer and used for internal routing
 
 #### Returns
 
@@ -299,9 +302,9 @@ public function getDocumentSeller(?string $name, ?array $id, ?string $descriptio
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | The full formal name under which the seller is registered in the<br/>National Register of Legal Entities, Taxable Person or otherwise acting as person(s)
-| id | array | :heavy_check_mark: | An identifier of the seller. In many systems, seller identification<br/>is key information. Multiple seller IDs can be assigned or specified. They can be differentiated<br/>by using different identification schemes. If no scheme is given, it should be known to the buyer<br/>and seller, e.g. a previously exchanged, buyer-assigned identifier of the seller
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the seller
+| name | string | :heavy_check_mark: | <br/>The full formal name under which the seller is registered in the<br/>National Register of Legal Entities, Taxable Person or otherwise acting as person(s)
+| id | array | :heavy_check_mark: | <br/>An identifier of the seller. In many systems, seller identification<br/>is key information. Multiple seller IDs can be assigned or specified. They can be differentiated<br/>by using different identification schemes. If no scheme is given, it should be known to the buyer<br/>and seller, e.g. a previously exchanged, buyer-assigned identifier of the seller
+| description | string | :heavy_check_mark: | <br/>Further legal information that is relevant for the seller
 
 #### Returns
 
@@ -327,7 +330,7 @@ public function getDocumentSellerGlobalId(?array $globalID): \ZugferdDocumentRea
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | array | :heavy_check_mark: | Array of the sellers global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| globalID | array | :heavy_check_mark: | <br/>Array of the sellers global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 
 #### Returns
 
@@ -353,7 +356,7 @@ public function getDocumentSellerTaxRegistration(?array $taxreg): \ZugferdDocume
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+| taxreg | array | :heavy_check_mark: | <br/>Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
 
 #### Returns
 
@@ -375,8 +378,9 @@ public function getDocumentSellerAddress(
   ?string $postcode,
   ?string $city,
   ?string $country,
-  ?array $subdivision
-): \ZugferdDocumentReader {
+  ?array $subdivision,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -384,13 +388,13 @@ public function getDocumentSellerAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the sellers address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the seller's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the seller's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the seller's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | The sellers state
+| lineone | string | :heavy_check_mark: | <br/>The main line in the sellers address. This is usually the street name and house number or<br/>the post office box
+| linetwo | string | :heavy_check_mark: | <br/>Line 2 of the seller's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | <br/>Line 3 of the seller's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | <br/>Usual name of the city or municipality in which the seller's address is located
+| country | string | :heavy_check_mark: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| subdivision | array | :heavy_check_mark: | <br/>The sellers state
 
 #### Returns
 
@@ -408,8 +412,9 @@ _Get the legal organisation of seller trade party_
 public function getDocumentSellerLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentReader {
+  ?string $legalorgname,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -417,9 +422,9 @@ public function getDocumentSellerLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>seller as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer and seller
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal<br/>registration of the seller. If the identification scheme is used, it must be selected from<br/>ISO/IEC 6523 list
-| legalorgname | string | :heavy_check_mark: | A name by which the seller is known, if different from the seller's name<br/>(also known as the company name)
+| legalorgid | string | :heavy_check_mark: | <br/>An identifier issued by an official registrar that identifies the<br/>seller as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer and seller
+| legalorgtype | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the legal<br/>registration of the seller. If the identification scheme is used, it must be selected from<br/>ISO/IEC 6523 list
+| legalorgname | string | :heavy_check_mark: | <br/>A name by which the seller is known, if different from the seller's name<br/>(also known as the company name)
 
 #### Returns
 
@@ -481,8 +486,9 @@ public function getDocumentSellerContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentReader {
+  ?string $contactemailadd,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -490,11 +496,11 @@ public function getDocumentSellerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity,<br/>such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the seller's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the seller's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the seller's email address
+| contactpersonname | string | :heavy_check_mark: | <br/>Contact point for a legal entity,<br/>such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | <br/>Detailed information on the seller's phone number
+| contactfaxno | string | :heavy_check_mark: | <br/>Detailed information on the seller's fax number
+| contactemailadd | string | :heavy_check_mark: | <br/>Detailed information on the seller's email address
 
 #### Returns
 
@@ -543,9 +549,9 @@ public function getDocumentBuyer(?string $name, ?array $id, ?string $description
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | The full name of the buyer
-| id | array | :heavy_check_mark: | An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be<br/>assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given,<br/>it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
-| description | string | :heavy_check_mark: | Further legal information about the buyer
+| name | string | :heavy_check_mark: | <br/>The full name of the buyer
+| id | array | :heavy_check_mark: | <br/>An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be<br/>assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given,<br/>it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
+| description | string | :heavy_check_mark: | <br/>Further legal information about the buyer
 
 #### Returns
 
@@ -571,7 +577,7 @@ public function getDocumentBuyerGlobalId(?array $globalID): \ZugferdDocumentRead
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | array | :heavy_check_mark: | Array of the buyers global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| globalID | array | :heavy_check_mark: | <br/>Array of the buyers global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 
 #### Returns
 
@@ -597,7 +603,7 @@ public function getDocumentBuyerTaxRegistration(?array $taxreg): \ZugferdDocumen
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+| taxreg | array | :heavy_check_mark: | <br/>Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
 
 #### Returns
 
@@ -619,8 +625,9 @@ public function getDocumentBuyerAddress(
   ?string $postcode,
   ?string $city,
   ?string $country,
-  ?array $subdivision
-): \ZugferdDocumentReader {
+  ?array $subdivision,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -628,13 +635,13 @@ public function getDocumentBuyerAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the buyers address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the buyers address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the buyers address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the buyers address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | The buyers state
+| lineone | string | :heavy_check_mark: | <br/>The main line in the buyers address. This is usually the street name and house number or<br/>the post office box
+| linetwo | string | :heavy_check_mark: | <br/>Line 2 of the buyers address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | <br/>Line 3 of the buyers address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | <br/>Usual name of the city or municipality in which the buyers address is located
+| country | string | :heavy_check_mark: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| subdivision | array | :heavy_check_mark: | <br/>The buyers state
 
 #### Returns
 
@@ -652,8 +659,9 @@ _Get the legal organisation of buyer trade party_
 public function getDocumentBuyerLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentReader {
+  ?string $legalorgname,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -661,9 +669,9 @@ public function getDocumentBuyerLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>buyer as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer and buyer
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal<br/>registration of the buyer. If the identification scheme is used, it must be selected from<br/>ISO/IEC 6523 list
-| legalorgname | string | :heavy_check_mark: | A name by which the buyer is known, if different from the buyers name<br/>(also known as the company name)
+| legalorgid | string | :heavy_check_mark: | <br/>An identifier issued by an official registrar that identifies the<br/>buyer as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer and buyer
+| legalorgtype | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the legal<br/>registration of the buyer. If the identification scheme is used, it must be selected from<br/>ISO/IEC 6523 list
+| legalorgname | string | :heavy_check_mark: | <br/>A name by which the buyer is known, if different from the buyers name<br/>(also known as the company name)
 
 #### Returns
 
@@ -725,8 +733,9 @@ public function getDocumentBuyerContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentReader {
+  ?string $contactemailadd,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -734,11 +743,11 @@ public function getDocumentBuyerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the buyer's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the buyer's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the buyer's email address
+| contactpersonname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | <br/>Detailed information on the buyer's phone number
+| contactfaxno | string | :heavy_check_mark: | <br/>Detailed information on the buyer's fax number
+| contactemailadd | string | :heavy_check_mark: | <br/>Detailed information on the buyer's email address
 
 #### Returns
 
@@ -781,8 +790,9 @@ _Get detailed information about the seller's tax agent_
 public function getDocumentSellerTaxRepresentative(
   ?string $name,
   ?array $id,
-  ?string $description
-): \ZugferdDocumentReader {
+  ?string $description,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -790,9 +800,9 @@ public function getDocumentSellerTaxRepresentative(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | The full name of the seller's tax agent
-| id | array | :heavy_check_mark: | An identifier of the sellers tax agent.
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the sellers tax agent
+| name | string | :heavy_check_mark: | <br/>The full name of the seller's tax agent
+| id | array | :heavy_check_mark: | <br/>An identifier of the sellers tax agent.
+| description | string | :heavy_check_mark: | <br/>Further legal information that is relevant for the sellers tax agent
 
 #### Returns
 
@@ -816,7 +826,7 @@ public function getDocumentSellerTaxRepresentativeGlobalId(?array $globalID): \Z
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | array | :heavy_check_mark: | Returns an array of the seller's tax agent identifier. Identification scheme is an identifier uniquely<br/>assigned to a seller's tax agent by a global registration organization. The array key is the scheme id. The scheme results from the<br/>list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme codes are used:<br/>0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| globalID | array | :heavy_check_mark: | <br/>Returns an array of the seller's tax agent identifier. Identification scheme is an identifier uniquely<br/>assigned to a seller's tax agent by a global registration organization. The array key is the scheme id. The scheme results from the<br/>list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme codes are used:<br/>0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 
 #### Returns
 
@@ -842,7 +852,7 @@ public function getDocumentSellerTaxRepresentativeTaxRegistration(?array $taxreg
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+| taxreg | array | :heavy_check_mark: | <br/>Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
 
 #### Returns
 
@@ -864,8 +874,9 @@ public function getDocumentSellerTaxRepresentativeAddress(
   ?string $postcode,
   ?string $city,
   ?string $country,
-  ?array $subdivision
-): \ZugferdDocumentReader {
+  ?array $subdivision,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -873,13 +884,13 @@ public function getDocumentSellerTaxRepresentativeAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the sellers tax agent address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the sellers tax agent address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the sellers tax agent address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the sellers tax agent address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | The sellers tax agent state
+| lineone | string | :heavy_check_mark: | <br/>The main line in the sellers tax agent address. This is usually the street name and house number or<br/>the post office box
+| linetwo | string | :heavy_check_mark: | <br/>Line 2 of the sellers tax agent address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | <br/>Line 3 of the sellers tax agent address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | <br/>Usual name of the city or municipality in which the sellers tax agent address is located
+| country | string | :heavy_check_mark: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| subdivision | array | :heavy_check_mark: | <br/>The sellers tax agent state
 
 #### Returns
 
@@ -897,8 +908,9 @@ _Get the legal organisation of sellers tax agent_
 public function getDocumentSellerTaxRepresentativeLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentReader {
+  ?string $legalorgname,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -906,9 +918,9 @@ public function getDocumentSellerTaxRepresentativeLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the seller tax agent as<br/>a legal entity or legal person.
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the sellers tax<br/>agent. If the identification scheme is used, it must be selected from  ISO/IEC 6523 list
-| legalorgname | string | :heavy_check_mark: | A name by which the sellers tax agent is known, if different from the  sellers tax agent<br/>name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | <br/>An identifier issued by an official registrar that identifies the seller tax agent as<br/>a legal entity or legal person.
+| legalorgtype | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the legal registration of the sellers tax<br/>agent. If the identification scheme is used, it must be selected from  ISO/IEC 6523 list
+| legalorgname | string | :heavy_check_mark: | <br/>A name by which the sellers tax agent is known, if different from the  sellers tax agent<br/>name (also known as the company name)
 
 #### Returns
 
@@ -970,8 +982,9 @@ public function getDocumentSellerTaxRepresentativeContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentReader {
+  ?string $contactemailadd,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -979,11 +992,11 @@ public function getDocumentSellerTaxRepresentativeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the seller's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the seller's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the seller's email address
+| contactpersonname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | <br/>Detailed information on the seller's phone number
+| contactfaxno | string | :heavy_check_mark: | <br/>Detailed information on the seller's fax number
+| contactemailadd | string | :heavy_check_mark: | <br/>Detailed information on the seller's email address
 
 #### Returns
 
@@ -1007,9 +1020,9 @@ public function getDocumentProductEndUser(?string $name, ?array $id, ?string $de
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | The full formal name under which the product end user is registered in the<br/>National Register of Legal Entities, Taxable Person or otherwise acting as person(s)
-| id | array | :heavy_check_mark: | An identifier of the product end user. In many systems, product end user identification<br/>is key information. Multiple product end user IDs can be assigned or specified. They can be differentiated<br/>by using different identification schemes. If no scheme is given, it should be known to all trade<br/>parties, e.g. a previously exchanged
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the product end user
+| name | string | :heavy_check_mark: | <br/>The full formal name under which the product end user is registered in the<br/>National Register of Legal Entities, Taxable Person or otherwise acting as person(s)
+| id | array | :heavy_check_mark: | <br/>An identifier of the product end user. In many systems, product end user identification<br/>is key information. Multiple product end user IDs can be assigned or specified. They can be differentiated<br/>by using different identification schemes. If no scheme is given, it should be known to all trade<br/>parties, e.g. a previously exchanged
+| description | string | :heavy_check_mark: | <br/>Further legal information that is relevant for the product end user
 
 #### Returns
 
@@ -1035,7 +1048,7 @@ public function getDocumentProductEndUserGlobalId(?array $globalID): \ZugferdDoc
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | array | :heavy_check_mark: | Array of the product end users global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| globalID | array | :heavy_check_mark: | <br/>Array of the product end users global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 
 #### Returns
 
@@ -1059,7 +1072,7 @@ public function getDocumentProductEndUserTaxRegistration(?array $taxreg): \Zugfe
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+| taxreg | array | :heavy_check_mark: | <br/>Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
 
 #### Returns
 
@@ -1081,8 +1094,9 @@ public function getDocumentProductEndUserAddress(
   ?string $postcode,
   ?string $city,
   ?string $country,
-  ?array $subdivision
-): \ZugferdDocumentReader {
+  ?array $subdivision,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1090,13 +1104,13 @@ public function getDocumentProductEndUserAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the product end users address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the product end users address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the product end users address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the product end users address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | The product end users state
+| lineone | string | :heavy_check_mark: | <br/>The main line in the product end users address. This is usually the street name and house number or<br/>the post office box
+| linetwo | string | :heavy_check_mark: | <br/>Line 2 of the product end users address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | <br/>Line 3 of the product end users address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | <br/>Usual name of the city or municipality in which the product end users address is located
+| country | string | :heavy_check_mark: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| subdivision | array | :heavy_check_mark: | <br/>The product end users state
 
 #### Returns
 
@@ -1114,8 +1128,9 @@ _Get the legal organisation of product end user_
 public function getDocumentProductEndUserLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentReader {
+  ?string $legalorgname,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1123,9 +1138,9 @@ public function getDocumentProductEndUserLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>product end user as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to all trade parties
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal<br/>registration of the product end user. If the identification scheme is used, it must be selected from<br/>ISO/IEC 6523 list
-| legalorgname | string | :heavy_check_mark: | A name by which the product end user is known, if different from the product<br/>end users name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | <br/>An identifier issued by an official registrar that identifies the<br/>product end user as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to all trade parties
+| legalorgtype | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the legal<br/>registration of the product end user. If the identification scheme is used, it must be selected from<br/>ISO/IEC 6523 list
+| legalorgname | string | :heavy_check_mark: | <br/>A name by which the product end user is known, if different from the product<br/>end users name (also known as the company name)
 
 #### Returns
 
@@ -1187,8 +1202,9 @@ public function getDocumentProductEndUserContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentReader {
+  ?string $contactemailadd,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1196,11 +1212,11 @@ public function getDocumentProductEndUserContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the product end user's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the product end user's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the product end user's email address
+| contactpersonname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | <br/>Detailed information on the product end user's phone number
+| contactfaxno | string | :heavy_check_mark: | <br/>Detailed information on the product end user's fax number
+| contactemailadd | string | :heavy_check_mark: | <br/>Detailed information on the product end user's email address
 
 #### Returns
 
@@ -1224,9 +1240,9 @@ public function getDocumentShipTo(?string $name, ?array $id, ?string $descriptio
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | The name of the party to whom the goods are being delivered or for whom the services are being<br/>performed. Must be used if the recipient of the goods or services is not the same as the buyer.
-| id | array | :heavy_check_mark: | An identifier for the place where the goods are delivered or where the services are provided.<br/>Multiple IDs can be assigned or specified. They can be differentiated by using different<br/>identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the party
+| name | string | :heavy_check_mark: | <br/>The name of the party to whom the goods are being delivered or for whom the services are being<br/>performed. Must be used if the recipient of the goods or services is not the same as the buyer.
+| id | array | :heavy_check_mark: | <br/>An identifier for the place where the goods are delivered or where the services are provided.<br/>Multiple IDs can be assigned or specified. They can be differentiated by using different<br/>identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
+| description | string | :heavy_check_mark: | <br/>Further legal information that is relevant for the party
 
 #### Returns
 
@@ -1250,7 +1266,7 @@ public function getDocumentShipToGlobalId(?array $globalID): \ZugferdDocumentRea
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | array | :heavy_check_mark: | Array of the delivery location's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| globalID | array | :heavy_check_mark: | <br/>Array of the delivery location's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 
 #### Returns
 
@@ -1274,7 +1290,7 @@ public function getDocumentShipToTaxRegistration(?array $taxreg): \ZugferdDocume
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+| taxreg | array | :heavy_check_mark: | <br/>Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
 
 #### Returns
 
@@ -1298,8 +1314,9 @@ public function getDocumentShipToAddress(
   ?string $postcode,
   ?string $city,
   ?string $country,
-  ?array $subdivision
-): \ZugferdDocumentReader {
+  ?array $subdivision,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1307,13 +1324,13 @@ public function getDocumentShipToAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the party's address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | The party's state
+| lineone | string | :heavy_check_mark: | <br/>The main line in the party's address. This is usually the street name and house number or<br/>the post office box
+| linetwo | string | :heavy_check_mark: | <br/>Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | <br/>Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | <br/>Usual name of the city or municipality in which the party's address is located
+| country | string | :heavy_check_mark: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| subdivision | array | :heavy_check_mark: | <br/>The party's state
 
 #### Returns
 
@@ -1331,8 +1348,9 @@ _Legal organisation of Ship-To trade party_
 public function getDocumentShipToLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentReader {
+  ?string $legalorgname,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1340,9 +1358,9 @@ public function getDocumentShipToLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the party as a legal entity or legal<br/>person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or<br/>seller party
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal<br/>registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,<br/>0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | <br/>An identifier issued by an official registrar that identifies the party as a legal entity or legal<br/>person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or<br/>seller party
+| legalorgtype | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the legal<br/>registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,<br/>0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | <br/>A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -1404,8 +1422,9 @@ public function getDocumentShipToContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentReader {
+  ?string $contactemailadd,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1413,11 +1432,11 @@ public function getDocumentShipToContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | <br/>Detailed information on the party's phone number
+| contactfaxno | string | :heavy_check_mark: | <br/>Detailed information on the party's fax number
+| contactemailadd | string | :heavy_check_mark: | <br/>Detailed information on the party's email address
 
 #### Returns
 
@@ -1443,9 +1462,9 @@ public function getDocumentUltimateShipTo(?string $name, ?array $id, ?string $de
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | Name or company name of the different end recipient
-| id | array | :heavy_check_mark: | Identification of the different end recipient. Multiple IDs can be assigned or specified. They can be<br/>differentiated by using different identification schemes.
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the different end recipient
+| name | string | :heavy_check_mark: | <br/>Name or company name of the different end recipient
+| id | array | :heavy_check_mark: | <br/>Identification of the different end recipient. Multiple IDs can be assigned or specified. They can be<br/>differentiated by using different identification schemes.
+| description | string | :heavy_check_mark: | <br/>Further legal information that is relevant for the different end recipient
 
 #### Returns
 
@@ -1471,7 +1490,7 @@ public function getDocumentUltimateShipToGlobalId(?array $globalID): \ZugferdDoc
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | array | :heavy_check_mark: | Array of the party's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| globalID | array | :heavy_check_mark: | <br/>Array of the party's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 
 #### Returns
 
@@ -1497,7 +1516,7 @@ public function getDocumentUltimateShipToTaxRegistration(?array $taxreg): \Zugfe
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+| taxreg | array | :heavy_check_mark: | <br/>Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
 
 #### Returns
 
@@ -1521,8 +1540,9 @@ public function getDocumentUltimateShipToAddress(
   ?string $postcode,
   ?string $city,
   ?string $country,
-  ?array $subdivision
-): \ZugferdDocumentReader {
+  ?array $subdivision,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1530,13 +1550,13 @@ public function getDocumentUltimateShipToAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the party's address. This is usually the street name and house number or<br/>the post office box. For major customer addresses, this field must be filled with "-".
-| linetwo | string | :heavy_check_mark: | Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | The party's state
+| lineone | string | :heavy_check_mark: | <br/>The main line in the party's address. This is usually the street name and house number or<br/>the post office box. For major customer addresses, this field must be filled with "-".
+| linetwo | string | :heavy_check_mark: | <br/>Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | <br/>Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | <br/>Usual name of the city or municipality in which the party's address is located
+| country | string | :heavy_check_mark: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| subdivision | array | :heavy_check_mark: | <br/>The party's state
 
 #### Returns
 
@@ -1556,8 +1576,9 @@ ___Notes__<br/>- This is only available in the EXTENDED profile_
 public function getDocumentUltimateShipToLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentReader {
+  ?string $legalorgname,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1565,9 +1586,9 @@ public function getDocumentUltimateShipToLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | <br/>An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
+| legalorgtype | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | <br/>A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -1629,8 +1650,9 @@ public function getDocumentUltimateShipToContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentReader {
+  ?string $contactemailadd,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1638,11 +1660,11 @@ public function getDocumentUltimateShipToContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | <br/>Detailed information on the party's phone number
+| contactfaxno | string | :heavy_check_mark: | <br/>Detailed information on the party's fax number
+| contactemailadd | string | :heavy_check_mark: | <br/>Detailed information on the party's email address
 
 #### Returns
 
@@ -1668,9 +1690,9 @@ public function getDocumentShipFrom(?string $name, ?array $id, ?string $descript
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | The name of the party
-| id | array | :heavy_check_mark: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the party
+| name | string | :heavy_check_mark: | <br/>The name of the party
+| id | array | :heavy_check_mark: | <br/>An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
+| description | string | :heavy_check_mark: | <br/>Further legal information that is relevant for the party
 
 #### Returns
 
@@ -1696,7 +1718,7 @@ public function getDocumentShipFromGlobalId(?array $globalID): \ZugferdDocumentR
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | array | :heavy_check_mark: | Array of the party's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| globalID | array | :heavy_check_mark: | <br/>Array of the party's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 
 #### Returns
 
@@ -1722,7 +1744,7 @@ public function getDocumentShipFromTaxRegistration(?array $taxreg): \ZugferdDocu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+| taxreg | array | :heavy_check_mark: | <br/>Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
 
 #### Returns
 
@@ -1746,8 +1768,9 @@ public function getDocumentShipFromAddress(
   ?string $postcode,
   ?string $city,
   ?string $country,
-  ?array $subdivision
-): \ZugferdDocumentReader {
+  ?array $subdivision,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1755,13 +1778,13 @@ public function getDocumentShipFromAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the party's address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | The party's state
+| lineone | string | :heavy_check_mark: | <br/>The main line in the party's address. This is usually the street name and house number or<br/>the post office box
+| linetwo | string | :heavy_check_mark: | <br/>Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | <br/>Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | <br/>Usual name of the city or municipality in which the party's address is located
+| country | string | :heavy_check_mark: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| subdivision | array | :heavy_check_mark: | <br/>The party's state
 
 #### Returns
 
@@ -1781,8 +1804,9 @@ ___Notes__<br/>- This is only available in the EXTENDED profile_
 public function getDocumentShipFromLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentReader {
+  ?string $legalorgname,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1790,9 +1814,9 @@ public function getDocumentShipFromLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | <br/>An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
+| legalorgtype | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | <br/>A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -1856,8 +1880,9 @@ public function getDocumentShipFromContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentReader {
+  ?string $contactemailadd,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1865,11 +1890,11 @@ public function getDocumentShipFromContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | <br/>Detailed information on the party's phone number
+| contactfaxno | string | :heavy_check_mark: | <br/>Detailed information on the party's fax number
+| contactemailadd | string | :heavy_check_mark: | <br/>Detailed information on the party's email address
 
 #### Returns
 
@@ -1895,9 +1920,9 @@ public function getDocumentInvoicer(?string $name, ?array $id, ?string $descript
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | The name of the party
-| id | array | :heavy_check_mark: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the party
+| name | string | :heavy_check_mark: | <br/>The name of the party
+| id | array | :heavy_check_mark: | <br/>An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
+| description | string | :heavy_check_mark: | <br/>Further legal information that is relevant for the party
 
 #### Returns
 
@@ -1923,7 +1948,7 @@ public function getDocumentInvoicerGlobalId(?array $globalID): \ZugferdDocumentR
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | array | :heavy_check_mark: | Array of the party's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| globalID | array | :heavy_check_mark: | <br/>Array of the party's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 
 #### Returns
 
@@ -1949,7 +1974,7 @@ public function getDocumentInvoicerTaxRegistration(?array $taxreg): \ZugferdDocu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+| taxreg | array | :heavy_check_mark: | <br/>Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
 
 #### Returns
 
@@ -1973,8 +1998,9 @@ public function getDocumentInvoicerAddress(
   ?string $postcode,
   ?string $city,
   ?string $country,
-  ?array $subdivision
-): \ZugferdDocumentReader {
+  ?array $subdivision,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -1982,13 +2008,13 @@ public function getDocumentInvoicerAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the party's address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | The party's state
+| lineone | string | :heavy_check_mark: | <br/>The main line in the party's address. This is usually the street name and house number or<br/>the post office box
+| linetwo | string | :heavy_check_mark: | <br/>Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | <br/>Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | <br/>Usual name of the city or municipality in which the party's address is located
+| country | string | :heavy_check_mark: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| subdivision | array | :heavy_check_mark: | <br/>The party's state
 
 #### Returns
 
@@ -2008,8 +2034,9 @@ ___Notes__<br/>- This is only available in the EXTENDED profile_
 public function getDocumentInvoicerLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentReader {
+  ?string $legalorgname,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2017,9 +2044,9 @@ public function getDocumentInvoicerLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,* 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | <br/>An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
+| legalorgtype | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,* 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | <br/>A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -2083,8 +2110,9 @@ public function getDocumentInvoicerContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentReader {
+  ?string $contactemailadd,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2092,11 +2120,11 @@ public function getDocumentInvoicerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | <br/>Detailed information on the party's phone number
+| contactfaxno | string | :heavy_check_mark: | <br/>Detailed information on the party's fax number
+| contactemailadd | string | :heavy_check_mark: | <br/>Detailed information on the party's email address
 
 #### Returns
 
@@ -2122,9 +2150,9 @@ public function getDocumentInvoicee(?string $name, ?array $id, ?string $descript
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | The name of the party
-| id | array | :heavy_check_mark: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the party
+| name | string | :heavy_check_mark: | <br/>The name of the party
+| id | array | :heavy_check_mark: | <br/>An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
+| description | string | :heavy_check_mark: | <br/>Further legal information that is relevant for the party
 
 #### Returns
 
@@ -2150,7 +2178,7 @@ public function getDocumentInvoiceeGlobalId(?array $globalID): \ZugferdDocumentR
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | array | :heavy_check_mark: | Array of the party's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| globalID | array | :heavy_check_mark: | <br/>Array of the party's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 
 #### Returns
 
@@ -2176,7 +2204,7 @@ public function getDocumentInvoiceeTaxRegistration(?array $taxreg): \ZugferdDocu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+| taxreg | array | :heavy_check_mark: | <br/>Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
 
 #### Returns
 
@@ -2200,8 +2228,9 @@ public function getDocumentInvoiceeAddress(
   ?string $postcode,
   ?string $city,
   ?string $country,
-  ?array $subdivision
-): \ZugferdDocumentReader {
+  ?array $subdivision,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2209,13 +2238,13 @@ public function getDocumentInvoiceeAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the party's address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | The party's state
+| lineone | string | :heavy_check_mark: | <br/>The main line in the party's address. This is usually the street name and house number or<br/>the post office box
+| linetwo | string | :heavy_check_mark: | <br/>Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | <br/>Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | <br/>Usual name of the city or municipality in which the party's address is located
+| country | string | :heavy_check_mark: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| subdivision | array | :heavy_check_mark: | <br/>The party's state
 
 #### Returns
 
@@ -2235,8 +2264,9 @@ ___Notes__<br/>- This is only available in the EXTENDED profile_
 public function getDocumentInvoiceeLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentReader {
+  ?string $legalorgname,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2244,9 +2274,9 @@ public function getDocumentInvoiceeLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | <br/>An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
+| legalorgtype | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | <br/>A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -2310,8 +2340,9 @@ public function getDocumentInvoiceeContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentReader {
+  ?string $contactemailadd,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2319,11 +2350,11 @@ public function getDocumentInvoiceeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | <br/>Detailed information on the party's phone number
+| contactfaxno | string | :heavy_check_mark: | <br/>Detailed information on the party's fax number
+| contactemailadd | string | :heavy_check_mark: | <br/>Detailed information on the party's email address
 
 #### Returns
 
@@ -2349,9 +2380,9 @@ public function getDocumentPayee(?string $name, ?array $id, ?string $description
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | The name of the party. Must be used if the payee is not the same as the seller. However, the name of the<br/>payee may match the name of the seller.
-| id | array | :heavy_check_mark: | An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
-| description | string | :heavy_check_mark: | Further legal information that is relevant for the party
+| name | string | :heavy_check_mark: | <br/>The name of the party. Must be used if the payee is not the same as the seller. However, the name of the<br/>payee may match the name of the seller.
+| id | array | :heavy_check_mark: | <br/>An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using<br/>different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g.<br/>a previously exchanged identifier assigned by the buyer or seller.
+| description | string | :heavy_check_mark: | <br/>Further legal information that is relevant for the party
 
 #### Returns
 
@@ -2375,7 +2406,7 @@ public function getDocumentPayeeGlobalId(?array $globalID): \ZugferdDocumentRead
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | array | :heavy_check_mark: | Array of the party's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| globalID | array | :heavy_check_mark: | <br/>Array of the party's global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
 
 #### Returns
 
@@ -2399,7 +2430,7 @@ public function getDocumentPayeeTaxRegistration(?array $taxreg): \ZugferdDocumen
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
+| taxreg | array | :heavy_check_mark: | <br/>Array of tax numbers indexed by __FC__ for _Tax number_ and __VA__ for _Sales tax identification number_
 
 #### Returns
 
@@ -2421,8 +2452,9 @@ public function getDocumentPayeeAddress(
   ?string $postcode,
   ?string $city,
   ?string $country,
-  ?array $subdivision
-): \ZugferdDocumentReader {
+  ?array $subdivision,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2430,13 +2462,13 @@ public function getDocumentPayeeAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | The main line in the party's address. This is usually the street name and house number or<br/>the post office box
-| linetwo | string | :heavy_check_mark: | Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | The party's state
+| lineone | string | :heavy_check_mark: | <br/>The main line in the party's address. This is usually the street name and house number or<br/>the post office box
+| linetwo | string | :heavy_check_mark: | <br/>Line 2 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| linethree | string | :heavy_check_mark: | <br/>Line 3 of the party's address. This is an additional address line in an address that can be<br/>used to provide additional details in addition to the main line
+| postcode | string | :heavy_check_mark: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | <br/>Usual name of the city or municipality in which the party's address is located
+| country | string | :heavy_check_mark: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| subdivision | array | :heavy_check_mark: | <br/>The party's state
 
 #### Returns
 
@@ -2454,8 +2486,9 @@ _Get information about the legal organisation of the payee party_
 public function getDocumentPayeeLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentReader {
+  ?string $legalorgname,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2463,9 +2496,9 @@ public function getDocumentPayeeLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | A name by which the party is known, if different from the party's name (also known as the company name)
+| legalorgid | string | :heavy_check_mark: | <br/>An identifier issued by an official registrar that identifies the<br/>party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided,<br/>it should be known to the buyer or seller party
+| legalorgtype | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the legal registration of the party. In particular,<br/>the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalorgname | string | :heavy_check_mark: | <br/>A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -2527,8 +2560,9 @@ public function getDocumentPayeeContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentReader {
+  ?string $contactemailadd,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2536,11 +2570,11 @@ public function getDocumentPayeeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | Detailed information on the party's phone number
-| contactfaxno | string | :heavy_check_mark: | Detailed information on the party's fax number
-| contactemailadd | string | :heavy_check_mark: | Detailed information on the party's email address
+| contactpersonname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a personal name of the contact person
+| contactdepartmentname | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| contactphoneno | string | :heavy_check_mark: | <br/>Detailed information on the party's phone number
+| contactfaxno | string | :heavy_check_mark: | <br/>Detailed information on the party's fax number
+| contactemailadd | string | :heavy_check_mark: | <br/>Detailed information on the party's email address
 
 #### Returns
 
@@ -2566,7 +2600,7 @@ public function getDocumentDeliveryTerms(?string $code): \ZugferdDocumentReader
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| code | string | :heavy_check_mark: | Delivery condition (code)
+| code | string | :heavy_check_mark: | <br/>Delivery condition (code)
 
 #### Returns
 
@@ -2583,8 +2617,9 @@ _Get details of the associated order confirmation_
 ```php
 public function getDocumentSellerOrderReferencedDocument(
   ?string $issuerassignedid,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2592,8 +2627,8 @@ public function getDocumentSellerOrderReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | An identifier issued by the seller for a referenced sales order (Order confirmation number)
-| issueddate | DateTime | :heavy_check_mark: | Order confirmation date
+| issuerassignedid | string | :heavy_check_mark: | <br/>An identifier issued by the seller for a referenced sales order (Order confirmation number)
+| issueddate | DateTime | :heavy_check_mark: | <br/>Order confirmation date
 
 #### Returns
 
@@ -2610,8 +2645,9 @@ _Get details of the related buyer order_
 ```php
 public function getDocumentBuyerOrderReferencedDocument(
   ?string $issuerassignedid,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2619,8 +2655,8 @@ public function getDocumentBuyerOrderReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | An identifier issued by the buyer for a referenced order (order number)
-| issueddate | DateTime | :heavy_check_mark: | Date of order
+| issuerassignedid | string | :heavy_check_mark: | <br/>An identifier issued by the buyer for a referenced order (order number)
+| issueddate | DateTime | :heavy_check_mark: | <br/>Date of order
 
 #### Returns
 
@@ -2637,8 +2673,9 @@ _Get details of the associated contract_
 ```php
 public function getDocumentContractReferencedDocument(
   ?string $issuerassignedid,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2646,8 +2683,8 @@ public function getDocumentContractReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | The contract reference should be assigned once in the context of the specific trade relationship and for a<br/>defined period of time (contract number)
-| issueddate | DateTime | :heavy_check_mark: | Contract date
+| issuerassignedid | string | :heavy_check_mark: | <br/>The contract reference should be assigned once in the context of the specific trade relationship and for a<br/>defined period of time (contract number)
+| issueddate | DateTime | :heavy_check_mark: | <br/>Contract date
 
 #### Returns
 
@@ -2709,8 +2746,9 @@ public function getDocumentAdditionalReferencedDocument(
   ?array $name = null,
   ?string $reftypecode = null,
   ?DateTime $issueddate = null,
-  ?string $binarydatafilename = null
-): \ZugferdDocumentReader {
+  ?string $binarydatafilename = null,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2718,13 +2756,13 @@ public function getDocumentAdditionalReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for<br/>an object on which the invoice is based, or an identifier of the document on which the invoice is based.
-| typecode | string | :heavy_check_mark: | Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based<br/>- Code 50 "Price / sales catalog response" is used to reference the tender or the lot<br/>- Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
-| uriid | string | :heavy_check_mark: | The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resource<br/>including the primary access method intended for it, e.g. http: // or ftp: //. The location of the external document<br/>must be used if the buyer needs additional information to support the amounts billed. External documents are not part<br/>of the invoice. Access to external documents can involve certain risks.
-| name | array | :heavy_check_mark: | A description of the document, e.g. Hourly billing, usage or consumption report, etc.
-| reftypecode | string | :heavy_check_mark: | The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the<br/>recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected<br/>from UNTDID 1153 in accordance with the code list entries.
-| issueddate | DateTime | :heavy_check_mark: | Document date
-| binarydatafilename | string | :heavy_check_mark: | Contains a file name of an attachment document embedded as a binary object or sent with the invoice. Where the<br/>binary attached file is stored can be controlled by using the methud ZugferdDocumentReader::setBinaryDataDirectory()
+| issuerassignedid | string | :heavy_check_mark: | <br/>The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for<br/>an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| typecode | string | :heavy_check_mark: | <br/>Type of referenced document (See codelist UNTDID 1001)<br/> - Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based<br/> - Code 50 "Price / sales catalog response" is used to reference the tender or the lot<br/> - Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
+| uriid | string | :heavy_check_mark: | <br/>The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resource<br/>including the primary access method intended for it, e.g. http: // or ftp: //. The location of the external document<br/>must be used if the buyer needs additional information to support the amounts billed. External documents are not part<br/>of the invoice. Access to external documents can involve certain risks.
+| name | array | :heavy_check_mark: | <br/>A description of the document, e.g. Hourly billing, usage or consumption report, etc.
+| reftypecode | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the<br/>recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected<br/>from UNTDID 1153 in accordance with the code list entries.
+| issueddate | DateTime | :heavy_check_mark: | <br/>Document date
+| binarydatafilename | string | :heavy_check_mark: | <br/>Contains a file name of an attachment document embedded as a binary object or sent with the invoice. Where the<br/>binary attached file is stored can be controlled by using the methud ZugferdDocumentReader::setBinaryDataDirectory()
 
 #### Returns
 
@@ -2748,7 +2786,7 @@ public function getDocumentAdditionalReferencedDocuments(?array $refdocs): \Zugf
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| refdocs | array | :heavy_check_mark: | Array contains all additional referenced documents, but without extracting attached binary objects. If you<br/>want to access attached binary objects you have to use ZugferdDocumentReader::getDocumentAdditionalReferencedDocument
+| refdocs | array | :heavy_check_mark: | <br/>Array contains all additional referenced documents, but without extracting attached binary objects. If you<br/>want to access attached binary objects you have to use ZugferdDocumentReader::getDocumentAdditionalReferencedDocument
 
 #### Returns
 
@@ -2804,8 +2842,9 @@ _Get reference to the previous invoice_
 public function getDocumentInvoiceReferencedDocument(
   ?string $issuerassignedid,
   ?string $typecode,
-  ?DateTime $issueddate = null
-): void {
+  ?DateTime $issueddate = null,
+): void
+{
 }
 
 ```
@@ -2813,9 +2852,9 @@ public function getDocumentInvoiceReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-331__ Reference to the previous invoice
-| typecode | string | :heavy_check_mark: | __BT-X-332__ Type of previous invoice (code)
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-333-00__ Document date
+| issuerassignedid | string | :heavy_check_mark: | <br/>__BT-X-331__ Reference to the previous invoice
+| typecode | string | :heavy_check_mark: | <br/>__BT-X-332__ Type of previous invoice (code)
+| issueddate | DateTime | :heavy_check_mark: | <br/>__BT-X-333-00__ Document date
 
 ### getDocumentInvoiceReferencedDocuments
 
@@ -2835,7 +2874,7 @@ public function getDocumentInvoiceReferencedDocuments(?array $invoiceRefDocs): \
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| invoiceRefDocs | array | :heavy_check_mark: | Array contains all invoice referenced documents, but without extracting attached binary objects. If you<br/>want to access attached binary objects you have to use ZugferdDocumentReader::getDocumentInvoiceReferencedDocument
+| invoiceRefDocs | array | :heavy_check_mark: | <br/>Array contains all invoice referenced documents, but without extracting attached binary objects. If you<br/>want to access attached binary objects you have to use ZugferdDocumentReader::getDocumentInvoiceReferencedDocument
 
 #### Returns
 
@@ -2859,8 +2898,8 @@ public function getDocumentProcuringProject(?string $id, ?string $name): \Zugfer
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :heavy_check_mark: | Project Data
-| name | string | :heavy_check_mark: | Project Name
+| id | string | :heavy_check_mark: | <br/>Project Data
+| name | string | :heavy_check_mark: | <br/>Project Name
 
 #### Returns
 
@@ -2915,8 +2954,9 @@ _Get details of the ultimate customer order_
 ```php
 public function getDocumentUltimateCustomerOrderReferencedDocument(
   ?string $issuerassignedid,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2968,7 +3008,7 @@ public function getDocumentSupplyChainEvent(?DateTime $date): \ZugferdDocumentRe
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| date | DateTime | :heavy_check_mark: | Actual delivery time. In Germany, the delivery and service date is a mandatory requirement on invoices.<br/>This can be done here or at item level.
+| date | DateTime | :heavy_check_mark: | <br/>Actual delivery time. In Germany, the delivery and service date is a mandatory requirement on invoices.<br/>This can be done here or at item level.
 
 #### Returns
 
@@ -2985,8 +3025,9 @@ _Get detailed information on the associated shipping notification_
 ```php
 public function getDocumentDespatchAdviceReferencedDocument(
   ?string $issuerassignedid,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -2994,8 +3035,8 @@ public function getDocumentDespatchAdviceReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | Shipping notification reference
-| issueddate | DateTime | :heavy_check_mark: | Shipping notification date
+| issuerassignedid | string | :heavy_check_mark: | <br/>Shipping notification reference
+| issueddate | DateTime | :heavy_check_mark: | <br/>Shipping notification date
 
 #### Returns
 
@@ -3012,8 +3053,9 @@ _Get detailed information on the associated goods receipt notification_
 ```php
 public function getDocumentReceivingAdviceReferencedDocument(
   ?string $issuerassignedid,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3021,8 +3063,8 @@ public function getDocumentReceivingAdviceReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | An identifier for a referenced goods receipt notification (Goods receipt number)
-| issueddate | DateTime | :heavy_check_mark: | Goods receipt date
+| issuerassignedid | string | :heavy_check_mark: | <br/>An identifier for a referenced goods receipt notification (Goods receipt number)
+| issueddate | DateTime | :heavy_check_mark: | <br/>Goods receipt date
 
 #### Returns
 
@@ -3041,8 +3083,9 @@ ___Notes__<br/>- This is only available in the EXTENDED profile_
 ```php
 public function getDocumentDeliveryNoteReferencedDocument(
   ?string $issuerassignedid,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3050,8 +3093,8 @@ public function getDocumentDeliveryNoteReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | Delivery receipt number
-| issueddate | DateTime | :heavy_check_mark: | Delivery receipt date
+| issuerassignedid | string | :heavy_check_mark: | <br/>Delivery receipt number
+| issueddate | DateTime | :heavy_check_mark: | <br/>Delivery receipt date
 
 #### Returns
 
@@ -3118,8 +3161,9 @@ public function getDocumentPaymentMeans(
   ?string $payeeIban,
   ?string $payeeAccountName,
   ?string $payeePropId,
-  ?string $payeeBic
-): \ZugferdDocumentReader {
+  ?string $payeeBic,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3127,16 +3171,16 @@ public function getDocumentPaymentMeans(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| typecode | string | :heavy_check_mark: | The expected or used means of payment, expressed as a code. The entries from the UNTDID 4461 code list<br/>must be used. A distinction should be made between SEPA and non-SEPA payments as well as between credit<br/>payments, direct debits, card payments and other means of payment In particular, the following codes can<br/>be used:<br/> - 10: cash<br/> - 20: check<br/> - 30: transfer<br/> - 42: Payment to bank account<br/> - 48: Card payment<br/> - 49: direct debit<br/> - 57: Standing order<br/> - 58: SEPA Credit Transfer<br/> - 59: SEPA Direct Debit<br/> - 97: Report
-| information | string | :heavy_check_mark: | The expected or used means of payment expressed in text form, e.g. cash, bank transfer, direct debit,<br/>credit card, etc.
-| cardType | string | :heavy_check_mark: | The type of the card
-| cardId | string | :heavy_check_mark: | The primary account number (PAN) to which the card used for payment belongs. In accordance with card<br/>payment security standards, an invoice should never contain a full payment card master account number.<br/>The following specification of the PCI Security Standards Council currently applies: The first 6 and<br/>last 4 digits at most are to be displayed
-| cardHolderName | string | :heavy_check_mark: | Name of the payment card holder
-| buyerIban | string | :heavy_check_mark: | Direct debit: ID of the account to be debited
-| payeeIban | string | :heavy_check_mark: | Transfer: A unique identifier for the financial account held with a payment service provider to which<br/>the payment should be made, e.g. Use an IBAN (in the case of a SEPA payment) for a national ProprietaryID<br/>account number
-| payeeAccountName | string | :heavy_check_mark: | The name of the payment account held with a payment service provider to which the payment should be made.<br/>Information only required if different from the name of the payee / seller
-| payeePropId | string | :heavy_check_mark: | National account number (not for SEPA)
-| payeeBic | string | :heavy_check_mark: | Seller's banking institution, An identifier for the payment service provider with whom the payment account<br/>is managed, such as the BIC or a national bank code, if required. No identification scheme is to be used.
+| typecode | string | :heavy_check_mark: | <br/>The expected or used means of payment, expressed as a code. The entries from the UNTDID 4461 code list<br/>must be used. A distinction should be made between SEPA and non-SEPA payments as well as between credit<br/>payments, direct debits, card payments and other means of payment In particular, the following codes can<br/>be used:<br/> - 10: cash<br/> - 20: check<br/> - 30: transfer<br/> - 42: Payment to bank account<br/> - 48: Card payment<br/> - 49: direct debit<br/> - 57: Standing order<br/> - 58: SEPA Credit Transfer<br/> - 59: SEPA Direct Debit<br/> - 97: Report
+| information | string | :heavy_check_mark: | <br/>The expected or used means of payment expressed in text form, e.g. cash, bank transfer, direct debit,<br/>credit card, etc.
+| cardType | string | :heavy_check_mark: | <br/>The type of the card
+| cardId | string | :heavy_check_mark: | <br/>The primary account number (PAN) to which the card used for payment belongs. In accordance with card<br/>payment security standards, an invoice should never contain a full payment card master account number.<br/>The following specification of the PCI Security Standards Council currently applies: The first 6 and<br/>last 4 digits at most are to be displayed
+| cardHolderName | string | :heavy_check_mark: | <br/>Name of the payment card holder
+| buyerIban | string | :heavy_check_mark: | <br/>Direct debit: ID of the account to be debited
+| payeeIban | string | :heavy_check_mark: | <br/>Transfer: A unique identifier for the financial account held with a payment service provider to which<br/>the payment should be made, e.g. Use an IBAN (in the case of a SEPA payment) for a national ProprietaryID<br/>account number
+| payeeAccountName | string | :heavy_check_mark: | <br/>The name of the payment account held with a payment service provider to which the payment should be made.<br/>Information only required if different from the name of the payee / seller
+| payeePropId | string | :heavy_check_mark: | <br/>National account number (not for SEPA)
+| payeeBic | string | :heavy_check_mark: | <br/>Seller's banking institution, An identifier for the payment service provider with whom the payment account<br/>is managed, such as the BIC or a national bank code, if required. No identification scheme is to be used.
 
 #### Returns
 
@@ -3200,8 +3244,9 @@ public function getDocumentTax(
   ?float $lineTotalBasisAmount,
   ?float $allowanceChargeBasisAmount,
   ?DateTime $taxPointDate,
-  ?string $dueDateTypeCode
-): \ZugferdDocumentReader {
+  ?string $dueDateTypeCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3209,17 +3254,17 @@ public function getDocumentTax(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| categoryCode | string | :heavy_check_mark: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| typeCode | string | :heavy_check_mark: | Coded description of a sales tax category. Note: Fixed value = "VAT"
-| basisAmount | float | :heavy_check_mark: | Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
-| calculatedAmount | float | :heavy_check_mark: | The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying<br/>the amount to be taxed according to the sales tax category by the sales tax rate applicable<br/>for the sales tax category concerned
-| rateApplicablePercent | float | :heavy_check_mark: | The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
-| exemptionReason | string | :heavy_check_mark: | Reason for tax exemption (free text)
-| exemptionReasonCode | string | :heavy_check_mark: | Reason given in code form for the exemption of the amount from VAT. Note: Code list issued<br/>and maintained by the Connecting Europe Facility.
-| lineTotalBasisAmount | float | :heavy_check_mark: | Tax rate goods amount
-| allowanceChargeBasisAmount | float | :heavy_check_mark: | Total amount of surcharges and deductions of the tax rate at document level
-| taxPointDate | DateTime | :heavy_check_mark: | Specification of a date, in accordance with the sales tax guideline, on which the sales tax<br/>for the seller and for the buyer becomes relevant for accounting, insofar as this date can be<br/>determined and differs from the invoice date<br/>Note: The tax collection date for VAT purposes is usually the date the goods were delivered or<br/>the service was completed (the base tax date). There are a few variations. For further information,<br/>please refer to Article 226 (7) of Council Directive 2006/112 / EC. This element is required<br/>if the date set for the sales tax return differs from the invoice date. Both the buyer and the<br/>seller should use the delivery date for VAT returns, if provided by the seller.<br/>This is not used in Germany. Instead, the delivery and service date must be specified.
-| dueDateTypeCode | string | :heavy_check_mark: | The code for the date on which sales tax becomes relevant for the seller and the buyer.<br/>The code must distinguish between the following entries from UNTDID 2005:<br/> - date of issue of the invoice document<br/> - actual delivery date<br/> - Date of payment.<br/><br/>The VAT Collection Date Code is used when the VAT Collection Date is not known for VAT purposes<br/>when the invoice is issued.<br/><br/>The semantic values cited in the standard, which are represented by the values 3, 35, 432 in<br/>UNTDID2005, are mapped to the following values of UNTDID2475, which is the relevant code list<br/>supported by CII 16B:<br/> - 5: date of issue of the invoice<br/> - 29: Delivery date, current status<br/> - 72: Paid to date<br/><br/>In Germany, the date of delivery and service is decisive.
+| categoryCode | string | :heavy_check_mark: | <br/>Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
+| typeCode | string | :heavy_check_mark: | <br/>Coded description of a sales tax category. Note: Fixed value = "VAT"
+| basisAmount | float | :heavy_check_mark: | <br/>Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
+| calculatedAmount | float | :heavy_check_mark: | <br/>The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying<br/>the amount to be taxed according to the sales tax category by the sales tax rate applicable<br/>for the sales tax category concerned
+| rateApplicablePercent | float | :heavy_check_mark: | <br/>The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
+| exemptionReason | string | :heavy_check_mark: | <br/>Reason for tax exemption (free text)
+| exemptionReasonCode | string | :heavy_check_mark: | <br/>Reason given in code form for the exemption of the amount from VAT. Note: Code list issued<br/>and maintained by the Connecting Europe Facility.
+| lineTotalBasisAmount | float | :heavy_check_mark: | <br/>Tax rate goods amount
+| allowanceChargeBasisAmount | float | :heavy_check_mark: | <br/>Total amount of surcharges and deductions of the tax rate at document level
+| taxPointDate | DateTime | :heavy_check_mark: | <br/>Specification of a date, in accordance with the sales tax guideline, on which the sales tax<br/>for the seller and for the buyer becomes relevant for accounting, insofar as this date can be<br/>determined and differs from the invoice date<br/>Note: The tax collection date for VAT purposes is usually the date the goods were delivered or<br/>the service was completed (the base tax date). There are a few variations. For further information,<br/>please refer to Article 226 (7) of Council Directive 2006/112 / EC. This element is required<br/>if the date set for the sales tax return differs from the invoice date. Both the buyer and the<br/>seller should use the delivery date for VAT returns, if provided by the seller.<br/>This is not used in Germany. Instead, the delivery and service date must be specified.
+| dueDateTypeCode | string | :heavy_check_mark: | <br/>The code for the date on which sales tax becomes relevant for the seller and the buyer.<br/>The code must distinguish between the following entries from UNTDID 2005:<br/> - date of issue of the invoice document<br/> - actual delivery date<br/> - Date of payment.<br/><br/>The VAT Collection Date Code is used when the VAT Collection Date is not known for VAT purposes<br/>when the invoice is issued.<br/><br/>The semantic values cited in the standard, which are represented by the values 3, 35, 432 in<br/>UNTDID2005, are mapped to the following values of UNTDID2475, which is the relevant code list<br/>supported by CII 16B:<br/> - 5: date of issue of the invoice<br/> - 29: Delivery date, current status<br/> - 72: Paid to date<br/><br/>In Germany, the date of delivery and service is decisive.
 
 #### Returns
 
@@ -3243,8 +3288,8 @@ public function getDocumentBillingPeriod(?DateTime $startdate, ?DateTime $endDat
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| startdate | DateTime | :heavy_check_mark: | Start of the billing period
-| endDate | DateTime | :heavy_check_mark: | End of the billing period
+| startdate | DateTime | :heavy_check_mark: | <br/>Start of the billing period
+| endDate | DateTime | :heavy_check_mark: | <br/>End of the billing period
 
 #### Returns
 
@@ -3333,8 +3378,9 @@ public function getDocumentAllowanceCharge(
   ?float $basisQuantity,
   ?string $basisQuantityUnitCode,
   ?string $reasonCode,
-  ?string $reason
-): \ZugferdDocumentReader {
+  ?string $reason,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3342,18 +3388,18 @@ public function getDocumentAllowanceCharge(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| actualAmount | float | :heavy_check_mark: | Amount of the surcharge or discount at document level
-| isCharge | bool | :heavy_check_mark: | Switch that indicates whether the following data refer to an allowance or a discount, true means that<br/>this an charge
-| taxCategoryCode | string | :heavy_check_mark: | A coded indication of which sales tax category applies to the surcharge or deduction at document level<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta/Melilla)
-| taxTypeCode | string | :heavy_check_mark: | Code for the VAT category of the surcharge or charge at document level. Note: Fixed value = "VAT"
-| rateApplicablePercent | float | :heavy_check_mark: | VAT rate for the surcharge or discount on document level. Note: The code of the sales tax category<br/>and the category-specific sales tax rate must correspond to one another. The value to be given is<br/>the percentage. For example, the value 20 is given for 20% (and not 0.2)
-| sequence | float | :heavy_check_mark: | Calculation order
-| calculationPercent | float | :heavy_check_mark: | Percentage surcharge or discount at document level
-| basisAmount | float | :heavy_check_mark: | The base amount that may be used in conjunction with the percentage of the surcharge or discount<br/>at document level to calculate the amount of the discount at document level
-| basisQuantity | float | :heavy_check_mark: | Basismenge des Rabatts
-| basisQuantityUnitCode | string | :heavy_check_mark: | Einheit der Preisbasismenge<br/>- Codeliste: Rec. N°20 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>  beide Listen kombiniert anzuwenden sind.<br/>- Codeliste: Rec. N°21 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>  beide Listen kombiniert anzuwenden sind.
-| reasonCode | string | :heavy_check_mark: | The reason given as a code for the surcharge or discount at document level. Note: Use entries from<br/>the UNTDID 5189 code list. The code of the reason for the surcharge or discount at document level<br/>and the reason for the surcharge or discount at document level must correspond to each other<br/><br/>Code list: UNTDID 7161 Complete list, code list: UNTDID 5189 Restricted<br/>Include PEPPOL subset:<br/> - 41 - Bonus for works ahead of schedule<br/> - 42 - Other bonus<br/> - 60 - Manufacturer’s consumer discount<br/> - 62 - Due to military status<br/> - 63 - Due to work accident<br/> - 64 - Special agreement<br/> - 65 - Production error discount<br/> - 66 - New outlet discount<br/> - 67 - Sample discount<br/> - 68 - End-of-range discount<br/> - 70 - Incoterm discount<br/> - 71 - Point of sales threshold allowance<br/> - 88 - Material surcharge/deduction<br/> - 95 - Discount<br/> - 100 - Special rebate<br/> - 102 - Fixed long term<br/> - 103 - Temporary<br/> - 104 - Standard<br/> - 105 - Yearly turnover
-| reason | string | :heavy_check_mark: | The reason given in text form for the surcharge or discount at document level
+| actualAmount | float | :heavy_check_mark: | <br/>Amount of the surcharge or discount at document level
+| isCharge | bool | :heavy_check_mark: | <br/>Switch that indicates whether the following data refer to an allowance or a discount, true means that<br/>this an charge
+| taxCategoryCode | string | :heavy_check_mark: | <br/>A coded indication of which sales tax category applies to the surcharge or deduction at document level<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta/Melilla)
+| taxTypeCode | string | :heavy_check_mark: | <br/>Code for the VAT category of the surcharge or charge at document level. Note: Fixed value = "VAT"
+| rateApplicablePercent | float | :heavy_check_mark: | <br/>VAT rate for the surcharge or discount on document level. Note: The code of the sales tax category<br/>and the category-specific sales tax rate must correspond to one another. The value to be given is<br/>the percentage. For example, the value 20 is given for 20% (and not 0.2)
+| sequence | float | :heavy_check_mark: | <br/>Calculation order
+| calculationPercent | float | :heavy_check_mark: | <br/>Percentage surcharge or discount at document level
+| basisAmount | float | :heavy_check_mark: | <br/>The base amount that may be used in conjunction with the percentage of the surcharge or discount<br/>at document level to calculate the amount of the discount at document level
+| basisQuantity | float | :heavy_check_mark: | <br/>Basismenge des Rabatts
+| basisQuantityUnitCode | string | :heavy_check_mark: | <br/>Einheit der Preisbasismenge<br/> - Codeliste: Rec. N°20 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>   beide Listen kombiniert anzuwenden sind.<br/> - Codeliste: Rec. N°21 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>   beide Listen kombiniert anzuwenden sind.
+| reasonCode | string | :heavy_check_mark: | <br/>The reason given as a code for the surcharge or discount at document level. Note: Use entries from<br/>the UNTDID 5189 code list. The code of the reason for the surcharge or discount at document level<br/>and the reason for the surcharge or discount at document level must correspond to each other<br/><br/>Code list: UNTDID 7161 Complete list, code list: UNTDID 5189 Restricted<br/>Include PEPPOL subset:<br/> - 41 - Bonus for works ahead of schedule<br/> - 42 - Other bonus<br/> - 60 - Manufacturer’s consumer discount<br/> - 62 - Due to military status<br/> - 63 - Due to work accident<br/> - 64 - Special agreement<br/> - 65 - Production error discount<br/> - 66 - New outlet discount<br/> - 67 - Sample discount<br/> - 68 - End-of-range discount<br/> - 70 - Incoterm discount<br/> - 71 - Point of sales threshold allowance<br/> - 88 - Material surcharge/deduction<br/> - 95 - Discount<br/> - 100 - Special rebate<br/> - 102 - Fixed long term<br/> - 103 - Temporary<br/> - 104 - Standard<br/> - 105 - Yearly turnover
+| reason | string | :heavy_check_mark: | <br/>The reason given in text form for the surcharge or discount at document level
 
 #### Returns
 
@@ -3411,8 +3457,9 @@ public function getDocumentLogisticsServiceCharge(
   ?float $appliedAmount,
   ?array $taxTypeCodes = null,
   ?array $taxCategoryCodes = null,
-  ?array $rateApplicablePercents = null
-): \ZugferdDocumentReader {
+  ?array $rateApplicablePercents = null,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3420,11 +3467,11 @@ public function getDocumentLogisticsServiceCharge(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| description | string | :heavy_check_mark: | Identification of the service fee
-| appliedAmount | float | :heavy_check_mark: | Amount of the service fee
-| taxTypeCodes | array | :heavy_check_mark: | Coded description of a sales tax category. Note: Fixed value = "VAT"
-| taxCategoryCodes | array | :heavy_check_mark: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| rateApplicablePercents | array | :heavy_check_mark: | The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
+| description | string | :heavy_check_mark: | <br/>Identification of the service fee
+| appliedAmount | float | :heavy_check_mark: | <br/>Amount of the service fee
+| taxTypeCodes | array | :heavy_check_mark: | <br/>Coded description of a sales tax category. Note: Fixed value = "VAT"
+| taxCategoryCodes | array | :heavy_check_mark: | <br/>Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
+| rateApplicablePercents | array | :heavy_check_mark: | <br/>The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
 
 #### Returns
 
@@ -3504,8 +3551,9 @@ _Get currently seeked payment term<br/>This controlled by firstDocumentPaymentTe
 public function getDocumentPaymentTerm(
   ?string $description,
   ?DateTime $dueDate,
-  ?string $directDebitMandateID
-): \ZugferdDocumentReader {
+  ?string $directDebitMandateID,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3513,9 +3561,9 @@ public function getDocumentPaymentTerm(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| description | string | :heavy_check_mark: | A text description of the payment terms that apply to the payment amount due (including a<br/>description of possible penalties). Note: This element can contain multiple lines and<br/>multiple conditions.
-| dueDate | DateTime | :heavy_check_mark: | The date by which payment is due Note: The payment due date reflects the net payment due<br/>date. In the case of partial payments, this indicates the first due date of a net payment.<br/>The corresponding description of more complex payment terms can be given in BT-20.
-| directDebitMandateID | string | :heavy_check_mark: | Unique identifier assigned by the payee to reference the direct debit authorization.<br/>__Note:__ Used to inform the buyer in advance about a SEPA direct debit. __Synonym:__ mandate reference for SEPA
+| description | string | :heavy_check_mark: | <br/>A text description of the payment terms that apply to the payment amount due (including a<br/>description of possible penalties). Note: This element can contain multiple lines and<br/>multiple conditions.
+| dueDate | DateTime | :heavy_check_mark: | <br/>The date by which payment is due Note: The payment due date reflects the net payment due<br/>date. In the case of partial payments, this indicates the first due date of a net payment.<br/>The corresponding description of more complex payment terms can be given in BT-20.
+| directDebitMandateID | string | :heavy_check_mark: | <br/>Unique identifier assigned by the payee to reference the direct debit authorization.<br/>__Note:__ Used to inform the buyer in advance about a SEPA direct debit. __Synonym:__ mandate reference for SEPA
 
 #### Returns
 
@@ -3536,8 +3584,9 @@ public function getDiscountTermsFromPaymentTerm(
   ?float $basisPeriodMeasureValue,
   ?string $basisPeriodMeasureUnitCode,
   ?float $basisAmount,
-  ?float $actualDiscountAmount
-): \ZugferdDocumentReader {
+  ?float $actualDiscountAmount,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3545,12 +3594,12 @@ public function getDiscountTermsFromPaymentTerm(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| calculationPercent | float | :heavy_check_mark: | Percentage of the down payment
-| basisDateTime | DateTime | :heavy_check_mark: | Due date reference date
-| basisPeriodMeasureValue | float | :heavy_check_mark: | Due period
-| basisPeriodMeasureUnitCode | string | :heavy_check_mark: | Due period, unit
-| basisAmount | float | :heavy_check_mark: | Base amount of the down payment
-| actualDiscountAmount | float | :heavy_check_mark: | Amount of the down payment
+| calculationPercent | float | :heavy_check_mark: | <br/>Percentage of the down payment
+| basisDateTime | DateTime | :heavy_check_mark: | <br/>Due date reference date
+| basisPeriodMeasureValue | float | :heavy_check_mark: | <br/>Due period
+| basisPeriodMeasureUnitCode | string | :heavy_check_mark: | <br/>Due period, unit
+| basisAmount | float | :heavy_check_mark: | <br/>Base amount of the down payment
+| actualDiscountAmount | float | :heavy_check_mark: | <br/>Amount of the down payment
 
 #### Returns
 
@@ -3606,8 +3655,9 @@ _Get general information of the current position_
 public function getDocumentPositionGenerals(
   ?string $lineid,
   ?string $lineStatusCode,
-  ?string $lineStatusReasonCode
-): \ZugferdDocumentReader {
+  ?string $lineStatusReasonCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3615,9 +3665,9 @@ public function getDocumentPositionGenerals(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineid | string | :heavy_check_mark: | A unique identifier for the relevant item within the invoice (item number)
-| lineStatusCode | string | :heavy_check_mark: | Indicates whether the invoice item contains prices that must be taken into account when<br/>calculating the invoice amount, or whether it only contains information.<br/>The following code should be used: TYPE_LINE
-| lineStatusReasonCode | string | :heavy_check_mark: | Adds the type to specify whether the invoice line is:<br/> - detail (normal position)<br/> - Subtotal<br/> - Information only<br/><br/>If the $lineStatusCode field is used, the LineStatusReasonCode field must use the following codes:<br/> - detail<br/> - grouping<br/> - information
+| lineid | string | :heavy_check_mark: | <br/>A unique identifier for the relevant item within the invoice (item number)
+| lineStatusCode | string | :heavy_check_mark: | <br/>Indicates whether the invoice item contains prices that must be taken into account when<br/>calculating the invoice amount, or whether it only contains information.<br/>The following code should be used: TYPE_LINE
+| lineStatusReasonCode | string | :heavy_check_mark: | <br/>Adds the type to specify whether the invoice line is:<br/> - detail (normal position)<br/> - Subtotal<br/> - Information only<br/><br/>If the $lineStatusCode field is used, the LineStatusReasonCode field must use the following codes:<br/> - detail<br/> - grouping<br/> - information
 
 #### Returns
 
@@ -3673,8 +3723,9 @@ _Get detailed information on the free text on the position_
 public function getDocumentPositionNote(
   ?string $content,
   ?string $contentCode,
-  ?string $subjectCode
-): \ZugferdDocumentReader {
+  ?string $subjectCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3682,9 +3733,9 @@ public function getDocumentPositionNote(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| content | string | :heavy_check_mark: | A free text that contains unstructured information that is relevant to the invoice item
-| contentCode | string | :heavy_check_mark: | Text modules agreed bilaterally, which are transmitted here as code.
-| subjectCode | string | :heavy_check_mark: | Free text for the position (code for the type)<br/>__Codelist:__ UNTDID 4451
+| content | string | :heavy_check_mark: | <br/>A free text that contains unstructured information that is relevant to the invoice item
+| contentCode | string | :heavy_check_mark: | <br/>Text modules agreed bilaterally, which are transmitted here as code.
+| subjectCode | string | :heavy_check_mark: | <br/>Free text for the position (code for the type)<br/>__Codelist:__ UNTDID 4451
 
 #### Returns
 
@@ -3705,8 +3756,9 @@ public function getDocumentPositionProductDetails(
   ?string $sellerAssignedID,
   ?string $buyerAssignedID,
   ?string $globalIDType,
-  ?string $globalID
-): \ZugferdDocumentReader {
+  ?string $globalID,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3714,12 +3766,12 @@ public function getDocumentPositionProductDetails(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | A name of the item (item name)
-| description | string | :heavy_check_mark: | A description of the item, the item description makes it possible to describe the item and its<br/>properties in more detail than is possible with the item name.
-| sellerAssignedID | string | :heavy_check_mark: | An identifier assigned to the item by the seller
-| buyerAssignedID | string | :heavy_check_mark: | An identifier assigned to the item by the buyer. The article number of the buyer is a clear,<br/>bilaterally agreed identification of the product. It can, for example, be the customer article<br/>number or the article number assigned by the manufacturer.
-| globalIDType | string | :heavy_check_mark: | The scheme for $globalID
-| globalID | string | :heavy_check_mark: | Identification of an article according to the registered scheme (Global identifier of the product,<br/>GTIN, ...)
+| name | string | :heavy_check_mark: | <br/>A name of the item (item name)
+| description | string | :heavy_check_mark: | <br/>A description of the item, the item description makes it possible to describe the item and its<br/>properties in more detail than is possible with the item name.
+| sellerAssignedID | string | :heavy_check_mark: | <br/>An identifier assigned to the item by the seller
+| buyerAssignedID | string | :heavy_check_mark: | <br/>An identifier assigned to the item by the buyer. The article number of the buyer is a clear,<br/>bilaterally agreed identification of the product. It can, for example, be the customer article<br/>number or the article number assigned by the manufacturer.
+| globalIDType | string | :heavy_check_mark: | <br/>The scheme for $globalID
+| globalID | string | :heavy_check_mark: | <br/>Identification of an article according to the registered scheme (Global identifier of the product,<br/>GTIN, ...)
 
 #### Returns
 
@@ -3745,8 +3797,9 @@ public function getDocumentPositionProductDetailsExt(
   ?string $modelID,
   ?string $batchID,
   ?string $brandName,
-  ?string $modelName
-): \ZugferdDocumentReader {
+  ?string $modelName,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3754,17 +3807,17 @@ public function getDocumentPositionProductDetailsExt(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | A name of the item (item name)
-| description | string | :heavy_check_mark: | A description of the item, the item description makes it possible to describe the item and its<br/>properties in more detail than is possible with the item name.
-| sellerAssignedID | string | :heavy_check_mark: | An identifier assigned to the item by the seller
-| buyerAssignedID | string | :heavy_check_mark: | An identifier assigned to the item by the buyer. The article number of the buyer is a clear,<br/>bilaterally agreed identification of the product. It can, for example, be the customer article<br/>number or the article number assigned by the manufacturer.
-| globalIDType | string | :heavy_check_mark: | The scheme for $globalID
-| globalID | string | :heavy_check_mark: | Identification of an article according to the registered scheme (Global identifier of the product,<br/>GTIN, ...)
-| industryAssignedID | string | :heavy_check_mark: | D assigned by the industry to the contained referenced product
-| modelID | string | :heavy_check_mark: | A unique model identifier for this product
-| batchID | string | :heavy_check_mark: | Identification of the batch (lot) of the product
-| brandName | string | :heavy_check_mark: | The brand name, expressed as text, for this product
-| modelName | string | :heavy_check_mark: | Model designation of the product
+| name | string | :heavy_check_mark: | <br/>A name of the item (item name)
+| description | string | :heavy_check_mark: | <br/>A description of the item, the item description makes it possible to describe the item and its<br/>properties in more detail than is possible with the item name.
+| sellerAssignedID | string | :heavy_check_mark: | <br/>An identifier assigned to the item by the seller
+| buyerAssignedID | string | :heavy_check_mark: | <br/>An identifier assigned to the item by the buyer. The article number of the buyer is a clear,<br/>bilaterally agreed identification of the product. It can, for example, be the customer article<br/>number or the article number assigned by the manufacturer.
+| globalIDType | string | :heavy_check_mark: | <br/>The scheme for $globalID
+| globalID | string | :heavy_check_mark: | <br/>Identification of an article according to the registered scheme (Global identifier of the product,<br/>GTIN, ...)
+| industryAssignedID | string | :heavy_check_mark: | <br/>D assigned by the industry to the contained referenced product
+| modelID | string | :heavy_check_mark: | <br/>A unique model identifier for this product
+| batchID | string | :heavy_check_mark: | <br/>Identification of the batch (lot) of the product
+| brandName | string | :heavy_check_mark: | <br/>The brand name, expressed as text, for this product
+| modelName | string | :heavy_check_mark: | <br/>Model designation of the product
 
 #### Returns
 
@@ -3782,8 +3835,9 @@ _Get details of the related buyer order position_
 public function getDocumentPositionBuyerOrderReferencedDocument(
   ?string $issuerassignedid,
   ?string $lineid,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3791,9 +3845,9 @@ public function getDocumentPositionBuyerOrderReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | An identifier issued by the buyer for a referenced order (order number)
-| lineid | string | :heavy_check_mark: | An identifier for a position within an order placed by the buyer. Note: Reference is made to the order<br/>reference at the document level.
-| issueddate | DateTime | :heavy_check_mark: | Date of order
+| issuerassignedid | string | :heavy_check_mark: | <br/>An identifier issued by the buyer for a referenced order (order number)
+| lineid | string | :heavy_check_mark: | <br/>An identifier for a position within an order placed by the buyer. Note: Reference is made to the order<br/>reference at the document level.
+| issueddate | DateTime | :heavy_check_mark: | <br/>Date of order
 
 #### Returns
 
@@ -3811,8 +3865,9 @@ _Get details of the related contract position_
 public function getDocumentPositionContractReferencedDocument(
   ?string $issuerassignedid,
   ?string $lineid,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3820,9 +3875,9 @@ public function getDocumentPositionContractReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | The contract reference should be assigned once in the context of the specific trade relationship and for a<br/>defined period of time (contract number)
-| lineid | string | :heavy_check_mark: | Identifier of the according contract position
-| issueddate | DateTime | :heavy_check_mark: | Contract date
+| issuerassignedid | string | :heavy_check_mark: | <br/>The contract reference should be assigned once in the context of the specific trade relationship and for a<br/>defined period of time (contract number)
+| lineid | string | :heavy_check_mark: | <br/>Identifier of the according contract position
+| issueddate | DateTime | :heavy_check_mark: | <br/>Contract date
 
 #### Returns
 
@@ -3884,8 +3939,9 @@ public function getDocumentPositionAdditionalReferencedDocument(
   ?string $lineid,
   ?string $name,
   ?string $reftypecode,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3893,13 +3949,13 @@ public function getDocumentPositionAdditionalReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for<br/>an object on which the invoice is based, or an identifier of the document on which the invoice is based.
-| typecode | string | :heavy_check_mark: | Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based<br/>- Code 50 "Price / sales catalog response" is used to reference the tender or the lot<br/>- Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
-| uriid | string | :heavy_check_mark: | The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resource<br/>including the primary access method intended for it, e.g. http: // or ftp: //. The location of the external document<br/>must be used if the buyer needs additional information to support the amounts billed. External documents are not part<br/>of the invoice. Access to external documents can involve certain risks.
-| lineid | string | :heavy_check_mark: | The referenced position identifier in the additional document
-| name | string | :heavy_check_mark: | A description of the document, e.g. Hourly billing, usage or consumption report, etc.
-| reftypecode | string | :heavy_check_mark: | The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the<br/>recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected<br/>from UNTDID 1153 in accordance with the code list entries.
-| issueddate | DateTime | :heavy_check_mark: | Document date
+| issuerassignedid | string | :heavy_check_mark: | <br/>The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for<br/>an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| typecode | string | :heavy_check_mark: | <br/>Type of referenced document (See codelist UNTDID 1001)<br/> - Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based<br/> - Code 50 "Price / sales catalog response" is used to reference the tender or the lot<br/> - Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
+| uriid | string | :heavy_check_mark: | <br/>The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resource<br/>including the primary access method intended for it, e.g. http: // or ftp: //. The location of the external document<br/>must be used if the buyer needs additional information to support the amounts billed. External documents are not part<br/>of the invoice. Access to external documents can involve certain risks.
+| lineid | string | :heavy_check_mark: | <br/>The referenced position identifier in the additional document
+| name | string | :heavy_check_mark: | <br/>A description of the document, e.g. Hourly billing, usage or consumption report, etc.
+| reftypecode | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the<br/>recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected<br/>from UNTDID 1153 in accordance with the code list entries.
+| issueddate | DateTime | :heavy_check_mark: | <br/>Document date
 
 #### Returns
 
@@ -3917,8 +3973,9 @@ _Get the unit price excluding sales tax before deduction of the discount on the 
 public function getDocumentPositionGrossPrice(
   ?float $amount,
   ?float $basisQuantity,
-  ?string $basisQuantityUnitCode
-): \ZugferdDocumentReader {
+  ?string $basisQuantityUnitCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -3926,9 +3983,9 @@ public function getDocumentPositionGrossPrice(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| amount | float | :heavy_check_mark: | The unit price excluding sales tax before deduction of the discount on the item price.<br/>Note: If the price is shown according to the net calculation, the price must also be shown<br/>according to the gross calculation.
-| basisQuantity | float | :heavy_check_mark: | The number of item units for which the price applies (price base quantity)
-| basisQuantityUnitCode | string | :heavy_check_mark: | The unit code of the number of item units for which the price applies (price base quantity)
+| amount | float | :heavy_check_mark: | <br/>The unit price excluding sales tax before deduction of the discount on the item price.<br/>Note: If the price is shown according to the net calculation, the price must also be shown<br/>according to the gross calculation.
+| basisQuantity | float | :heavy_check_mark: | <br/>The number of item units for which the price applies (price base quantity)
+| basisQuantityUnitCode | string | :heavy_check_mark: | <br/>The unit code of the number of item units for which the price applies (price base quantity)
 
 #### Returns
 
@@ -3993,8 +4050,9 @@ public function getDocumentPositionGrossPriceAllowanceCharge(
   ?float $sequence,
   ?float $basisQuantity,
   ?string $basisQuantityUnitCode,
-  ?string $reasonCode
-): \ZugferdDocumentReader {
+  ?string $reasonCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4002,11 +4060,11 @@ public function getDocumentPositionGrossPriceAllowanceCharge(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| actualAmount | float | :heavy_check_mark: | Discount on the item price. The total discount subtracted from the gross price to calculate the<br/>net price. Note: Only applies if the discount is given per unit and is not included in the gross price.
-| isCharge | bool | :heavy_check_mark: | Switch for surcharge/discount, if true then its an charge
-| calculationPercent | float | :heavy_check_mark: | Discount/surcharge in percent. Up to level EN16931, only the final result of the discount (ActualAmount)<br/>is transferred
-| basisAmount | float | :heavy_check_mark: | Base amount of the discount/surcharge
-| reason | string | :heavy_check_mark: | Reason for surcharge/discount (free text)
+| actualAmount | float | :heavy_check_mark: | <br/>Discount on the item price. The total discount subtracted from the gross price to calculate the<br/>net price. Note: Only applies if the discount is given per unit and is not included in the gross price.
+| isCharge | bool | :heavy_check_mark: | <br/>Switch for surcharge/discount, if true then its an charge
+| calculationPercent | float | :heavy_check_mark: | <br/>Discount/surcharge in percent. Up to level EN16931, only the final result of the discount (ActualAmount)<br/>is transferred
+| basisAmount | float | :heavy_check_mark: | <br/>Base amount of the discount/surcharge
+| reason | string | :heavy_check_mark: | <br/>Reason for surcharge/discount (free text)
 | taxTypeCode | string | :heavy_check_mark: |
 | taxCategoryCode | string | :heavy_check_mark: |
 | rateApplicablePercent | float | :heavy_check_mark: |
@@ -4031,8 +4089,9 @@ _Get detailed information on the net price of the item_
 public function getDocumentPositionNetPrice(
   ?float $amount,
   ?float $basisQuantity,
-  ?string $basisQuantityUnitCode
-): \ZugferdDocumentReader {
+  ?string $basisQuantityUnitCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4040,9 +4099,9 @@ public function getDocumentPositionNetPrice(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| amount | float | :heavy_check_mark: | Net price of the item
-| basisQuantity | float | :heavy_check_mark: | Base quantity at the item price
-| basisQuantityUnitCode | string | :heavy_check_mark: | Code of the unit of measurement of the base quantity at the item price
+| amount | float | :heavy_check_mark: | <br/>Net price of the item
+| basisQuantity | float | :heavy_check_mark: | <br/>Base quantity at the item price
+| basisQuantityUnitCode | string | :heavy_check_mark: | <br/>Code of the unit of measurement of the base quantity at the item price
 
 #### Returns
 
@@ -4063,8 +4122,9 @@ public function getDocumentPositionNetPriceTax(
   ?float $rateApplicablePercent,
   ?float $calculatedAmount,
   ?string $exemptionReason,
-  ?string $exemptionReasonCode
-): \ZugferdDocumentReader {
+  ?string $exemptionReasonCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4072,12 +4132,12 @@ public function getDocumentPositionNetPriceTax(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| categoryCode | string | :heavy_check_mark: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| typeCode | string | :heavy_check_mark: | Coded description of a sales tax category. Note: Fixed value = "VAT"
-| rateApplicablePercent | float | :heavy_check_mark: | The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
-| calculatedAmount | float | :heavy_check_mark: | The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying<br/>the amount to be taxed according to the sales tax category by the sales tax rate applicable<br/>for the sales tax category concerned
-| exemptionReason | string | :heavy_check_mark: | Reason for tax exemption (free text)
-| exemptionReasonCode | string | :heavy_check_mark: | Reason given in code form for the exemption of the amount from VAT. Note: Code list issued<br/>and maintained by the Connecting Europe Facility.
+| categoryCode | string | :heavy_check_mark: | <br/>Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
+| typeCode | string | :heavy_check_mark: | <br/>Coded description of a sales tax category. Note: Fixed value = "VAT"
+| rateApplicablePercent | float | :heavy_check_mark: | <br/>The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
+| calculatedAmount | float | :heavy_check_mark: | <br/>The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying<br/>the amount to be taxed according to the sales tax category by the sales tax rate applicable<br/>for the sales tax category concerned
+| exemptionReason | string | :heavy_check_mark: | <br/>Reason for tax exemption (free text)
+| exemptionReasonCode | string | :heavy_check_mark: | <br/>Reason given in code form for the exemption of the amount from VAT. Note: Code list issued<br/>and maintained by the Connecting Europe Facility.
 
 #### Returns
 
@@ -4098,8 +4158,9 @@ public function getDocumentPositionQuantity(
   ?float $chargeFreeQuantity,
   ?string $chargeFreeQuantityUnitCpde,
   ?float $packageQuantity,
-  ?string $packageQuantityUnitCode
-): \ZugferdDocumentReader {
+  ?string $packageQuantityUnitCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4107,12 +4168,12 @@ public function getDocumentPositionQuantity(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| billedQuantity | float | :heavy_check_mark: | The quantity of individual items (goods or services) billed in the relevant line
-| billedQuantityUnitCode | string | :heavy_check_mark: | The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from the<br/>lists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" and<br/>UN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials<br/>(with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected.<br/>It should be noted that in most cases it is not necessary for buyers and sellers to fully implement these<br/>lists in their software. Sellers only need to support the entities necessary for their goods and services;<br/>Buyers only need to verify that the units used in the invoice match those in other documents (such as in<br/>Contracts, catalogs, orders and shipping notifications) match the units used.
-| chargeFreeQuantity | float | :heavy_check_mark: | Quantity, free of charge
-| chargeFreeQuantityUnitCpde | string | :heavy_check_mark: | Unit of measure code for the quantity free of charge
-| packageQuantity | float | :heavy_check_mark: | Number of packages
-| packageQuantityUnitCode | string | :heavy_check_mark: | Unit of measure code for number of packages
+| billedQuantity | float | :heavy_check_mark: | <br/>The quantity of individual items (goods or services) billed in the relevant line
+| billedQuantityUnitCode | string | :heavy_check_mark: | <br/>The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from the<br/>lists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" and<br/>UN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials<br/>(with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected.<br/>It should be noted that in most cases it is not necessary for buyers and sellers to fully implement these<br/>lists in their software. Sellers only need to support the entities necessary for their goods and services;<br/>Buyers only need to verify that the units used in the invoice match those in other documents (such as in<br/>Contracts, catalogs, orders and shipping notifications) match the units used.
+| chargeFreeQuantity | float | :heavy_check_mark: | <br/>Quantity, free of charge
+| chargeFreeQuantityUnitCpde | string | :heavy_check_mark: | <br/>Unit of measure code for the quantity free of charge
+| packageQuantity | float | :heavy_check_mark: | <br/>Number of packages
+| packageQuantityUnitCode | string | :heavy_check_mark: | <br/>Unit of measure code for number of packages
 
 #### Returns
 
@@ -4136,7 +4197,7 @@ public function getDocumentPositionSupplyChainEvent(?DateTime $date): \ZugferdDo
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| date | DateTime | :heavy_check_mark: | Actual delivery time. In Germany, the delivery and service date is a mandatory requirement on invoices.
+| date | DateTime | :heavy_check_mark: | <br/>Actual delivery time. In Germany, the delivery and service date is a mandatory requirement on invoices.
 
 #### Returns
 
@@ -4154,8 +4215,9 @@ _Get detailed information on the associated shipping notification (on position l
 public function getDocumentPositionDespatchAdviceReferencedDocument(
   ?string $issuerassignedid,
   ?string $lineid = null,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4163,9 +4225,9 @@ public function getDocumentPositionDespatchAdviceReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | Shipping notification reference
-| lineid | string | :heavy_check_mark: | Shipping notification position reference date
-| issueddate | DateTime | :heavy_check_mark: | Shipping notification date
+| issuerassignedid | string | :heavy_check_mark: | <br/>Shipping notification reference
+| lineid | string | :heavy_check_mark: | <br/>Shipping notification position reference date
+| issueddate | DateTime | :heavy_check_mark: | <br/>Shipping notification date
 
 #### Returns
 
@@ -4183,8 +4245,9 @@ _Detailed information on the associated shipping notification (on position level
 public function getDocumentPositionReceivingAdviceReferencedDocument(
   ?string $issuerassignedid,
   ?string $lineid,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4212,8 +4275,9 @@ _Detailed information on the associated delivery note on position level_
 public function getDocumentPositionDeliveryNoteReferencedDocument(
   ?string $issuerassignedid,
   ?string $lineid,
-  ?DateTime $issueddate
-): \ZugferdDocumentReader {
+  ?DateTime $issueddate,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4282,8 +4346,9 @@ public function getDocumentPositionTax(
   ?float $rateApplicablePercent,
   ?float $calculatedAmount,
   ?string $exemptionReason,
-  ?string $exemptionReasonCode
-): \ZugferdDocumentReader {
+  ?string $exemptionReasonCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4291,12 +4356,12 @@ public function getDocumentPositionTax(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| categoryCode | string | :heavy_check_mark: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| typeCode | string | :heavy_check_mark: | Coded description of a sales tax category. Note: Fixed value = "VAT"<br/>In EN 16931 only the tax type “sales tax” with the code “VAT” is supported. If other types of tax are<br/>to be specified, such as an insurance tax or a mineral oil tax, the EXTENDED profile must be used. The<br/>code for the tax type must then be taken from the code list UNTDID 5153.
-| rateApplicablePercent | float | :heavy_check_mark: | The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the sales<br/>tax category and the category-specific sales tax rate  must correspond to one another. The value to be<br/>given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
-| calculatedAmount | float | :heavy_check_mark: | Tax amount. Information only for taxes that are not VAT.
-| exemptionReason | string | :heavy_check_mark: | Reason for tax exemption (free text)
-| exemptionReasonCode | string | :heavy_check_mark: | Reason given in code form for the exemption of the amount from VAT. Note: Code list issued<br/>and maintained by the Connecting Europe Facility.
+| categoryCode | string | :heavy_check_mark: | <br/>Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
+| typeCode | string | :heavy_check_mark: | <br/>Coded description of a sales tax category. Note: Fixed value = "VAT"<br/>In EN 16931 only the tax type “sales tax” with the code “VAT” is supported. If other types of tax are<br/>to be specified, such as an insurance tax or a mineral oil tax, the EXTENDED profile must be used. The<br/>code for the tax type must then be taken from the code list UNTDID 5153.
+| rateApplicablePercent | float | :heavy_check_mark: | <br/>The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the sales<br/>tax category and the category-specific sales tax rate  must correspond to one another. The value to be<br/>given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
+| calculatedAmount | float | :heavy_check_mark: | <br/>Tax amount. Information only for taxes that are not VAT.
+| exemptionReason | string | :heavy_check_mark: | <br/>Reason for tax exemption (free text)
+| exemptionReasonCode | string | :heavy_check_mark: | <br/>Reason given in code form for the exemption of the amount from VAT. Note: Code list issued<br/>and maintained by the Connecting Europe Facility.
 
 #### Returns
 
@@ -4322,8 +4387,8 @@ public function getDocumentPositionBillingPeriod(?DateTime $startDate, ?DateTime
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| startDate | DateTime | :heavy_check_mark: | Start of the billing period
-| endDate | DateTime | :heavy_check_mark: | End of the billing period
+| startDate | DateTime | :heavy_check_mark: | <br/>Start of the billing period
+| endDate | DateTime | :heavy_check_mark: | <br/>End of the billing period
 
 #### Returns
 
@@ -4388,8 +4453,9 @@ public function getDocumentPositionAllowanceCharge(
   ?float $sequence,
   ?float $basisQuantity,
   ?string $basisQuantityUnitCode,
-  ?string $reasonCode
-): \ZugferdDocumentReader {
+  ?string $reasonCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4397,18 +4463,18 @@ public function getDocumentPositionAllowanceCharge(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| actualAmount | float | :heavy_check_mark: | The surcharge / discount amount excluding sales tax
-| isCharge | bool | :heavy_check_mark: | Switch that indicates whether the following data refer to an allowance or a discount,<br/>true means that
-| calculationPercent | float | :heavy_check_mark: | The percentage that may be used in conjunction with the base invoice line discount<br/>amount to calculate the invoice line discount amount
-| basisAmount | float | :heavy_check_mark: | The base amount that may be used in conjunction with the invoice line discount percentage<br/>to calculate the invoice line discount amount
-| reason | string | :heavy_check_mark: | The reason given in text form for the invoice item discount/surcharge<br/><br/>__Notes__<br/> - The invoice line discount reason code (BT-140) and the invoice line discount reason<br/>   (BT-139) must show the same allowance type.<br/> - Each line item discount (BG-27) must include a corresponding line discount reason<br/>   (BT-139) or an appropriate line discount reason code (BT-140), or both.<br/> - The code for the reason for the charge at the invoice line level (BT-145) and the<br/>   reason for the invoice line discount (BT-144) must show the same discount type
-| taxTypeCode | string | :heavy_check_mark: | Not used, this is only a dummy
-| taxCategoryCode | string | :heavy_check_mark: | Not used, this is only a dummy
-| rateApplicablePercent | float | :heavy_check_mark: | Not used, this is only a dummy
-| sequence | float | :heavy_check_mark: | Not used, this is only a dummy
-| basisQuantity | float | :heavy_check_mark: | Not used, this is only a dummy
-| basisQuantityUnitCode | string | :heavy_check_mark: | Not used, this is only a dummy
-| reasonCode | string | :heavy_check_mark: | The reason given as a code for the invoice line discount<br/><br/>__Notes__<br/> - Use entries from the UNTDID 5189 code list (discounts) or the UNTDID 7161 code list<br/>   (surcharges). The invoice line discount reason code and the invoice line discount reason must<br/>   match.<br/> - In the case of a discount, the code list UNTDID 5189 must be used.<br/> - In the event of a surcharge, the code list UNTDID 7161 must be used.<br/><br/>In particular, the following codes can be used:<br/> - AA = Advertising<br/> - ABL = Additional packaging<br/> - ADR = Other services<br/> - ADT = Pick-up<br/> - FC = Freight service<br/> - FI = Financing<br/> - LA = Labelling<br/><br/>Include PEPPOL subset:<br/> - 41 - Bonus for works ahead of schedule<br/> - 42 - Other bonus<br/> - 60 - Manufacturer’s consumer discount<br/> - 62 - Due to military status<br/> - 63 - Due to work accident<br/> - 64 - Special agreement<br/> - 65 - Production error discount<br/> - 66 - New outlet discount<br/> - 67 - Sample discount<br/> - 68 - End-of-range discount<br/> - 70 - Incoterm discount<br/> - 71 - Point of sales threshold allowance<br/> - 88 - Material surcharge/deduction<br/> - 95 - Discount<br/> - 100 - Special rebate<br/> - 102 - Fixed long term<br/> - 103 - Temporary<br/> - 104 - Standard<br/> - 105 - Yearly turnover<br/><br/>Codelists: UNTDID 7161 (Complete list), UNTDID 5189 (Restricted)
+| actualAmount | float | :heavy_check_mark: | <br/>The surcharge / discount amount excluding sales tax
+| isCharge | bool | :heavy_check_mark: | <br/>Switch that indicates whether the following data refer to an allowance or a discount,<br/>true means that
+| calculationPercent | float | :heavy_check_mark: | <br/>The percentage that may be used in conjunction with the base invoice line discount<br/>amount to calculate the invoice line discount amount
+| basisAmount | float | :heavy_check_mark: | <br/>The base amount that may be used in conjunction with the invoice line discount percentage<br/>to calculate the invoice line discount amount
+| reason | string | :heavy_check_mark: | <br/>The reason given in text form for the invoice item discount/surcharge<br/><br/>__Notes__<br/> - The invoice line discount reason code (BT-140) and the invoice line discount reason<br/>   (BT-139) must show the same allowance type.<br/> - Each line item discount (BG-27) must include a corresponding line discount reason<br/>   (BT-139) or an appropriate line discount reason code (BT-140), or both.<br/> - The code for the reason for the charge at the invoice line level (BT-145) and the<br/>   reason for the invoice line discount (BT-144) must show the same discount type
+| taxTypeCode | string | :heavy_check_mark: | <br/>Not used, this is only a dummy
+| taxCategoryCode | string | :heavy_check_mark: | <br/>Not used, this is only a dummy
+| rateApplicablePercent | float | :heavy_check_mark: | <br/>Not used, this is only a dummy
+| sequence | float | :heavy_check_mark: | <br/>Not used, this is only a dummy
+| basisQuantity | float | :heavy_check_mark: | <br/>Not used, this is only a dummy
+| basisQuantityUnitCode | string | :heavy_check_mark: | <br/>Not used, this is only a dummy
+| reasonCode | string | :heavy_check_mark: | <br/>The reason given as a code for the invoice line discount<br/><br/>__Notes__<br/> - Use entries from the UNTDID 5189 code list (discounts) or the UNTDID 7161 code list<br/>   (surcharges). The invoice line discount reason code and the invoice line discount reason must<br/>   match.<br/> - In the case of a discount, the code list UNTDID 5189 must be used.<br/> - In the event of a surcharge, the code list UNTDID 7161 must be used.<br/><br/>In particular, the following codes can be used:<br/> - AA = Advertising<br/> - ABL = Additional packaging<br/> - ADR = Other services<br/> - ADT = Pick-up<br/> - FC = Freight service<br/> - FI = Financing<br/> - LA = Labelling<br/><br/>Include PEPPOL subset:<br/> - 41 - Bonus for works ahead of schedule<br/> - 42 - Other bonus<br/> - 60 - Manufacturer’s consumer discount<br/> - 62 - Due to military status<br/> - 63 - Due to work accident<br/> - 64 - Special agreement<br/> - 65 - Production error discount<br/> - 66 - New outlet discount<br/> - 67 - Sample discount<br/> - 68 - End-of-range discount<br/> - 70 - Incoterm discount<br/> - 71 - Point of sales threshold allowance<br/> - 88 - Material surcharge/deduction<br/> - 95 - Discount<br/> - 100 - Special rebate<br/> - 102 - Fixed long term<br/> - 103 - Temporary<br/> - 104 - Standard<br/> - 105 - Yearly turnover<br/><br/>Codelists: UNTDID 7161 (Complete list), UNTDID 5189 (Restricted)
 
 #### Returns
 
@@ -4429,8 +4495,9 @@ public function getDocumentPositionAllowanceCharge2(
   ?float $calculationPercent,
   ?float $basisAmount,
   ?string $reasonCode,
-  ?string $reason
-): \ZugferdDocumentReader {
+  ?string $reason,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4438,12 +4505,12 @@ public function getDocumentPositionAllowanceCharge2(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| actualAmount | float | :heavy_check_mark: | The surcharge / discount amount excluding sales tax
-| isCharge | bool | :heavy_check_mark: | Switch that indicates whether the following data refer to an allowance or a discount,<br/>true means that
-| calculationPercent | float | :heavy_check_mark: | The percentage that may be used in conjunction with the base invoice line discount<br/>amount to calculate the invoice line discount amount
-| basisAmount | float | :heavy_check_mark: | The base amount that may be used in conjunction with the invoice line discount percentage<br/>to calculate the invoice line discount amount
-| reasonCode | string | :heavy_check_mark: | The reason given as a code for the invoice line discount<br/><br/>__Notes__<br/><br/> - Use entries from the UNTDID 5189 code list (discounts) or the UNTDID 7161 code list<br/>   (surcharges). The invoice line discount reason code and the invoice line discount reason must<br/>   match.<br/> - In the case of a discount, the code list UNTDID 5189 must be used.<br/> - In the event of a surcharge, the code list UNTDID 7161 must be used.<br/><br/>In particular, the following codes can be used:<br/> - AA = Advertising<br/> - ABL = Additional packaging<br/> - ADR = Other services<br/> - ADT = Pick-up<br/> - FC = Freight service<br/> - FI = Financing<br/> - LA = Labelling<br/><br/>Include PEPPOL subset:<br/> - 41 - Bonus for works ahead of schedule<br/> - 42 - Other bonus<br/> - 60 - Manufacturer’s consumer discount<br/> - 62 - Due to military status<br/> - 63 - Due to work accident<br/> - 64 - Special agreement<br/> - 65 - Production error discount<br/> - 66 - New outlet discount<br/> - 67 - Sample discount<br/> - 68 - End-of-range discount<br/> - 70 - Incoterm discount<br/> - 71 - Point of sales threshold allowance<br/> - 88 - Material surcharge/deduction<br/> - 95 - Discount<br/> - 100 - Special rebate<br/> - 102 - Fixed long term<br/> - 103 - Temporary<br/> - 104 - Standard<br/> - 105 - Yearly turnover<br/><br/>Codelists: UNTDID 7161 (Complete list), UNTDID 5189 (Restricted)
-| reason | string | :heavy_check_mark: | The reason given in text form for the invoice item discount / surcharge<br/><br/>__Notes__<br/> - The invoice line discount reason code (BT-140) and the invoice line discount reason<br/>   (BT-139) must show the same allowance type.<br/> - Each line item discount (BG-27) must include a corresponding line discount reason<br/>   or an appropriate line discount reason code (BT-140), or both.<br/> - The code for the reason for the charge at the invoice line level (BT-145) and the<br/>   reason for the invoice line discount (BT-144) must show the same discount type
+| actualAmount | float | :heavy_check_mark: | <br/>The surcharge / discount amount excluding sales tax
+| isCharge | bool | :heavy_check_mark: | <br/>Switch that indicates whether the following data refer to an allowance or a discount,<br/>true means that
+| calculationPercent | float | :heavy_check_mark: | <br/>The percentage that may be used in conjunction with the base invoice line discount<br/>amount to calculate the invoice line discount amount
+| basisAmount | float | :heavy_check_mark: | <br/>The base amount that may be used in conjunction with the invoice line discount percentage<br/>to calculate the invoice line discount amount
+| reasonCode | string | :heavy_check_mark: | <br/>The reason given as a code for the invoice line discount<br/><br/>__Notes__<br/><br/> - Use entries from the UNTDID 5189 code list (discounts) or the UNTDID 7161 code list<br/>   (surcharges). The invoice line discount reason code and the invoice line discount reason must<br/>   match.<br/> - In the case of a discount, the code list UNTDID 5189 must be used.<br/> - In the event of a surcharge, the code list UNTDID 7161 must be used.<br/><br/>In particular, the following codes can be used:<br/> - AA = Advertising<br/> - ABL = Additional packaging<br/> - ADR = Other services<br/> - ADT = Pick-up<br/> - FC = Freight service<br/> - FI = Financing<br/> - LA = Labelling<br/><br/>Include PEPPOL subset:<br/> - 41 - Bonus for works ahead of schedule<br/> - 42 - Other bonus<br/> - 60 - Manufacturer’s consumer discount<br/> - 62 - Due to military status<br/> - 63 - Due to work accident<br/> - 64 - Special agreement<br/> - 65 - Production error discount<br/> - 66 - New outlet discount<br/> - 67 - Sample discount<br/> - 68 - End-of-range discount<br/> - 70 - Incoterm discount<br/> - 71 - Point of sales threshold allowance<br/> - 88 - Material surcharge/deduction<br/> - 95 - Discount<br/> - 100 - Special rebate<br/> - 102 - Fixed long term<br/> - 103 - Temporary<br/> - 104 - Standard<br/> - 105 - Yearly turnover<br/><br/>Codelists: UNTDID 7161 (Complete list), UNTDID 5189 (Restricted)
+| reason | string | :heavy_check_mark: | <br/>The reason given in text form for the invoice item discount / surcharge<br/><br/>__Notes__<br/> - The invoice line discount reason code (BT-140) and the invoice line discount reason<br/>   (BT-139) must show the same allowance type.<br/> - Each line item discount (BG-27) must include a corresponding line discount reason<br/>   or an appropriate line discount reason code (BT-140), or both.<br/> - The code for the reason for the charge at the invoice line level (BT-145) and the<br/>   reason for the invoice line discount (BT-144) must show the same discount type
 
 #### Returns
 
@@ -4460,8 +4527,9 @@ _Get detailed information on item totals_
 ```php
 public function getDocumentPositionLineSummation(
   ?float $lineTotalAmount,
-  ?float $totalAllowanceChargeAmount
-): \ZugferdDocumentReader {
+  ?float $totalAllowanceChargeAmount,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4469,8 +4537,8 @@ public function getDocumentPositionLineSummation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineTotalAmount | float | :heavy_check_mark: | The total amount of the invoice item.<br/>__Note:__ This is the "net" amount, that is, excluding sales tax, but including all surcharges<br/>and discounts applicable to the item level, as well as other taxes.
-| totalAllowanceChargeAmount | float | :heavy_check_mark: | Total amount of item surcharges and discounts
+| lineTotalAmount | float | :heavy_check_mark: | <br/>The total amount of the invoice item.<br/>__Note:__ This is the "net" amount, that is, excluding sales tax, but including all surcharges<br/>and discounts applicable to the item level, as well as other taxes.
+| totalAllowanceChargeAmount | float | :heavy_check_mark: | <br/>Total amount of item surcharges and discounts
 
 #### Returns
 
@@ -4530,8 +4598,9 @@ public function getDocumentPositionProductCharacteristic(
   ?string $value,
   ?string $typecode,
   ?float $valueMeasure,
-  ?string $valueMeasureUnitCode
-): \ZugferdDocumentReader {
+  ?string $valueMeasureUnitCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4539,11 +4608,11 @@ public function getDocumentPositionProductCharacteristic(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| description | string | :heavy_check_mark: | The name of the attribute or property of the product such as "Colour"
-| value | string | :heavy_check_mark: | The value of the attribute or property of the product such as "Red"
-| typecode | string | :heavy_check_mark: | Type of product property (code). The codes must be taken from the<br/>UNTDID 6313 codelist. Available only in the Extended-Profile
-| valueMeasure | float | :heavy_check_mark: | Value of the product property (numerical measurand)
-| valueMeasureUnitCode | string | :heavy_check_mark: | Unit of measurement of the measurand<br/>- Codeliste: Rec. N°20 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>  beide Listen kombiniert anzuwenden sind.<br/>- Codeliste: Rec. N°21 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>  beide Listen kombiniert anzuwenden sind.
+| description | string | :heavy_check_mark: | <br/>The name of the attribute or property of the product such as "Colour"
+| value | string | :heavy_check_mark: | <br/>The value of the attribute or property of the product such as "Red"
+| typecode | string | :heavy_check_mark: | <br/>Type of product property (code). The codes must be taken from the<br/>UNTDID 6313 codelist. Available only in the Extended-Profile
+| valueMeasure | float | :heavy_check_mark: | <br/>Value of the product property (numerical measurand)
+| valueMeasureUnitCode | string | :heavy_check_mark: | <br/>Unit of measurement of the measurand<br/> - Codeliste: Rec. N°20 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>   beide Listen kombiniert anzuwenden sind.<br/> - Codeliste: Rec. N°21 Vollständige Liste, In Recommendation N°20 Intro 2.a ist beschrieben, dass<br/>   beide Listen kombiniert anzuwenden sind.
 
 #### Returns
 
@@ -4600,8 +4669,9 @@ public function getDocumentPositionProductClassification(
   ?string $classCode,
   ?string $className,
   ?string $listID,
-  ?string $listVersionID
-): \ZugferdDocumentReader {
+  ?string $listVersionID,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4609,10 +4679,10 @@ public function getDocumentPositionProductClassification(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| classCode | string | :heavy_check_mark: | A code for classifying the item by type or nature or essence or condition.<br/>__Note__: Classification codes are used to group similar items for different purposes, such as public<br/>procurement (using the Common Procurement Vocabulary [CPV]), e-commerce (UNSPSC), etc.
-| className | string | :heavy_check_mark: | Classification name
-| listID | string | :heavy_check_mark: | The identifier for the identification scheme of the identifier of the article classification<br/>__Note__: The identification scheme must be selected from the entries from UNTDID 7143.
-| listVersionID | string | :heavy_check_mark: | The version of the identification scheme
+| classCode | string | :heavy_check_mark: | <br/>A code for classifying the item by type or nature or essence or condition.<br/>__Note__: Classification codes are used to group similar items for different purposes, such as public<br/>procurement (using the Common Procurement Vocabulary [CPV]), e-commerce (UNSPSC), etc.
+| className | string | :heavy_check_mark: | <br/>Classification name
+| listID | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the identifier of the article classification<br/>__Note__: The identification scheme must be selected from the entries from UNTDID 7143.
+| listVersionID | string | :heavy_check_mark: | <br/>The version of the identification scheme
 
 #### Returns
 
@@ -4672,8 +4742,9 @@ public function getDocumentPositionReferencedProduct(
   ?string $buyerAssignedID,
   ?array $globalID,
   ?float $unitQuantity,
-  ?string $unitCode
-): \ZugferdDocumentReader {
+  ?string $unitCode,
+): \ZugferdDocumentReader
+{
 }
 
 ```
@@ -4681,13 +4752,13 @@ public function getDocumentPositionReferencedProduct(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :heavy_check_mark: | Item name
-| description | string | :heavy_check_mark: | Item description
-| sellerAssignedID | string | :heavy_check_mark: | Item number of the seller
-| buyerAssignedID | string | :heavy_check_mark: | Item number of the buyer<br/>__Note__: The identifier of the product is a unique, bilaterally agreed identification of the<br/>product. It can, for example, be the customer article number or the article number assigned by<br/>the manufacturer.
-| globalID | array | :heavy_check_mark: | Array of the global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| unitQuantity | float | :heavy_check_mark: | Included quantity
-| unitCode | string | :heavy_check_mark: | Unit of measurement of the included quantity
+| name | string | :heavy_check_mark: | <br/>Item name
+| description | string | :heavy_check_mark: | <br/>Item description
+| sellerAssignedID | string | :heavy_check_mark: | <br/>Item number of the seller
+| buyerAssignedID | string | :heavy_check_mark: | <br/>Item number of the buyer<br/>__Note__: The identifier of the product is a unique, bilaterally agreed identification of the<br/>product. It can, for example, be the customer article number or the article number assigned by<br/>the manufacturer.
+| globalID | array | :heavy_check_mark: | <br/>Array of the global ids indexed by the identification scheme. The identification scheme results<br/>from the list published by the ISO/IEC 6523 Maintenance Agency. In particular, the following scheme<br/>codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| unitQuantity | float | :heavy_check_mark: | <br/>Included quantity
+| unitCode | string | :heavy_check_mark: | <br/>Unit of measurement of the included quantity
 
 #### Returns
 
@@ -4764,7 +4835,9 @@ _Deserialize XML content to internal invoice object_
 #### Signature
 
 ```php
-public function deserialize(mixed $xmlContent): \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice
+public function deserialize(
+  mixed $xmlContent,
+): \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice
 {
 }
 

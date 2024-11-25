@@ -15,8 +15,9 @@ _No summary available._
 ```php
 public static function fromPdfFile(
   horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
-  string $pdfFileName
-): void {
+  string $pdfFileName,
+): void
+{
 }
 
 ```
@@ -38,8 +39,9 @@ _No summary available._
 ```php
 public static function fromPdfString(
   horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
-  string $pdfContent
-): void {
+  string $pdfContent,
+): void
+{
 }
 
 ```
@@ -68,8 +70,8 @@ public function __construct(horstoeko\zugferd\ZugferdDocumentBuilder $documentBu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: | The instance of the document builder. Needed to get the XML data
-| pdfData | string | :x: | The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by a ERP system)
+| documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: | <br/>The instance of the document builder. Needed to get the XML data
+| pdfData | string | :x: | <br/>The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by a ERP system)
 
 ### generateDocument
 
@@ -108,7 +110,7 @@ public function saveDocument(string $toFilename): static
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| toFilename | string | :x: | The full qualified filename to which the generated PDF (with attachment)<br/>is stored
+| toFilename | string | :x: | <br/>The full qualified filename to which the generated PDF (with attachment)<br/>is stored
 
 #### Returns
 
@@ -180,7 +182,7 @@ public function setAdditionalCreatorTool(string $additionalCreatorTool): static
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| additionalCreatorTool | string | :x: | The name of the creator
+| additionalCreatorTool | string | :x: | <br/>The name of the creator
 
 #### Returns
 
@@ -317,8 +319,9 @@ _Attach an additional file to PDF. The file that is specified in $fullFilename<b
 public function attachAdditionalFileByRealFile(
   string $fullFilename,
   string $displayName = '',
-  string $relationshipType = ''
-): static {
+  string $relationshipType = '',
+): static
+{
 }
 
 ```
@@ -347,8 +350,9 @@ public function attachAdditionalFileByContent(
   string $content,
   string $filename,
   string $displayName = '',
-  string $relationshipType = ''
-): static {
+  string $relationshipType = '',
+): static
+{
 }
 
 ```
