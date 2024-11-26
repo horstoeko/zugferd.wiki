@@ -38,8 +38,9 @@ public function doCreateInvoice(
   string $invoiceNo,
   DateTime $invoiceDate,
   string $currency,
-  ?string $invoiceNoReferenceq = null
-): \ZugferdQuickDescriptor {
+  ?string $invoiceNoReferenceq = null,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -47,10 +48,10 @@ public function doCreateInvoice(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| invoiceNo | string | :x: | The document no issued by the seller
-| invoiceDate | DateTime | :x: | The date when the document was issued by the seller
-| currency | string | :x: | The code for the invoice currency
-| invoiceNoReferenceq | string | :heavy_check_mark: | Intended use for payment. If null the number of the invoice is used
+| invoiceNo | string | :x: | <br/>The document no issued by the seller
+| invoiceDate | DateTime | :x: | <br/>The date when the document was issued by the seller
+| currency | string | :x: | <br/>The code for the invoice currency
+| invoiceNoReferenceq | string | :heavy_check_mark: | <br/>Intended use for payment. If null the number of the invoice is used
 
 #### Returns
 
@@ -69,8 +70,9 @@ public function doCreateCreditMemo(
   string $creditMemoNo,
   DateTime $invoiceDate,
   string $currency,
-  string $creditMemoNoReference = ''
-): \ZugferdQuickDescriptor {
+  string $creditMemoNoReference = '',
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -78,10 +80,10 @@ public function doCreateCreditMemo(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| creditMemoNo | string | :x: | The document no issued by the seller
-| invoiceDate | DateTime | :x: | The date when the document was issued by the seller
-| currency | string | :x: | The code for the invoice currency
-| creditMemoNoReference | string | :x: | Intended use for refund. If null the number of the credit memo is used
+| creditMemoNo | string | :x: | <br/>The document no issued by the seller
+| invoiceDate | DateTime | :x: | <br/>The date when the document was issued by the seller
+| currency | string | :x: | <br/>The code for the invoice currency
+| creditMemoNoReference | string | :x: | <br/>Intended use for refund. If null the number of the credit memo is used
 
 #### Returns
 
@@ -105,8 +107,8 @@ public function doSetPaymentTerms(string $description, ?DateTime $dueDate = null
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| description | string | :x: | A text description of the payment terms that apply to the payment amount due (including a<br/>description of possible penalties). Note: This element can contain multiple lines and<br/>multiple conditions.
-| dueDate | DateTime | :heavy_check_mark: | The date by which payment is due Note: The payment due date reflects the net payment due<br/>date. In the case of partial payments, this indicates the first due date of a net payment.<br/>The corresponding description of more complex payment terms can be given in BT-20.
+| description | string | :x: | <br/>A text description of the payment terms that apply to the payment amount due (including a<br/>description of possible penalties). Note: This element can contain multiple lines and<br/>multiple conditions.
+| dueDate | DateTime | :heavy_check_mark: | <br/>The date by which payment is due Note: The payment due date reflects the net payment due<br/>date. In the case of partial payments, this indicates the first due date of a net payment.<br/>The corresponding description of more complex payment terms can be given in BT-20.
 
 #### Returns
 
@@ -132,8 +134,8 @@ public function doSetPaymentMeansForDebitTransfer(bool $isSEPA, string $buyerIba
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| isSEPA | bool | :x: | Is it a SEPA transaction or not
-| buyerIban | string | :x: | Direct debit: ID of the account to be debited
+| isSEPA | bool | :x: | <br/>Is it a SEPA transaction or not
+| buyerIban | string | :x: | <br/>Direct debit: ID of the account to be debited
 
 #### Returns
 
@@ -155,8 +157,9 @@ public function doSetPaymentMeansForCreditTransfer(
   string $payeeIban,
   ?string $payeeAccountName = null,
   ?string $payeePropId = null,
-  ?string $payeeBic = null
-): \ZugferdQuickDescriptor {
+  ?string $payeeBic = null,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -164,11 +167,11 @@ public function doSetPaymentMeansForCreditTransfer(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| isSEPA | bool | :x: | Is it a SEPA transaction or not
-| payeeIban | string | :x: | Transfer: A unique identifier for the financial account held with a payment service provider to which<br/>the payment should be made, e.g. Use an IBAN (in the case of a SEPA payment) for a national ProprietaryID<br/>account number
-| payeeAccountName | string | :heavy_check_mark: | The name of the payment account held with a payment service provider to which the payment should be made.<br/>Information only required if different from the name of the payee / seller
-| payeePropId | string | :heavy_check_mark: | National account number (not for SEPA)
-| payeeBic | string | :heavy_check_mark: | Seller's banking institution, An identifier for the payment service provider with whom the payment account<br/>is managed, such as the BIC or a national bank code, if required. No identification scheme is to be used.
+| isSEPA | bool | :x: | <br/>Is it a SEPA transaction or not
+| payeeIban | string | :x: | <br/>Transfer: A unique identifier for the financial account held with a payment service provider to which<br/>the payment should be made, e.g. Use an IBAN (in the case of a SEPA payment) for a national ProprietaryID<br/>account number
+| payeeAccountName | string | :heavy_check_mark: | <br/>The name of the payment account held with a payment service provider to which the payment should be made.<br/>Information only required if different from the name of the payee / seller
+| payeePropId | string | :heavy_check_mark: | <br/>National account number (not for SEPA)
+| payeeBic | string | :heavy_check_mark: | <br/>Seller's banking institution, An identifier for the payment service provider with whom the payment account<br/>is managed, such as the BIC or a national bank code, if required. No identification scheme is to be used.
 
 #### Returns
 
@@ -186,8 +189,9 @@ _Set payment means to "Bank Card"_
 public function doSetPaymentMeansForBankCard(
   string $cardType,
   string $cardId,
-  string $cardHolderName
-): \ZugferdQuickDescriptor {
+  string $cardHolderName,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -195,9 +199,9 @@ public function doSetPaymentMeansForBankCard(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| cardType | string | :x: | The type of the card
-| cardId | string | :x: | The primary account number (PAN) to which the card used for payment belongs. In accordance with card<br/>payment security standards, an invoice should never contain a full payment card master account number.<br/>The following specification of the PCI Security Standards Council currently applies: The first 6 and<br/>last 4 digits at most are to be displayed
-| cardHolderName | string | :x: | Name of the payment card holder
+| cardType | string | :x: | <br/>The type of the card
+| cardId | string | :x: | <br/>The primary account number (PAN) to which the card used for payment belongs. In accordance with card<br/>payment security standards, an invoice should never contain a full payment card master account number.<br/>The following specification of the PCI Security Standards Council currently applies: The first 6 and<br/>last 4 digits at most are to be displayed
+| cardHolderName | string | :x: | <br/>Name of the payment card holder
 
 #### Returns
 
@@ -215,8 +219,9 @@ _Set payment means to "Credit Card"_
 public function doSetPaymentMeansForCreditCard(
   string $cardType,
   string $cardId,
-  string $cardHolderName
-): \ZugferdQuickDescriptor {
+  string $cardHolderName,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -224,9 +229,9 @@ public function doSetPaymentMeansForCreditCard(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| cardType | string | :x: | The type of the card
-| cardId | string | :x: | The primary account number (PAN) to which the card used for payment belongs. In accordance with card<br/>payment security standards, an invoice should never contain a full payment card master account number.<br/>The following specification of the PCI Security Standards Council currently applies: The first 6 and<br/>last 4 digits at most are to be displayed
-| cardHolderName | string | :x: | Name of the payment card holder
+| cardType | string | :x: | <br/>The type of the card
+| cardId | string | :x: | <br/>The primary account number (PAN) to which the card used for payment belongs. In accordance with card<br/>payment security standards, an invoice should never contain a full payment card master account number.<br/>The following specification of the PCI Security Standards Council currently applies: The first 6 and<br/>last 4 digits at most are to be displayed
+| cardHolderName | string | :x: | <br/>Name of the payment card holder
 
 #### Returns
 
@@ -244,8 +249,9 @@ _Set payment means to "Debit Card"_
 public function doSetPaymentMeansForDebitCard(
   string $cardType,
   string $cardId,
-  string $cardHolderName
-): \ZugferdQuickDescriptor {
+  string $cardHolderName,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -253,9 +259,9 @@ public function doSetPaymentMeansForDebitCard(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| cardType | string | :x: | The type of the card
-| cardId | string | :x: | The primary account number (PAN) to which the card used for payment belongs. In accordance with card<br/>payment security standards, an invoice should never contain a full payment card master account number.<br/>The following specification of the PCI Security Standards Council currently applies: The first 6 and<br/>last 4 digits at most are to be displayed
-| cardHolderName | string | :x: | Name of the payment card holder
+| cardType | string | :x: | <br/>The type of the card
+| cardId | string | :x: | <br/>The primary account number (PAN) to which the card used for payment belongs. In accordance with card<br/>payment security standards, an invoice should never contain a full payment card master account number.<br/>The following specification of the PCI Security Standards Council currently applies: The first 6 and<br/>last 4 digits at most are to be displayed
+| cardHolderName | string | :x: | <br/>Name of the payment card holder
 
 #### Returns
 
@@ -273,8 +279,9 @@ _Add note to the document_
 public function doAddNote(
   string $note,
   ?string $subjectCode = null,
-  ?string $contentCode = null
-): \ZugferdQuickDescriptor {
+  ?string $contentCode = null,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -282,9 +289,9 @@ public function doAddNote(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| note | string | :x: | Free text on the invoice
-| subjectCode | string | :heavy_check_mark: | Code to qualify the free text for the invoice
-| contentCode | string | :heavy_check_mark: | Free text at document level
+| note | string | :x: | <br/>Free text on the invoice
+| subjectCode | string | :heavy_check_mark: | <br/>Code to qualify the free text for the invoice
+| contentCode | string | :heavy_check_mark: | <br/>Free text at document level
 
 #### Returns
 
@@ -308,8 +315,8 @@ public function doSetBuyerOrderReferenceDocument(string $orderNo, DateTime $orde
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| orderNo | string | :x: | An identifier issued by the buyer for a referenced order (order number)
-| orderDate | DateTime | :x: | Date of order
+| orderNo | string | :x: | <br/>An identifier issued by the buyer for a referenced order (order number)
+| orderDate | DateTime | :x: | <br/>Date of order
 
 #### Returns
 
@@ -332,8 +339,9 @@ public function doAddAdditionalReferencedDocument(
   ?string $typeCode = null,
   ?string $name = null,
   ?string $referenceTypeCode = null,
-  ?string $filename = null
-): \ZugferdQuickDescriptor {
+  ?string $filename = null,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -341,12 +349,12 @@ public function doAddAdditionalReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerAssignedID | string | :x: | The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for<br/>an object on which the invoice is based, or an identifier of the document on which the invoice is based.
-| issueDateTime | DateTime | :heavy_check_mark: | Document date
-| typeCode | string | :heavy_check_mark: | Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based<br/>- Code 50 "Price / sales catalog response" is used to reference the tender or the lot<br/>- Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
-| name | string | :heavy_check_mark: | A description of the document, e.g. Hourly billing, usage or consumption report, etc.
-| referenceTypeCode | string | :heavy_check_mark: | The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the<br/>recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected<br/>from UNTDID 1153 in accordance with the code list entries.
-| filename | string | :heavy_check_mark: | Contains a file name of an attachment document embedded as a binary object
+| issuerAssignedID | string | :x: | <br/>The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for<br/>an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| issueDateTime | DateTime | :heavy_check_mark: | <br/>Document date
+| typeCode | string | :heavy_check_mark: | <br/>Type of referenced document (See codelist UNTDID 1001)<br/> - Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based<br/> - Code 50 "Price / sales catalog response" is used to reference the tender or the lot<br/> - Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
+| name | string | :heavy_check_mark: | <br/>A description of the document, e.g. Hourly billing, usage or consumption report, etc.
+| referenceTypeCode | string | :heavy_check_mark: | <br/>The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the<br/>recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected<br/>from UNTDID 1153 in accordance with the code list entries.
+| filename | string | :heavy_check_mark: | <br/>Contains a file name of an attachment document embedded as a binary object
 
 #### Returns
 
@@ -365,8 +373,9 @@ ___Notes__<br/>- This is only available in the EXTENDED profile_
 ```php
 public function doSetDeliveryNoteReferenceDocument(
   string $deliveryNoteNo,
-  DateTime $deliveryNoteDate
-): \ZugferdQuickDescriptor {
+  DateTime $deliveryNoteDate,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -374,8 +383,8 @@ public function doSetDeliveryNoteReferenceDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| deliveryNoteNo | string | :x: | Delivery receipt number
-| deliveryNoteDate | DateTime | :x: | Delivery receipt date
+| deliveryNoteNo | string | :x: | <br/>Delivery receipt number
+| deliveryNoteDate | DateTime | :x: | <br/>Delivery receipt date
 
 #### Returns
 
@@ -401,8 +410,8 @@ public function doSetInvoiceReferencedDocument(string $id, ?DateTime $issueDateT
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | Number of the previous invoice
-| issueDateTime | DateTime | :heavy_check_mark: | Date of the previous invoice
+| id | string | :x: | <br/>Number of the previous invoice
+| issueDateTime | DateTime | :heavy_check_mark: | <br/>Date of the previous invoice
 
 #### Returns
 
@@ -426,8 +435,32 @@ public function doSetSpecifiedProcuringProject(string $id, string $name): \Zugfe
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | Project Data
-| name | string | :x: | Project Name
+| id | string | :x: | <br/>Project Data
+| name | string | :x: | <br/>Project Name
+
+#### Returns
+
+Returns a value of type __\ZugferdQuickDescriptor__
+
+### doSetSupplyChainEvent
+
+#### Summary
+
+_Set detailed information on the actual delivery_
+
+#### Signature
+
+```php
+public function doSetSupplyChainEvent(?DateTime $date): \ZugferdQuickDescriptor
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| date | DateTime | :heavy_check_mark: | __BT-72, From BASIC WL__ Actual delivery time
 
 #### Returns
 
@@ -451,8 +484,9 @@ public function doSetBuyer(
   ?string $buyerReference = null,
   ?string $id = null,
   ?string $globalID = null,
-  ?string $globalIDscheme = null
-): \ZugferdQuickDescriptor {
+  ?string $globalIDscheme = null,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -460,15 +494,15 @@ public function doSetBuyer(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | The full name of the buyer
-| postcode | string | :x: | Identifier for a group of properties, such as a zip code
-| city | string | :x: | Usual name of the city or municipality in which the buyers address is located
-| street | string | :x: | The main line in the buyers address. This is usually the street name and house number or<br/>the post office box
-| country | string | :x: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| buyerReference | string | :heavy_check_mark: | An identifier assigned by the buyer and used for internal routing
-| id | string | :heavy_check_mark: | An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be<br/>assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given,<br/>it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
-| globalID | string | :heavy_check_mark: | The buyers's identifier identification scheme is an identifier uniquely assigned to a buyer by a<br/>global registration organization.
-| globalIDscheme | string | :heavy_check_mark: | If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
+| name | string | :x: | <br/>The full name of the buyer
+| postcode | string | :x: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :x: | <br/>Usual name of the city or municipality in which the buyers address is located
+| street | string | :x: | <br/>The main line in the buyers address. This is usually the street name and house number or<br/>the post office box
+| country | string | :x: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| buyerReference | string | :heavy_check_mark: | <br/>An identifier assigned by the buyer and used for internal routing
+| id | string | :heavy_check_mark: | <br/>An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be<br/>assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given,<br/>it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
+| globalID | string | :heavy_check_mark: | <br/>The buyers's identifier identification scheme is an identifier uniquely assigned to a buyer by a<br/>global registration organization.
+| globalIDscheme | string | :heavy_check_mark: | <br/>If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
 #### Returns
 
@@ -488,8 +522,9 @@ public function doSetBuyerContact(
   ?string $orgunit = null,
   ?string $emailAddress = null,
   ?string $phoneno = null,
-  ?string $faxno = null
-): \ZugferdQuickDescriptor {
+  ?string $faxno = null,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -497,11 +532,11 @@ public function doSetBuyerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | Contact point for a legal entity, such as a personal name of the contact person
-| orgunit | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| emailAddress | string | :heavy_check_mark: | Detailed information on the buyer's phone number
-| phoneno | string | :heavy_check_mark: | Detailed information on the buyer's phone number
-| faxno | string | :heavy_check_mark: | Detailed information on the buyer's fax number
+| name | string | :x: | <br/>Contact point for a legal entity, such as a personal name of the contact person
+| orgunit | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| emailAddress | string | :heavy_check_mark: | <br/>Detailed information on the buyer's phone number
+| phoneno | string | :heavy_check_mark: | <br/>Detailed information on the buyer's phone number
+| faxno | string | :heavy_check_mark: | <br/>Detailed information on the buyer's fax number
 
 #### Returns
 
@@ -527,8 +562,8 @@ public function doAddBuyerTaxRegistration(string $no, string $schemeID): \Zugfer
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| no | string | :x: | Tax number of the buyers
-| schemeID | string | :x: | Tax number of the buyers or sales tax identification number of the (FC = Tax number, VA = Sales tax number)
+| no | string | :x: | <br/>Tax number of the buyers
+| schemeID | string | :x: | <br/>Tax number of the buyers or sales tax identification number of the (FC = Tax number, VA = Sales tax number)
 
 #### Returns
 
@@ -576,8 +611,9 @@ public function doSetSeller(
   string $country,
   ?string $id = null,
   ?string $globalID = null,
-  ?string $globalIDscheme = null
-): \ZugferdQuickDescriptor {
+  ?string $globalIDscheme = null,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -585,14 +621,14 @@ public function doSetSeller(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | The full formal name under which the seller is registered in the<br/>National Register of Legal Entities, Taxable Person or otherwise acting as person(s)
-| postcode | string | :x: | Identifier for a group of properties, such as a zip code
-| city | string | :x: | Usual name of the city or municipality in which the seller's address is located
-| street | string | :x: | The main line in the sellers address. This is usually the street name and house number or<br/>the post office box
-| country | string | :x: | Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
-| id | string | :heavy_check_mark: | An identifier of the seller. In many systems, seller identification<br/>is key information. Multiple seller IDs can be assigned or specified. They can be differentiated<br/>by using different identification schemes. If no scheme is given, it should be known to the buyer<br/>and seller, e.g. a previously exchanged, buyer-assigned identifier of the seller
-| globalID | string | :heavy_check_mark: | The seller's identifier identification scheme is an identifier uniquely assigned to a seller by a<br/>global registration organization.
-| globalIDscheme | string | :heavy_check_mark: | If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
+| name | string | :x: | <br/>The full formal name under which the seller is registered in the<br/>National Register of Legal Entities, Taxable Person or otherwise acting as person(s)
+| postcode | string | :x: | <br/>Identifier for a group of properties, such as a zip code
+| city | string | :x: | <br/>Usual name of the city or municipality in which the seller's address is located
+| street | string | :x: | <br/>The main line in the sellers address. This is usually the street name and house number or<br/>the post office box
+| country | string | :x: | <br/>Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax<br/>is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the<br/>representation of names of countries and their subdivisions”
+| id | string | :heavy_check_mark: | <br/>An identifier of the seller. In many systems, seller identification<br/>is key information. Multiple seller IDs can be assigned or specified. They can be differentiated<br/>by using different identification schemes. If no scheme is given, it should be known to the buyer<br/>and seller, e.g. a previously exchanged, buyer-assigned identifier of the seller
+| globalID | string | :heavy_check_mark: | <br/>The seller's identifier identification scheme is an identifier uniquely assigned to a seller by a<br/>global registration organization.
+| globalIDscheme | string | :heavy_check_mark: | <br/>If the identifier is used for the identification scheme, it must be selected from the entries in<br/>the list published by the ISO / IEC 6523 Maintenance Agency.
 
 #### Returns
 
@@ -612,8 +648,9 @@ public function doSetSellerContact(
   ?string $orgunit = null,
   ?string $emailAddress = null,
   ?string $phoneno = null,
-  ?string $faxno = null
-): \ZugferdQuickDescriptor {
+  ?string $faxno = null,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -621,11 +658,11 @@ public function doSetSellerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | Contact point for a legal entity, such as a personal name of the contact person
-| orgunit | string | :heavy_check_mark: | Contact point for a legal entity, such as a name of the department or office
-| emailAddress | string | :heavy_check_mark: | Detailed information on the seller's phone number
-| phoneno | string | :heavy_check_mark: | Detailed information on the seller's phone number
-| faxno | string | :heavy_check_mark: | Detailed information on the seller's fax number
+| name | string | :x: | <br/>Contact point for a legal entity, such as a personal name of the contact person
+| orgunit | string | :heavy_check_mark: | <br/>Contact point for a legal entity, such as a name of the department or office
+| emailAddress | string | :heavy_check_mark: | <br/>Detailed information on the seller's phone number
+| phoneno | string | :heavy_check_mark: | <br/>Detailed information on the seller's phone number
+| faxno | string | :heavy_check_mark: | <br/>Detailed information on the seller's fax number
 
 #### Returns
 
@@ -651,8 +688,8 @@ public function doAddSellerTaxRegistration(string $no, string $schemeID): \Zugfe
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| no | string | :x: | Tax number of the seller
-| schemeID | string | :x: | Tax number of the seller or sales tax identification number of the (FC = Tax number, VA = Sales tax number)
+| no | string | :x: | <br/>Tax number of the seller
+| schemeID | string | :x: | <br/>Tax number of the seller or sales tax identification number of the (FC = Tax number, VA = Sales tax number)
 
 #### Returns
 
@@ -701,8 +738,8 @@ public function doAddTradeLineCommentItem(string $lineId, string $comment): \Zug
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineId | string | :x: | A unique identifier for the relevant item within the invoice (item number)
-| comment | string | :x: | A free text that contains unstructured information that is relevant to the invoice item
+| lineId | string | :x: | <br/>A unique identifier for the relevant item within the invoice (item number)
+| comment | string | :x: | <br/>A free text that contains unstructured information that is relevant to the invoice item
 
 #### Returns
 
@@ -727,8 +764,9 @@ public function doAddTradeLineItem(
   string $allowanceChargeReason,
   string $taxCategoryCode,
   string $taxTypeCode,
-  float $taxPercent
-): \ZugferdQuickDescriptor {
+  float $taxPercent,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -736,16 +774,16 @@ public function doAddTradeLineItem(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineId | string | :x: | A unique identifier for the relevant item within the invoice (item number)
-| productName | string | :x: | A name of the item (item name)
-| unitPrice | float | :x: | Net price of the item
-| quantity | float | :x: | The quantity of individual items (goods or services) billed in the relevant line
-| unitCode | string | :x: | The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from the<br/>lists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" and<br/>UN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials<br/>(with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected.<br/>It should be noted that in most cases it is not necessary for buyers and sellers to fully implement these<br/>lists in their software. Sellers only need to support the entities necessary for their goods and services;<br/>Buyers only need to verify that the units used in the invoice match those in other documents (such as in<br/>Contracts, catalogs, orders and shipping notifications) match the units used.
-| allowanceChargeAmount | float | :x: | The surcharge/discount amount excluding sales tax. If negative then its an allowance, if positive then<br/>it's a charge
-| allowanceChargeReason | string | :x: | The reason given in text form for the invoice item discount/surcharge
-| taxCategoryCode | string | :x: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| taxTypeCode | string | :x: | In EN 16931 only the tax type “sales tax” with the code “VAT” is supported. Should other types of tax be<br/>specified, such as an insurance tax or a mineral oil tax the EXTENDED profile must be used. The code for<br/>the tax type must then be taken from the code list UNTDID 5153.
-| taxPercent | float | :x: | The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the sales<br/>tax category and the category-specific sales tax rate  must correspond to one another. The value to be<br/>given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
+| lineId | string | :x: | <br/>A unique identifier for the relevant item within the invoice (item number)
+| productName | string | :x: | <br/>A name of the item (item name)
+| unitPrice | float | :x: | <br/>Net price of the item
+| quantity | float | :x: | <br/>The quantity of individual items (goods or services) billed in the relevant line
+| unitCode | string | :x: | <br/>The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from the<br/>lists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" and<br/>UN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials<br/>(with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected.<br/>It should be noted that in most cases it is not necessary for buyers and sellers to fully implement these<br/>lists in their software. Sellers only need to support the entities necessary for their goods and services;<br/>Buyers only need to verify that the units used in the invoice match those in other documents (such as in<br/>Contracts, catalogs, orders and shipping notifications) match the units used.
+| allowanceChargeAmount | float | :x: | <br/>The surcharge/discount amount excluding sales tax. If negative then its an allowance, if positive then<br/>it's a charge
+| allowanceChargeReason | string | :x: | <br/>The reason given in text form for the invoice item discount/surcharge
+| taxCategoryCode | string | :x: | <br/>Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
+| taxTypeCode | string | :x: | <br/>In EN 16931 only the tax type “sales tax” with the code “VAT” is supported. Should other types of tax be<br/>specified, such as an insurance tax or a mineral oil tax the EXTENDED profile must be used. The code for<br/>the tax type must then be taken from the code list UNTDID 5153.
+| taxPercent | float | :x: | <br/>The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the sales<br/>tax category and the category-specific sales tax rate  must correspond to one another. The value to be<br/>given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
 
 #### Returns
 
@@ -769,7 +807,7 @@ public function doSetDocumentPositionNote(string $content): \ZugferdQuickDescrip
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| content | string | :x: | A free text that contains unstructured information that is relevant to the invoice item
+| content | string | :x: | <br/>A free text that contains unstructured information that is relevant to the invoice item
 
 #### Returns
 
@@ -794,8 +832,9 @@ public function doAddTradeLineItemWithSurcharge(
   string $unitCode,
   string $taxCategoryCode,
   string $taxTypeCode,
-  float $taxPercent
-): \ZugferdQuickDescriptor {
+  float $taxPercent,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -803,16 +842,16 @@ public function doAddTradeLineItemWithSurcharge(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineId | string | :x: | A unique identifier for the relevant item within the invoice (item number)
-| productName | string | :x: | A name of the item (item name)
-| unitPrice | float | :x: | Net price of the item
-| chargeAmount | float | :x: | The surcharge amount excluding sales tax
-| chargeReason | string | :x: | The reason given in text form for the invoice item discount/surcharge
-| quantity | float | :x: | The quantity of individual items (goods or services) billed in the relevant line
-| unitCode | string | :x: | The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from the<br/>lists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" and<br/>UN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials<br/>(with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected.<br/>It should be noted that in most cases it is not necessary for buyers and sellers to fully implement these<br/>lists in their software. Sellers only need to support the entities necessary for their goods and services;<br/>Buyers only need to verify that the units used in the invoice match those in other documents (such as in<br/>Contracts, catalogs, orders and shipping notifications) match the units used.
-| taxCategoryCode | string | :x: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| taxTypeCode | string | :x: | In EN 16931 only the tax type “sales tax” with the code “VAT” is supported. Should other types of tax be<br/>specified, such as an insurance tax or a mineral oil tax the EXTENDED profile must be used. The code for<br/>the tax type must then be taken from the code list UNTDID 5153.
-| taxPercent | float | :x: | The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the sales<br/>tax category and the category-specific sales tax rate  must correspond to one another. The value to be<br/>given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
+| lineId | string | :x: | <br/>A unique identifier for the relevant item within the invoice (item number)
+| productName | string | :x: | <br/>A name of the item (item name)
+| unitPrice | float | :x: | <br/>Net price of the item
+| chargeAmount | float | :x: | <br/>The surcharge amount excluding sales tax
+| chargeReason | string | :x: | <br/>The reason given in text form for the invoice item discount/surcharge
+| quantity | float | :x: | <br/>The quantity of individual items (goods or services) billed in the relevant line
+| unitCode | string | :x: | <br/>The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from the<br/>lists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" and<br/>UN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials<br/>(with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected.<br/>It should be noted that in most cases it is not necessary for buyers and sellers to fully implement these<br/>lists in their software. Sellers only need to support the entities necessary for their goods and services;<br/>Buyers only need to verify that the units used in the invoice match those in other documents (such as in<br/>Contracts, catalogs, orders and shipping notifications) match the units used.
+| taxCategoryCode | string | :x: | <br/>Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
+| taxTypeCode | string | :x: | <br/>In EN 16931 only the tax type “sales tax” with the code “VAT” is supported. Should other types of tax be<br/>specified, such as an insurance tax or a mineral oil tax the EXTENDED profile must be used. The code for<br/>the tax type must then be taken from the code list UNTDID 5153.
+| taxPercent | float | :x: | <br/>The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the sales<br/>tax category and the category-specific sales tax rate  must correspond to one another. The value to be<br/>given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
 
 #### Returns
 
@@ -837,8 +876,9 @@ public function doAddTradeLineItemWithDiscount(
   string $unitCode,
   string $taxCategoryCode,
   string $taxTypeCode,
-  float $taxPercent
-): \ZugferdQuickDescriptor {
+  float $taxPercent,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -846,16 +886,16 @@ public function doAddTradeLineItemWithDiscount(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineId | string | :x: | A unique identifier for the relevant item within the invoice (item number)
-| productName | string | :x: | A name of the item (item name)
-| unitPrice | float | :x: | Net price of the item
-| discountAmount | float | :x: | The discount amount excluding sales tax
-| discountReason | string | :x: | The reason given in text form for the invoice item discount/surcharge
-| quantity | float | :x: | The quantity of individual items (goods or services) billed in the relevant line
-| unitCode | string | :x: | The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from the<br/>lists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" and<br/>UN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials<br/>(with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected.<br/>It should be noted that in most cases it is not necessary for buyers and sellers to fully implement these<br/>lists in their software. Sellers only need to support the entities necessary for their goods and services;<br/>Buyers only need to verify that the units used in the invoice match those in other documents (such as in<br/>Contracts, catalogs, orders and shipping notifications) match the units used.
-| taxCategoryCode | string | :x: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| taxTypeCode | string | :x: | In EN 16931 only the tax type “sales tax” with the code “VAT” is supported. Should other types of tax be<br/>specified, such as an insurance tax or a mineral oil tax the EXTENDED profile must be used. The code for<br/>the tax type must then be taken from the code list UNTDID 5153.
-| taxPercent | float | :x: | The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the sales<br/>tax category and the category-specific sales tax rate  must correspond to one another. The value to be<br/>given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
+| lineId | string | :x: | <br/>A unique identifier for the relevant item within the invoice (item number)
+| productName | string | :x: | <br/>A name of the item (item name)
+| unitPrice | float | :x: | <br/>Net price of the item
+| discountAmount | float | :x: | <br/>The discount amount excluding sales tax
+| discountReason | string | :x: | <br/>The reason given in text form for the invoice item discount/surcharge
+| quantity | float | :x: | <br/>The quantity of individual items (goods or services) billed in the relevant line
+| unitCode | string | :x: | <br/>The unit of measure applicable to the amount billed. Note: The unit of measurement must be taken from the<br/>lists from UN / ECE Recommendation No. 20 "Codes for Units of Measure Used in International Trade" and<br/>UN / ECE Recommendation No. 21 "Codes for Passengers, Types of Cargo, Packages and Packaging Materials<br/>(with Complementary Codes for Package Names)" using the UN / ECE Rec No. 20 Intro 2.a) can be selected.<br/>It should be noted that in most cases it is not necessary for buyers and sellers to fully implement these<br/>lists in their software. Sellers only need to support the entities necessary for their goods and services;<br/>Buyers only need to verify that the units used in the invoice match those in other documents (such as in<br/>Contracts, catalogs, orders and shipping notifications) match the units used.
+| taxCategoryCode | string | :x: | <br/>Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
+| taxTypeCode | string | :x: | <br/>In EN 16931 only the tax type “sales tax” with the code “VAT” is supported. Should other types of tax be<br/>specified, such as an insurance tax or a mineral oil tax the EXTENDED profile must be used. The code for<br/>the tax type must then be taken from the code list UNTDID 5153.
+| taxPercent | float | :x: | <br/>The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the sales<br/>tax category and the category-specific sales tax rate  must correspond to one another. The value to be<br/>given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
 
 #### Returns
 
@@ -877,8 +917,9 @@ public function doAddLogisticsServiceCharge(
   string $description,
   string $taxTypeCode,
   string $taxCategoryCode,
-  float $taxPercent
-): \ZugferdQuickDescriptor {
+  float $taxPercent,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -886,11 +927,11 @@ public function doAddLogisticsServiceCharge(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| amount | float | :x: | Amount of the service fee
-| description | string | :x: | Identification of the service fee
-| taxTypeCode | string | :x: | Coded description of a sales tax category. Note: Fixed value = "VAT"
-| taxCategoryCode | string | :x: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| taxPercent | float | :x: | The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
+| amount | float | :x: | <br/>Amount of the service fee
+| description | string | :x: | <br/>Identification of the service fee
+| taxTypeCode | string | :x: | <br/>Coded description of a sales tax category. Note: Fixed value = "VAT"
+| taxCategoryCode | string | :x: | <br/>Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
+| taxPercent | float | :x: | <br/>The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
 
 #### Returns
 
@@ -910,8 +951,9 @@ public function doAddTradeAllowanceCharge(
   string $reason,
   string $taxCategoryCode,
   string $taxTypeCode,
-  float $taxPercent
-): \ZugferdQuickDescriptor {
+  float $taxPercent,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -919,7 +961,7 @@ public function doAddTradeAllowanceCharge(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| actualAmount | float | :x: | Amount of the surcharge or discount at document level
+| actualAmount | float | :x: | <br/>Amount of the surcharge or discount at document level
 | reason | string | :x: |
 | taxCategoryCode | string | :x: |
 | taxTypeCode | string | :x: |
@@ -945,8 +987,9 @@ public function doAddApplicableTradeTax(
   ?string $typeCode = null,
   ?float $allowanceChargeBasisAmount = null,
   ?string $exemptionReasonCode = null,
-  ?string $exemptionReason = null
-): \ZugferdQuickDescriptor {
+  ?string $exemptionReason = null,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -954,13 +997,13 @@ public function doAddApplicableTradeTax(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| basisAmount | float | :x: | Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
-| percent | float | :x: | The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
-| categoryCode | string | :x: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| typeCode | string | :heavy_check_mark: | Coded description of a sales tax category. Note: Fixed value = "VAT"
-| allowanceChargeBasisAmount | float | :heavy_check_mark: | Total amount of surcharges and deductions of the tax rate at document level
-| exemptionReasonCode | string | :heavy_check_mark: | Reason given in code form for the exemption of the amount from VAT. Note: Code list issued<br/>and maintained by the Connecting Europe Facility.
-| exemptionReason | string | :heavy_check_mark: | Reason for tax exemption (free text)
+| basisAmount | float | :x: | <br/>Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
+| percent | float | :x: | <br/>The sales tax rate, expressed as the percentage applicable to the sales tax category in<br/>question. Note: The code of the sales tax category and the category-specific sales tax rate<br/>must correspond to one another. The value to be given is the percentage. For example, the<br/>value 20 is given for 20% (and not 0.2)
+| categoryCode | string | :x: | <br/>Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
+| typeCode | string | :heavy_check_mark: | <br/>Coded description of a sales tax category. Note: Fixed value = "VAT"
+| allowanceChargeBasisAmount | float | :heavy_check_mark: | <br/>Total amount of surcharges and deductions of the tax rate at document level
+| exemptionReasonCode | string | :heavy_check_mark: | <br/>Reason given in code form for the exemption of the amount from VAT. Note: Code list issued<br/>and maintained by the Connecting Europe Facility.
+| exemptionReason | string | :heavy_check_mark: | <br/>Reason for tax exemption (free text)
 
 #### Returns
 
@@ -982,8 +1025,9 @@ public function doAddApplicableTradeTax2(
   ?string $typeCode = null,
   ?float $allowanceChargeBasisAmount = null,
   ?string $exemptionReasonCode = null,
-  ?string $exemptionReason = null
-): \ZugferdQuickDescriptor {
+  ?string $exemptionReason = null,
+): \ZugferdQuickDescriptor
+{
 }
 
 ```
@@ -991,13 +1035,13 @@ public function doAddApplicableTradeTax2(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| basisAmount | float | :x: | Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
-| calculatedAmount | float | :x: | The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying<br/>the amount to be taxed according to the sales tax category by the sales tax rate applicable<br/>for the sales tax category concerned
-| categoryCode | string | :x: | Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
-| typeCode | string | :heavy_check_mark: | Coded description of a sales tax category. Note: Fixed value = "VAT"
-| allowanceChargeBasisAmount | float | :heavy_check_mark: | Total amount of surcharges and deductions of the tax rate at document level
-| exemptionReasonCode | string | :heavy_check_mark: | Reason given in code form for the exemption of the amount from VAT. Note: Code list issued<br/>and maintained by the Connecting Europe Facility.
-| exemptionReason | string | :heavy_check_mark: | Reason for tax exemption (free text)
+| basisAmount | float | :x: | <br/>Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
+| calculatedAmount | float | :x: | <br/>The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying<br/>the amount to be taxed according to the sales tax category by the sales tax rate applicable<br/>for the sales tax category concerned
+| categoryCode | string | :x: | <br/>Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/> - Standard rate (sales tax is due according to the normal procedure)<br/> - Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/> - Tax exempt (USt./IGIC/IPSI)<br/> - Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/> - VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/> - Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/> - Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/> - Canary Islands general indirect tax (IGIC tax applies)<br/> - IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/> - S = sales tax is due at the normal rate<br/> - Z = goods to be taxed according to the zero rate<br/> - E = tax exempt<br/> - AE = reversal of tax liability<br/> - K = VAT is not shown for intra-community deliveries<br/> - G = tax not levied due to export outside the EU<br/> - O = Outside the tax scope<br/> - L = IGIC (Canary Islands)<br/> - M = IPSI (Ceuta / Melilla)
+| typeCode | string | :heavy_check_mark: | <br/>Coded description of a sales tax category. Note: Fixed value = "VAT"
+| allowanceChargeBasisAmount | float | :heavy_check_mark: | <br/>Total amount of surcharges and deductions of the tax rate at document level
+| exemptionReasonCode | string | :heavy_check_mark: | <br/>Reason given in code form for the exemption of the amount from VAT. Note: Code list issued<br/>and maintained by the Connecting Europe Facility.
+| exemptionReason | string | :heavy_check_mark: | <br/>Reason for tax exemption (free text)
 
 #### Returns
 
