@@ -2,59 +2,6 @@
 
 Class representing the document builder for outgoing documents
 
-## Example
-
-```php
-use horstoeko\zugferd\ZugferdDocumentBuilder;
-use horstoeko\zugferd\ZugferdProfiles;
-use horstoeko\zugferd\codelists\ZugferdPaymentMeans;
-
-require dirname(__FILE__) . "/../vendor/autoload.php";
-
-$document = ZugferdDocumentBuilder::createNew(ZugferdProfiles::PROFILE_EN16931);
-$document
-    ->setDocumentInformation("471102", "380", \DateTime::createFromFormat("Ymd", "20180305"), "EUR")
-    ->addDocumentNote('Rechnung gemäß Bestellung vom 01.03.2018.')
-    ->addDocumentNote('Lieferant GmbH' . PHP_EOL . 'Lieferantenstraße 20' . PHP_EOL . '80333 München' . PHP_EOL . 'Deutschland' . PHP_EOL . 'Geschäftsführer: Hans Muster' . PHP_EOL . 'Handelsregisternummer: H A 123' . PHP_EOL . PHP_EOL, null, 'REG')
-    ->setDocumentSupplyChainEvent(\DateTime::createFromFormat('Ymd', '20180305'))
-    ->addDocumentPaymentMean(ZugferdPaymentMeans::UNTDID_4461_58, null, null, null, null, null, "DE12500105170648489890", null, null, null)
-    ->setDocumentSeller("Lieferant GmbH", "549910")
-    ->addDocumentSellerGlobalId("4000001123452", "0088")
-    ->addDocumentSellerTaxRegistration("FC", "201/113/40209")
-    ->addDocumentSellerTaxRegistration("VA", "DE123456789")
-    ->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "München", "DE")
-    ->setDocumentSellerContact("Heinz Mükker", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
-    ->setDocumentBuyer("Kunden AG Mitte", "GE2020211")
-    ->setDocumentBuyerReference("34676-342323")
-    ->setDocumentBuyerAddress("Kundenstraße 15", "", "", "69876", "Frankfurt", "DE")
-    ->addDocumentTax("S", "VAT", 275.0, 19.25, 7.0)
-    ->addDocumentTax("S", "VAT", 198.0, 37.62, 19.0)
-    ->setDocumentSummation(529.87, 529.87, 473.00, 0.0, 0.0, 473.00, 56.87, null, 0.0)
-    ->addDocumentPaymentTerm("Zahlbar innerhalb 30 Tagen netto bis 04.04.2018, 3 Prozent Skonto innerhalb 10 Tagen bis 15.03.2018")
-    ->addNewPosition("1")
-    ->setDocumentPositionNote("Bemerkung zu Zeile 1")
-    ->setDocumentPositionProductDetails("Trennblätter A4", "", "TB100A4", null, "0160", "4012345001235")
-    ->addDocumentPositionProductCharacteristic("Farbe", "Gelb")
-    ->addDocumentPositionProductClassification("ClassCode", "ClassName", "ListId", "ListVersionId")
-    ->setDocumentPositionProductOriginTradeCountry("CN")
-    ->setDocumentPositionGrossPrice(9.9000)
-    ->setDocumentPositionNetPrice(9.9000)
-    ->setDocumentPositionQuantity(20, "H87")
-    ->addDocumentPositionTax('S', 'VAT', 19)
-    ->setDocumentPositionLineSummation(198.0)
-    ->addNewPosition("2")
-    ->setDocumentPositionNote("Bemerkung zu Zeile 2")
-    ->setDocumentPositionProductDetails("Joghurt Banane", "", "ARNR2", null, "0160", "4000050986428")
-    ->addDocumentPositionProductCharacteristic("Suesstoff", "Nein")
-    ->addDocumentPositionProductClassification("ClassCode", "ClassName", "ListId", "ListVersionId")
-    ->SetDocumentPositionGrossPrice(5.5000)
-    ->SetDocumentPositionNetPrice(5.5000)
-    ->SetDocumentPositionQuantity(50, "H87")
-    ->AddDocumentPositionTax('S', 'VAT', 7)
-    ->SetDocumentPositionLineSummation(275.0)
-    ->writeFile(dirname(__FILE__) . "/factur-x.xml");
-```
-
 ## Methods
 
 ### __toString
@@ -216,8 +163,9 @@ public function setDocumentInformation(
   string $invoiceCurrency,
   ?string $documentname = null,
   ?string $documentlanguage = null,
-  ?DateTime $effectiveSpecifiedPeriod = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $effectiveSpecifiedPeriod = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -236,13 +184,6 @@ public function setDocumentInformation(
 #### Returns
 
 Returns a value of type __\ZugferdDocumentBuilder__
-
-#### Example
-
-```php
-$document = ZugferdDocumentBuilder::CreateNew(ZugferdProfiles::PROFILE_EN16931);
-$document->setDocumentInformation("471102", "380", \DateTime::createFromFormat("Ymd", "20180305"), "EUR");
-```
 
 ### setDocumentBusinessProcess
 
@@ -318,8 +259,9 @@ _Sets a foreign currency (code) with the tax amount. The exchange rate<br/>is ca
 public function setForeignCurrency(
   string $foreignCurrencyCode,
   float $foreignTaxAmount,
-  ?float $exchangeRate = null
-): \ZugferdDocumentBuilder {
+  ?float $exchangeRate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -347,8 +289,9 @@ _Add a note to the docuzment_
 public function addDocumentNote(
   string $content,
   ?string $contentCode = null,
-  ?string $subjectCode = null
-): \ZugferdDocumentBuilder {
+  ?string $subjectCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -376,8 +319,9 @@ _Detailed information about the seller (=service provider)_
 public function setDocumentSeller(
   string $name,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -430,8 +374,9 @@ ___Notes__<br/><br/>- The Seller's ID identification scheme is a unique identifi
 ```php
 public function addDocumentSellerGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -459,8 +404,9 @@ _The local identification (defined by the seller's address) of the seller for ta
 ```php
 public function addDocumentSellerTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -491,8 +437,9 @@ public function setDocumentSellerAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -524,8 +471,9 @@ _Set Organization details_
 public function setDocumentSellerLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -555,8 +503,9 @@ public function setDocumentSellerContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -588,8 +537,9 @@ public function addDocumentSellerContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -644,8 +594,9 @@ _Detailed information about the buyer (service recipient)_
 public function setDocumentBuyer(
   string $name,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -696,8 +647,9 @@ _Add a global id for the buyer_
 ```php
 public function addDocumentBuyerGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -725,8 +677,9 @@ _The local identification (defined by the buyers's address) of the buyers for ta
 ```php
 public function addDocumentBuyerTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -757,8 +710,9 @@ public function setDocumentBuyerAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -790,8 +744,9 @@ _Set legal organisation of the buyer party_
 public function setDocumentBuyerLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -821,8 +776,9 @@ public function setDocumentBuyerContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -854,8 +810,9 @@ public function addDocumentBuyerContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -910,8 +867,9 @@ _Sets the Information about the seller's tax representative_
 public function setDocumentSellerTaxRepresentativeTradeParty(
   string $name,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -938,8 +896,9 @@ _Add a global id for the seller's Tax representative party_
 ```php
 public function addDocumentSellerTaxRepresentativeGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -965,8 +924,9 @@ _Add Tax registration to seller's tax representative party_
 ```php
 public function addDocumentSellerTaxRepresentativeTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -997,8 +957,9 @@ public function setDocumentSellerTaxRepresentativeAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1030,8 +991,9 @@ _Set legal organisation of the seller's tax representative party_
 public function setDocumentSellerTaxRepresentativeLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1061,8 +1023,9 @@ public function setDocumentSellerTaxRepresentativeContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1094,8 +1057,9 @@ public function addDocumentSellerTaxRepresentativeContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1125,8 +1089,9 @@ _Detailed information on the deviating end user (general informaton)_
 public function setDocumentProductEndUser(
   string $name,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1153,8 +1118,9 @@ _Add a Global identifier of the deviating end user_
 ```php
 public function addDocumentProductEndUserGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1180,8 +1146,9 @@ _Add Tax registration to the deviating end user_
 ```php
 public function addDocumentProductEndUserTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1212,8 +1179,9 @@ public function setDocumentProductEndUserAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1245,8 +1213,9 @@ _Set legal organisation of the Product Enduser party_
 public function setDocumentProductEndUserLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1276,8 +1245,9 @@ public function setDocumentProductEndUserContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1309,8 +1279,9 @@ public function addDocumentProductEndUserContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1340,8 +1311,9 @@ _Ship-To_
 public function setDocumentShipTo(
   ?string $name = null,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1392,8 +1364,9 @@ _Add a global id for the Ship-to Trade Party_
 ```php
 public function addDocumentShipToGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1419,8 +1392,9 @@ _Add Tax registration to Ship-To Trade party_
 ```php
 public function addDocumentShipToTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1451,8 +1425,9 @@ public function setDocumentShipToAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1484,8 +1459,9 @@ _Set legal organisation of the Ship-To party_
 public function setDocumentShipToLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1515,8 +1491,9 @@ public function setDocumentShipToContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1548,8 +1525,9 @@ public function addDocumentShipToContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1579,8 +1557,9 @@ _Detailed information on the different end recipient_
 public function setDocumentUltimateShipTo(
   ?string $name = null,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1631,8 +1610,9 @@ _Add a global id for the different end recipient_
 ```php
 public function addDocumentUltimateShipToGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1658,8 +1638,9 @@ _Add Tax registration to the different end recipient_
 ```php
 public function addDocumentUltimateShipToTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1690,8 +1671,9 @@ public function setDocumentUltimateShipToAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1723,8 +1705,9 @@ _Set legal organisation of the different end recipient_
 public function setDocumentUltimateShipToLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1754,8 +1737,9 @@ public function setDocumentUltimateShipToContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1787,8 +1771,9 @@ public function addDocumentUltimateShipToContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1818,8 +1803,9 @@ _Set detailed information of the deviating consignor party_
 public function setDocumentShipFrom(
   ?string $name = null,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1870,8 +1856,9 @@ _Add a global id for the deviating consignor party_
 ```php
 public function addDocumentShipFromGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1897,8 +1884,9 @@ _Add Tax registration to the deviating consignor party_
 ```php
 public function addDocumentShipFromTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1929,8 +1917,9 @@ public function setDocumentShipFromAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1962,8 +1951,9 @@ _Set legal organisation of the deviating consignor party_
 public function setDocumentShipFromLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -1993,8 +1983,9 @@ public function setDocumentShipFromContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2026,8 +2017,9 @@ public function addDocumentShipFromContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2057,8 +2049,9 @@ _Detailed information about the Invoicer Party_
 public function setDocumentInvoicer(
   string $name,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2109,8 +2102,9 @@ _Add a global id to the Invoicer Party_
 ```php
 public function addDocumentInvoicerGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2136,8 +2130,9 @@ _Add Tax registration to Invoicer Party_
 ```php
 public function addDocumentInvoicerTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2168,8 +2163,9 @@ public function setDocumentInvoicerAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2201,8 +2197,9 @@ _Set legal organisation of the Invoicer Party_
 public function setDocumentInvoicerLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2232,8 +2229,9 @@ public function setDocumentInvoicerContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2265,8 +2263,9 @@ public function addDocumentInvoicerContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2296,8 +2295,9 @@ _Set detailed information on the different invoice recipient_
 public function setDocumentInvoicee(
   string $name,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2348,8 +2348,9 @@ _Add a global id for the Invoicee Party_
 ```php
 public function addDocumentInvoiceeGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2375,8 +2376,9 @@ _Add Tax registration to the Invoicee Party_
 ```php
 public function addDocumentInvoiceeTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2407,8 +2409,9 @@ public function setDocumentInvoiceeAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2440,8 +2443,9 @@ _Set legal organisation of the Invoicee Party_
 public function setDocumentInvoiceeLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2471,8 +2475,9 @@ public function setDocumentInvoiceeContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2504,8 +2509,9 @@ public function addDocumentInvoiceeContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2537,8 +2543,9 @@ _The role of the payee may also be performed by a party other than the seller, e
 public function setDocumentPayee(
   string $name,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2589,8 +2596,9 @@ _Add a global id for the payee trade party_
 ```php
 public function addDocumentPayeeGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2616,8 +2624,9 @@ _Add Tax registration to payee trade party_
 ```php
 public function addDocumentPayeeTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2648,8 +2657,9 @@ public function setDocumentPayeeAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2681,8 +2691,9 @@ _Set legal organisation of the payee trade party_
 public function setDocumentPayeeLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2712,8 +2723,9 @@ public function setDocumentPayeeContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2745,8 +2757,9 @@ public function addDocumentPayeeContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2799,8 +2812,9 @@ _Set details of the associated order confirmation_
 ```php
 public function setDocumentSellerOrderReferencedDocument(
   string $issuerassignedid,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2826,8 +2840,9 @@ _Set details of the related buyer order_
 ```php
 public function setDocumentBuyerOrderReferencedDocument(
   ?string $issuerassignedid,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2853,8 +2868,9 @@ _Set details of the associated contract_
 ```php
 public function setDocumentContractReferencedDocument(
   ?string $issuerassignedid,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2887,8 +2903,9 @@ public function addDocumentAdditionalReferencedDocument(
   mixed $name = null,
   ?string $reftypecode = null,
   ?DateTime $issueddate = null,
-  ?string $binarydatafilename = null
-): \ZugferdDocumentBuilder {
+  ?string $binarydatafilename = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2922,8 +2939,9 @@ _To be used if:<br/>- a previous invoice is corrected<br/>- reference is made fr
 public function setDocumentInvoiceReferencedDocument(
   string $issuerassignedid,
   ?string $typecode = null,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -2953,8 +2971,9 @@ _To be used if:<br/>- a previous invoice is corrected<br/>- reference is made fr
 public function addDocumentInvoiceReferencedDocument(
   string $issuerassignedid,
   ?string $typecode = null,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3006,8 +3025,9 @@ _Details of the associated end customer order_
 ```php
 public function addDocumentUltimateCustomerOrderReferencedDocument(
   string $issuerassignedid,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3057,8 +3077,9 @@ _Set Detailed information on the actual delivery_
 ```php
 public function setDocumentDespatchAdviceReferencedDocument(
   ?string $issuerassignedid,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3084,8 +3105,9 @@ _Set detailed information on the associated goods receipt notification_
 ```php
 public function setDocumentReceivingAdviceReferencedDocument(
   string $issuerassignedid,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3111,8 +3133,9 @@ _Set detailed information on the associated delivery bill_
 ```php
 public function setDocumentDeliveryNoteReferencedDocument(
   string $issuerassignedid,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3138,8 +3161,9 @@ _Set general payment information_
 ```php
 public function setDocumentGeneralPaymentInformation(
   ?string $creditorReferenceID = null,
-  ?string $paymentReference = null
-): \ZugferdDocumentBuilder {
+  ?string $paymentReference = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3175,8 +3199,9 @@ public function addDocumentPaymentMean(
   ?string $payeeIban = null,
   ?string $payeeAccountName = null,
   ?string $payeePropId = null,
-  ?string $payeeBic = null
-): \ZugferdDocumentBuilder {
+  ?string $payeeBic = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3213,8 +3238,9 @@ public function addDocumentPaymentMeanToCreditTransfer(
   ?string $payeeAccountName = null,
   ?string $payeePropId = null,
   ?string $payeeBic = null,
-  ?string $paymentReference = null
-): \ZugferdDocumentBuilder {
+  ?string $paymentReference = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3243,8 +3269,9 @@ _Sets the document payment means to _SEPA Direct Debit__
 ```php
 public function addDocumentPaymentMeanToDirectDebit(
   string $buyerIban,
-  ?string $creditorReferenceID = null
-): \ZugferdDocumentBuilder {
+  ?string $creditorReferenceID = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3271,8 +3298,9 @@ _Sets the document payment means to _Payment card__
 public function addDocumentPaymentMeanToPaymentCard(
   string $cardType,
   string $cardId,
-  ?string $cardHolderName = null
-): \ZugferdDocumentBuilder {
+  ?string $cardHolderName = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3308,8 +3336,9 @@ public function addDocumentTax(
   ?float $lineTotalBasisAmount = null,
   ?float $allowanceChargeBasisAmount = null,
   ?DateTime $taxPointDate = null,
-  ?string $dueDateTypeCode = null
-): \ZugferdDocumentBuilder {
+  ?string $dueDateTypeCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3347,8 +3376,9 @@ public function addDocumentTaxSimple(
   string $typeCode,
   float $basisAmount,
   float $calculatedAmount,
-  ?float $rateApplicablePercent = null
-): \ZugferdDocumentBuilder {
+  ?float $rateApplicablePercent = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3378,8 +3408,9 @@ _Get detailed information on the billing period_
 public function setDocumentBillingPeriod(
   ?DateTime $startdate,
   ?DateTime $endDate,
-  ?string $description
-): \ZugferdDocumentBuilder {
+  ?string $description,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3416,8 +3447,9 @@ public function addDocumentAllowanceCharge(
   ?float $basisQuantity = null,
   ?string $basisQuantityUnitCode = null,
   ?string $reasonCode = null,
-  ?string $reason = null
-): \ZugferdDocumentBuilder {
+  ?string $reason = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3456,8 +3488,9 @@ public function addDocumentLogisticsServiceCharge(
   float $appliedAmount,
   ?array $taxTypeCodes = null,
   ?array $taxCategoryCodes = null,
-  ?array $rateApplicablePercents = null
-): \ZugferdDocumentBuilder {
+  ?array $rateApplicablePercents = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3487,8 +3520,9 @@ _Add a payment term_
 public function addDocumentPaymentTerm(
   ?string $description = null,
   ?DateTime $dueDate = null,
-  ?string $directDebitMandateID = null
-): \ZugferdDocumentBuilder {
+  ?string $directDebitMandateID = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3519,8 +3553,9 @@ public function addDiscountTermsToPaymentTerms(
   ?float $basisPeriodMeasureValue = null,
   ?string $basisPeriodMeasureUnitCode = null,
   ?float $basisAmount = null,
-  ?float $actualDiscountAmount = null
-): \ZugferdDocumentBuilder {
+  ?float $actualDiscountAmount = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3554,8 +3589,9 @@ public function addDocumentPaymentTermXRechnung(
   array $paymentDiscountPercents = [],
   array $paymentDiscountBaeeAmounts = [],
   ?DateTime $dueDate = null,
-  ?string $directDebitMandateID = null
-): \ZugferdDocumentBuilder {
+  ?string $directDebitMandateID = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3585,8 +3621,9 @@ _Add information on the booking reference_
 ```php
 public function addDocumentReceivableSpecifiedTradeAccountingAccount(
   ?string $id,
-  ?string $typeCode
-): \ZugferdDocumentBuilder {
+  ?string $typeCode,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3690,8 +3727,9 @@ public function setDocumentSummation(
   ?float $taxBasisTotalAmount = null,
   ?float $taxTotalAmount = null,
   ?float $roundingAmount = null,
-  ?float $totalPrepaidAmount = null
-): \ZugferdDocumentBuilder {
+  ?float $totalPrepaidAmount = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3725,8 +3763,9 @@ _Adds a new position (line) to document_
 public function addNewPosition(
   string $lineid,
   ?string $lineStatusCode = null,
-  ?string $lineStatusReasonCode = null
-): \ZugferdDocumentBuilder {
+  ?string $lineStatusReasonCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3757,8 +3796,9 @@ _Adds a new text-only position (line) to document_
 public function addNewTextPosition(
   string $lineid,
   ?string $lineStatusCode = null,
-  ?string $lineStatusReasonCode = null
-): \ZugferdDocumentBuilder {
+  ?string $lineStatusReasonCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3786,8 +3826,9 @@ _Add detailed information on the free text on the position_
 public function setDocumentPositionNote(
   ?string $content,
   ?string $contentCode = null,
-  ?string $subjectCode = null
-): \ZugferdDocumentBuilder {
+  ?string $subjectCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3823,8 +3864,9 @@ public function setDocumentPositionProductDetails(
   ?string $modelID = null,
   ?string $batchID = null,
   ?string $brandName = null,
-  ?string $modelName = null
-): \ZugferdDocumentBuilder {
+  ?string $modelName = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3864,8 +3906,9 @@ public function addDocumentPositionProductCharacteristic(
   string $value,
   ?string $typecode = null,
   ?float $valueMeasure = null,
-  ?string $valueMeasureUnitCode = null
-): \ZugferdDocumentBuilder {
+  ?string $valueMeasureUnitCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3896,8 +3939,9 @@ public function addDocumentPositionProductClassification(
   string $classCode,
   ?string $className = null,
   ?string $listID = null,
-  ?string $listVersionID = null
-): \ZugferdDocumentBuilder {
+  ?string $listVersionID = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3955,8 +3999,9 @@ public function addDocumentPositionReferencedProduct(
   ?string $globalID = null,
   ?string $globalIDType = null,
   ?float $unitQuantity = null,
-  ?string $unitCode = null
-): \ZugferdDocumentBuilder {
+  ?string $unitCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -3989,8 +4034,9 @@ _Set details of the related buyer order position_
 public function setDocumentPositionBuyerOrderReferencedDocument(
   string $issuerassignedid,
   string $lineid,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4018,8 +4064,9 @@ _Set details of the related contract position_
 public function setDocumentPositionContractReferencedDocument(
   string $issuerassignedid,
   string $lineid,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4054,8 +4101,9 @@ public function addDocumentPositionAdditionalReferencedDocument(
   ?string $name = null,
   ?string $reftypecode = null,
   ?DateTime $issueddate = null,
-  ?string $binarydatafilename = null
-): \ZugferdDocumentBuilder {
+  ?string $binarydatafilename = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4088,8 +4136,9 @@ _Add a referennce of a associated end customer order_
 public function addDocumentPositionUltimateCustomerOrderReferencedDocument(
   string $issuerassignedid,
   string $lineid,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4117,8 +4166,9 @@ _Set the unit price excluding sales tax before deduction of the discount on the 
 public function setDocumentPositionGrossPrice(
   float $amount,
   ?float $basisQuantity = null,
-  ?string $basisQuantityUnitCode = null
-): \ZugferdDocumentBuilder {
+  ?string $basisQuantityUnitCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4155,8 +4205,9 @@ public function addDocumentPositionGrossPriceAllowanceCharge(
   ?float $sequence = null,
   ?float $basisQuantity = null,
   ?string $basisQuantityUnitCode = null,
-  ?string $reasonCode = null
-): \ZugferdDocumentBuilder {
+  ?string $reasonCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4193,8 +4244,9 @@ _Set detailed information on the net price of the item_
 public function setDocumentPositionNetPrice(
   float $amount,
   ?float $basisQuantity = null,
-  ?string $basisQuantityUnitCode = null
-): \ZugferdDocumentBuilder {
+  ?string $basisQuantityUnitCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4225,8 +4277,9 @@ public function setDocumentPositionNetPriceTax(
   float $rateApplicablePercent,
   float $calculatedAmount,
   ?string $exemptionReason = null,
-  ?string $exemptionReasonCode = null
-): \ZugferdDocumentBuilder {
+  ?string $exemptionReasonCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4260,8 +4313,9 @@ public function setDocumentPositionQuantity(
   ?float $chargeFreeQuantity = null,
   ?string $chargeFreeQuantityUnitCpde = null,
   ?float $packageQuantity = null,
-  ?string $packageQuantityUnitCode = null
-): \ZugferdDocumentBuilder {
+  ?string $packageQuantityUnitCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4292,8 +4346,9 @@ _Set detailed information on the different ship-to party at position level_
 public function setDocumentPositionShipTo(
   ?string $name = null,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4320,8 +4375,9 @@ _Add a global id for the Ship-to Trade Party at position level_
 ```php
 public function addDocumentPositionShipToGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4347,8 +4403,9 @@ _Add Tax registration to Ship-To Trade party at position level_
 ```php
 public function addDocumentPositionShipToTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4379,8 +4436,9 @@ public function setDocumentPositionShipToAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4412,8 +4470,9 @@ _Set legal organisation of the Ship-To party on position level_
 public function setDocumentPositionShipToLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4443,8 +4502,9 @@ public function setDocumentPositionShipToContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4476,8 +4536,9 @@ public function addDocumentPositionShipToContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4507,8 +4568,9 @@ _Detailed information on the different end recipient on position level_
 public function setDocumentPositionUltimateShipTo(
   ?string $name = null,
   ?string $id = null,
-  ?string $description = null
-): \ZugferdDocumentBuilder {
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4535,8 +4597,9 @@ _Add a global id for the Ship-to Trade Party on position level_
 ```php
 public function addDocumentPositionUltimateShipToGlobalId(
   ?string $globalID = null,
-  ?string $globalIDType = null
-): \ZugferdDocumentBuilder {
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4562,8 +4625,9 @@ _Add Tax registration to Ship-To Trade party on position level_
 ```php
 public function addDocumentPositionUltimateShipToTaxRegistration(
   ?string $taxregtype = null,
-  ?string $taxregid = null
-): \ZugferdDocumentBuilder {
+  ?string $taxregid = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4594,8 +4658,9 @@ public function setDocumentPositionUltimateShipToAddress(
   ?string $postcode = null,
   ?string $city = null,
   ?string $country = null,
-  ?string $subdivision = null
-): \ZugferdDocumentBuilder {
+  ?string $subdivision = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4627,8 +4692,9 @@ _Set legal organisation of the Ship-To party on position level_
 public function setDocumentPositionUltimateShipToLegalOrganisation(
   ?string $legalorgid,
   ?string $legalorgtype,
-  ?string $legalorgname
-): \ZugferdDocumentBuilder {
+  ?string $legalorgname,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4658,8 +4724,9 @@ public function setDocumentPositionUltimateShipToContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4691,8 +4758,9 @@ public function addDocumentPositionUltimateShipToContact(
   ?string $contactdepartmentname,
   ?string $contactphoneno,
   ?string $contactfaxno,
-  ?string $contactemailadd
-): \ZugferdDocumentBuilder {
+  ?string $contactemailadd,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4746,8 +4814,9 @@ _Detailed information on the associated shipping notification on item level_
 public function setDocumentPositionDespatchAdviceReferencedDocument(
   string $issuerassignedid,
   ?string $lineid = null,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4775,8 +4844,9 @@ _Detailed information on the associated goods receipt notification_
 public function setDocumentPositionReceivingAdviceReferencedDocument(
   string $issuerassignedid,
   ?string $lineid = null,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4804,8 +4874,9 @@ _Detailed information on the associated delivery bill on item level_
 public function setDocumentPositionDeliveryNoteReferencedDocument(
   string $issuerassignedid,
   ?string $lineid = null,
-  ?DateTime $issueddate = null
-): \ZugferdDocumentBuilder {
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4836,8 +4907,9 @@ public function addDocumentPositionTax(
   ?float $rateApplicablePercent,
   ?float $calculatedAmount = null,
   ?string $exemptionReason = null,
-  ?string $exemptionReasonCode = null
-): \ZugferdDocumentBuilder {
+  ?string $exemptionReasonCode = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4898,8 +4970,9 @@ public function addDocumentPositionAllowanceCharge(
   ?float $calculationPercent = null,
   ?float $basisAmount = null,
   ?string $reasonCode = null,
-  ?string $reason = null
-): \ZugferdDocumentBuilder {
+  ?string $reason = null,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
@@ -4953,8 +5026,9 @@ _Add an AccountingAccount on position level_
 ```php
 public function addDocumentPositionReceivableSpecifiedTradeAccountingAccount(
   string $id,
-  ?string $typeCode
-): \ZugferdDocumentBuilder {
+  ?string $typeCode,
+): \ZugferdDocumentBuilder
+{
 }
 
 ```
