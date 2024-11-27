@@ -15,9 +15,8 @@ _No summary available._
 ```php
 public static function fromPdfFile(
   horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
-  string $pdfFileName,
-): void
-{
+  string $pdfFileName
+): void {
 }
 
 ```
@@ -39,9 +38,8 @@ _No summary available._
 ```php
 public static function fromPdfString(
   horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
-  string $pdfContent,
-): void
-{
+  string $pdfContent
+): void {
 }
 
 ```
@@ -70,5 +68,5 @@ public function __construct(horstoeko\zugferd\ZugferdDocumentBuilder $documentBu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: | <br/>The instance of the document builder. Needed to get the XML data
-| pdfData | string | :x: | <br/>The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by a ERP system)
+| documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: | The instance of the document builder. Needed to get the XML data
+| pdfData | string | :x: | The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by a ERP system)
