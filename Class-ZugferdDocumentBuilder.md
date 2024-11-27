@@ -1338,7 +1338,7 @@ _Ship-To_
 
 ```php
 public function setDocumentShipTo(
-  ?string $name,
+  ?string $name = null,
   ?string $id = null,
   ?string $description = null
 ): \ZugferdDocumentBuilder {
@@ -1577,7 +1577,7 @@ _Detailed information on the different end recipient_
 
 ```php
 public function setDocumentUltimateShipTo(
-  string $name,
+  ?string $name = null,
   ?string $id = null,
   ?string $description = null
 ): \ZugferdDocumentBuilder {
@@ -1588,7 +1588,7 @@ public function setDocumentUltimateShipTo(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | __BT-X-164, From EXTENDED__ Name or company name of the different end recipient
+| name | string | :heavy_check_mark: | __BT-X-164, From EXTENDED__ Name or company name of the different end recipient
 | id | string | :heavy_check_mark: | __BT-X-162, From EXTENDED__ Identification of the different end recipient. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes.
 | description | string | :heavy_check_mark: |  Further legal information that is relevant for the different end recipient
 
@@ -1816,7 +1816,7 @@ _Set detailed information of the deviating consignor party_
 
 ```php
 public function setDocumentShipFrom(
-  string $name,
+  ?string $name = null,
   ?string $id = null,
   ?string $description = null
 ): \ZugferdDocumentBuilder {
@@ -1827,7 +1827,7 @@ public function setDocumentShipFrom(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | __BT-X-183, From EXTENDED__ The name of the party
+| name | string | :heavy_check_mark: | __BT-X-183, From EXTENDED__ The name of the party
 | id | string | :heavy_check_mark: | __BT-X-181, From EXTENDED__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should  be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 | description | string | :heavy_check_mark: |  Further legal information that is relevant for the party
 
@@ -4290,7 +4290,7 @@ _Set detailed information on the different ship-to party at position level_
 
 ```php
 public function setDocumentPositionShipTo(
-  string $name,
+  ?string $name = null,
   ?string $id = null,
   ?string $description = null
 ): \ZugferdDocumentBuilder {
@@ -4301,7 +4301,7 @@ public function setDocumentPositionShipTo(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | __BT-X-50, From EXTENDED__ The name of the party to whom the goods are being delivered or for whom the services are being performed. Must be used if the recipient of the goods or services is not the same as the buyer.
+| name | string | :heavy_check_mark: | __BT-X-50, From EXTENDED__ The name of the party to whom the goods are being delivered or for whom the services are being performed. Must be used if the recipient of the goods or services is not the same as the buyer.
 | id | string | :heavy_check_mark: | __BT-X-48, From EXTENDED__ An identifier for the place where the goods are delivered or where the services are provided. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 | description | string | :heavy_check_mark: |  Further legal information that is relevant for the party (Obsolete)
 
@@ -4505,7 +4505,7 @@ _Detailed information on the different end recipient on position level_
 
 ```php
 public function setDocumentPositionUltimateShipTo(
-  string $name,
+  ?string $name = null,
   ?string $id = null,
   ?string $description = null
 ): \ZugferdDocumentBuilder {
@@ -4516,7 +4516,7 @@ public function setDocumentPositionUltimateShipTo(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| name | string | :x: | __BT-X-69, From EXTENDED__ The name of the party to whom the goods are being delivered or for whom the services are being performed. Must be used if the recipient of the goods or services is not the same as the buyer.
+| name | string | :heavy_check_mark: | __BT-X-69, From EXTENDED__ The name of the party to whom the goods are being delivered or for whom the services are being performed. Must be used if the recipient of the goods or services is not the same as the buyer.
 | id | string | :heavy_check_mark: | __BT-X-67, From EXTENDED__ An identifier for the party Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 | description | string | :heavy_check_mark: |  Further legal information that is relevant for the party (Obsolete)
 
