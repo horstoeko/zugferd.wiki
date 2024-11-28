@@ -4,6 +4,7 @@
 - [UNTDID 6313](#untdid-6313)
 - [UNTDID 7143](#untdid-7143)
 - [UNTDID 1001](#untdid-1001)
+- [UNTDID 4053 + INCOTERMS](#untdid-4053--incoterms)
 - [Country codes](#country-codes)
 - [VAT exemption reason code list](#vat-exemption-reason-code-list)
 - [UN/ECE Recommendation N°20](#unece-recommendation-n20)
@@ -1427,6 +1428,24 @@ The code list is based on code list 1001 (Document name code) of the United Trad
 | 995 | Statistical document, import | Document/message describing an import document that is used for statistical purposes. |
 | 996 | Application for documentary credit | Message with application for opening of a documentary credit. |
 | 998 | Previous Customs document/message | Indication of the previous Customs document/message concerning the same transaction. |
+
+## UNTDID 4053 + INCOTERMS
+
+| Code | Description |
+| :--- | :---------- |
+| 1 | Delivery organized by the supplier |
+| 2 | Delivery organized by logistics service provider |
+| CFR | Costs and freight |
+| CIF | Costs, insurance and freight |
+| CIP | Transportation and insurance paid to (insert named place of destination) |
+| CPT | Carriage paid to (insert named place of destination) |
+| DAP | Delivered at Place (insert named place of destination) |
+| DDP | Delivered Duty Paid (insert named place of destination) |
+| DPU | Delivered at place of unloading (insert named place of unloading) |
+| EXW | Ex works (insert named place of delivery) |
+| FAS | Free alongside ship (insert named port of shipment) |
+| FCA | Free Carrier (insert named place of delivery) |
+| FOB | Free on board (insert named port of shipment) |
 
 ## Country codes
 
