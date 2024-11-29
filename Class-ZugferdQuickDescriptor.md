@@ -38,9 +38,8 @@ public function doCreateInvoice(
   string $invoiceNo,
   DateTime $invoiceDate,
   string $currency,
-  ?string $invoiceNoReference = null,
-): \ZugferdQuickDescriptor
-{
+  ?string $invoiceNoReference = null
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -70,9 +69,8 @@ public function doCreateCreditMemo(
   string $creditMemoNo,
   DateTime $invoiceDate,
   string $currency,
-  string $creditMemoNoReference = '',
-): \ZugferdQuickDescriptor
-{
+  string $creditMemoNoReference = ''
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -157,9 +155,8 @@ public function doSetPaymentMeansForCreditTransfer(
   string $payeeIban,
   ?string $payeeAccountName = null,
   ?string $payeePropId = null,
-  ?string $payeeBic = null,
-): \ZugferdQuickDescriptor
-{
+  ?string $payeeBic = null
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -189,9 +186,8 @@ _Set payment means to "Bank Card"_
 public function doSetPaymentMeansForBankCard(
   string $cardType,
   string $cardId,
-  string $cardHolderName,
-): \ZugferdQuickDescriptor
-{
+  string $cardHolderName
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -219,9 +215,8 @@ _Set payment means to "Credit Card"_
 public function doSetPaymentMeansForCreditCard(
   string $cardType,
   string $cardId,
-  string $cardHolderName,
-): \ZugferdQuickDescriptor
-{
+  string $cardHolderName
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -249,9 +244,8 @@ _Set payment means to "Debit Card"_
 public function doSetPaymentMeansForDebitCard(
   string $cardType,
   string $cardId,
-  string $cardHolderName,
-): \ZugferdQuickDescriptor
-{
+  string $cardHolderName
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -279,9 +273,8 @@ _Add note to the document_
 public function doAddNote(
   string $note,
   ?string $subjectCode = null,
-  ?string $contentCode = null,
-): \ZugferdQuickDescriptor
-{
+  ?string $contentCode = null
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -339,9 +332,8 @@ public function doAddAdditionalReferencedDocument(
   ?string $typeCode = null,
   ?string $name = null,
   ?string $referenceTypeCode = null,
-  ?string $filename = null,
-): \ZugferdQuickDescriptor
-{
+  ?string $filename = null
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -371,9 +363,8 @@ _Set detailed information on the associated delivery note_
 ```php
 public function doSetDeliveryNoteReferenceDocument(
   string $deliveryNoteNo,
-  DateTime $deliveryNoteDate,
-): \ZugferdQuickDescriptor
-{
+  DateTime $deliveryNoteDate
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -482,9 +473,8 @@ public function doSetBuyer(
   ?string $buyerReference = null,
   ?string $id = null,
   ?string $globalID = null,
-  ?string $globalIDscheme = null,
-): \ZugferdQuickDescriptor
-{
+  ?string $globalIDscheme = null
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -520,9 +510,8 @@ public function doSetBuyerContact(
   ?string $orgunit = null,
   ?string $emailAddress = null,
   ?string $phoneno = null,
-  ?string $faxno = null,
-): \ZugferdQuickDescriptor
-{
+  ?string $faxno = null
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -609,9 +598,8 @@ public function doSetSeller(
   string $country,
   ?string $id = null,
   ?string $globalID = null,
-  ?string $globalIDscheme = null,
-): \ZugferdQuickDescriptor
-{
+  ?string $globalIDscheme = null
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -646,9 +634,8 @@ public function doSetSellerContact(
   ?string $orgunit = null,
   ?string $emailAddress = null,
   ?string $phoneno = null,
-  ?string $faxno = null,
-): \ZugferdQuickDescriptor
-{
+  ?string $faxno = null
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -765,9 +752,8 @@ public function doAddTradeLineItem(
   string $allowanceChargeReason,
   string $taxCategoryCode,
   string $taxTypeCode,
-  float $taxPercent,
-): \ZugferdQuickDescriptor
-{
+  float $taxPercent
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -833,9 +819,8 @@ public function doAddTradeLineItemWithSurcharge(
   string $unitCode,
   string $taxCategoryCode,
   string $taxTypeCode,
-  float $taxPercent,
-): \ZugferdQuickDescriptor
-{
+  float $taxPercent
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -877,9 +862,8 @@ public function doAddTradeLineItemWithDiscount(
   string $unitCode,
   string $taxCategoryCode,
   string $taxTypeCode,
-  float $taxPercent,
-): \ZugferdQuickDescriptor
-{
+  float $taxPercent
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -916,9 +900,8 @@ public function doAddLogisticsServiceCharge(
   string $description,
   string $taxTypeCode,
   string $taxCategoryCode,
-  float $taxPercent,
-): \ZugferdQuickDescriptor
-{
+  float $taxPercent
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -950,9 +933,8 @@ public function doAddTradeAllowanceCharge(
   string $reason,
   string $taxCategoryCode,
   string $taxTypeCode,
-  float $taxPercent,
-): \ZugferdQuickDescriptor
-{
+  float $taxPercent
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -986,9 +968,8 @@ public function doAddApplicableTradeTax(
   ?string $typeCode = null,
   ?float $allowanceChargeBasisAmount = null,
   ?string $exemptionReasonCode = null,
-  ?string $exemptionReason = null,
-): \ZugferdQuickDescriptor
-{
+  ?string $exemptionReason = null
+): \ZugferdQuickDescriptor {
 }
 
 ```
@@ -1024,9 +1005,8 @@ public function doAddApplicableTradeTax2(
   ?string $typeCode = null,
   ?float $allowanceChargeBasisAmount = null,
   ?string $exemptionReasonCode = null,
-  ?string $exemptionReason = null,
-): \ZugferdQuickDescriptor
-{
+  ?string $exemptionReason = null
+): \ZugferdQuickDescriptor {
 }
 
 ```
