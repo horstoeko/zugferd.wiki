@@ -475,6 +475,54 @@ public function addDocumentSellerTaxRegistration(
 
 Returns a value of type __\ZugferdDocumentBuilder__
 
+### addDocumentSellerVATRegistrationNumber
+
+#### Summary
+
+_Add information about the seller's VAT Registration Number (Umsatzsteueridentnummer)_
+
+#### Signature
+
+```php
+public function addDocumentSellerVATRegistrationNumber(?string $vatRegNo = null): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| vatRegNo | string | :heavy_check_mark: | __BT-31, From MINIMUM/EN 16931__ VAT Registration Number (Umsatzsteueridentnummer)
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentSellerTaxNumber
+
+#### Summary
+
+_Add information about the seller's Tax Number (Steuernummer)_
+
+#### Signature
+
+```php
+public function addDocumentSellerTaxNumber(?string $taxNo = null): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxNo | string | :heavy_check_mark: | __BT-32, From MINIMUM/EN 16931__ Tax Number (Steuernummer)
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
 ### setDocumentSellerAddress
 
 #### Summary
