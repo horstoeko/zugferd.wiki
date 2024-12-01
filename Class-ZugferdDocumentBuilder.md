@@ -177,9 +177,9 @@ public function setDocumentInformation(
 | documenttypecode | string | :x: | __BT-3, From MINIMUM__ The type of the document, See \horstoeko\codelists\ZugferdInvoiceType for details
 | documentdate | DateTime | :x: | __BT-2, From MINIMUM__ Date of invoice. The date when the document was issued by the seller
 | invoiceCurrency | string | :x: | __BT-5, From MINIMUM__ Code for the invoice currency
-| documentname | string | :heavy_check_mark: | Document Type. The documenttype (free text)
-| documentlanguage | string | :heavy_check_mark: | Language indicator. The language code in which the document was written
-| effectiveSpecifiedPeriod | DateTime | :heavy_check_mark: | The contractual due date of the invoice
+| documentname | string | :heavy_check_mark: | __BT-X-2, From EXTENDED__ Document Type. The documenttype (free text)
+| documentlanguage | string | :heavy_check_mark: | __BT-X-4, From EXTENDED__ Language indicator. The language code in which the document was written
+| effectiveSpecifiedPeriod | DateTime | :heavy_check_mark: | __BT-X-6-000, From EXTENDED__ The contractual due date of the invoice
 
 #### Returns
 
@@ -213,7 +213,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Mark document as a copy from the original one_
+_Mark document as a copy from the original one __(BT-X-3-00, BT-X-3, From EXTENDED)___
 
 #### Signature
 
@@ -1177,7 +1177,7 @@ public function addDocumentProductEndUserGlobalId(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | __BT-X-127, From EXTENDED__ The identifier is uniquely assigned to a party by a global registration organization.
-| globalIDType | string | :heavy_check_mark: | __BT-X-127-9, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalIDType | string | :heavy_check_mark: | __BT-X-127-0, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 #### Returns
 
@@ -1451,7 +1451,7 @@ public function addDocumentShipToTaxRegistration(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxregtype | string | :heavy_check_mark: | __BT-X-161-0, From EXTENDED__ Type of tax number (FC = Tax number, VA = Sales tax identification number)
-| taxregid | string | :heavy_check_mark: | __BT-X-161-, From EXTENDED__ Tax number or sales tax identification number
+| taxregid | string | :heavy_check_mark: | __BT-X-161, From EXTENDED__ Tax number or sales tax identification number
 
 #### Returns
 
@@ -2905,6 +2905,34 @@ public function setDocumentBuyerOrderReferencedDocument(
 
 Returns a value of type __\ZugferdDocumentBuilder__
 
+### setDocumentQuotationReferencedDocument
+
+#### Summary
+
+_Set details of the associated offer_
+
+#### Signature
+
+```php
+public function setDocumentQuotationReferencedDocument(
+  ?string $issuerassignedid,
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | :heavy_check_mark: | __BT-X-403, From EXTENDED__ Offer number
+| issueddate | DateTime | :heavy_check_mark: | __BT-X-404, From EXTENDED__ Date of offer
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
 ### setDocumentContractReferencedDocument
 
 #### Summary
@@ -3404,7 +3432,7 @@ public function addDocumentTax(
 | lineTotalBasisAmount | float | :heavy_check_mark: | __BT-X-262, From EXTENDED__ An amount used as the basis for calculating sales tax, duty or customs duty
 | allowanceChargeBasisAmount | float | :heavy_check_mark: | __BT-X-263, From EXTENDED__ Total amount Additions and deductions to the tax rate at document level
 | taxPointDate | DateTime | :heavy_check_mark: | __BT-7-00, From EN 16931__ Date on which tax is due. This is not used in Germany. Instead, the delivery and service date must be specified.
-| dueDateTypeCode | string | :heavy_check_mark: | __BT-8, From BASIC WL__ The code for the date on which the VAT becomes relevant for settlement for the seller and for the buyer<br/><br/>The code must distinguish between the following entries from UNTDID 2005:<br/>- 5 - date of issue of the invoice document<br/>- 29 - actual delivery date<br/>- 72 - Date of payment.
+| dueDateTypeCode | string | :heavy_check_mark: | __BT-8, From BASIC WL__ The code for the date on which the VAT becomes relevant for settlement for the seller and for the buyer
 
 #### Returns
 
@@ -3468,7 +3496,7 @@ public function setDocumentBillingPeriod(
 | :------ | :------ | :-----: | :------
 | startdate | DateTime | :heavy_check_mark: | __BT-73, From BASIC WL__ Start of the billing period
 | endDate | DateTime | :heavy_check_mark: | __BT-74, From BASIC WL__ End of the billing period
-| description | string | :heavy_check_mark: |  Further information of the billing period (Obsolete)
+| description | string | :heavy_check_mark: | __BT-X-264, From EXTENDED__ Further information of the billing period (Obsolete)
 
 #### Returns
 
@@ -4048,6 +4076,7 @@ public function addDocumentPositionReferencedProduct(
   ?string $globalIDType = null,
   ?float $unitQuantity = null,
   ?string $unitCode = null,
+  ?string $industryAssignedID = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -4065,6 +4094,37 @@ public function addDocumentPositionReferencedProduct(
 | globalIDType | string | :heavy_check_mark: | __BT-X-15-1, From EXTENDED__ Identification of the scheme
 | unitQuantity | float | :heavy_check_mark: | __BT-X-20, From EXTENDED__ Quantity of the referenced product contained
 | unitCode | string | :heavy_check_mark: | __BT-X-20-1, From EXTENDED__ Unit code of Quantity of the referenced product contained
+| industryAssignedID | string | :heavy_check_mark: | __BT-X-309, From EXTENDED__ ID of the referenced product contained assigned by the industry
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### setDocumentPositionSellerOrderReferencedDocument
+
+#### Summary
+
+_Set details of a sales order reference_
+
+#### Signature
+
+```php
+public function setDocumentPositionSellerOrderReferencedDocument(
+  string $issuerassignedid,
+  string $lineid,
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | :x: | __BT-X-537, From EXTENDED__ Document number of a sales order reference
+| lineid | string | :x: | __BT-X-538, From EXTENDED__ An identifier for a position within a sales order.
+| issueddate | DateTime | :heavy_check_mark: | __BT-X-539, From EXTENDED__ Date of sales order
 
 #### Returns
 
@@ -4095,6 +4155,36 @@ public function setDocumentPositionBuyerOrderReferencedDocument(
 | issuerassignedid | string | :x: | __BT-X-21, From EXTENDED__ An identifier issued by the buyer for a referenced order (order number)
 | lineid | string | :x: | __BT-132, From EN 16931__ An identifier for a position within an order placed by the buyer. Note: Reference is made to the order reference at the document level.
 | issueddate | DateTime | :heavy_check_mark: | __BT-X-22, From EXTENDED__ Date of order
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### setDocumentPositionQuotationReferencedDocument
+
+#### Summary
+
+_Set details of the associated offer position_
+
+#### Signature
+
+```php
+public function setDocumentPositionQuotationReferencedDocument(
+  string $issuerassignedid,
+  string $lineid,
+  ?DateTime $issueddate = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerassignedid | string | :x: | __BT-X-310, From EXTENDED__ Offer number
+| lineid | string | :x: | __BT-X-311, From EXTENDED__ Position identifier within the offer
+| issueddate | DateTime | :heavy_check_mark: | __BT-X-312, From EXTENDED__ Date of offder
 
 #### Returns
 
