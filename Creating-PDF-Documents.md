@@ -1,6 +1,6 @@
+<!-- omit in toc -->
 ## Table of contents
 
-- [Table of contents](#table-of-contents)
 - [Related issues](#related-issues)
 - [Create new PDF Document](#create-new-pdf-document)
 - [Add addtional attachments to PDF](#add-addtional-attachments-to-pdf)

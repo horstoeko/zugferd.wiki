@@ -1,3 +1,4 @@
+<!-- omit in toc -->
 ## Table of contents
 
 - [ISO/IEC 17 6523 - Identifier scheme code (ICD)](#isoiec-17-6523---identifier-scheme-code-icd)

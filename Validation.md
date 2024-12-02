@@ -1,6 +1,6 @@
+<!-- omit in toc -->
 ## Table of contents
 
-- [Table of contents](#table-of-contents)
 - [Different mechanisms](#different-mechanisms)
   - [Pure XSD Validation](#pure-xsd-validation)
   - [Validation using the Kosit Validation tool](#validation-using-the-kosit-validation-tool)

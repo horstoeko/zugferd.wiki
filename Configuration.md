@@ -1,8 +1,9 @@
+<!-- omit in toc -->
 ## Table of contents
 
-- [Table of contents](#table-of-contents)
 - [General](#general)
 - [Options](#options)
+- [More granular definition of decimal places](#more-granular-definition-of-decimal-places)
 
 ## General
 

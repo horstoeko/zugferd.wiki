@@ -1,6 +1,6 @@
+<!-- omit in toc -->
 ## Table of contents
 
-- [Table of contents](#table-of-contents)
 - [Related issues](#related-issues)
 - [Create new XML Document](#create-new-xml-document)
 - [Using the document](#using-the-document)
@@ -12,6 +12,9 @@
   - [Specifying a VAT breakdown](#specifying-a-vat-breakdown)
   - [Adding document positions](#adding-document-positions)
   - [Working with discounts and charges](#working-with-discounts-and-charges)
+    - [Reduction of the net unit price (from item level)](#reduction-of-the-net-unit-price-from-item-level)
+    - [Row discount (on the total net amount of the row)](#row-discount-on-the-total-net-amount-of-the-row)
+    - [Discount at document level (e.g. invoice discount)](#discount-at-document-level-eg-invoice-discount)
 
 ## Related issues
 

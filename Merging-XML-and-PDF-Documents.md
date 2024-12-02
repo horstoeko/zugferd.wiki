@@ -1,6 +1,6 @@
+<!-- omit in toc -->
 ## Table of contents
 
-- [Table of contents](#table-of-contents)
 - [Related issues](#related-issues)
 - [Merging](#merging)
 

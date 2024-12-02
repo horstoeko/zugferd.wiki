@@ -1,9 +1,9 @@
-## General
+<!-- omit in toc -->
+## Table of contents
 
-- [General](#general)
-  - [Frequently used classes](#frequently-used-classes)
-  - [Validation](#validation)
-  - [Quickdescriptor](#quickdescriptor)
+- [Frequently used classes](#frequently-used-classes)
+- [Validation](#validation)
+- [Quickdescriptor](#quickdescriptor)
 
 ### Frequently used classes
 
