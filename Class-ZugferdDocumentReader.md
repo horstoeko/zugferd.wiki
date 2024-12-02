@@ -4720,6 +4720,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 ### getDocumentPositionLineSummation
 
+> [!CAUTION]
+> Deprecated 1.0.88
+
 #### Summary
 
 _Get detailed information on item totals_
@@ -4727,7 +4730,35 @@ _Get detailed information on item totals_
 #### Signature
 
 ```php
-public function getDocumentPositionLineSummation(?float $lineTotalAmount): \ZugferdDocumentReader
+public function getDocumentPositionLineSummation(
+  ?float $lineTotalAmount,
+  ?float $totalAllowanceChargeAmount,
+): \ZugferdDocumentReader
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineTotalAmount | float | :heavy_check_mark: | __BT-131, From BASIC__ The total amount of the invoice item.
+| totalAllowanceChargeAmount | float | :heavy_check_mark: |  Total amount of item surcharges and discounts
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
+### getDocumentPositionLineSummationSimple
+
+#### Summary
+
+_Get detailed information on item totals_
+
+#### Signature
+
+```php
+public function getDocumentPositionLineSummationSimple(?float $lineTotalAmount): \ZugferdDocumentReader
 {
 }
 
