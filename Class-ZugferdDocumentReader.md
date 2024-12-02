@@ -13,7 +13,7 @@ _Guess the profile type of a xml file_
 #### Signature
 
 ```php
-public static function readAndGuessFromFile(string $xmlfilename): \ZugferdDocumentReader
+public static function readAndGuessFromFile(string $xmlFilename): \ZugferdDocumentReader
 {
 }
 
@@ -22,7 +22,7 @@ public static function readAndGuessFromFile(string $xmlfilename): \ZugferdDocume
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| xmlfilename | string | :x: |
+| xmlFilename | string | :x: |
 
 #### Returns
 
@@ -37,7 +37,7 @@ _Guess the profile type of the readden xml document_
 #### Signature
 
 ```php
-public static function readAndGuessFromContent(string $xmlcontent): \ZugferdDocumentReader
+public static function readAndGuessFromContent(string $xmlContent): \ZugferdDocumentReader
 {
 }
 
@@ -46,7 +46,7 @@ public static function readAndGuessFromContent(string $xmlcontent): \ZugferdDocu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| xmlcontent | string | :x: | The XML content as a string to read the invoice data from
+| xmlContent | string | :x: | The XML content as a string to read the invoice data from
 
 #### Returns
 
@@ -61,7 +61,7 @@ _Set the directory where the attached binary data from<br/>additional referenced
 #### Signature
 
 ```php
-public function setBinaryDataDirectory(string $binarydatadirectory): \ZugferdDocumentReader
+public function setBinaryDataDirectory(string $binaryDataDirectory): \ZugferdDocumentReader
 {
 }
 
@@ -70,7 +70,7 @@ public function setBinaryDataDirectory(string $binarydatadirectory): \ZugferdDoc
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| binarydatadirectory | string | :x: |
+| binaryDataDirectory | string | :x: |
 
 #### Returns
 
@@ -86,13 +86,13 @@ _Read general information about the document_
 
 ```php
 public function getDocumentInformation(
-  ?string $documentno,
-  ?string $documenttypecode,
-  ?DateTime $documentdate,
+  ?string $documentNo,
+  ?string $documentTypeCode,
+  ?DateTime $documentDate,
   ?string $invoiceCurrency,
   ?string $taxCurrency,
-  ?string $documentname,
-  ?string $documentlanguage,
+  ?string $documentName,
+  ?string $documentLanguage,
   ?DateTime $effectiveSpecifiedPeriod,
 ): \ZugferdDocumentReader
 {
@@ -103,13 +103,13 @@ public function getDocumentInformation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| documentno | string | :heavy_check_mark: | __BT-1, From MINIMUM__ The document no issued by the seller
-| documenttypecode | string | :heavy_check_mark: | __BT-3, From MINIMUM__ The type of the document, See \horstoeko\codelists\ZugferdInvoiceType for details
-| documentdate | DateTime | :heavy_check_mark: | __BT-2, From MINIMUM__ Date of invoice. The date when the document was issued by the seller
+| documentNo | string | :heavy_check_mark: | __BT-1, From MINIMUM__ The document no issued by the seller
+| documentTypeCode | string | :heavy_check_mark: | __BT-3, From MINIMUM__ The type of the document, See \horstoeko\codelists\ZugferdInvoiceType for details
+| documentDate | DateTime | :heavy_check_mark: | __BT-2, From MINIMUM__ Date of invoice. The date when the document was issued by the seller
 | invoiceCurrency | string | :heavy_check_mark: | __BT-5, From MINIMUM__ Code for the invoice currency
 | taxCurrency | string | :heavy_check_mark: | __BT-6, From BASIC WL__ Code for the currency of the VAT entry
-| documentname | string | :heavy_check_mark: | __BT-X-2, From EXTENDED__ Document Type. The documenttype (free text)
-| documentlanguage | string | :heavy_check_mark: | __BT-X-4, From EXTENDED__ Language indicator. The language code in which the document was written
+| documentName | string | :heavy_check_mark: | __BT-X-2, From EXTENDED__ Document Type. The documenttype (free text)
+| documentLanguage | string | :heavy_check_mark: | __BT-X-4, From EXTENDED__ Language indicator. The language code in which the document was written
 | effectiveSpecifiedPeriod | DateTime | :heavy_check_mark: | __BT-X-6-000, From EXTENDED__ The contractual due date of the invoice
 
 #### Returns
@@ -153,7 +153,7 @@ _Read copy indicator_
 #### Signature
 
 ```php
-public function getIsDocumentCopy(?bool $copyindicator): \ZugferdDocumentReader
+public function getIsDocumentCopy(?bool $copyIndicator): \ZugferdDocumentReader
 {
 }
 
@@ -162,7 +162,7 @@ public function getIsDocumentCopy(?bool $copyindicator): \ZugferdDocumentReader
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| copyindicator | bool | :heavy_check_mark: | __BT-X-3-00, BT-X-3, From EXTENDED__ Returns true if this document is a copy from the original document
+| copyIndicator | bool | :heavy_check_mark: | __BT-X-3-00, BT-X-3, From EXTENDED__ Returns true if this document is a copy from the original document
 
 #### Returns
 
@@ -177,7 +177,7 @@ _Read a test document indicator_
 #### Signature
 
 ```php
-public function getIsTestDocument(?bool $testdocumentindicator): \ZugferdDocumentReader
+public function getIsTestDocument(?bool $testDocumentIndicator): \ZugferdDocumentReader
 {
 }
 
@@ -186,7 +186,7 @@ public function getIsTestDocument(?bool $testdocumentindicator): \ZugferdDocumen
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| testdocumentindicator | bool | :heavy_check_mark: | Returns true if this document is only for test purposes
+| testDocumentIndicator | bool | :heavy_check_mark: | Returns true if this document is only for test purposes
 
 #### Returns
 
@@ -269,7 +269,7 @@ ___Note__: The reference is specified by the buyer (e.g. contact details, depart
 #### Signature
 
 ```php
-public function getDocumentBuyerReference(?string $buyerreference): \ZugferdDocumentReader
+public function getDocumentBuyerReference(?string $buyerReference): \ZugferdDocumentReader
 {
 }
 
@@ -278,7 +278,7 @@ public function getDocumentBuyerReference(?string $buyerreference): \ZugferdDocu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| buyerreference | string | :heavy_check_mark: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
+| buyerReference | string | :heavy_check_mark: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
 
 #### Returns
 
@@ -343,7 +343,7 @@ _Get detailed information on the seller's tax information._
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRegistration(?array $taxreg): \ZugferdDocumentReader
+public function getDocumentSellerTaxRegistration(?array $taxReg): \ZugferdDocumentReader
 {
 }
 
@@ -352,7 +352,7 @@ public function getDocumentSellerTaxRegistration(?array $taxreg): \ZugferdDocume
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | _BT-31/32, From MINIMUM/EN 16931__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
+| taxReg | array | :heavy_check_mark: | _BT-31/32, From MINIMUM/EN 16931__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
 
 #### Returns
 
@@ -368,13 +368,13 @@ _Get the address of seller trade party_
 
 ```php
 public function getDocumentSellerAddress(
-  ?string $lineone,
-  ?string $linetwo,
-  ?string $linethree,
-  ?string $postcode,
+  ?string $lineOne,
+  ?string $lineTwo,
+  ?string $lineThree,
+  ?string $postCode,
   ?string $city,
   ?string $country,
-  ?array $subdivision,
+  ?array $subDivision,
 ): \ZugferdDocumentReader
 {
 }
@@ -384,13 +384,13 @@ public function getDocumentSellerAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | __BT-35, From BASIC WL__ The main line in the sellers address. This is usually the street name and house number or the post office box
-| linetwo | string | :heavy_check_mark: | __BT-36, From BASIC WL__ Line 2 of the seller's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | __BT-162, From BASIC WL__ Line 3 of the seller's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | __BT-38, From BASIC WL__ Identifier for a group of properties, such as a zip code
+| lineOne | string | :heavy_check_mark: | __BT-35, From BASIC WL__ The main line in the sellers address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-36, From BASIC WL__ Line 2 of the seller's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-162, From BASIC WL__ Line 3 of the seller's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postCode | string | :heavy_check_mark: | __BT-38, From BASIC WL__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-37, From BASIC WL__ Usual name of the city or municipality in which the seller's address is located
 | country | string | :heavy_check_mark: | __BT-40, From MINIMUM__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | __BT-39, From BASIC WL__ The sellers state
+| subDivision | array | :heavy_check_mark: | __BT-39, From BASIC WL__ The sellers state
 
 #### Returns
 
@@ -406,9 +406,9 @@ _Get the legal organisation of seller trade party_
 
 ```php
 public function getDocumentSellerLegalOrganisation(
-  ?string $legalorgid,
-  ?string $legalorgtype,
-  ?string $legalorgname,
+  ?string $legalOrgId,
+  ?string $legalOrgType,
+  ?string $legalOrgName,
 ): \ZugferdDocumentReader
 {
 }
@@ -418,9 +418,9 @@ public function getDocumentSellerLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | __BT-30, From MINIMUM__ An identifier issued by an official registrar that identifies the seller as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer and seller
-| legalorgtype | string | :heavy_check_mark: | __BT-30-1, From MINIMUM__ The identifier for the identification scheme of the legal registration of the seller. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
-| legalorgname | string | :heavy_check_mark: | __BT-28, From BASIC WL__ A name by which the seller is known, if different from the seller's name (also known as the company name). Note: This may be used if different from the seller's name.
+| legalOrgId | string | :heavy_check_mark: | __BT-30, From MINIMUM__ An identifier issued by an official registrar that identifies the seller as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer and seller
+| legalOrgType | string | :heavy_check_mark: | __BT-30-1, From MINIMUM__ The identifier for the identification scheme of the legal registration of the seller. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
+| legalOrgName | string | :heavy_check_mark: | __BT-28, From BASIC WL__ A name by which the seller is known, if different from the seller's name (also known as the company name). Note: This may be used if different from the seller's name.
 
 #### Returns
 
@@ -430,9 +430,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first seller contact of the document._
-
-_Returns true if a first seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
+_Seek to the first seller contact of the document. Returns true if a first seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
 
 #### Signature
 
@@ -451,9 +449,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next available seller contact of the document._
-
-_Returns true if another seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
+_Seek to the next available seller contact of the document. Returns true if another seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
 
 #### Signature
 
@@ -478,11 +474,11 @@ _Get detailed information on the seller's contact person_
 
 ```php
 public function getDocumentSellerContact(
-  ?string $contactpersonname,
-  ?string $contactdepartmentname,
-  ?string $contactphoneno,
-  ?string $contactfaxno,
-  ?string $contactemailadd,
+  ?string $contactPersonname,
+  ?string $contactDepartmentname,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
 ): \ZugferdDocumentReader
 {
 }
@@ -492,11 +488,11 @@ public function getDocumentSellerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-41, From EN 16931__ Such as personal name, name of contact person or department or office
-| contactdepartmentname | string | :heavy_check_mark: | __BT-41-0, From EN 16931__ If a contact person is specified, either the name or the department must be transmitted.
-| contactphoneno | string | :heavy_check_mark: | __BT-42, From EN 16931__ A telephone number for the contact point
-| contactfaxno | string | :heavy_check_mark: | __BT-X-107, From EXTENDED__ A fax number of the contact point
-| contactemailadd | string | :heavy_check_mark: | __BT-43, From EN 16931__ An e-mail address of the contact point
+| contactPersonname | string | :heavy_check_mark: | __BT-41, From EN 16931__ Such as personal name, name of contact person or department or office
+| contactDepartmentname | string | :heavy_check_mark: | __BT-41-0, From EN 16931__ If a contact person is specified, either the name or the department must be transmitted.
+| contactPhoneNo | string | :heavy_check_mark: | __BT-42, From EN 16931__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-107, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-43, From EN 16931__ An e-mail address of the contact point
 
 #### Returns
 
@@ -586,7 +582,7 @@ _Get detailed information on the buyer's tax information._
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRegistration(?array $taxreg): \ZugferdDocumentReader
+public function getDocumentBuyerTaxRegistration(?array $taxReg): \ZugferdDocumentReader
 {
 }
 
@@ -595,7 +591,7 @@ public function getDocumentBuyerTaxRegistration(?array $taxreg): \ZugferdDocumen
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | _BT-48, From MINIMUM/EN 16931__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
+| taxReg | array | :heavy_check_mark: | _BT-48, From MINIMUM/EN 16931__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
 
 #### Returns
 
@@ -611,13 +607,13 @@ _Get the address of buyer trade party_
 
 ```php
 public function getDocumentBuyerAddress(
-  ?string $lineone,
-  ?string $linetwo,
-  ?string $linethree,
-  ?string $postcode,
+  ?string $lineOne,
+  ?string $lineTwo,
+  ?string $lineThree,
+  ?string $postCode,
   ?string $city,
   ?string $country,
-  ?array $subdivision,
+  ?array $subDivision,
 ): \ZugferdDocumentReader
 {
 }
@@ -627,13 +623,13 @@ public function getDocumentBuyerAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | __BT-50, From BASIC WL__ The main line in the buyers address. This is usually the street name and house number or the post office box
-| linetwo | string | :heavy_check_mark: | __BT-51, From BASIC WL__ Line 2 of the buyers address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | __BT-163, From BASIC WL__ Line 3 of the buyers address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | __BT-53, From BASIC WL__ Identifier for a group of properties, such as a zip code
+| lineOne | string | :heavy_check_mark: | __BT-50, From BASIC WL__ The main line in the buyers address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-51, From BASIC WL__ Line 2 of the buyers address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-163, From BASIC WL__ Line 3 of the buyers address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postCode | string | :heavy_check_mark: | __BT-53, From BASIC WL__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-52, From BASIC WL__ Usual name of the city or municipality in which the buyers address is located
 | country | string | :heavy_check_mark: | __BT-55, From BASIC WL__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | __BT-54, From BASIC WL__ The buyers state
+| subDivision | array | :heavy_check_mark: | __BT-54, From BASIC WL__ The buyers state
 
 #### Returns
 
@@ -649,9 +645,9 @@ _Get the legal organisation of buyer trade party_
 
 ```php
 public function getDocumentBuyerLegalOrganisation(
-  ?string $legalorgid,
-  ?string $legalorgtype,
-  ?string $legalorgname,
+  ?string $legalOrgId,
+  ?string $legalOrgType,
+  ?string $legalOrgName,
 ): \ZugferdDocumentReader
 {
 }
@@ -661,9 +657,9 @@ public function getDocumentBuyerLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | __BT-47, From MINIMUM__ An identifier issued by an official registrar that identifies the buyer as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer and buyer
-| legalorgtype | string | :heavy_check_mark: | __BT-47-1, From MINIMUM__ The identifier for the identification scheme of the legal registration of the buyer. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
-| legalorgname | string | :heavy_check_mark: | __BT-45, From EN 16931__ A name by which the buyer is known, if different from the buyers name (also known as the company name)
+| legalOrgId | string | :heavy_check_mark: | __BT-47, From MINIMUM__ An identifier issued by an official registrar that identifies the buyer as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer and buyer
+| legalOrgType | string | :heavy_check_mark: | __BT-47-1, From MINIMUM__ The identifier for the identification scheme of the legal registration of the buyer. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
+| legalOrgName | string | :heavy_check_mark: | __BT-45, From EN 16931__ A name by which the buyer is known, if different from the buyers name (also known as the company name)
 
 #### Returns
 
@@ -717,11 +713,11 @@ _Get contact information of buyer trade party_
 
 ```php
 public function getDocumentBuyerContact(
-  ?string $contactpersonname,
-  ?string $contactdepartmentname,
-  ?string $contactphoneno,
-  ?string $contactfaxno,
-  ?string $contactemailadd,
+  ?string $contactPersonName,
+  ?string $contactDepartmentName,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
 ): \ZugferdDocumentReader
 {
 }
@@ -731,11 +727,11 @@ public function getDocumentBuyerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-56, From EN 16931__ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-56-0, From EN 16931__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-57, From EN 16931__ A telephone number for the contact point
-| contactfaxno | string | :heavy_check_mark: | __BT-X-115, From EXTENDED__ A fax number of the contact point
-| contactemailadd | string | :heavy_check_mark: | __BT-58, From EN 16931__ An e-mail address of the contact point
+| contactPersonName | string | :heavy_check_mark: | __BT-56, From EN 16931__ Contact point for a legal entity, such as a personal name of the contact person
+| contactDepartmentName | string | :heavy_check_mark: | __BT-56-0, From EN 16931__ Contact point for a legal entity, such as a name of the department or office
+| contactPhoneNo | string | :heavy_check_mark: | __BT-57, From EN 16931__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-115, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-58, From EN 16931__ An e-mail address of the contact point
 
 #### Returns
 
@@ -829,7 +825,7 @@ _Get detailed information on the seller's tax agent tax information._
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeTaxRegistration(?array $taxreg): \ZugferdDocumentReader
+public function getDocumentSellerTaxRepresentativeTaxRegistration(?array $taxReg): \ZugferdDocumentReader
 {
 }
 
@@ -838,7 +834,7 @@ public function getDocumentSellerTaxRepresentativeTaxRegistration(?array $taxreg
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | __BT-63/BT-63-0, From BASIC WL__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
+| taxReg | array | :heavy_check_mark: | __BT-63/BT-63-0, From BASIC WL__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
 
 #### Returns
 
@@ -854,13 +850,13 @@ _Get the address of sellers tax agent_
 
 ```php
 public function getDocumentSellerTaxRepresentativeAddress(
-  ?string $lineone,
-  ?string $linetwo,
-  ?string $linethree,
-  ?string $postcode,
+  ?string $lineOne,
+  ?string $lineTwo,
+  ?string $lineThree,
+  ?string $postCode,
   ?string $city,
   ?string $country,
-  ?array $subdivision,
+  ?array $subDivision,
 ): \ZugferdDocumentReader
 {
 }
@@ -870,13 +866,13 @@ public function getDocumentSellerTaxRepresentativeAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | __BT-64, From BASIC WL__ The main line in the sellers tax agent address. This is usually the street name and house number or the post office box
-| linetwo | string | :heavy_check_mark: | __BT-65, From BASIC WL__ Line 2 of the sellers tax agent address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | __BT-164, From BASIC WL__ Line 3 of the sellers tax agent address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | __BT-67, From BASIC WL__ Identifier for a group of properties, such as a zip code
+| lineOne | string | :heavy_check_mark: | __BT-64, From BASIC WL__ The main line in the sellers tax agent address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-65, From BASIC WL__ Line 2 of the sellers tax agent address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-164, From BASIC WL__ Line 3 of the sellers tax agent address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postCode | string | :heavy_check_mark: | __BT-67, From BASIC WL__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-66, From BASIC WL__ Usual name of the city or municipality in which the sellers tax agent address is located
 | country | string | :heavy_check_mark: | __BT-69, From BASIC WL__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | __BT-68, From BASIC WL__ The sellers tax agent state
+| subDivision | array | :heavy_check_mark: | __BT-68, From BASIC WL__ The sellers tax agent state
 
 #### Returns
 
@@ -892,9 +888,9 @@ _Get the legal organisation of sellers tax agent_
 
 ```php
 public function getDocumentSellerTaxRepresentativeLegalOrganisation(
-  ?string $legalorgid,
-  ?string $legalorgtype,
-  ?string $legalorgname,
+  ?string $legalOrgId,
+  ?string $legalOrgType,
+  ?string $legalOrgName,
 ): \ZugferdDocumentReader
 {
 }
@@ -904,9 +900,9 @@ public function getDocumentSellerTaxRepresentativeLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: |  An identifier issued by an official registrar that identifies the seller tax agent as a legal entity or legal person.
-| legalorgtype | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration of the sellers tax agent. If the identification scheme is used, it must be selected from  ISO/IEC 6523 list
-| legalorgname | string | :heavy_check_mark: |  A name by which the sellers tax agent is known, if different from the  sellers tax agent name (also known as the company name)
+| legalOrgId | string | :heavy_check_mark: |  An identifier issued by an official registrar that identifies the seller tax agent as a legal entity or legal person.
+| legalOrgType | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration of the sellers tax agent. If the identification scheme is used, it must be selected from  ISO/IEC 6523 list
+| legalOrgName | string | :heavy_check_mark: |  A name by which the sellers tax agent is known, if different from the  sellers tax agent name (also known as the company name)
 
 #### Returns
 
@@ -960,11 +956,11 @@ _Get contact information of sellers tax agent_
 
 ```php
 public function getDocumentSellerTaxRepresentativeContact(
-  ?string $contactpersonname,
-  ?string $contactdepartmentname,
-  ?string $contactphoneno,
-  ?string $contactfaxno,
-  ?string $contactemailadd,
+  ?string $contactPersonName,
+  ?string $contactDepartmentName,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
 ): \ZugferdDocumentReader
 {
 }
@@ -974,11 +970,11 @@ public function getDocumentSellerTaxRepresentativeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-X-120, From EXTENDED__ Such as personal name, name of contact person or department or office
-| contactdepartmentname | string | :heavy_check_mark: | __BT-X-121, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted.
-| contactphoneno | string | :heavy_check_mark: | __BT-X-122, From EXTENDED__ A telephone number for the contact point
-| contactfaxno | string | :heavy_check_mark: | __BT-X-123, From EXTENDED__ A fax number of the contact point
-| contactemailadd | string | :heavy_check_mark: | __BT-X-124, From EXTENDED__ An e-mail address of the contact point
+| contactPersonName | string | :heavy_check_mark: | __BT-X-120, From EXTENDED__ Such as personal name, name of contact person or department or office
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-121, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted.
+| contactPhoneNo | string | :heavy_check_mark: | __BT-X-122, From EXTENDED__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-123, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-X-124, From EXTENDED__ An e-mail address of the contact point
 
 #### Returns
 
@@ -1043,7 +1039,7 @@ _Get detailed information on the tax number of the product end user_
 #### Signature
 
 ```php
-public function getDocumentProductEndUserTaxRegistration(?array $taxreg): \ZugferdDocumentReader
+public function getDocumentProductEndUserTaxRegistration(?array $taxReg): \ZugferdDocumentReader
 {
 }
 
@@ -1052,7 +1048,7 @@ public function getDocumentProductEndUserTaxRegistration(?array $taxreg): \Zugfe
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: |  Array of tax numbers indexed by the schemeid (VA, FC, etc.)
+| taxReg | array | :heavy_check_mark: |  Array of tax numbers indexed by the schemeid (VA, FC, etc.)
 
 #### Returns
 
@@ -1068,13 +1064,13 @@ _Get the address of product end user_
 
 ```php
 public function getDocumentProductEndUserAddress(
-  ?string $lineone,
-  ?string $linetwo,
-  ?string $linethree,
-  ?string $postcode,
+  ?string $lineOne,
+  ?string $lineTwo,
+  ?string $lineThree,
+  ?string $postCode,
   ?string $city,
   ?string $country,
-  ?array $subdivision,
+  ?array $subDivision,
 ): \ZugferdDocumentReader
 {
 }
@@ -1084,13 +1080,13 @@ public function getDocumentProductEndUserAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | __BT-X-397, From EXTENDED__ The main line in the product end users address. This is usually the street name and house number or the post office box
-| linetwo | string | :heavy_check_mark: | __BT-X-398, From EXTENDED__ Line 2 of the product end users address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | __BT-X-399, From EXTENDED__ Line 3 of the product end users address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | __BT-X-396, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| lineOne | string | :heavy_check_mark: | __BT-X-397, From EXTENDED__ The main line in the product end users address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-X-398, From EXTENDED__ Line 2 of the product end users address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-X-399, From EXTENDED__ Line 3 of the product end users address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postCode | string | :heavy_check_mark: | __BT-X-396, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-400, From EXTENDED__ Usual name of the city or municipality in which the product end users address is located
 | country | string | :heavy_check_mark: | __BT-X-401, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | __BT-X-402, From EXTENDED__ The product end users state
+| subDivision | array | :heavy_check_mark: | __BT-X-402, From EXTENDED__ The product end users state
 
 #### Returns
 
@@ -1106,9 +1102,9 @@ _Get the legal organisation of product end user_
 
 ```php
 public function getDocumentProductEndUserLegalOrganisation(
-  ?string $legalorgid,
-  ?string $legalorgtype,
-  ?string $legalorgname,
+  ?string $legalOrgId,
+  ?string $legalOrgType,
+  ?string $legalOrgName,
 ): \ZugferdDocumentReader
 {
 }
@@ -1118,9 +1114,9 @@ public function getDocumentProductEndUserLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | __BT-X-129, From EXTENDED__ An identifier issued by an official registrar that identifies the product end user as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to all trade parties
-| legalorgtype | string | :heavy_check_mark: | __BT-X-129-0, From EXTENDED__The identifier for the identification scheme of the legal registration of the product end user. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
-| legalorgname | string | :heavy_check_mark: | __BT-X-130, From EXTENDED__ A name by which the product end user is known, if different from the product end users name (also known as the company name)
+| legalOrgId | string | :heavy_check_mark: | __BT-X-129, From EXTENDED__ An identifier issued by an official registrar that identifies the product end user as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to all trade parties
+| legalOrgType | string | :heavy_check_mark: | __BT-X-129-0, From EXTENDED__The identifier for the identification scheme of the legal registration of the product end user. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
+| legalOrgName | string | :heavy_check_mark: | __BT-X-130, From EXTENDED__ A name by which the product end user is known, if different from the product end users name (also known as the company name)
 
 #### Returns
 
@@ -1174,11 +1170,11 @@ _Get detailed information on the product end user's contact person_
 
 ```php
 public function getDocumentProductEndUserContact(
-  ?string $contactpersonname,
-  ?string $contactdepartmentname,
-  ?string $contactphoneno,
-  ?string $contactfaxno,
-  ?string $contactemailadd,
+  ?string $contactPersonName,
+  ?string $contactDepartmentName,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
 ): \ZugferdDocumentReader
 {
 }
@@ -1188,11 +1184,11 @@ public function getDocumentProductEndUserContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-X-131, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-X-132, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-X-133, From EXTENDED__ A telephone number for the contact point
-| contactfaxno | string | :heavy_check_mark: | __BT-X-134, From EXTENDED__ A fax number of the contact point
-| contactemailadd | string | :heavy_check_mark: | __BT-X-135, From EXTENDED__ An e-mail address of the contact point
+| contactPersonName | string | :heavy_check_mark: | __BT-X-131, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-132, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactPhoneNo | string | :heavy_check_mark: | __BT-X-133, From EXTENDED__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-134, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-X-135, From EXTENDED__ An e-mail address of the contact point
 
 #### Returns
 
@@ -1257,7 +1253,7 @@ _Get detailed information on tax details of the Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentShipToTaxRegistration(?array $taxreg): \ZugferdDocumentReader
+public function getDocumentShipToTaxRegistration(?array $taxReg): \ZugferdDocumentReader
 {
 }
 
@@ -1266,7 +1262,7 @@ public function getDocumentShipToTaxRegistration(?array $taxreg): \ZugferdDocume
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | __BT-X-161/BT-X-161-0, From EXTENDED__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
+| taxReg | array | :heavy_check_mark: | __BT-X-161/BT-X-161-0, From EXTENDED__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
 
 #### Returns
 
@@ -1282,13 +1278,13 @@ _Get the postal address of the Ship-To party_
 
 ```php
 public function getDocumentShipToAddress(
-  ?string $lineone,
-  ?string $linetwo,
-  ?string $linethree,
-  ?string $postcode,
+  ?string $lineOne,
+  ?string $lineTwo,
+  ?string $lineThree,
+  ?string $postCode,
   ?string $city,
   ?string $country,
-  ?array $subdivision,
+  ?array $subDivision,
 ): \ZugferdDocumentReader
 {
 }
@@ -1298,13 +1294,13 @@ public function getDocumentShipToAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | __BT-75, From BASIC WL__ The main line in the party's address. This is usually the street name and house number or the post office box
-| linetwo | string | :heavy_check_mark: | __BT-76, From BASIC WL__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | __BT-165, From BASIC WL__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | __BT-78, From BASIC WL__ Identifier for a group of properties, such as a zip code
+| lineOne | string | :heavy_check_mark: | __BT-75, From BASIC WL__ The main line in the party's address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-76, From BASIC WL__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-165, From BASIC WL__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postCode | string | :heavy_check_mark: | __BT-78, From BASIC WL__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-77, From BASIC WL__ Usual name of the city or municipality in which the party's address is located
 | country | string | :heavy_check_mark: | __BT-80, From BASIC WL__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | __BT-79, From BASIC WL__ The party's state
+| subDivision | array | :heavy_check_mark: | __BT-79, From BASIC WL__ The party's state
 
 #### Returns
 
@@ -1320,9 +1316,9 @@ _Legal organisation of Ship-To trade party_
 
 ```php
 public function getDocumentShipToLegalOrganisation(
-  ?string $legalorgid,
-  ?string $legalorgtype,
-  ?string $legalorgname,
+  ?string $legalOrgid,
+  ?string $legalOrgType,
+  ?string $legalOrgName,
 ): \ZugferdDocumentReader
 {
 }
@@ -1332,9 +1328,9 @@ public function getDocumentShipToLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | __BT-X-153, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | __BT-X-153-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | __BT-X-154, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
+| legalOrgid | string | :heavy_check_mark: | __BT-X-153, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
+| legalOrgType | string | :heavy_check_mark: | __BT-X-153-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalOrgName | string | :heavy_check_mark: | __BT-X-154, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -1388,11 +1384,11 @@ _Get detailed information on the contact person of the goods recipient_
 
 ```php
 public function getDocumentShipToContact(
-  ?string $contactpersonname,
-  ?string $contactdepartmentname,
-  ?string $contactphoneno,
-  ?string $contactfaxno,
-  ?string $contactemailadd,
+  ?string $contactPersonName,
+  ?string $contactDepartmentName,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
 ): \ZugferdDocumentReader
 {
 }
@@ -1402,11 +1398,11 @@ public function getDocumentShipToContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-X-155, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-X-156, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-X-157, From EXTENDED__ A telephone number for the contact point
-| contactfaxno | string | :heavy_check_mark: | __BT-X-158, From EXTENDED__ A fax number of the contact point
-| contactemailadd | string | :heavy_check_mark: | __BT-X-159, From EXTENDED__ An e-mail address of the contact point
+| contactPersonName | string | :heavy_check_mark: | __BT-X-155, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-156, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactPhoneNo | string | :heavy_check_mark: | __BT-X-157, From EXTENDED__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-158, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-X-159, From EXTENDED__ An e-mail address of the contact point
 
 #### Returns
 
@@ -1471,7 +1467,7 @@ _Get detailed information on tax details of the different end recipient party_
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToTaxRegistration(?array $taxreg): \ZugferdDocumentReader
+public function getDocumentUltimateShipToTaxRegistration(?array $taxReg): \ZugferdDocumentReader
 {
 }
 
@@ -1480,7 +1476,7 @@ public function getDocumentUltimateShipToTaxRegistration(?array $taxreg): \Zugfe
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | __BT-X-180/BT-X-180-0, From EXTENDED__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
+| taxReg | array | :heavy_check_mark: | __BT-X-180/BT-X-180-0, From EXTENDED__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
 
 #### Returns
 
@@ -1496,13 +1492,13 @@ _Get detailed information on the address of the different end recipient party_
 
 ```php
 public function getDocumentUltimateShipToAddress(
-  ?string $lineone,
-  ?string $linetwo,
-  ?string $linethree,
-  ?string $postcode,
+  ?string $lineOne,
+  ?string $lineTwo,
+  ?string $lineThree,
+  ?string $postCode,
   ?string $city,
   ?string $country,
-  ?array $subdivision,
+  ?array $subDivision,
 ): \ZugferdDocumentReader
 {
 }
@@ -1512,13 +1508,13 @@ public function getDocumentUltimateShipToAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | __BT-X-173, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box. For major customer addresses, this field must be filled with "-".
-| linetwo | string | :heavy_check_mark: | __BT-X-174, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | __BT-X-175, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | __BT-X-172, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| lineOne | string | :heavy_check_mark: | __BT-X-173, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box. For major customer addresses, this field must be filled with "-".
+| lineTwo | string | :heavy_check_mark: | __BT-X-174, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-X-175, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postCode | string | :heavy_check_mark: | __BT-X-172, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-176, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
 | country | string | :heavy_check_mark: | __BT-X-177, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | __BT-X-178, From EXTENDED__ The party's state
+| subDivision | array | :heavy_check_mark: | __BT-X-178, From EXTENDED__ The party's state
 
 #### Returns
 
@@ -1534,9 +1530,9 @@ _Get detailed information about the Legal organisation of the different end reci
 
 ```php
 public function getDocumentUltimateShipToLegalOrganisation(
-  ?string $legalorgid,
-  ?string $legalorgtype,
-  ?string $legalorgname,
+  ?string $legalOrgId,
+  ?string $legalOrgType,
+  ?string $legalOrgName,
 ): \ZugferdDocumentReader
 {
 }
@@ -1546,9 +1542,9 @@ public function getDocumentUltimateShipToLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | __BT-X-165, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | __BT-X-165-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | __BT-X-166, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
+| legalOrgId | string | :heavy_check_mark: | __BT-X-165, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
+| legalOrgType | string | :heavy_check_mark: | __BT-X-165-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalOrgName | string | :heavy_check_mark: | __BT-X-166, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -1602,11 +1598,11 @@ _Get detailed information on the contact person of the different end recipient p
 
 ```php
 public function getDocumentUltimateShipToContact(
-  ?string $contactpersonname,
-  ?string $contactdepartmentname,
-  ?string $contactphoneno,
-  ?string $contactfaxno,
-  ?string $contactemailadd,
+  ?string $contactPersonName,
+  ?string $contactDepartmentName,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
 ): \ZugferdDocumentReader
 {
 }
@@ -1616,11 +1612,11 @@ public function getDocumentUltimateShipToContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-X-167, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-X-168, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-X-169, From EXTENDED__ A telephone number for the contact point
-| contactfaxno | string | :heavy_check_mark: | __BT-X-170, From EXTENDED__ A fax number of the contact point
-| contactemailadd | string | :heavy_check_mark: | __BT-X-171, From EXTENDED__ An e-mail address of the contact point
+| contactPersonName | string | :heavy_check_mark: | __BT-X-167, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-168, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactPhoneNo | string | :heavy_check_mark: | __BT-X-169, From EXTENDED__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-170, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-X-171, From EXTENDED__ An e-mail address of the contact point
 
 #### Returns
 
@@ -1685,7 +1681,7 @@ _Get detailed information on tax details of the deviating consignor party_
 #### Signature
 
 ```php
-public function getDocumentShipFromTaxRegistration(?array $taxreg): \ZugferdDocumentReader
+public function getDocumentShipFromTaxRegistration(?array $taxReg): \ZugferdDocumentReader
 {
 }
 
@@ -1694,7 +1690,7 @@ public function getDocumentShipFromTaxRegistration(?array $taxreg): \ZugferdDocu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: |  Array of tax numbers indexed by the schemeid (VA, FC, etc.)
+| taxReg | array | :heavy_check_mark: |  Array of tax numbers indexed by the schemeid (VA, FC, etc.)
 
 #### Returns
 
@@ -1710,13 +1706,13 @@ _Get Detailed information on the address of the deviating consignor party_
 
 ```php
 public function getDocumentShipFromAddress(
-  ?string $lineone,
-  ?string $linetwo,
-  ?string $linethree,
-  ?string $postcode,
+  ?string $lineOne,
+  ?string $lineTwo,
+  ?string $lineThree,
+  ?string $postCode,
   ?string $city,
   ?string $country,
-  ?array $subdivision,
+  ?array $subDivision,
 ): \ZugferdDocumentReader
 {
 }
@@ -1726,13 +1722,13 @@ public function getDocumentShipFromAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | __BT-X-192, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
-| linetwo | string | :heavy_check_mark: | __BT-X-193, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | __BT-X-194, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | __BT-X-191, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| lineOne | string | :heavy_check_mark: | __BT-X-192, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-X-193, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-X-194, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postCode | string | :heavy_check_mark: | __BT-X-191, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-195, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
 | country | string | :heavy_check_mark: | __BT-X-196, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | __BT-X-197, From EXTENDED__ The party's state
+| subDivision | array | :heavy_check_mark: | __BT-X-197, From EXTENDED__ The party's state
 
 #### Returns
 
@@ -1748,9 +1744,9 @@ _Get information about the legal organisation of the deviating consignor party_
 
 ```php
 public function getDocumentShipFromLegalOrganisation(
-  ?string $legalorgid,
-  ?string $legalorgtype,
-  ?string $legalorgname,
+  ?string $legalOrgId,
+  ?string $legalOrgType,
+  ?string $legalOrgName,
 ): \ZugferdDocumentReader
 {
 }
@@ -1760,9 +1756,9 @@ public function getDocumentShipFromLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | __BT-X-184, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | __BT-X-184-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | __BT-X-185, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
+| legalOrgId | string | :heavy_check_mark: | __BT-X-184, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
+| legalOrgType | string | :heavy_check_mark: | __BT-X-184-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalOrgName | string | :heavy_check_mark: | __BT-X-185, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -1816,11 +1812,11 @@ _Get contact information of the deviating consignor party_
 
 ```php
 public function getDocumentShipFromContact(
-  ?string $contactpersonname,
-  ?string $contactdepartmentname,
-  ?string $contactphoneno,
-  ?string $contactfaxno,
-  ?string $contactemailadd,
+  ?string $contactPersonName,
+  ?string $contactDepartmentName,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
 ): \ZugferdDocumentReader
 {
 }
@@ -1830,11 +1826,11 @@ public function getDocumentShipFromContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-X-186, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-X-187, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-X-188, From EXTENDED__ A telephone number for the contact point
-| contactfaxno | string | :heavy_check_mark: | __BT-X-189, From EXTENDED__ A fax number of the contact point
-| contactemailadd | string | :heavy_check_mark: | __BT-X-190, From EXTENDED__ An e-mail address of the contact point
+| contactPersonName | string | :heavy_check_mark: | __BT-X-186, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-187, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactPhoneNo | string | :heavy_check_mark: | __BT-X-188, From EXTENDED__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-189, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-X-190, From EXTENDED__ An e-mail address of the contact point
 
 #### Returns
 
@@ -1899,7 +1895,7 @@ _Get detailed information on tax details of the invoicer party_
 #### Signature
 
 ```php
-public function getDocumentInvoicerTaxRegistration(?array $taxreg): \ZugferdDocumentReader
+public function getDocumentInvoicerTaxRegistration(?array $taxReg): \ZugferdDocumentReader
 {
 }
 
@@ -1908,7 +1904,7 @@ public function getDocumentInvoicerTaxRegistration(?array $taxreg): \ZugferdDocu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: |  Array of tax numbers indexed by the schemeid (VA, FC, etc.)
+| taxReg | array | :heavy_check_mark: |  Array of tax numbers indexed by the schemeid (VA, FC, etc.)
 
 #### Returns
 
@@ -1924,13 +1920,13 @@ _Get Detailed information on the address of the invoicer party_
 
 ```php
 public function getDocumentInvoicerAddress(
-  ?string $lineone,
-  ?string $linetwo,
-  ?string $linethree,
-  ?string $postcode,
+  ?string $lineOne,
+  ?string $lineTwo,
+  ?string $lineThree,
+  ?string $postCode,
   ?string $city,
   ?string $country,
-  ?array $subdivision,
+  ?array $subDivision,
 ): \ZugferdDocumentReader
 {
 }
@@ -1940,13 +1936,13 @@ public function getDocumentInvoicerAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | __BT-X-216, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
-| linetwo | string | :heavy_check_mark: | __BT-X-217, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | __BT-X-218, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | __BT-X-215, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| lineOne | string | :heavy_check_mark: | __BT-X-216, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-X-217, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-X-218, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postCode | string | :heavy_check_mark: | __BT-X-215, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-219, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
 | country | string | :heavy_check_mark: | __BT-X-220, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | __BT-X-221, From EXTENDED__ The party's state
+| subDivision | array | :heavy_check_mark: | __BT-X-221, From EXTENDED__ The party's state
 
 #### Returns
 
@@ -1962,9 +1958,9 @@ _Get information about the legal organisation of the invoicer party_
 
 ```php
 public function getDocumentInvoicerLegalOrganisation(
-  ?string $legalorgid,
-  ?string $legalorgtype,
-  ?string $legalorgname,
+  ?string $legalOrgId,
+  ?string $legalOrgType,
+  ?string $legalOrgName,
 ): \ZugferdDocumentReader
 {
 }
@@ -1974,9 +1970,9 @@ public function getDocumentInvoicerLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | __BT-X-208, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | __BT-X-208-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,* 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | __BT-X-209, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
+| legalOrgId | string | :heavy_check_mark: | __BT-X-208, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
+| legalOrgType | string | :heavy_check_mark: | __BT-X-208-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN,* 0060 : DUNS, 0177 : ODETTE
+| legalOrgName | string | :heavy_check_mark: | __BT-X-209, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -2030,11 +2026,11 @@ _Get contact information of the invoicer party_
 
 ```php
 public function getDocumentInvoicerContact(
-  ?string $contactpersonname,
-  ?string $contactdepartmentname,
-  ?string $contactphoneno,
-  ?string $contactfaxno,
-  ?string $contactemailadd,
+  ?string $contactPersonName,
+  ?string $contactDepartmentName,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
 ): \ZugferdDocumentReader
 {
 }
@@ -2044,11 +2040,11 @@ public function getDocumentInvoicerContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-X-210, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-X-211, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-X-212, From EXTENDED__ A telephone number for the contact point
-| contactfaxno | string | :heavy_check_mark: | __BT-X-213, From EXTENDED__ A fax number of the contact point
-| contactemailadd | string | :heavy_check_mark: | __BT-X-214, From EXTENDED__ An e-mail address of the contact point
+| contactPersonName | string | :heavy_check_mark: | __BT-X-210, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-211, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactPhoneNo | string | :heavy_check_mark: | __BT-X-212, From EXTENDED__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-213, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-X-214, From EXTENDED__ An e-mail address of the contact point
 
 #### Returns
 
@@ -2113,7 +2109,7 @@ _Get detailed information on tax details of the different invoice recipient part
 #### Signature
 
 ```php
-public function getDocumentInvoiceeTaxRegistration(?array $taxreg): \ZugferdDocumentReader
+public function getDocumentInvoiceeTaxRegistration(?array $taxReg): \ZugferdDocumentReader
 {
 }
 
@@ -2122,7 +2118,7 @@ public function getDocumentInvoiceeTaxRegistration(?array $taxreg): \ZugferdDocu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | __BT-X-242/BT-X-242-0, From EXTENDED__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
+| taxReg | array | :heavy_check_mark: | __BT-X-242/BT-X-242-0, From EXTENDED__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
 
 #### Returns
 
@@ -2138,13 +2134,13 @@ _Get Detailed information on the address of the different invoice recipient part
 
 ```php
 public function getDocumentInvoiceeAddress(
-  ?string $lineone,
-  ?string $linetwo,
-  ?string $linethree,
-  ?string $postcode,
+  ?string $lineOne,
+  ?string $lineTwo,
+  ?string $lineThree,
+  ?string $postCode,
   ?string $city,
   ?string $country,
-  ?array $subdivision,
+  ?array $subDivision,
 ): \ZugferdDocumentReader
 {
 }
@@ -2154,13 +2150,13 @@ public function getDocumentInvoiceeAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | __BT-X-235, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
-| linetwo | string | :heavy_check_mark: | __BT-X-236, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | __BT-X-237, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | __BT-X-234, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| lineOne | string | :heavy_check_mark: | __BT-X-235, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-X-236, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-X-237, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postCode | string | :heavy_check_mark: | __BT-X-234, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-238, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
 | country | string | :heavy_check_mark: | __BT-X-239, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | __BT-X-240, From EXTENDED__ The party's state
+| subDivision | array | :heavy_check_mark: | __BT-X-240, From EXTENDED__ The party's state
 
 #### Returns
 
@@ -2176,9 +2172,9 @@ _Get information about the legal organisation of the different invoice recipient
 
 ```php
 public function getDocumentInvoiceeLegalOrganisation(
-  ?string $legalorgid,
-  ?string $legalorgtype,
-  ?string $legalorgname,
+  ?string $legalOrgId,
+  ?string $legalOrgType,
+  ?string $legalOrgName,
 ): \ZugferdDocumentReader
 {
 }
@@ -2188,9 +2184,9 @@ public function getDocumentInvoiceeLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | __BT-X-227, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | __BT-X-227-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | __BT-X-228, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
+| legalOrgId | string | :heavy_check_mark: | __BT-X-227, From EXTENDED__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
+| legalOrgType | string | :heavy_check_mark: | __BT-X-227-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalOrgName | string | :heavy_check_mark: | __BT-X-228, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -2244,11 +2240,11 @@ _Get contact information of the different invoice recipient party_
 
 ```php
 public function getDocumentInvoiceeContact(
-  ?string $contactpersonname,
-  ?string $contactdepartmentname,
-  ?string $contactphoneno,
-  ?string $contactfaxno,
-  ?string $contactemailadd,
+  ?string $contactPersonName,
+  ?string $contactDepartmentName,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
 ): \ZugferdDocumentReader
 {
 }
@@ -2258,11 +2254,11 @@ public function getDocumentInvoiceeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-X-229, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-X-230, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-X-231, From EXTENDED__ A telephone number for the contact point
-| contactfaxno | string | :heavy_check_mark: | __BT-X-232, From EXTENDED__ A fax number of the contact point
-| contactemailadd | string | :heavy_check_mark: | __BT-X-233, From EXTENDED__ An e-mail address of the contact point
+| contactPersonName | string | :heavy_check_mark: | __BT-X-229, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-230, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactPhoneNo | string | :heavy_check_mark: | __BT-X-231, From EXTENDED__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-232, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-X-233, From EXTENDED__ An e-mail address of the contact point
 
 #### Returns
 
@@ -2329,7 +2325,7 @@ _Get detailed information on tax details of the payee party_
 #### Signature
 
 ```php
-public function getDocumentPayeeTaxRegistration(?array $taxreg): \ZugferdDocumentReader
+public function getDocumentPayeeTaxRegistration(?array $taxReg): \ZugferdDocumentReader
 {
 }
 
@@ -2338,7 +2334,7 @@ public function getDocumentPayeeTaxRegistration(?array $taxreg): \ZugferdDocumen
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| taxreg | array | :heavy_check_mark: | __BT-X-257/BT-X-257-0, From EXTENDED__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
+| taxReg | array | :heavy_check_mark: | __BT-X-257/BT-X-257-0, From EXTENDED__ Array of tax numbers indexed by the schemeid (VA, FC, etc.)
 
 #### Returns
 
@@ -2354,13 +2350,13 @@ _Get Detailed information on the address of the payee party_
 
 ```php
 public function getDocumentPayeeAddress(
-  ?string $lineone,
-  ?string $linetwo,
-  ?string $linethree,
-  ?string $postcode,
+  ?string $lineOne,
+  ?string $lineTwo,
+  ?string $lineThree,
+  ?string $postCode,
   ?string $city,
   ?string $country,
-  ?array $subdivision,
+  ?array $subDivision,
 ): \ZugferdDocumentReader
 {
 }
@@ -2370,13 +2366,13 @@ public function getDocumentPayeeAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineone | string | :heavy_check_mark: | __BT-X-250, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
-| linetwo | string | :heavy_check_mark: | __BT-X-251, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| linethree | string | :heavy_check_mark: | __BT-X-252, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| postcode | string | :heavy_check_mark: | __BT-X-249, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| lineOne | string | :heavy_check_mark: | __BT-X-250, From EXTENDED__ The main line in the party's address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-X-251, From EXTENDED__ Line 2 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-X-252, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| postCode | string | :heavy_check_mark: | __BT-X-249, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-253, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
 | country | string | :heavy_check_mark: | __BT-X-254, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
-| subdivision | array | :heavy_check_mark: | __BT-X-255, From EXTENDED__ The party's state
+| subDivision | array | :heavy_check_mark: | __BT-X-255, From EXTENDED__ The party's state
 
 #### Returns
 
@@ -2392,9 +2388,9 @@ _Get information about the legal organisation of the payee party_
 
 ```php
 public function getDocumentPayeeLegalOrganisation(
-  ?string $legalorgid,
-  ?string $legalorgtype,
-  ?string $legalorgname,
+  ?string $legalOrgId,
+  ?string $legalOrgType,
+  ?string $legalOrgName,
 ): \ZugferdDocumentReader
 {
 }
@@ -2404,9 +2400,9 @@ public function getDocumentPayeeLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalorgid | string | :heavy_check_mark: | __BT-61, From BASIC WL__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
-| legalorgtype | string | :heavy_check_mark: | __BT-61-1, From BASIC WL__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
-| legalorgname | string | :heavy_check_mark: | __BT-X-243, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
+| legalOrgId | string | :heavy_check_mark: | __BT-61, From BASIC WL__ An identifier issued by an official registrar that identifies the party as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer or seller party
+| legalOrgType | string | :heavy_check_mark: | __BT-61-1, From BASIC WL__ The identifier for the identification scheme of the legal registration of the party. In particular, the following scheme codes are used: 0021 : SWIFT, 0088 : EAN, 0060 : DUNS, 0177 : ODETTE
+| legalOrgName | string | :heavy_check_mark: | __BT-X-243, From EXTENDED__ A name by which the party is known, if different from the party's name (also known as the company name)
 
 #### Returns
 
@@ -2460,11 +2456,11 @@ _Get contact information of the payee party_
 
 ```php
 public function getDocumentPayeeContact(
-  ?string $contactpersonname,
-  ?string $contactdepartmentname,
-  ?string $contactphoneno,
-  ?string $contactfaxno,
-  ?string $contactemailadd,
+  ?string $contactPersonName,
+  ?string $contactDepartmentName,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
 ): \ZugferdDocumentReader
 {
 }
@@ -2474,11 +2470,11 @@ public function getDocumentPayeeContact(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| contactpersonname | string | :heavy_check_mark: | __BT-X-244, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
-| contactdepartmentname | string | :heavy_check_mark: | __BT-X-245, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
-| contactphoneno | string | :heavy_check_mark: | __BT-X-246, From EXTENDED__ A telephone number for the contact point
-| contactfaxno | string | :heavy_check_mark: | __BT-X-247, From EXTENDED__ A fax number of the contact point
-| contactemailadd | string | :heavy_check_mark: | __BT-X-248, From EXTENDED__ An e-mail address of the contact point
+| contactPersonName | string | :heavy_check_mark: | __BT-X-244, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-245, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
+| contactPhoneNo | string | :heavy_check_mark: | __BT-X-246, From EXTENDED__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-247, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-X-248, From EXTENDED__ An e-mail address of the contact point
 
 #### Returns
 
@@ -2518,8 +2514,8 @@ _Get details of the associated order confirmation_
 
 ```php
 public function getDocumentSellerOrderReferencedDocument(
-  ?string $issuerassignedid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -2529,8 +2525,8 @@ public function getDocumentSellerOrderReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-14, From EN 16931__ An identifier issued by the seller for a referenced sales order (Order confirmation number)
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-146, From EXTENDED__ Order confirmation date
+| issuerAssignedId | string | :heavy_check_mark: | __BT-14, From EN 16931__ An identifier issued by the seller for a referenced sales order (Order confirmation number)
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-146, From EXTENDED__ Order confirmation date
 
 #### Returns
 
@@ -2546,8 +2542,8 @@ _Get details of the related buyer order_
 
 ```php
 public function getDocumentBuyerOrderReferencedDocument(
-  ?string $issuerassignedid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -2557,8 +2553,8 @@ public function getDocumentBuyerOrderReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-13, From MINIMUM__ An identifier issued by the buyer for a referenced order (order number)
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-147, From EXTENDED__ Date of order
+| issuerAssignedId | string | :heavy_check_mark: | __BT-13, From MINIMUM__ An identifier issued by the buyer for a referenced order (order number)
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-147, From EXTENDED__ Date of order
 
 #### Returns
 
@@ -2574,8 +2570,8 @@ _Get details of the associated offer_
 
 ```php
 public function getDocumentQuotationReferencedDocument(
-  ?string $issuerassignedid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -2585,8 +2581,8 @@ public function getDocumentQuotationReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-403, From EXTENDED__ Offer number
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-404, From EXTENDED__ Date of offer
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-403, From EXTENDED__ Offer number
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-404, From EXTENDED__ Date of offer
 
 #### Returns
 
@@ -2602,8 +2598,8 @@ _Get details of the associated contract_
 
 ```php
 public function getDocumentContractReferencedDocument(
-  ?string $issuerassignedid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -2613,8 +2609,8 @@ public function getDocumentContractReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-12, From BASIC WL__ The contract reference should be assigned once in the context of the specific trade relationship and for a defined period of time (contract number)
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-26, From EXTENDED__ Contract date
+| issuerAssignedId | string | :heavy_check_mark: | __BT-12, From BASIC WL__ The contract reference should be assigned once in the context of the specific trade relationship and for a defined period of time (contract number)
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-26, From EXTENDED__ Contract date
 
 #### Returns
 
@@ -2670,13 +2666,13 @@ ___Notes__<br/>- The documents justifying the invoice can be used to reference a
 
 ```php
 public function getDocumentAdditionalReferencedDocument(
-  ?string $issuerassignedid,
-  ?string $typecode,
-  ?string $uriid = null,
+  ?string $issuerAssignedId,
+  ?string $typeCode,
+  ?string $uriId = null,
   ?array $name = null,
-  ?string $reftypecode = null,
-  ?DateTime $issueddate = null,
-  ?string $binarydatafilename = null,
+  ?string $refTypeCode = null,
+  ?DateTime $issueDate = null,
+  ?string $binaryDataFilename = null,
 ): \ZugferdDocumentReader
 {
 }
@@ -2686,13 +2682,13 @@ public function getDocumentAdditionalReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-122, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
-| typecode | string | :heavy_check_mark: | __BT-122-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based<br/>- Code 50 "Price / sales catalog response" is used to reference the tender or the lot<br/>- Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
-| uriid | string | :heavy_check_mark: | __BT-124, From EN 16931__ A means of locating the resource, including the primary access method intended for it, e.g. http:// or ftp://. The storage location of the external document must be used if the buyer requires further information as<br/>supporting documents for the invoiced amounts. External documents are not part of the invoice. Invoice processing should be possible without access to external documents. Access to external documents can entail certain risks.
+| issuerAssignedId | string | :heavy_check_mark: | __BT-122, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| typeCode | string | :heavy_check_mark: | __BT-122-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based<br/>- Code 50 "Price / sales catalog response" is used to reference the tender or the lot<br/>- Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
+| uriId | string | :heavy_check_mark: | __BT-124, From EN 16931__ A means of locating the resource, including the primary access method intended for it, e.g. http:// or ftp://. The storage location of the external document must be used if the buyer requires further information as<br/>supporting documents for the invoiced amounts. External documents are not part of the invoice. Invoice processing should be possible without access to external documents. Access to external documents can entail certain risks.
 | name | array | :heavy_check_mark: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
-| reftypecode | string | :heavy_check_mark: |  The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-149, From EXTENDED__ Document date
-| binarydatafilename | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains a file name of an attachment document embedded as a binary object
+| refTypeCode | string | :heavy_check_mark: |  The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-149, From EXTENDED__ Document date
+| binaryDataFilename | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains a file name of an attachment document embedded as a binary object
 
 #### Returns
 
@@ -2707,7 +2703,7 @@ _Get all additional referenced documents_
 #### Signature
 
 ```php
-public function getDocumentAdditionalReferencedDocuments(?array $refdocs): \ZugferdDocumentReader
+public function getDocumentAdditionalReferencedDocuments(?array $refDocs): \ZugferdDocumentReader
 {
 }
 
@@ -2716,7 +2712,7 @@ public function getDocumentAdditionalReferencedDocuments(?array $refdocs): \Zugf
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| refdocs | array | :heavy_check_mark: | <br/>Array contains all additional referenced documents, but without extracting attached binary objects. If you<br/>want to access attached binary objects you have to use ZugferdDocumentReader::getDocumentAdditionalReferencedDocument
+| refDocs | array | :heavy_check_mark: | <br/>Array contains all additional referenced documents, but without extracting attached binary objects. If you<br/>want to access attached binary objects you have to use ZugferdDocumentReader::getDocumentAdditionalReferencedDocument
 
 #### Returns
 
@@ -2770,9 +2766,9 @@ _Get reference to the previous invoice_
 
 ```php
 public function getDocumentInvoiceReferencedDocument(
-  ?string $issuerassignedid,
-  ?string $typecode,
-  ?DateTime $issueddate = null,
+  ?string $issuerAssignedId,
+  ?string $typeCode,
+  ?DateTime $issueDate = null,
 ): void
 {
 }
@@ -2782,9 +2778,9 @@ public function getDocumentInvoiceReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-25, From BASIC WL__ The identification of an invoice previously sent by the seller
-| typecode | string | :heavy_check_mark: | __BT-X-555, From EXTENDED__ Type of previous invoice (code)
-| issueddate | DateTime | :heavy_check_mark: | __BT-26, From BASIC WL__ Date of the previous invoice
+| issuerAssignedId | string | :heavy_check_mark: | __BT-25, From BASIC WL__ The identification of an invoice previously sent by the seller
+| typeCode | string | :heavy_check_mark: | __BT-X-555, From EXTENDED__ Type of previous invoice (code)
+| issueDate | DateTime | :heavy_check_mark: | __BT-26, From BASIC WL__ Date of the previous invoice
 
 ### getDocumentInvoiceReferencedDocuments
 
@@ -2883,8 +2879,8 @@ _Get details of the ultimate customer order_
 
 ```php
 public function getDocumentUltimateCustomerOrderReferencedDocument(
-  ?string $issuerassignedid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -2894,8 +2890,8 @@ public function getDocumentUltimateCustomerOrderReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-150, From EXTENDED__ Order number of the end customer
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-151, From EXTENDED__ Date of the order issued by the end customer
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-150, From EXTENDED__ Order number of the end customer
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-151, From EXTENDED__ Date of the order issued by the end customer
 
 #### Returns
 
@@ -2954,8 +2950,8 @@ _Get detailed information on the associated shipping notification_
 
 ```php
 public function getDocumentDespatchAdviceReferencedDocument(
-  ?string $issuerassignedid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -2965,8 +2961,8 @@ public function getDocumentDespatchAdviceReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-16, From BASIC WL__ Shipping notification reference
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-200, From EXTENDED__ Shipping notification date
+| issuerAssignedId | string | :heavy_check_mark: | __BT-16, From BASIC WL__ Shipping notification reference
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-200, From EXTENDED__ Shipping notification date
 
 #### Returns
 
@@ -2982,8 +2978,8 @@ _Get detailed information on the associated goods receipt notification_
 
 ```php
 public function getDocumentReceivingAdviceReferencedDocument(
-  ?string $issuerassignedid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -2993,8 +2989,8 @@ public function getDocumentReceivingAdviceReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-15, From EN 16931__ An identifier for a referenced goods receipt notification (Goods receipt number)
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-201, From EXTENDED__ Goods receipt date
+| issuerAssignedId | string | :heavy_check_mark: | __BT-15, From EN 16931__ An identifier for a referenced goods receipt notification (Goods receipt number)
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-201, From EXTENDED__ Goods receipt date
 
 #### Returns
 
@@ -3010,8 +3006,8 @@ _Get detailed information on the associated delivery note_
 
 ```php
 public function getDocumentDeliveryNoteReferencedDocument(
-  ?string $issuerassignedid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -3021,8 +3017,8 @@ public function getDocumentDeliveryNoteReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-202, From EXTENDED__ Delivery slip number
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-203, From EXTENDED__ Delivery slip date
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-202, From EXTENDED__ Delivery slip number
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-203, From EXTENDED__ Delivery slip date
 
 #### Returns
 
@@ -3076,7 +3072,7 @@ _Get detailed information on the payment method_
 
 ```php
 public function getDocumentPaymentMeans(
-  ?string $typecode,
+  ?string $typeCode,
   ?string $information,
   ?string $cardType,
   ?string $cardId,
@@ -3095,7 +3091,7 @@ public function getDocumentPaymentMeans(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| typecode | string | :heavy_check_mark: | __BT-81, From BASIC WL__ The expected or used means of payment, expressed as a code. The entries from the UNTDID 4461 code list must be used. A distinction should be made between SEPA and non-SEPA payments as well as between credit payments, direct debits, card payments and other means of payment In particular, the following codes can be used:<br/>- 10: cash<br/>- 20: check<br/>- 30: transfer<br/>- 42: Payment to bank account<br/>- 48: Card payment<br/>- 49: direct debit<br/>- 57: Standing order<br/>- 58: SEPA Credit Transfer<br/>- 59: SEPA Direct Debit<br/>- 97: Report
+| typeCode | string | :heavy_check_mark: | __BT-81, From BASIC WL__ The expected or used means of payment, expressed as a code. The entries from the UNTDID 4461 code list must be used. A distinction should be made between SEPA and non-SEPA payments as well as between credit payments, direct debits, card payments and other means of payment In particular, the following codes can be used:<br/>- 10: cash<br/>- 20: check<br/>- 30: transfer<br/>- 42: Payment to bank account<br/>- 48: Card payment<br/>- 49: direct debit<br/>- 57: Standing order<br/>- 58: SEPA Credit Transfer<br/>- 59: SEPA Direct Debit<br/>- 97: Report
 | information | string | :heavy_check_mark: | __BT-82, From EN 16931__ The expected or used means of payment expressed in text form, e.g. cash, bank transfer, direct debit, credit card, etc.
 | cardType | string | :heavy_check_mark: |  The type of the card
 | cardId | string | :heavy_check_mark: | __BT-87, From EN 16931__ The primary account number (PAN) to which the card used for payment belongs. In accordance with card payment security standards, an invoice should never contain a full payment card master account number. The following specification of the PCI Security Standards Council currently applies: The first 6 and last 4 digits at most are to be displayed
@@ -3199,7 +3195,7 @@ _Get detailed information on the billing period_
 #### Signature
 
 ```php
-public function getDocumentBillingPeriod(?DateTime $startdate, ?DateTime $endDate): \ZugferdDocumentReader
+public function getDocumentBillingPeriod(?DateTime $startDate, ?DateTime $endDate): \ZugferdDocumentReader
 {
 }
 
@@ -3208,7 +3204,7 @@ public function getDocumentBillingPeriod(?DateTime $startdate, ?DateTime $endDat
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| startdate | DateTime | :heavy_check_mark: | __BT-73, From BASIC WL__ Start of the billing period
+| startDate | DateTime | :heavy_check_mark: | __BT-73, From BASIC WL__ Start of the billing period
 | endDate | DateTime | :heavy_check_mark: | __BT-74, From BASIC WL__ End of the billing period
 
 #### Returns
@@ -3573,7 +3569,7 @@ _Get general information of the current position_
 
 ```php
 public function getDocumentPositionGenerals(
-  ?string $lineid,
+  ?string $lineId,
   ?string $lineStatusCode,
   ?string $lineStatusReasonCode,
 ): \ZugferdDocumentReader
@@ -3585,7 +3581,7 @@ public function getDocumentPositionGenerals(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineid | string | :heavy_check_mark: | __BT-126, From BASIC__ Identification of the invoice item
+| lineId | string | :heavy_check_mark: | __BT-126, From BASIC__ Identification of the invoice item
 | lineStatusCode | string | :heavy_check_mark: | __BT-X-7, From EXTENDED__ Indicates whether the invoice item contains prices that must be taken into account when calculating the invoice amount or whether only information is included.
 | lineStatusReasonCode | string | :heavy_check_mark: | __BT-X-8, From EXTENDED__ Adds the type to specify whether the invoice line is:
 
@@ -3795,7 +3791,7 @@ _Contains information about the characteristics of the goods and services invoic
 public function getDocumentPositionProductCharacteristic(
   ?string $description,
   ?string $value,
-  ?string $typecode,
+  ?string $typeCode,
   ?float $valueMeasure,
   ?string $valueMeasureUnitCode,
 ): \ZugferdDocumentReader
@@ -3809,7 +3805,7 @@ public function getDocumentPositionProductCharacteristic(
 | :------ | :------ | :-----: | :------
 | description | string | :heavy_check_mark: | __BT-160, From EN 16931__ The name of the attribute or property of the product such as "Colour"
 | value | string | :heavy_check_mark: | __BT-161, From EN 16931__ The value of the attribute or property of the product such as "Red"
-| typecode | string | :heavy_check_mark: | __BT-X-11, From EXTENDED__ Type of product characteristic (code). The codes must be taken from the UNTDID 6313 codelist.
+| typeCode | string | :heavy_check_mark: | __BT-X-11, From EXTENDED__ Type of product characteristic (code). The codes must be taken from the UNTDID 6313 codelist.
 | valueMeasure | float | :heavy_check_mark: | __BT-X-12, From EXTENDED__ Value of the product property (numerical measured variable)
 | valueMeasureUnitCode | string | :heavy_check_mark: | __BT-X-12-0, From EXTENDED__ Unit of measurement code
 
@@ -3975,9 +3971,9 @@ _Get details of a related sales order reference_
 
 ```php
 public function getDocumentPositionSellerOrderReferencedDocument(
-  ?string $issuerassignedid,
-  ?string $lineid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?string $lineId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -3987,9 +3983,9 @@ public function getDocumentPositionSellerOrderReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-537, From EXTENDED__ Document number of a sales order reference
-| lineid | string | :heavy_check_mark: | __BT-X-538, From EXTENDED__ An identifier for a position within a sales order.
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-539, From EXTENDED__ Date of sales order
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-537, From EXTENDED__ Document number of a sales order reference
+| lineId | string | :heavy_check_mark: | __BT-X-538, From EXTENDED__ An identifier for a position within a sales order.
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-539, From EXTENDED__ Date of sales order
 
 #### Returns
 
@@ -4005,9 +4001,9 @@ _Get details of the related buyer order position_
 
 ```php
 public function getDocumentPositionBuyerOrderReferencedDocument(
-  ?string $issuerassignedid,
-  ?string $lineid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?string $lineId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -4017,9 +4013,9 @@ public function getDocumentPositionBuyerOrderReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-21, From EXTENDED__ An identifier issued by the buyer for a referenced order (order number)
-| lineid | string | :heavy_check_mark: | __BT-132, From EN 16931__ An identifier for a position within an order placed by the buyer. Note: Reference is made to the order reference at the document level.
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-22, From EXTENDED__ Date of order
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-21, From EXTENDED__ An identifier issued by the buyer for a referenced order (order number)
+| lineId | string | :heavy_check_mark: | __BT-132, From EN 16931__ An identifier for a position within an order placed by the buyer. Note: Reference is made to the order reference at the document level.
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-22, From EXTENDED__ Date of order
 
 #### Returns
 
@@ -4035,9 +4031,9 @@ _Get details of the associated offer position_
 
 ```php
 public function getDocumentPositionQuotationReferencedDocument(
-  ?string $issuerassignedid,
-  ?string $lineid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?string $lineId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -4047,9 +4043,9 @@ public function getDocumentPositionQuotationReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-310, From EXTENDED__ Offer number
-| lineid | string | :heavy_check_mark: | __BT-X-311, From EXTENDED__ Position identifier within the offer
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-312, From EXTENDED__ Date of offder
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-310, From EXTENDED__ Offer number
+| lineId | string | :heavy_check_mark: | __BT-X-311, From EXTENDED__ Position identifier within the offer
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-312, From EXTENDED__ Date of offder
 
 #### Returns
 
@@ -4065,9 +4061,9 @@ _Get details of the related contract position_
 
 ```php
 public function getDocumentPositionContractReferencedDocument(
-  ?string $issuerassignedid,
-  ?string $lineid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?string $lineId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -4077,9 +4073,9 @@ public function getDocumentPositionContractReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-24, From EXTENDED__ The contract reference should be assigned once in the context of the specific trade relationship and for a defined period of time (contract number)
-| lineid | string | :heavy_check_mark: | __BT-X-25, From EXTENDED__ Identifier of the according contract position
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-26, From EXTENDED__ Contract date
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-24, From EXTENDED__ The contract reference should be assigned once in the context of the specific trade relationship and for a defined period of time (contract number)
+| lineId | string | :heavy_check_mark: | __BT-X-25, From EXTENDED__ Identifier of the according contract position
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-26, From EXTENDED__ Contract date
 
 #### Returns
 
@@ -4135,13 +4131,13 @@ _- The documents justifying the invoice can be used to reference a document numb
 
 ```php
 public function getDocumentPositionAdditionalReferencedDocument(
-  ?string $issuerassignedid,
-  ?string $typecode,
-  ?string $uriid,
-  ?string $lineid,
+  ?string $issuerAssignedId,
+  ?string $typeCode,
+  ?string $uriId,
+  ?string $lineId,
   ?string $name,
-  ?string $reftypecode,
-  ?DateTime $issueddate,
+  ?string $refTypeCode,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -4151,13 +4147,13 @@ public function getDocumentPositionAdditionalReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-27, From EXTENDED__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
-| typecode | string | :heavy_check_mark: | __BT-X-30, From EXTENDED__ Type of referenced document (See codelist UNTDID 1001)
-| uriid | string | :heavy_check_mark: | __BT-X-28, From EXTENDED__ The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resource including the primary access method intended for it, e.g. http: // or ftp: //. The location of the external document must be used if the buyer needs additional information to support the amounts billed. External documents are not part of the invoice. Access to external documents can involve certain risks.
-| lineid | string | :heavy_check_mark: | __BT-X-29, From EXTENDED__ The referenced position identifier in the additional document
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-27, From EXTENDED__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| typeCode | string | :heavy_check_mark: | __BT-X-30, From EXTENDED__ Type of referenced document (See codelist UNTDID 1001)
+| uriId | string | :heavy_check_mark: | __BT-X-28, From EXTENDED__ The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resource including the primary access method intended for it, e.g. http: // or ftp: //. The location of the external document must be used if the buyer needs additional information to support the amounts billed. External documents are not part of the invoice. Access to external documents can involve certain risks.
+| lineId | string | :heavy_check_mark: | __BT-X-29, From EXTENDED__ The referenced position identifier in the additional document
 | name | string | :heavy_check_mark: | __BT-X-299, From EXTENDED__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
-| reftypecode | string | :heavy_check_mark: | __BT-X-32, From EXTENDED__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-33, From EXTENDED__ Document date
+| refTypeCode | string | :heavy_check_mark: | __BT-X-32, From EXTENDED__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-33, From EXTENDED__ Document date
 
 #### Returns
 
@@ -4415,9 +4411,9 @@ _Get detailed information on the associated shipping notification (on position l
 
 ```php
 public function getDocumentPositionDespatchAdviceReferencedDocument(
-  ?string $issuerassignedid,
-  ?string $lineid = null,
-  ?DateTime $issueddate = null,
+  ?string $issuerAssignedId,
+  ?string $lineId = null,
+  ?DateTime $issueDate = null,
 ): \ZugferdDocumentReader
 {
 }
@@ -4427,9 +4423,9 @@ public function getDocumentPositionDespatchAdviceReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-86, From EXTENDED__ Shipping notification number
-| lineid | string | :heavy_check_mark: | __BT-X-87, From EXTENDED__ Shipping notification position
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-88, From EXTENDED__ Date of Shipping notification number
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-86, From EXTENDED__ Shipping notification number
+| lineId | string | :heavy_check_mark: | __BT-X-87, From EXTENDED__ Shipping notification position
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-88, From EXTENDED__ Date of Shipping notification number
 
 #### Returns
 
@@ -4445,9 +4441,9 @@ _Detailed information on the associated shipping notification (on position level
 
 ```php
 public function getDocumentPositionReceivingAdviceReferencedDocument(
-  ?string $issuerassignedid,
-  ?string $lineid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?string $lineId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -4457,9 +4453,9 @@ public function getDocumentPositionReceivingAdviceReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-89, From EXTENDED__ Goods receipt number
-| lineid | string | :heavy_check_mark: | __BT-X-90, From EXTENDED__ Goods receipt position
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-91, From EXTENDED__ Date of Goods receipt
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-89, From EXTENDED__ Goods receipt number
+| lineId | string | :heavy_check_mark: | __BT-X-90, From EXTENDED__ Goods receipt position
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-91, From EXTENDED__ Date of Goods receipt
 
 #### Returns
 
@@ -4475,9 +4471,9 @@ _Detailed information on the associated delivery note on position level_
 
 ```php
 public function getDocumentPositionDeliveryNoteReferencedDocument(
-  ?string $issuerassignedid,
-  ?string $lineid,
-  ?DateTime $issueddate,
+  ?string $issuerAssignedId,
+  ?string $lineId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -4487,9 +4483,9 @@ public function getDocumentPositionDeliveryNoteReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerassignedid | string | :heavy_check_mark: | __BT-X-92, From EXTENDED__ Delivery note number
-| lineid | string | :heavy_check_mark: | __BT-X-93, From EXTENDED__ Delivery note position
-| issueddate | DateTime | :heavy_check_mark: | __BT-X-94, From EXTENDED__ Date of Delivery note
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-92, From EXTENDED__ Delivery note number
+| lineId | string | :heavy_check_mark: | __BT-X-93, From EXTENDED__ Delivery note position
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-94, From EXTENDED__ Date of Delivery note
 
 #### Returns
 
