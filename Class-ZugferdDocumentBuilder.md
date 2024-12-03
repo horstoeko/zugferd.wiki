@@ -5153,6 +5153,42 @@ public function setDocumentPositionLineSummation(float $lineTotalAmount): \Zugfe
 
 Returns a value of type __\ZugferdDocumentBuilder__
 
+### setDocumentPositionLineSummationExt
+
+#### Summary
+
+_Set information on item totals (with support for EXTENDED profile)_
+
+#### Signature
+
+```php
+public function setDocumentPositionLineSummationExt(
+  float $lineTotalAmount,
+  ?float $chargeTotalAmount = null,
+  ?float $allowanceTotalAmount = null,
+  ?float $taxTotalAmount = null,
+  ?float $grandTotalAmount = null,
+  ?float $totalAllowanceChargeAmount = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineTotalAmount | float | :x: | __BT-131, From BASIC__ The total amount of the invoice item
+| chargeTotalAmount | float | :heavy_check_mark: | __BT-X-327, From EXTENDED__ Total amount of item surcharges
+| allowanceTotalAmount | float | :heavy_check_mark: | __BT-X-328, From EXTENDED__ Total amount of item discounts
+| taxTotalAmount | float | :heavy_check_mark: | __BT-X-329, From EXTENDED__ Total amount of item taxes
+| grandTotalAmount | float | :heavy_check_mark: | __BT-X-330, From EXTENDED__ Total gross amount of the item
+| totalAllowanceChargeAmount | float | :heavy_check_mark: | __BT-X-98, From EXTENDED__ Total amount of item surcharges and discounts
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
 ### addDocumentPositionReceivableSpecifiedTradeAccountingAccount
 
 #### Summary
