@@ -3334,6 +3334,40 @@ public function addDocumentPaymentMeanToCreditTransfer(
 
 Returns a value of type __\ZugferdDocumentBuilder__
 
+### addDocumentPaymentMeanToCreditTransferNonSepa
+
+#### Summary
+
+_Sets the document payment means to _Non-SEPA Credit Transfer__
+
+#### Signature
+
+```php
+public function addDocumentPaymentMeanToCreditTransferNonSepa(
+  string $payeeIban,
+  ?string $payeeAccountName = null,
+  ?string $payeePropId = null,
+  ?string $payeeBic = null,
+  ?string $paymentReference = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| payeeIban | string | :x: | __BT-84, From BASIC WL__ A unique identifier for the financial account held with a payment service provider to which the payment should be made
+| payeeAccountName | string | :heavy_check_mark: | __BT-85, From BASIC WL__ The name of the payment account held with a payment service provider to which the payment should be made
+| payeePropId | string | :heavy_check_mark: | __BT-BT-84-0, From BASIC WL__ National account number (not for SEPA)
+| payeeBic | string | :heavy_check_mark: | __BT-86, From EN 16931__ An identifier for the payment service provider with which the payment account is held
+| paymentReference | string | :heavy_check_mark: | __BT-83, From BASIC WL__ A text value used to link the payment to the invoice issued by the seller
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
 ### addDocumentPaymentMeanToDirectDebit
 
 #### Summary
@@ -3344,6 +3378,34 @@ _Sets the document payment means to _SEPA Direct Debit__
 
 ```php
 public function addDocumentPaymentMeanToDirectDebit(
+  string $buyerIban,
+  ?string $creditorReferenceID = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| buyerIban | string | :x: | __BT-91, From BASIC WL__ The account to be debited by the direct debit
+| creditorReferenceID | string | :heavy_check_mark: | __BT-90, From BASIC WL__ Unique bank identifier of the payee or the seller assigned by the bank of the payee or the seller
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentPaymentMeanToDirectDebitNonSepa
+
+#### Summary
+
+_Sets the document payment means to _Non-SEPA Direct Debit__
+
+#### Signature
+
+```php
+public function addDocumentPaymentMeanToDirectDebitNonSepa(
   string $buyerIban,
   ?string $creditorReferenceID = null,
 ): \ZugferdDocumentBuilder
