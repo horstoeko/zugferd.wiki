@@ -3725,7 +3725,7 @@ public function addDocumentPaymentTermXRechnung(
   string $description,
   array $paymentDiscountDays = [],
   array $paymentDiscountPercents = [],
-  array $paymentDiscountBaeeAmounts = [],
+  array $paymentDiscountBaseAmounts = [],
   ?DateTime $dueDate = null,
   ?string $directDebitMandateID = null,
 ): \ZugferdDocumentBuilder
@@ -3740,7 +3740,7 @@ public function addDocumentPaymentTermXRechnung(
 | description | string | :x: | __BT-20, From _EN 16931 XRECHNUNG__ Text to add
 | paymentDiscountDays | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount days (array of integer)
 | paymentDiscountPercents | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount percents (array of decimal)
-| paymentDiscountBaeeAmounts | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount base amounts (array of decimal)
+| paymentDiscountBaseAmounts | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount base amounts (array of decimal)
 | dueDate | DateTime | :heavy_check_mark: | __BT-9, From EN 16931 XRECHNUNG__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT-20.
 | directDebitMandateID | string | :heavy_check_mark: | __BT-89, From EN 16931 XRECHNUNG__ Unique identifier assigned by the payee to reference the direct debit authorization.
 
