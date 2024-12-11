@@ -2,6 +2,77 @@
 
 Class representing the facillity adding existing XML data (file or data-string)<br/>to an existing PDF with conversion to PDF/A
 
+## Example
+
+### Example for merging an existing PDF file with an existing XML file
+
+```php
+use horstoeko\zugferd\ZugferdDocumentPdfMerger;
+
+$existingXmlFile = "/tmp/invoice_1.xml";
+$existingPdfFile = "/tmp/emptypdf.pdf";
+$mergeToPdf = "/tmp/fullpdf.pdf";
+
+if (!file_exists($existingXmlFile) || !file_exists($existingPdfFile)) {
+    throw new \Exception("XML and/or PDF does not exist");
+}
+
+(new ZugferdDocumentPdfMerger($existingXmlFile, $existingPdfFile))
+    ->generateDocument()
+    ->saveDocument($mergeToPdf);
+```
+
+### Example for merging an existing PDF file with a string which contains the XML
+
+```php
+use horstoeko\zugferd\ZugferdDocumentPdfMerger;
+
+$xmlString= "<xml>...</xml>";
+$existingPdfFile = "/tmp/emptypdf.pdf";
+$mergeToPdf = "/tmp/fullpdf.pdf";
+
+if (!file_exists($existingPdfFile)) {
+    throw new \Exception("XML and/or PDF does not exist");
+}
+
+(new ZugferdDocumentPdfMerger($xmlString, $existingPdfFile))
+    ->generateDocument()
+    ->saveDocument($mergeToPdf);
+```
+
+### Example for merging a string which contains a PDF with an existing XML file
+
+```php
+use horstoeko\zugferd\ZugferdDocumentPdfMerger;
+
+$existingXmlFile = "/tmp/invoice_1.xml";
+$pdfString = "%PDF-1.4.....";
+$mergeToPdf = "/tmp/fullpdf.pdf";
+
+if (!file_exists($existingXmlFile)) {
+    throw new \Exception("XML and/or PDF does not exist");
+}
+
+(new ZugferdDocumentPdfMerger($existingXmlFile, $pdfString))
+    ->generateDocument()
+    ->saveDocument($mergeToPdf);
+```
+
+### Example for merging a string which contains a PDF with a string which contains the XML
+
+```php
+use horstoeko\zugferd\ZugferdDocumentPdfMerger;
+
+$xmlString= "<xml>...</xml>";
+$pdfString = "%PDF-1.4.....";
+$mergeToPdf = "/tmp/fullpdf.pdf";
+
+(new ZugferdDocumentPdfMerger($xmlString, $pdfString))
+    ->generateDocument()
+    ->saveDocument($mergeToPdf);
+```
+
+
 ## Methods
 
 ### __construct
@@ -22,8 +93,8 @@ public function __construct(string $xmlDataOrFilename, string $pdfData): void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| xmlDataOrFilename | string | :x: | <br/>The XML data as a string or the full qualified path to an XML-File<br/>containing the XML-data
-| pdfData | string | :x: | <br/>The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by a ERP system)
+| xmlDataOrFilename | string | :x: | The XML data as a string or the full qualified path to an XML-File<br/>containing the XML-data
+| pdfData | string | :x: | The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by a ERP system)
 
 ### setDeterministicModeEnabled
 
@@ -44,6 +115,126 @@ public function setDeterministicModeEnabled(bool $deterministicModeEnabled): sta
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | deterministicModeEnabled | bool | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
+### setAuthorTemplate
+
+#### Summary
+
+_Set the template for the author meta information_
+
+#### Signature
+
+```php
+public function setAuthorTemplate(string $authorTemplate): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| authorTemplate | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
+### setKeywordTemplate
+
+#### Summary
+
+_Set the template for the keyword meta information_
+
+#### Signature
+
+```php
+public function setKeywordTemplate(string $keywordTemplate): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| keywordTemplate | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
+### setTitleTemplate
+
+#### Summary
+
+_Set the template for the title meta information_
+
+#### Signature
+
+```php
+public function setTitleTemplate(string $titleTemplate): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| titleTemplate | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
+### setSubjectTemplate
+
+#### Summary
+
+_Set the template for the subject meta information_
+
+#### Signature
+
+```php
+public function setSubjectTemplate(string $subjectTemplate): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| subjectTemplate | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
+### setMetaInformationCallback
+
+#### Summary
+
+_Set the user defined callback for generating custom meta information_
+
+#### Signature
+
+```php
+public function setMetaInformationCallback(?callable $callback = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| callback | callable | :heavy_check_mark: |
 
 #### Returns
 
