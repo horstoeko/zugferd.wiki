@@ -4,6 +4,9 @@
 - [Related issues](#related-issues)
 - [Create new PDF Document](#create-new-pdf-document)
 - [Add addtional attachments to PDF](#add-addtional-attachments-to-pdf)
+- [Customize Metadata](#customize-metadata)
+  - [Customize via templates](#customize-via-templates)
+  - [Customize via callback function](#customize-via-callback-function)
 
 ## Related issues
 
@@ -73,3 +76,86 @@ $documentPdfBuilder
     ->generateDocument()
     ->saveDocument($mergeToPdf);
 ```
+
+## Customize Metadata
+
+It is possible to customize the meta information such as title, subject, author and keywords. There are two ways to do this:
+
+* Customize via templates
+* Customize via callback function
+
+### Customize via templates
+
+The following methods are available to customize the Author, Title, Subject and Keywords sections
+
+* [setAuthorTemplate](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfBuilder#setauthortemplate)
+* [setTitleTemplate](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfBuilder#settitletemplate)
+* [setSubjectTemplate](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfBuilder#setsubjecttemplate)
+* [setKeywordTemplate](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfBuilder#setkeywordtemplate)
+
+The methods each accept a string. In addition to free text, the following placeholders can also be used in this string:
+
+| Placeholder | Description
+| :---------- | :----------
+| %1$s        | Invoice No.
+| %2$s        | Document Type (INVOICE, etc.)
+| %3$s        | Seller Name
+| %4$s        | Invoice Date
+
+The following example illustrates the use
+
+```PHP
+$pdfBuilder = new ZugferdDocumentPdfBuilder($someDocument, $somePdfFile);
+$pdfBuilder->setTitleTemplate('%3$s : %2$s %1$s');
+$pdfBuilder->setSubjectTemplate('%2$s-Document, Issued by %3$s');
+$pdfBuilder->setAuthorTemplate('Issued by seller with name %3$s');
+$pdfBuilder->generateDocument();
+$pdfBuilder->saveDocument('/tmp/test.pdf');
+```
+
+This will result in the following meta data (for example)
+
+| Which       | Value
+| :---------- | :----------
+| Title       | Lieferant GmbH : Invoice 471102
+| Subject     | Invoice-Document, Issued by Lieferant GmbH
+| Author      | Issued by seller with name Lieferant GmbH
+
+### Customize via callback function
+
+The ``setMetaInformationCallback`` method is available to perform the adjustment via a callback function. The call could look like this, for example:
+
+```php
+$pdfBuilder = new ZugferdDocumentPdfBuilder($someDocument, $somePdfFile);
+$pdfBuilder->setMetaInformationCallback(function ($which, $xmlContent, $invoiceInformation, $default) {
+    if ($which === 'title') {
+        return "DummyTitle";
+    }
+    if ($which === 'author') {
+        return "DummyAuthor";
+    }
+    if ($which === 'subject') {
+        return "DummySubject";
+    }
+});
+
+$pdfBuilder->generateDocument();
+$pdfBuilder->saveDocument('/tmp/test.pdf');
+```
+
+The parameters that are sent to the callback function are shown below:
+
+| Which                | Value
+| :------------------- | :----------
+| $which               | Which metadata-field, one of 'author', 'subject', 'title', 'keywords'
+| $xmlContent          | Contains the XML-content of the attached XML-file
+| $invoiceInformation  | An array with the parsed information of the XML-attachment
+| $default             | A default value that is used if the callback function returns NULL or an empty string. This default value is assigned by the system
+
+The example above will produce the following information:
+
+| Which       | Value
+| :---------- | :----------
+| Title       | DummyTitle
+| Subject     | DummySubject
+| Author      | DummyAuthor

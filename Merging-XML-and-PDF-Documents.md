@@ -3,6 +3,7 @@
 
 - [Related issues](#related-issues)
 - [Merging](#merging)
+- [Customize Metadata](#customize-metadata)
 
 ## Related issues
 
@@ -69,3 +70,7 @@ $pdfContent = $pdfMerger->downloadString('dummyfilename.pdf');
 ```
 
 And that was it. ``ZugferdDocumentPdfMerger`` takes care of attaching the XML file to the PDF and also generating the correct XMP metadata.
+
+## Customize Metadata
+
+The options are the same as for the ZugferdDocumentPdfBuilder. Please go there to find out what options are available for customizing the metadata
