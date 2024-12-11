@@ -9,6 +9,7 @@
 
 - [#14 Create new XInvoice from existing xml file](https://github.com/horstoeko/zugferd/issues/14)
 - [#26 Generated PDFs without attachment](https://github.com/horstoeko/zugferd/issues/26)
+- [#208 Customizable PDF Metadata](https://github.com/horstoeko/zugferd/issues/208)
 
 ## Merging
 

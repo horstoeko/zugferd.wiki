@@ -10,7 +10,8 @@
 
 ## Related issues
 
-[#21 Unable to find PDF file header](https://github.com/horstoeko/zugferd/issues/21)
+- [#21 Unable to find PDF file header](https://github.com/horstoeko/zugferd/issues/21)
+- [#208 Customizable PDF Metadata](https://github.com/horstoeko/zugferd/issues/208)
 
 ## Create new PDF Document
 
