@@ -73,4 +73,4 @@ And that was it. ``ZugferdDocumentPdfMerger`` takes care of attaching the XML fi
 
 ## Customize Metadata
 
-The options are the same as for the ZugferdDocumentPdfBuilder. Please go there to find out what options are available for customizing the metadata
+The options are the same as for the ZugferdDocumentPdfBuilder. Please go [there](https://github.com/horstoeko/zugferd/wiki/Creating-PDF-Documents#customize-metadata) to find out what options are available for customizing the metadata

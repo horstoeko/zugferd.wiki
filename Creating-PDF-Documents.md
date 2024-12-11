@@ -123,7 +123,7 @@ This will result in the following meta data (for example)
 
 ### Customize via callback function
 
-The ``setMetaInformationCallback`` method is available to perform the adjustment via a callback function. The call could look like this, for example:
+The [setMetaInformationCallback](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfBuilder#setmetainformationcallback) method is available to perform the adjustment via a callback function. The call could look like this, for example:
 
 ```php
 $pdfBuilder = new ZugferdDocumentPdfBuilder($someDocument, $somePdfFile);
