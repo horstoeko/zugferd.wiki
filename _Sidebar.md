@@ -9,3 +9,4 @@
 - [Codelists (Part 1)](https://github.com/horstoeko/zugferd/wiki/Codelists)
 - [Codelists (Part 2)](https://github.com/horstoeko/zugferd/wiki/Codelists2)
 - [Class and method overview](https://github.com/horstoeko/zugferd/wiki/Class-and-method-overview)
+- [Examples](https://github.com/horstoeko/zugferd/wiki/Examples)
