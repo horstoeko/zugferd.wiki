@@ -11,6 +11,7 @@
     - [Details of tax information](#details-of-tax-information)
       - [Sales tax identification number (Umsatzsteuer-Identifikationsnummer)](#sales-tax-identification-number-umsatzsteuer-identifikationsnummer)
       - [Tax number (Steuernummer)](#tax-number-steuernummer)
+    - [Address information](#address-information)
 
 ## Simple example with all required fields (EN16931-Profile)
 
@@ -112,3 +113,13 @@ There is a shorthand method for this:
 ```php
 $document->addDocumentSellerTaxNumber("201/113/40209");
 ```
+
+#### Address information
+
+In order to comply with the legal requirements, a sufficient number of components of the seller's address must be entered:
+
+```php
+$document->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "München", "DE")
+```
+
+The first parameter usually contains the street name and the house number or the post office box. The second one is an additional address line in an address that can be used to provide further details in addition to the main line. The third parameter is an additional address line in an address that can be used to provide further details in addition to the main line. The fourth parameter specifies a zip code, for example. The fifth entry is the usual name of the city or municipality in which the seller's address is located. The last one contains a code with which the country is designated. The lists of approved countries are maintained by the [EN ISO 3166-1](https://github.com/horstoeko/zugferd/wiki/Codelists2#country-codes) Maintenance Agency “Codes for the representation of names of countries and their subdivisions”.
