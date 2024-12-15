@@ -2,45 +2,6 @@
 
 Class representing the validator against Schematron (Kosit) for documents
 
-## Example
-
-### Validation of a document read by ZugferdDocumentPdfReader
-
-```php
-$kositValidator = new ZugferdKositValidator();
-
-$document = ZugferdDocumentPdfReader::readAndGuessFromFile("/tmp/invoice.pdf");
-$kositValidator->setDocument($document)->disableCleanup()->validate();
-
-if ($kositValidator->hasValidationErrors()) {
-    echo "Validation failed";
-    foreach ($kositValidator->getValidationErrors() as $validationError) {
-        echo " - " . $validationError . PHP_EOL;
-    }
-} else {
-    echo "mValidation passed";
-}
-```
-
-### Validation of a document read by ZugferdDocumentReader
-
-```php
-$kositValidator = new ZugferdKositValidator();
-
-$document = ZugferdDocumentReader::readAndGuessFromFile("/tmp/factur-x.xml");
-$kositValidator->setDocument($document)->disableCleanup()->validate();
-
-if ($kositValidator->hasValidationErrors()) {
-    echo "Validation failed";
-    foreach ($kositValidator->getValidationErrors() as $validationError) {
-        echo " - " . $validationError . PHP_EOL;
-    }
-} else {
-    echo "mValidation passed";
-}
-```
-
-
 ## Methods
 
 ### __construct
@@ -316,6 +277,111 @@ public function enableCleanup(): \ZugferdKositValidator
 #### Returns
 
 Returns a value of type __\ZugferdKositValidator__
+
+### disableRemoteMode
+
+#### Summary
+
+_Disable the usage of a remote host validation_
+
+#### Signature
+
+```php
+public function disableRemoteMode(): \ZugferdKositValidator
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
+### enableRemoteMode
+
+#### Summary
+
+_Enable the usage of a remote host validation_
+
+#### Signature
+
+```php
+public function enableRemoteMode(): \ZugferdKositValidator
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
+### setRemoteModeHost
+
+#### Summary
+
+_Set the hostname or the ip of the remote host where the validation application<br/>is running in daemon mode_
+
+#### Signature
+
+```php
+public function setRemoteModeHost(string $remoteModeHost): \ZugferdKositValidator
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| remoteModeHost | string | :x: |
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
+### setRemoteModePort
+
+#### Summary
+
+_Set the port of the remote host where the validation application<br/>is running in daemon mode_
+
+#### Signature
+
+```php
+public function setRemoteModePort(int $remoteModePort): \ZugferdKositValidator
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| remoteModePort | int | :x: |
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
+### getRemoteModeUrl
+
+#### Summary
+
+_Returns the full remote mode URL_
+
+#### Signature
+
+```php
+public function getRemoteModeUrl(): string
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### validate
 
