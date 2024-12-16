@@ -63,7 +63,7 @@ After executing the ``validate`` method, further methods are available to determ
 | $xsdValidator->validationFailed | Returns true or false. True if the validation failed
 | $xsdValidator->validationErrors | Returns an array of strings. Each array element contains a validation error
 
-### Validation using the Kosit Validation tool
+### Validation using the KoSIT Validation tool
 
 #### General
 
@@ -172,4 +172,34 @@ if ($kositValidator->enableCleanup()->setDocument($document3)->validate()->hasVa
     // Handle validation errors
 }
 
+```
+
+#### Remote validation
+
+Since version 1.0.96 it is possible to transfer the validation of a document via HTTP request to a running instance of the KoSIT validator. The validator must be running in daemon mode. Further information can be found at https://github.com/itplr-kosit/validator/blob/main/docs/daemon.md
+
+The following additional configuration options are available:
+
+| Method | Description
+| :----- | :----------
+| enableRemoteMode | Activates the communication via HTTP to a running validator instance. No files are downloaded from the [itplr-kosit/validator](https://github.com/itplr-kosit/validator)-Repository
+| disableRemoteMode | Deactivates the communication via HTTP to a running validator instance
+| setRemoteModeHost | This method takes the hostname (including domain) or the ip address where the Validator is running in daemon-mode
+| setRemoteModePort | This method takes the port of the host where the Validator is running in daemon-mode
+
+The following example is intended to illustrate the use of the methods just mentioned:
+
+```php
+$document = ZugferdDocumentPdfReader::readAndGuessFromFile(dirname(__FILE__) . "/invoice.pdf");
+
+$kositValidator = new ZugferdKositValidator($document)
+$kositValidator
+  ->enableRemoteMode()
+  ->setRemoteModeHost('validator.somedomain.com')
+  ->setRemoteModePort(8081)
+  ->validate();
+
+if ($kositValidator->hasValidationErrors()) {
+    // Do something when validation has failed
+}
 ```
