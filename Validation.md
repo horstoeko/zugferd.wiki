@@ -3,7 +3,7 @@
 
 - [Different mechanisms](#different-mechanisms)
   - [Pure XSD Validation](#pure-xsd-validation)
-  - [Validation using the Kosit Validation tool](#validation-using-the-kosit-validation-tool)
+  - [Validation using the KoSIT Validation tool](#validation-using-the-kosit-validation-tool)
     - [General](#general)
     - [Change the version of the validator application and the used scenarios](#change-the-version-of-the-validator-application-and-the-used-scenarios)
     - [Methods to control behavior](#methods-to-control-behavior)
@@ -11,6 +11,7 @@
     - [Obtain process errors](#obtain-process-errors)
     - [Obtain validation errors/warnings/information](#obtain-validation-errorswarningsinformation)
     - [Chained validation](#chained-validation)
+    - [Remote validation](#remote-validation)
 
 ## Different mechanisms
 
