@@ -4,6 +4,54 @@ Class representing the validator against Schematron (Kosit) for documents
 
 ## Methods
 
+### fromString <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+_Create a KositValidator-Instance by a given content string_
+
+#### Signature
+
+```php
+public static function fromString(string $document): \ZugferdKositValidator
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| document | string | :x: |
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
+### fromZugferdDocument <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+_Create a KositValidator-Instance by a given ZugferdDocument (ZugferdDocumentReader, ZugferdDocumentBuilder)_
+
+#### Signature
+
+```php
+public static function fromZugferdDocument(horstoeko\zugferd\ZugferdDocument $document): \ZugferdKositValidator
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| document | horstoeko\zugferd\ZugferdDocument | :x: |
+
+#### Returns
+
+Returns a value of type __\ZugferdKositValidator__
+
 ### __construct
 
 #### Summary
@@ -13,7 +61,7 @@ _Constructor_
 #### Signature
 
 ```php
-public function __construct(?horstoeko\zugferd\ZugferdDocument $document = null): void
+public function __construct(mixed $document = null): void
 {
 }
 
@@ -22,7 +70,7 @@ public function __construct(?horstoeko\zugferd\ZugferdDocument $document = null)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| document | horstoeko\zugferd\ZugferdDocument | :heavy_check_mark: |
+| document | mixed | :x: |
 
 ### setDocument
 
@@ -33,7 +81,7 @@ _Set the ZugferdDocument instance to validate_
 #### Signature
 
 ```php
-public function setDocument(horstoeko\zugferd\ZugferdDocument $document): \ZugferdKositValidator
+public function setDocument(mixed $document): \ZugferdKositValidator
 {
 }
 
@@ -42,7 +90,7 @@ public function setDocument(horstoeko\zugferd\ZugferdDocument $document): \Zugfe
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| document | horstoeko\zugferd\ZugferdDocument | :x: |
+| document | mixed | :x: |
 
 #### Returns
 
