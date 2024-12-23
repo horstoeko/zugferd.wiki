@@ -77,7 +77,7 @@ As with the ``ZugferdXsdValidator``, this class can receive several different in
 
 #### Change the version of the validator application and the used scenarios
 
-By default, the class ``ZugferdKositValidator`` uses version 1.5.0 of the KoSIT validator and the validation rule from 15.11.2023. You can also change the version to be used by changing the download URL:
+By default, the class ``ZugferdKositValidator`` uses version 1.5.0 of the KoSIT validator and the validation rule from 31.10.2024. You can also change the version to be used by changing the download URL:
 
 ```php
 $kositValidator = new ZugferdKositValidator()
