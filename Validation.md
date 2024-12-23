@@ -100,7 +100,7 @@ Overall, there are different methods to change the behavior of the class ``Zugfe
 | setBaseDirectory | Sets the temporary directory where all the needed files are downloaded and unpacked to | ```sys_get_temp_dir()```
 | setDocument | Sets a (different) ``ZugferdDocument``-Instance to do the validation for | null
 | setValidatorDownloadUrl | Sets a different URL (a different version) where the Release of an KoSIT-Validator-Application is located | https://github.com/itplr-kosit/validator/releases/download/v1.5.0/validator-1.5.0-distribution.zip
-| setValidatorScenarioDownloadUrl | Sets a different URL where the release of validation rules is located | https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/release-2023-11-15/validator-configuration-xrechnung_3.0.1_2023-11-15.zip
+| setValidatorScenarioDownloadUrl | Sets a different URL where the release of validation rules is located | https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/release-2024-10-31/validator-configuration-xrechnung_3.0.2_2024-10-31.zip
 | disableCleanup | Disable cleaning the BaseDirectory (see ``setBaseDirectory``)
 | enableCleanup | Enable cleaning the BaseDirectory (see ``setBaseDirectory``)
 
