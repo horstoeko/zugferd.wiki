@@ -11,6 +11,7 @@
 - [ZugferdDocumentReader](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentReader)
 - [ZugferdDocumentBuilder](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentBuilder)
 - [ZugferdDocumentPdfReader](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfReader)
+- [ZugferdDocumentPdfReaderExt](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfReaderExt)
 - [ZugferdDocumentPdfBuilder](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfBuilder)
 - [ZugferdDocumentPdfMerger](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfMerger)
 
