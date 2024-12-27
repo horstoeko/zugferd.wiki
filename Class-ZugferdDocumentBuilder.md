@@ -2,6 +2,59 @@
 
 Class representing the document builder for outgoing documents
 
+## Example
+
+```php
+use horstoeko\zugferd\ZugferdDocumentBuilder;
+use horstoeko\zugferd\ZugferdProfiles;
+use horstoeko\zugferd\codelists\ZugferdPaymentMeans;
+
+require dirname(__FILE__) . "/../vendor/autoload.php";
+
+$document = ZugferdDocumentBuilder::createNew(ZugferdProfiles::PROFILE_EN16931);
+$document
+    ->setDocumentInformation("471102", "380", \DateTime::createFromFormat("Ymd", "20180305"), "EUR")
+    ->addDocumentNote('Rechnung gemäß Bestellung vom 01.03.2018.')
+    ->addDocumentNote('Lieferant GmbH' . PHP_EOL . 'Lieferantenstraße 20' . PHP_EOL . '80333 München' . PHP_EOL . 'Deutschland' . PHP_EOL . 'Geschäftsführer: Hans Muster' . PHP_EOL . 'Handelsregisternummer: H A 123' . PHP_EOL . PHP_EOL, null, 'REG')
+    ->setDocumentSupplyChainEvent(\DateTime::createFromFormat('Ymd', '20180305'))
+    ->addDocumentPaymentMean(ZugferdPaymentMeans::UNTDID_4461_58, null, null, null, null, null, "DE12500105170648489890", null, null, null)
+    ->setDocumentSeller("Lieferant GmbH", "549910")
+    ->addDocumentSellerGlobalId("4000001123452", "0088")
+    ->addDocumentSellerTaxRegistration("FC", "201/113/40209")
+    ->addDocumentSellerTaxRegistration("VA", "DE123456789")
+    ->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "München", "DE")
+    ->setDocumentSellerContact("Heinz Mükker", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
+    ->setDocumentBuyer("Kunden AG Mitte", "GE2020211")
+    ->setDocumentBuyerReference("34676-342323")
+    ->setDocumentBuyerAddress("Kundenstraße 15", "", "", "69876", "Frankfurt", "DE")
+    ->addDocumentTax("S", "VAT", 275.0, 19.25, 7.0)
+    ->addDocumentTax("S", "VAT", 198.0, 37.62, 19.0)
+    ->setDocumentSummation(529.87, 529.87, 473.00, 0.0, 0.0, 473.00, 56.87, null, 0.0)
+    ->addDocumentPaymentTerm("Zahlbar innerhalb 30 Tagen netto bis 04.04.2018, 3 Prozent Skonto innerhalb 10 Tagen bis 15.03.2018")
+    ->addNewPosition("1")
+    ->setDocumentPositionNote("Bemerkung zu Zeile 1")
+    ->setDocumentPositionProductDetails("Trennblätter A4", "", "TB100A4", null, "0160", "4012345001235")
+    ->addDocumentPositionProductCharacteristic("Farbe", "Gelb")
+    ->addDocumentPositionProductClassification("ClassCode", "ClassName", "ListId", "ListVersionId")
+    ->setDocumentPositionProductOriginTradeCountry("CN")
+    ->setDocumentPositionGrossPrice(9.9000)
+    ->setDocumentPositionNetPrice(9.9000)
+    ->setDocumentPositionQuantity(20, "H87")
+    ->addDocumentPositionTax('S', 'VAT', 19)
+    ->setDocumentPositionLineSummation(198.0)
+    ->addNewPosition("2")
+    ->setDocumentPositionNote("Bemerkung zu Zeile 2")
+    ->setDocumentPositionProductDetails("Joghurt Banane", "", "ARNR2", null, "0160", "4000050986428")
+    ->addDocumentPositionProductCharacteristic("Suesstoff", "Nein")
+    ->addDocumentPositionProductClassification("ClassCode", "ClassName", "ListId", "ListVersionId")
+    ->SetDocumentPositionGrossPrice(5.5000)
+    ->SetDocumentPositionNetPrice(5.5000)
+    ->SetDocumentPositionQuantity(50, "H87")
+    ->AddDocumentPositionTax('S', 'VAT', 7)
+    ->SetDocumentPositionLineSummation(275.0)
+    ->writeFile(dirname(__FILE__) . "/factur-x.xml");
+```
+
 ## Methods
 
 ### __toString
@@ -184,6 +237,13 @@ public function setDocumentInformation(
 #### Returns
 
 Returns a value of type __\ZugferdDocumentBuilder__
+
+#### Example
+
+```php
+$document = ZugferdDocumentBuilder::CreateNew(ZugferdProfiles::PROFILE_EN16931);
+$document->setDocumentInformation("471102", "380", \DateTime::createFromFormat("Ymd", "20180305"), "EUR");
+```
 
 ### setDocumentBusinessProcess
 
@@ -742,6 +802,54 @@ public function addDocumentBuyerTaxRegistration(
 
 Returns a value of type __\ZugferdDocumentBuilder__
 
+### addDocumentBuyerVATRegistrationNumber
+
+#### Summary
+
+_Add information about the buyers's VAT Registration Number (Umsatzsteueridentnummer)_
+
+#### Signature
+
+```php
+public function addDocumentBuyerVATRegistrationNumber(?string $vatRegNo = null): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| vatRegNo | string | :heavy_check_mark: | __BT-48, From MINIMUM/EN 16931__ VAT Registration Number (Umsatzsteueridentnummer)
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentBuyerTaxNumber
+
+#### Summary
+
+_Add information about the buyer's Tax Number (Steuernummer)_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxNumber(?string $taxNo = null): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxNo | string | :heavy_check_mark: | __BT-48, From MINIMUM/EN 16931__ Tax Number (Steuernummer)
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
 ### setDocumentBuyerAddress
 
 #### Summary
@@ -1242,7 +1350,7 @@ public function setDocumentProductEndUserAddress(
 | lineThree | string | :heavy_check_mark: | __BT-X-399, From EXTENDED__ Line 3 of the product end users address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postCode | string | :heavy_check_mark: | __BT-X-396, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-400, From EXTENDED__ Usual name of the city or municipality in which the product end users address is located
-| country | string | :heavy_check_mark: | __BT-X-401, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| country | string | :heavy_check_mark: | __BT-X-401, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their<br/>subdivisions”
 | subDivision | string | :heavy_check_mark: | __BT-X-402, From EXTENDED__ The product end users state
 
 #### Returns
@@ -1980,7 +2088,7 @@ public function setDocumentShipFromAddress(
 | lineThree | string | :heavy_check_mark: | __BT-X-194, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postCode | string | :heavy_check_mark: | __BT-X-191, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-195, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | __BT-X-196, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| country | string | :heavy_check_mark: | __BT-X-196, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their<br/>subdivisions”
 | subDivision | string | :heavy_check_mark: | __BT-X-197, From EXTENDED__ The party's state
 
 #### Returns
@@ -2472,7 +2580,7 @@ public function setDocumentInvoiceeAddress(
 | lineThree | string | :heavy_check_mark: | __BT-X-237, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postCode | string | :heavy_check_mark: | __BT-X-234, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-238, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | __BT-X-239, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| country | string | :heavy_check_mark: | __BT-X-239, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their<br/>subdivisions”
 | subDivision | string | :heavy_check_mark: | __BT-X-240, From EXTENDED__ The party's state
 
 #### Returns
@@ -2720,7 +2828,7 @@ public function setDocumentPayeeAddress(
 | lineThree | string | :heavy_check_mark: | __BT-X-252, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postCode | string | :heavy_check_mark: | __BT-X-249, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-253, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | __BT-X-254, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| country | string | :heavy_check_mark: | __BT-X-254, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their<br/>subdivisions”
 | subDivision | string | :heavy_check_mark: | __BT-X-255, From EXTENDED__ The party's state
 
 #### Returns
@@ -2990,7 +3098,7 @@ public function addDocumentAdditionalReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-122, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
-| typeCode | string | :x: | __BT-122-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the document on which the invoice is based<br/>- Code 50 "Price / sales catalog response" is used to reference the tender or the lot<br/>- Code 130 "invoice data sheet" is used to reference an identifier for an object specified by the seller.
+| typeCode | string | :x: | __BT-122-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the<br/>document on which the invoice is based - Code 50 "Price / sales catalog response"<br/>is used to reference the tender or the lot - Code 130 "invoice data sheet" is used<br/>to reference an identifier for an object specified by the seller.
 | uriId | string | :heavy_check_mark: | __BT-124, From EN 16931__ A means of locating the resource, including the primary access method intended for it, e.g. http:// or ftp://. The storage location of the external document must be used if the buyer requires further information as<br/>supporting documents for the invoiced amounts. External documents are not part of the invoice. Invoice processing should be possible without access to external documents. Access to external documents can entail certain risks.
 | name | mixed | :x: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
 | refTypeCode | string | :heavy_check_mark: |  The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
@@ -3524,7 +3632,7 @@ public function addDocumentTaxSimple(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| categoryCode | string | :x: | __BT-118, From BASIC WL__ Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/>- Standard rate (sales tax is due according to the normal procedure)<br/>- Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/>- Tax exempt (USt./IGIC/IPSI)<br/>- Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/>- VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/>- Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/>- Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/>- Canary Islands general indirect tax (IGIC tax applies)<br/>- IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/>- S = sales tax is due at the normal rate<br/>- Z = goods to be taxed according to the zero rate<br/>- E = tax exempt<br/>- AE = reversal of tax liability<br/>- K = VAT is not shown for intra-community deliveries<br/>- G = tax not levied due to export outside the EU<br/>- O = Outside the tax scope<br/>- L = IGIC (Canary Islands)<br/>- M = IPSI (Ceuta / Melilla)
+| categoryCode | string | :x: | __BT-118, From BASIC WL__ Coded description of a sales tax category<br/>The following entries from UNTDID 5305 are used (details in<br/>brackets): - Standard rate (sales tax is due according to the<br/>normal procedure) - Goods to be taxed according to the zero rate<br/>(sales tax is charged with a percentage of zero) - Tax exempt<br/>(USt./IGIC/IPSI) - Reversal of the tax liability (the rules for<br/>reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt<br/>for intra-community deliveries of goods (USt./IGIC/IPSI not levied<br/>due to rules on intra-community deliveries) - Free export item, tax<br/>not levied (VAT / IGIC/IPSI not levied due to export outside the<br/>EU) - Services outside the tax scope (sales are not subject to VAT<br/>/ IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax<br/>applies) - IPSI (tax for Ceuta / Melilla) applies. The codes for<br/>the VAT category are as follows: - S = sales tax is due at the<br/>normal rate - Z = goods to be taxed according to the zero rate - E<br/>= tax exempt - AE = reversal of tax liability - K = VAT is not<br/>shown for intra-community deliveries - G = tax not levied due to<br/>export outside the EU - O = Outside the tax scope - L = IGIC<br/>(Canary Islands) - M = IPSI (Ceuta / Melilla)
 | typeCode | string | :x: | __BT-118-0, From BASIC WL__ Coded description of a sales tax category. Note: Fixed value = "VAT"
 | basisAmount | float | :x: | __BT-116, From BASIC WL__ Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
 | calculatedAmount | float | :x: | __BT-117, From BASIC WL__ The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying the amount to be taxed according to the sales tax category by the sales tax rate applicable for the sales tax category concerned
@@ -4651,7 +4759,7 @@ public function setDocumentPositionShipToAddress(
 | lineThree | string | :heavy_check_mark: | __BG-X-61, From EXTENDED__ Line 3 of the product end users address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postCode | string | :heavy_check_mark: | __BG-X-58, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BG-X-62, From EXTENDED__ Usual name of the city or municipality in which the product end users address is located
-| country | string | :heavy_check_mark: | __BG-X-63, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| country | string | :heavy_check_mark: | __BG-X-63, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their<br/>subdivisions”
 | subDivision | string | :heavy_check_mark: | __BG-X-64, From EXTENDED__ The product end users state
 
 #### Returns
@@ -4873,7 +4981,7 @@ public function setDocumentPositionUltimateShipToAddress(
 | lineThree | string | :heavy_check_mark: | __BT_X-79, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postCode | string | :heavy_check_mark: | __BT_X-76, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT_X-80, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | __BT_X-81, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
+| country | string | :heavy_check_mark: | __BT_X-81, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their<br/>subdivisions”
 | subDivision | string | :heavy_check_mark: | __BT_X-82, From EXTENDED__ The party's state
 
 #### Returns
