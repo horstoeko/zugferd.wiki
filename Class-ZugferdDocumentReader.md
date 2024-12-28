@@ -4135,7 +4135,7 @@ public function getDocumentPositionAdditionalReferencedDocument(
   ?string $typeCode,
   ?string $uriId,
   ?string $lineId,
-  ?string $name,
+  ?array $name,
   ?string $refTypeCode,
   ?DateTime $issueDate,
 ): \ZugferdDocumentReader
@@ -4151,7 +4151,7 @@ public function getDocumentPositionAdditionalReferencedDocument(
 | typeCode | string | :heavy_check_mark: | __BT-X-30, From EXTENDED__ Type of referenced document (See codelist UNTDID 1001)
 | uriId | string | :heavy_check_mark: | __BT-X-28, From EXTENDED__ The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resource including the primary access method intended for it, e.g. http: // or ftp: //. The location of the external document must be used if the buyer needs additional information to support the amounts billed. External documents are not part of the invoice. Access to external documents can involve certain risks.
 | lineId | string | :heavy_check_mark: | __BT-X-29, From EXTENDED__ The referenced position identifier in the additional document
-| name | string | :heavy_check_mark: | __BT-X-299, From EXTENDED__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
+| name | array | :heavy_check_mark: | __BT-X-299, From EXTENDED__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
 | refTypeCode | string | :heavy_check_mark: | __BT-X-32, From EXTENDED__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 | issueDate | DateTime | :heavy_check_mark: | __BT-X-33, From EXTENDED__ Document date
 

@@ -1,6 +1,8 @@
 ## Summary
 
-Class representing the validator against Schematron (Kosit) for documents
+Class representing the validator against Schematron (Kosit) for documents.
+
+This class requires a JAVA running setup
 
 ## Example
 
@@ -76,7 +78,9 @@ _Create a KositValidator-Instance by a given ZugferdDocument (ZugferdDocumentRea
 #### Signature
 
 ```php
-public static function fromZugferdDocument(horstoeko\zugferd\ZugferdDocument $document): \ZugferdKositValidator
+public static function fromZugferdDocument(
+  horstoeko\zugferd\ZugferdDocument $zugferdDocument,
+): \ZugferdKositValidator
 {
 }
 
@@ -85,7 +89,7 @@ public static function fromZugferdDocument(horstoeko\zugferd\ZugferdDocument $do
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| document | horstoeko\zugferd\ZugferdDocument | :x: |
+| zugferdDocument | horstoeko\zugferd\ZugferdDocument | :x: |
 
 #### Returns
 
@@ -298,30 +302,6 @@ public function setValidatorAppScenarioFilename(string $newValidatorAppScenarioF
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newValidatorAppScenarioFilename | string | :x: |
-
-#### Returns
-
-Returns a value of type __\ZugferdKositValidator__
-
-### setFileToValidateFilename
-
-#### Summary
-
-_Set the filename of the file which contains the temporary xml data to validate_
-
-#### Signature
-
-```php
-public function setFileToValidateFilename(string $newFileToValidateFilename): \ZugferdKositValidator
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| newFileToValidateFilename | string | :x: |
 
 #### Returns
 
