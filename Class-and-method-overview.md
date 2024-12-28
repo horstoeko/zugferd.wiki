@@ -20,6 +20,7 @@
 - [ZugferdDocumentValidator](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentValidator)
 - [ZugferdXsdValidator](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdXsdValidator)
 - [ZugferdKositValidator](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdKositValidator)
+- [ZugferdPdfValidator](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdPdfValidator)
 
 ### Quickdescriptor
 
