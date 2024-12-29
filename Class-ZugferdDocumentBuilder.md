@@ -3094,9 +3094,123 @@ public function addDocumentAdditionalReferencedDocument(
 | typeCode | string | :x: | __BT-122-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the<br/>document on which the invoice is based - Code 50 "Price / sales catalog response"<br/>is used to reference the tender or the lot - Code 130 "invoice data sheet" is used<br/>to reference an identifier for an object specified by the seller.
 | uriId | string | :heavy_check_mark: | __BT-124, From EN 16931__ A means of locating the resource, including the primary access method intended for it, e.g. http:// or ftp://. The storage location of the external document must be used if the buyer requires further information as<br/>supporting documents for the invoiced amounts. External documents are not part of the invoice. Invoice processing should be possible without access to external documents. Access to external documents can entail certain risks.
 | name | mixed | :x: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
-| refTypeCode | string | :heavy_check_mark: |  The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
+| refTypeCode | string | :heavy_check_mark: | __BT-18-1, From ENN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 | issueDate | DateTime | :heavy_check_mark: | __BT-X-149, From EXTENDED__ Document date
 | binaryDataFilename | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains a file name of an attachment document embedded as a binary object
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentInvoiceSupportingDocumentWithUri
+
+#### Summary
+
+_Add an invoice supporting additional document reference with an URL which specifies the location where the information can be found<br/>The invoice supporting documents can be used to reference a document number, which should be known to the recipient, as well as an external document (referenced by a URL)._
+
+_The option of linking to an external document is required, for example, when large attachments and/or sensitive information, e.g. for personal services, are involved,<br/>which must be separated from the invoice._
+
+#### Signature
+
+```php
+public function addDocumentInvoiceSupportingDocumentWithUri(
+  string $issuerAssignedId,
+  string $uriId,
+  mixed $name = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerAssignedId | string | :x: | __BT-122, From EN 16931__ Identification of the document supporting the invoice
+| uriId | string | :x: | __BT-124, From EN 16931__ A means of locating the resource, including the primary access method intended for it, e.g. http:// or ftp://. The storage location of the external document must be used if the buyer requires further information as
+| name | mixed | :x: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentInvoiceSupportingDocumentWithFile
+
+#### Summary
+
+_Add an invoice supporting additional document reference with an URL which specifies the location where the information can be found<br/>The invoice supporting documents can be used to reference both a document number, which should be known to the recipient, and an embedded file (such as a timesheet as a PDF file)._
+
+#### Signature
+
+```php
+public function addDocumentInvoiceSupportingDocumentWithFile(
+  string $issuerAssignedId,
+  string $binaryDataFilename,
+  mixed $name = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerAssignedId | string | :x: | __BT-122, From EN 16931__ Identification of the document supporting the invoice
+| binaryDataFilename | string | :x: | __BT-125, From EN 16931__ Contains a file name of an attachment document embedded as a binary object
+| name | mixed | :x: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentTenderOrLotReferenceDocument
+
+#### Summary
+
+_Add a tender or lot document reference_
+
+#### Signature
+
+```php
+public function addDocumentTenderOrLotReferenceDocument(string $issuerAssignedId): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerAssignedId | string | :x: | __BT-122, From EN 16931__ Tender or lot reference
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentInvoicedObjectReferenceDocument
+
+#### Summary
+
+_Add details of the calculated object_
+
+#### Signature
+
+```php
+public function addDocumentInvoicedObjectReferenceDocument(
+  string $issuerAssignedId,
+  string $refTypeCode,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerAssignedId | string | :x: | __BT-122, From EN 16931__ Depending on the application, this can be a subscription number, a telephone number, a meter reading, a vehicle, a person, etc.
+| refTypeCode | string | :x: | __BT-18-1, From ENN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 
 #### Returns
 
