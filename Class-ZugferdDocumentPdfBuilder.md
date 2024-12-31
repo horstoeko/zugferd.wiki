@@ -5,6 +5,9 @@ Class representing the facillity adding XML data from ZugferdDocumentBuilder<br/
 ## Example
 
 ```php
+
+use horstoeko\zugferd\codelists\ZugferdCurrencyCodes;
+use horstoeko\zugferd\codelists\ZugferdInvoiceType;
 use horstoeko\zugferd\ZugferdDocumentBuilder;
 use horstoeko\zugferd\ZugferdDocumentPdfBuilderAbstract;
 use horstoeko\zugferd\ZugferdDocumentPdfBuilder;
@@ -50,7 +53,9 @@ $zugferdDocumentPdfBuilder->saveDocument('/tmp/merged.pdf');
 // The method attachAdditionalFileByRealFile has 3 parameters:
 // - The file to attach which must exist and must be readable
 // - (Optional) A name to display in the attachments of the PDF
-// - (Optional) The type of the relationship of the attachment. Valid values are defined in the class ZugferdDocumentPdfBuilderAbstract. The constants are starting with AF_
+// - (Optional) The type of the relationship of the attachment. Valid values are defined in the class
+// ZugferdDocumentPdfBuilderAbstract. The constants are starting with AF_
+//
 // If you omit the last 2 parameters the following will happen:
 // - The displayname is calculated from the filename you specified
 // - The type of the relationship of the attachment will be AF_RELATIONSHIP_SUPPLEMENT (Supplement)
@@ -192,8 +197,8 @@ public function __construct(horstoeko\zugferd\ZugferdDocumentBuilder $documentBu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: | <br/>The instance of the document builder. Needed to get the XML data
-| pdfData | string | :x: | <br/>The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by a ERP system)
+| documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: | The instance of the document builder. Needed to get the XML data
+| pdfData | string | :x: | The full filename or a string containing the binary pdf data. This is the original PDF (e.g. created by a ERP system)
 
 ### generateDocument
 
@@ -304,6 +309,20 @@ public function setAdditionalCreatorTool(string $additionalCreatorTool): static
 #### Returns
 
 Returns a value of type __static__
+
+#### Example
+
+```php
+
+// Before calling this method the creator of the PDF is identified as 'Factur-X library 1.x.x by HorstOeko'.
+// After calling this method you get 'MyERPSolution 1.0 / Factur-X PHP library 1.x.x by HorstOeko' as the creator
+
+$zugferdDocumentPdfBuilder = ZugferdDocumentPdfBuilder::fromPdfFile($zugferdDocumentBuilder, '/tmp/existingprintlayout.pdf');
+$zugferdDocumentPdfBuilder->setAdditionalCreatorTool('MyERPSolution 1.0');
+$zugferdDocumentPdfBuilder->generateDocument();
+$zugferdDocumentPdfBuilder->saveDocument('/tmp/merged.pdf');
+
+```
 
 ### setAttachmentRelationshipType
 
@@ -416,6 +435,27 @@ public function attachAdditionalFileByRealFile(
 
 Returns a value of type __static__
 
+#### Example
+
+```php
+
+// The method attachAdditionalFileByRealFile has 3 parameters:
+// - The file to attach which must exist and must be readable
+// - (Optional) A name to display in the attachments of the PDF
+// - (Optional) The type of the relationship of the attachment. Valid values are defined in the class
+//   ZugferdDocumentPdfBuilderAbstract. The constants are starting with AF_
+//
+// If you omit the last 2 parameters the following will happen:
+// - The displayname is calculated from the filename you specified
+// - The type of the relationship of the attachment will be AF_RELATIONSHIP_SUPPLEMENT (Supplement)
+
+$zugferdDocumentPdfBuilder = ZugferdDocumentPdfBuilder::fromPdfFile($zugferdDocumentBuilder, '/tmp/existingprintlayout.pdf');
+$zugferdDocumentPdfBuilder->attachAdditionalFileByRealFile('/path/to/existing.file', "Some display Name", ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_SUPPLEMENT);
+$zugferdDocumentPdfBuilder->generateDocument();
+$zugferdDocumentPdfBuilder->saveDocument('/tmp/merged.pdf');
+
+```
+
 ### attachAdditionalFileByContent
 
 #### Summary
@@ -447,6 +487,21 @@ public function attachAdditionalFileByContent(
 #### Returns
 
 Returns a value of type __static__
+
+#### Example
+
+```php
+
+// You can also add an attachment to the PDF as an stream (string). The conditions are the same as above for the attachAdditionalFileByRealFile method
+// The only difference to attachAdditionalFileByRealFile is that the attachAdditionalFileByContent method accepts 4 parameters, whereby here (as with attachAdditionalFileByRealFile)
+// the last two can be omitted. You only need to specify a file name under which the file is to be embedded
+
+$zugferdDocumentPdfBuilder = ZugferdDocumentPdfBuilder::fromPdfFile($zugferdDocumentBuilder, '/tmp/existingprintlayout.pdf');
+$zugferdDocumentPdfBuilder->attachAdditionalFileByContent('<xml>....</xml>', 'additionalDocument.csv', "Some other display Name", ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_SUPPLEMENT);
+$zugferdDocumentPdfBuilder->generateDocument();
+$zugferdDocumentPdfBuilder->saveDocument('/tmp/merged.pdf');
+
+```
 
 ### setDeterministicModeEnabled
 
