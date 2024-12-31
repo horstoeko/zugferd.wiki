@@ -551,6 +551,27 @@ public function setAuthorTemplate(string $authorTemplate): static
 
 Returns a value of type __static__
 
+#### Example
+
+```php
+
+// Change the author of the generated (merged) PDF
+
+// This method accepts a free text that can accept the following placeholders:
+// - %1$s .... contains the invoice number (is extracted from the XML data)
+// - %2$s .... contains the type of XML document, such as ‘Invoice’ (is extracted from the XML data)
+// - %3$s .... contains the name of the seller (extracted from the XML data)
+// - %4$s .... contains the invoice date (extracted from the XML data)
+
+// The follwing example will generate: Issued by seller with name Lieferant GmbH
+
+$zugferdDocumentPdfBuilder = ZugferdDocumentPdfBuilder::fromPdfFile($zugferdDocumentBuilder, '/tmp/existingprintlayout.pdf');
+$zugferdDocumentPdfBuilder->setAuthorTemplate('Issued by seller with name %3$s');
+$zugferdDocumentPdfBuilder->generateDocument();
+$zugferdDocumentPdfBuilder->saveDocument('/tmp/merged.pdf');
+
+```
+
 ### setKeywordTemplate
 
 #### Summary
@@ -574,6 +595,27 @@ public function setKeywordTemplate(string $keywordTemplate): static
 #### Returns
 
 Returns a value of type __static__
+
+#### Example
+
+```php
+
+// Change the keywords of the generated (merged) PDF
+
+// This method accepts a free text that can accept the following placeholders:
+// - %1$s .... contains the invoice number (is extracted from the XML data)
+// - %2$s .... contains the type of XML document, such as ‘Invoice’ (is extracted from the XML data)
+// - %3$s .... contains the name of the seller (extracted from the XML data)
+// - %4$s .... contains the invoice date (extracted from the XML data)
+
+// The follwing example will generate: R-2024/00001, Invoice, Lieferant GmbH, 2024-12-31
+
+$zugferdDocumentPdfBuilder = ZugferdDocumentPdfBuilder::fromPdfFile($zugferdDocumentBuilder, '/tmp/existingprintlayout.pdf');
+$zugferdDocumentPdfBuilder->setKeywordTemplate('%1$s, %2$s, %3$s, %4$s');
+$zugferdDocumentPdfBuilder->generateDocument();
+$zugferdDocumentPdfBuilder->saveDocument('/tmp/merged.pdf');
+
+```
 
 ### setTitleTemplate
 
@@ -599,6 +641,27 @@ public function setTitleTemplate(string $titleTemplate): static
 
 Returns a value of type __static__
 
+#### Example
+
+```php
+
+// Change the title of the generated (merged) PDF
+
+// This method accepts a free text that can accept the following placeholders:
+// - %1$s .... contains the invoice number (is extracted from the XML data)
+// - %2$s .... contains the type of XML document, such as ‘Invoice’ (is extracted from the XML data)
+// - %3$s .... contains the name of the seller (extracted from the XML data)
+// - %4$s .... contains the invoice date (extracted from the XML data)
+
+// The follwing example will generate: Lieferant GmbH : Invoice R-2024/00001
+
+$zugferdDocumentPdfBuilder = ZugferdDocumentPdfBuilder::fromPdfFile($zugferdDocumentBuilder, '/tmp/existingprintlayout.pdf');
+$zugferdDocumentPdfBuilder->setTitleTemplate('%3$s : %2$s %1$s');
+$zugferdDocumentPdfBuilder->generateDocument();
+$zugferdDocumentPdfBuilder->saveDocument('/tmp/merged.pdf');
+
+```
+
 ### setSubjectTemplate
 
 #### Summary
@@ -622,6 +685,27 @@ public function setSubjectTemplate(string $subjectTemplate): static
 #### Returns
 
 Returns a value of type __static__
+
+#### Example
+
+```php
+
+// Change the subject of the generated (merged) PDF
+
+// This method accepts a free text that can accept the following placeholders:
+// - %1$s .... contains the invoice number (is extracted from the XML data)
+// - %2$s .... contains the type of XML document, such as ‘Invoice’ (is extracted from the XML data)
+// - %3$s .... contains the name of the seller (extracted from the XML data)
+// - %4$s .... contains the invoice date (extracted from the XML data)
+
+// The follwing example will generate: Invoice-Document, Issued by Lieferant GmbH
+
+$zugferdDocumentPdfBuilder = ZugferdDocumentPdfBuilder::fromPdfFile($zugferdDocumentBuilder, '/tmp/existingprintlayout.pdf');
+$zugferdDocumentPdfBuilder->setSubjectTemplate('%2$s-Document, Issued by %3$s');
+$zugferdDocumentPdfBuilder->generateDocument();
+$zugferdDocumentPdfBuilder->saveDocument('/tmp/merged.pdf');
+
+```
 
 ### setMetaInformationCallback
 
