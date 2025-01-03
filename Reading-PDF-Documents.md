@@ -18,4 +18,4 @@ use horstoeko\zugferd\ZugferdDocumentPdfReader;
 $document = ZugferdDocumentPdfReader::readAndGuessFromFile(dirname(__FILE__) . "/xml/factur-x.pdf");
 ```
 
-The further reading of the invoice data is then identical with [Reading XML documents]([#reading-a-xml-file](https://github.com/horstoeko/zugferd/wiki/Reading-XML-Documents))
+The further reading of the invoice data is then identical with [Reading XML documents](https://github.com/horstoeko/zugferd/wiki/Reading-XML-Documents)
