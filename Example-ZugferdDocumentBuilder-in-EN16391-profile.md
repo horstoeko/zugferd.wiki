@@ -1,4 +1,4 @@
-The following lines will illustrate the usage of ZugferdDocumentBuilder
+This example will show you the basic usage of the ZugferdDocumentBulder - here in EN16931-Profile
 
 ```php
 use horstoeko\zugferd\codelists\ZugferdCountryCodes;
