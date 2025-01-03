@@ -2,13 +2,13 @@
 ## Table of contents
 
 - [Related issues](#related-issues)
-- [Read a XML Document](#read-a-xml-document)
+- [Read a xml file](#read-a-xml-file)
 
 ## Related issues
 
 - Nothing found
 
-## Read a XML Document
+## Read a xml file
 
 > [!IMPORTANT]
 > This part of the documentation still needs to be revised, but it shows the possibilities.

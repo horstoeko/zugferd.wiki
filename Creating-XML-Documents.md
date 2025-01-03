@@ -2,7 +2,7 @@
 ## Table of contents
 
 - [Related issues](#related-issues)
-- [Create new XML Document](#create-new-xml-document)
+- [Write a xml file](#write-a-xml-file)
 - [Using the document](#using-the-document)
   - [Set general document information](#set-general-document-information)
   - [Specifying trade parties](#specifying-trade-parties)
@@ -22,7 +22,7 @@
 - [#49 AllowanceCharge on LineItem](https://github.com/horstoeko/zugferd/issues/49)
 - [#101 setDocumentShipToAddress() adds no shipping data](https://github.com/horstoeko/zugferd/issues/101)
 
-## Create new XML Document
+## Write a xml file
 
 If you want to create a new electronic document, please use the class `` horstoeko\zugferd\ZugferdDocumentBuilder``. This provides all the possibilities to create a compliant electronic document in the form of an XML. It is very easy to get started:
 

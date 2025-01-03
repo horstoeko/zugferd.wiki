@@ -2,7 +2,7 @@
 ## Table of contents
 
 - [Related issues](#related-issues)
-- [Create new PDF Document](#create-new-pdf-document)
+- [Write a pdf file with attached xml file](#write-a-pdf-file-with-attached-xml-file)
 - [Add addtional attachments to PDF](#add-addtional-attachments-to-pdf)
 - [Customize Metadata](#customize-metadata)
   - [Customize via templates](#customize-via-templates)
@@ -13,7 +13,7 @@
 - [#21 Unable to find PDF file header](https://github.com/horstoeko/zugferd/issues/21)
 - [#208 Customizable PDF Metadata](https://github.com/horstoeko/zugferd/issues/208)
 
-## Create new PDF Document
+## Write a pdf file with attached xml file
 
 If you already have a created PDF file - for example from an external ERP system or from your own PDF generation process - you can use the class ``ZugferdDocumentPdfBuilder`` to connect an XML to this already existing PDF.  The constructor of this class takes two parameters: First, an instance of ``ZugferdDocumentBuilder`` and second, a fully qualified path to an existing PDF file:
 

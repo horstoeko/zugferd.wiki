@@ -2,13 +2,13 @@
 ## Table of contents
 
 - [Related issues](#related-issues)
-- [Read a XML from a PDF Document](#read-a-xml-from-a-pdf-document)
+- [Read a pdf file with attached xml file](#read-a-pdf-file-with-attached-xml-file)
 
 ## Related issues
 
 - Nothing found
 
-## Read a XML from a PDF Document
+## Read a pdf file with attached xml file
 
 > [!IMPORTANT]
 > This part of the documentation still needs to be revised, but it shows the possibilities.
