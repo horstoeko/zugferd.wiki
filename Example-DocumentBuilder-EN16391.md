@@ -1,5 +1,3 @@
-# Example for ZugferdDocumentBuilder
-
 The following lines will illustrate the usage of ZugferdDocumentBuilder
 
 ```php
