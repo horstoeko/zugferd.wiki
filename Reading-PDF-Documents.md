@@ -2,13 +2,13 @@
 ## Table of contents
 
 - [Related issues](#related-issues)
-- [Read a XML Document](#read-a-xml-document)
+- [Read a XML from a PDF Document](#read-a-xml-from-a-pdf-document)
 
 ## Related issues
 
 - Nothing found
 
-## Read a XML Document
+## Read a XML from a PDF Document
 
 > [!IMPORTANT]
 > This part of the documentation still needs to be revised, but it shows the possibilities.
