@@ -4,6 +4,7 @@
 - [Configuration](https://github.com/horstoeko/zugferd/wiki/Configuration)
 - [Creating XML documents](https://github.com/horstoeko/zugferd/wiki/Creating-XML-Documents)
 - [Creating PDF documents](https://github.com/horstoeko/zugferd/wiki/Creating-PDF-Documents)
+- [Reading XML documents](https://github.com/horstoeko/zugferd/wiki/Reading-XML-Documents)
 - [Merging existing PDF and XML](https://github.com/horstoeko/zugferd/wiki/Merging-XML-and-PDF-Documents)
 - [Validation](https://github.com/horstoeko/zugferd/wiki/Validation)
 - [Codelists (Part 1)](https://github.com/horstoeko/zugferd/wiki/Codelists)
