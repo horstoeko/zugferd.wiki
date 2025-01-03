@@ -1,6 +1,9 @@
 <!-- omit in toc -->
 ## Table of contents
 
+- [Related issues](#related-issues)
+- [Read a XML Document](#read-a-xml-document)
+
 ## Related issues
 
 - Nothing found
