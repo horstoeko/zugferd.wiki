@@ -169,7 +169,7 @@ It is now time to add our first invoice line. This is defined as follows
  - The unit price is 9.90 EUR (setDocumentPositionNetPrice)
  - The quantity is 20 pieces (setDocumentPositionQuantity)
  - The VAT is calculated with 19% (addDocumentPositionTax)
- - The invoice line amount is 20 * 9.90 EUR = 198.00 EUR (setDocumentPositionLineSummation)
+ - The line amount is 20 * 9.90 EUR = 198.00 EUR (setDocumentPositionLineSummation)
 
 ```php
 $documentBuilder->addNewPosition('1');
@@ -185,7 +185,7 @@ We now add a second invoice line.
  - The unit price is 5.50 EUR (setDocumentPositionNetPrice)
  - The quantity is 50 pieces (setDocumentPositionQuantity)
  - The VAT is calculated with 7% (addDocumentPositionTax)
- - The invoice line amount is 50 * 5.50 EUR = 275.00 EUR (setDocumentPositionLineSummation)
+ - The line amount is 50 * 5.50 EUR = 275.00 EUR (setDocumentPositionLineSummation)
 
 ```php
 $documentBuilder->addNewPosition('2');
@@ -201,7 +201,7 @@ Last but not least, we add a third and final invoice line. This should essential
  - The unit price is 4.00 EUR (setDocumentPositionNetPrice)
  - The quantity is 100 pieces (setDocumentPositionQuantity)
  - The VAT is calculated with 7% (addDocumentPositionTax)
- - The invoice line amount is 100 * 4.00 EUR = 400.00 EUR (setDocumentPositionLineSummation)
+ - The line amount is 100 * 4.00 EUR = 400.00 EUR (setDocumentPositionLineSummation)
 
 ```php
 $documentBuilder->addNewPosition('3');
