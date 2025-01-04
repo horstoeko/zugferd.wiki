@@ -1,4 +1,4 @@
-This example will show you the basic usage of the ZugferdDocumentBulder - here in XRECHNUNG 3.x Profile
+## Documentation
 
 ```php
 use horstoeko\zugferd\codelists\ZugferdCountryCodes;
@@ -246,4 +246,76 @@ $documentBuilder->writeFile(__DIR__ . '/factur-x.xml');
 
 ```php
 $someStringVariable = $documentBuilder->getContent();
+```
+
+## The complete code
+
+```php
+use horstoeko\zugferd\codelists\ZugferdCountryCodes;
+use horstoeko\zugferd\codelists\ZugferdCurrencyCodes;
+use horstoeko\zugferd\codelists\ZugferdElectronicAddressScheme;
+use horstoeko\zugferd\codelists\ZugferdInvoiceType;
+use horstoeko\zugferd\codelists\ZugferdReferenceCodeQualifiers;
+use horstoeko\zugferd\codelists\ZugferdUnitCodes;
+use horstoeko\zugferd\codelists\ZugferdVatCategoryCodes;
+use horstoeko\zugferd\codelists\ZugferdVatTypeCodes;
+use horstoeko\zugferd\ZugferdDocumentBuilder;
+use horstoeko\zugferd\ZugferdProfiles;
+
+require __DIR__ . "/../vendor/autoload.php";
+require __DIR__ . "/00_ExampleHelpers.php";
+
+$documentBuilder = ZugferdDocumentBuilder::createNew(ZugferdProfiles::PROFILE_XRECHNUNG_3);
+
+$documentBuilder->setDocumentInformation(
+  'R-2024/00001',                                     // Invoice number (BT-1)
+  ZugferdInvoiceType::INVOICE,                        // Type "Invoice" (BT-3)
+  DateTime::createFromFormat('Ymd', '20241231'),      // Invoice fate (BT-2)
+  ZugferdCurrencyCodes::EURO                          // Invoice currency is EUR (Euro) (BT-5)
+);
+
+$documentBuilder->addDocumentNote('Lieferant GmbH' . PHP_EOL . 'Lieferantenstraße 20' . PHP_EOL . '80333 München' . PHP_EOL . 'Deutschland' . PHP_EOL . 'Geschäftsführer: Hans Muster' . PHP_EOL . 'Handelsregisternummer: H A 123' . PHP_EOL . PHP_EOL, null, 'REG');
+$documentBuilder->setDocumentBillingPeriod(DateTime::createFromFormat('Ymd', '20250101'), DateTime::createFromFormat('Ymd', '20250131'), '01.01.2025 - 31.01.2025');
+$documentBuilder->addDocumentPaymentMeanToDirectDebit('DE12500105170648489890', 'R-2024/00001');
+$documentBuilder->addDocumentPaymentTerm('Wird von Konto DE12500105170648489890 abgebucht', DateTime::createFromFormat('Ymd', '20250131'), 'MANDATE-2024/000001');
+$documentBuilder->setDocumentSeller('Lieferant GmbH', '549910');
+$documentBuilder->addDocumentSellerGlobalId('4000001123452', '0088');
+$documentBuilder->addDocumentSellerTaxNumber('201/113/40209');
+$documentBuilder->addDocumentSellerVATRegistrationNumber('DE123456789');
+$documentBuilder->setDocumentSellerAddress('Lieferantenstraße 20', '', '', '80333', 'München', ZugferdCountryCodes::GERMANY);
+$documentBuilder->setDocumentSellerContact('H. Müller', 'Verkauf', '+49-111-2222222', '+49-111-3333333', 'hm@lieferant.de');
+$documentBuilder->setDocumentSellerCommunication(ZugferdElectronicAddressScheme::UNECE3155_EM, 'sales@lieferant.de');
+$documentBuilder->setDocumentBuyer('Kunden AG Mitte', 'GE2020211');
+$documentBuilder->setDocumentBuyerAddress('Kundenstraße 15', '', '', '69876', 'Frankfurt', ZugferdCountryCodes::GERMANY);
+$documentBuilder->setDocumentBuyerContact('H. Meier', 'Einkauf', '+49-333-4444444', '+49-333-5555555', 'hm@kunde.de');
+$documentBuilder->setDocumentBuyerCommunication(ZugferdElectronicAddressScheme::UNECE3155_EM, 'purchase@kunde.de');
+$documentBuilder->setDocumentPayee('Kunden AG Zahlungsdienstleistung');
+$documentBuilder->setDocumentPayee('Kunden AG Zahlungsdienstleistung');
+$documentBuilder->setDocumentBuyerOrderReferencedDocument('PO-2024-0003324');
+$documentBuilder->setDocumentBuyerReference('34676-342323');
+$documentBuilder->setDocumentShipTo('Kunden AG Ost');
+$documentBuilder->setDocumentShipToAddress('Lieferstraße 1', '', '', '04109', 'Leipzig', ZugferdCountryCodes::GERMANY);
+$documentBuilder->setDocumentSupplyChainEvent(DateTime::createFromFormat('Ymd', '20250115'));
+$documentBuilder->addNewPosition('1');
+$documentBuilder->setDocumentPositionProductDetails('Trennblätter A4', '50er Pack', 'TB100A4');
+$documentBuilder->setDocumentPositionNetPrice(9.9000);
+$documentBuilder->setDocumentPositionQuantity(20, ZugferdUnitCodes::REC20_PIECE);
+$documentBuilder->addDocumentPositionTax(ZugferdVatCategoryCodes::STAN_RATE, ZugferdVatTypeCodes::VALUE_ADDED_TAX, 19);
+$documentBuilder->setDocumentPositionLineSummation(198.0);
+$documentBuilder->addNewPosition('2');
+$documentBuilder->setDocumentPositionProductDetails('Joghurt Banane', 'B-Ware', 'ARNR2');
+$documentBuilder->setDocumentPositionNetPrice(5.5000);
+$documentBuilder->setDocumentPositionQuantity(50, ZugferdUnitCodes::REC20_PIECE);
+$documentBuilder->addDocumentPositionTax(ZugferdVatCategoryCodes::STAN_RATE, ZugferdVatTypeCodes::VALUE_ADDED_TAX, 7);
+$documentBuilder->setDocumentPositionLineSummation(275.0);
+$documentBuilder->addNewPosition('3');
+$documentBuilder->setDocumentPositionProductDetails('Joghurt Erdbeer', '', 'ARNR3');
+$documentBuilder->setDocumentPositionNetPrice(4.0000);
+$documentBuilder->setDocumentPositionQuantity(100, ZugferdUnitCodes::REC20_PIECE);
+$documentBuilder->addDocumentPositionTax(ZugferdVatCategoryCodes::STAN_RATE, ZugferdVatTypeCodes::VALUE_ADDED_TAX, 7);
+$documentBuilder->setDocumentPositionLineSummation(400.0);
+$documentBuilder->addDocumentTax(ZugferdVatCategoryCodes::STAN_RATE, ZugferdVatTypeCodes::VALUE_ADDED_TAX, 198.0, 37.62, 19.0);
+$documentBuilder->addDocumentTax(ZugferdVatCategoryCodes::STAN_RATE, ZugferdVatTypeCodes::VALUE_ADDED_TAX, 675.0, 47.25, 7.0);
+$documentBuilder->setDocumentSummation(957.87, 957.87, 873.00, 0.0, 0.0, 873.00, 84.87);
+$documentBuilder->writeFile(__DIR__ . '/factur-x.xml');
 ```
