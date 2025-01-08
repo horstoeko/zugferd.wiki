@@ -17,7 +17,7 @@ use horstoeko\zugferd\ZugferdProfiles;
 require __DIR__ . "/../vendor/autoload.php";
 ```
 
-First we create a new invoice in EN16931-Profile (== COMFORT-Profile)
+First we create a new invoice in XRECHNUNG-Profile (Version 3.x)
 
 ```php
 $documentBuilder = ZugferdDocumentBuilder::createNew(ZugferdProfiles::PROFILE_XRECHNUNG_3);
