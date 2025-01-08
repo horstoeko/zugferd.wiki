@@ -295,8 +295,9 @@ $documentBuilder->setDocumentBuyerAddress('Kundenstraße 15', '', '', '69876', '
 $documentBuilder->setDocumentBuyerContact('H. Meier', 'Einkauf', '+49-333-4444444', '+49-333-5555555', 'hm@kunde.de');
 $documentBuilder->setDocumentBuyerCommunication(ZugferdElectronicAddressScheme::UNECE3155_EM, 'purchase@kunde.de');
 $documentBuilder->setDocumentPayee('Kunden AG Zahlungsdienstleistung');
-$documentBuilder->setDocumentBuyerOrderReferencedDocument('PO-2024-0003324');
 $documentBuilder->setDocumentBuyerReference('34676-342323');
+$documentBuilder->setDocumentBuyerOrderReferencedDocument('PO-2024-0003324');
+$documentBuilder->setDocumentSellerOrderReferencedDocument('SO-2024-000993337');
 $documentBuilder->setDocumentShipTo('Kunden AG Ost');
 $documentBuilder->setDocumentShipToAddress('Lieferstraße 1', '', '', '04109', 'Leipzig', ZugferdCountryCodes::GERMANY);
 $documentBuilder->setDocumentSupplyChainEvent(DateTime::createFromFormat('Ymd', '20250115'));
