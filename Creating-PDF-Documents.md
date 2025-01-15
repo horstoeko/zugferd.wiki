@@ -174,7 +174,7 @@ The german law says:
 
 > In Germany, only the value ‘Alternative’ is permitted for legal reasons; this means that all information that is present in the human-readable part must also be contained in the XML part, even if it occurs in non-structured text (‘identical multipart’).
 
-As already described in post #147 and #232, the invoice attachment is to be embedded as an ‘Alternative’.  This is easy to do:
+As already described in post [#147](https://github.com/horstoeko/zugferd/issues/147) and [#232](https://github.com/horstoeko/zugferd/issues/232), the invoice attachment is to be embedded as an ‘Alternative’.  This is easy to do:
 
 ```php
 $pdfBuilder = new ZugferdDocumentPdfBuilder($someDocument, $somePdfFile);
