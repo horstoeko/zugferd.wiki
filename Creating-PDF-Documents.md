@@ -12,6 +12,8 @@
 
 - [#21 Unable to find PDF file header](https://github.com/horstoeko/zugferd/issues/21)
 - [#208 Customizable PDF Metadata](https://github.com/horstoeko/zugferd/issues/208)
+- [#147 How change AFRelationship From "Data" to "Alternative"](https://github.com/horstoeko/zugferd/issues/147)
+- [#232 Datev Unternehmen Online not valid](https://github.com/horstoeko/zugferd/issues/232)
 
 ## Write a pdf file with attached xml file
 
