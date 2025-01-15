@@ -7,6 +7,7 @@
 - [Customize Metadata](#customize-metadata)
   - [Customize via templates](#customize-via-templates)
   - [Customize via callback function](#customize-via-callback-function)
+- [Special notes for users in Germany](#special-notes-for-users-in-germany)
 
 ## Related issues
 
@@ -162,3 +163,22 @@ The example above will produce the following information:
 | Title       | DummyTitle
 | Subject     | DummySubject
 | Author      | DummyAuthor
+
+## Special notes for users in Germany
+
+The german law says:
+
+> In Deutschland ist aus rechtlichen Gründen nur der Wert "Alternative" zulässig; das bedeutet, dass alle Information, die im menschlesbaren Teil gegenwärtig sind, auch im XML-Teil enthalten sein müssen, selbst wenn sie in nicht strukturiertem Text vorkommen („identisches Mehrstück“).
+
+... or in english.
+
+> In Germany, only the value ‘Alternative’ is permitted for legal reasons; this means that all information that is present in the human-readable part must also be contained in the XML part, even if it occurs in non-structured text (‘identical multipart’).
+
+As already described in post #147 and #232, the invoice attachment is to be embedded as an ‘Alternative’.  This is easy to do:
+
+```php
+$pdfBuilder = new ZugferdDocumentPdfBuilder($someDocument, $somePdfFile);
+$pdfBuilder->setAttachmentRelationshipType('Alternative');
+$pdfBuilder->generateDocument();
+$pdfBuilder->saveDocument('uploads/pdf/test.pdf');
+```
