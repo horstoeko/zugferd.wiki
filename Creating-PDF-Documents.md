@@ -178,7 +178,7 @@ As already described in post #147 and #232, the invoice attachment is to be embe
 
 ```php
 $pdfBuilder = new ZugferdDocumentPdfBuilder($someDocument, $somePdfFile);
-$pdfBuilder->setAttachmentRelationshipType('Alternative');
+$pdfBuilder->setAttachmentRelationshipTypeToAlternative();
 $pdfBuilder->generateDocument();
 $pdfBuilder->saveDocument('uploads/pdf/test.pdf');
 ```
