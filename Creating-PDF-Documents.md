@@ -107,7 +107,7 @@ $documentPdfBuilder
     ->saveDocument($mergeToPdf);
 ```
 
-Corresponding constants are available in the class ```ZugferdDocumentPdfBuilder`` for the optional relationship types to be specified:
+Corresponding constants are available in the class ```ZugferdDocumentPdfBuilder``` for the optional relationship types to be specified:
 
 * ZugferdDocumentPdfBuilder::AF_RELATIONSHIP_DATA
 * ZugferdDocumentPdfBuilder::AF_RELATIONSHIP_ALTERNATIVE
