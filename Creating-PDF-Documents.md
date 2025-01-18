@@ -120,8 +120,10 @@ Examples:
 ```php
 $documentPdfBuilder = new ZugferdDocumentPdfBuilder($document, $existingPdf);
 $documentPdfBuilder
-    ->attachAdditionalFileByRealFile(dirname(__FILE__) . '/addattchment.txt', 'Some diffent display name', ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_UNSPECIFIED)
-    ->attachAdditionalFileByContent("Test Content", "test.txt", "Test")
+    ->attachAdditionalFileByRealFile(
+        dirname(__FILE__) . '/addattchment.txt',
+        'Some diffent display name',
+        ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_UNSPECIFIED)
     ->generateDocument()
     ->saveDocument($mergeToPdf);
 ```
