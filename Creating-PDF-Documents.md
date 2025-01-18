@@ -3,6 +3,7 @@
 
 - [Related issues](#related-issues)
 - [Write a pdf file with attached xml file](#write-a-pdf-file-with-attached-xml-file)
+- [Change the relationship type of the attached XML](#change-the-relationship-type-of-the-attached-xml)
 - [Add addtional attachments to PDF](#add-addtional-attachments-to-pdf)
 - [Customize Metadata](#customize-metadata)
   - [Customize via templates](#customize-via-templates)
