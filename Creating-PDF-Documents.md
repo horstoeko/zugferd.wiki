@@ -58,6 +58,31 @@ $pdfContent = $pdfDocument->downloadString('dummyfilename.pdf');
 
 And that was it. ``ZugferdDocumentPdfBuilder`` takes care of attaching the XML file to the PDF and also generating the correct XMP metadata.
 
+## Change the relationship type of the attached XML
+
+By default, the invoice XML is integrated as a file with the relationship type ‘Data’. However, this is not possible and valid in Germany, for example. The ‘Alternative’ relationship type must be selected here. To define the relationship type of the attached invoice XML, 3 methods are available which must be called before ```generateDocument``` is called:
+
+__Relationship Type "Data"__
+```php
+$pdfDocument = new ZugferdDocumentPdfBuilder($document, '/path/to/existing/pdf.pdf');
+$pdfDocument->setAttachmentRelationshipTypeToData();
+$pdfDocument->generateDocument();
+```
+
+__Relationship Type "Alternative"__ (Mandatory in Germany)
+```php
+$pdfDocument = new ZugferdDocumentPdfBuilder($document, '/path/to/existing/pdf.pdf');
+$pdfDocument->setAttachmentRelationshipTypeToAlternative();
+$pdfDocument->generateDocument();
+```
+
+__Relationship Type "Source"__
+```php
+$pdfDocument = new ZugferdDocumentPdfBuilder($document, '/path/to/existing/pdf.pdf');
+$pdfDocument->setAttachmentRelationshipTypeToSource();
+$pdfDocument->generateDocument();
+```
+
 ## Add addtional attachments to PDF
 
 You can add further attachments to the PDF to be created. The following methods are available for this:
