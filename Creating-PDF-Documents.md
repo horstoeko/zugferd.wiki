@@ -107,13 +107,13 @@ $documentPdfBuilder
     ->saveDocument($mergeToPdf);
 ```
 
-Corresponding constants are available in the class ```ZugferdDocumentPdfBuilderAbstract`` for the optional relationship types to be specified:
+Corresponding constants are available in the class ```ZugferdDocumentPdfBuilder`` for the optional relationship types to be specified:
 
-* ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_DATA
-* ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_ALTERNATIVE
-* ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_SOURCE
-* ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_SUPPLEMENT
-* ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_UNSPECIFIED
+* ZugferdDocumentPdfBuilder::AF_RELATIONSHIP_DATA
+* ZugferdDocumentPdfBuilder::AF_RELATIONSHIP_ALTERNATIVE
+* ZugferdDocumentPdfBuilder::AF_RELATIONSHIP_SOURCE
+* ZugferdDocumentPdfBuilder::AF_RELATIONSHIP_SUPPLEMENT
+* ZugferdDocumentPdfBuilder::AF_RELATIONSHIP_UNSPECIFIED
 
 Examples:
 
@@ -123,7 +123,7 @@ $documentPdfBuilder
     ->attachAdditionalFileByRealFile(
         dirname(__FILE__) . '/addattchment.txt',
         'Some diffent display name',
-        ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_UNSPECIFIED)
+        ZugferdDocumentPdfBuilder::AF_RELATIONSHIP_UNSPECIFIED)
     ->generateDocument()
     ->saveDocument($mergeToPdf);
 ```
