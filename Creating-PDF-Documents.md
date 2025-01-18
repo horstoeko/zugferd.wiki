@@ -107,6 +107,25 @@ $documentPdfBuilder
     ->saveDocument($mergeToPdf);
 ```
 
+Corresponding constants are available in the class ```ZugferdDocumentPdfBuilderAbstract`` for the optional relationship types to be specified:
+
+* ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_DATA
+* ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_ALTERNATIVE
+* ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_SOURCE
+* ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_SUPPLEMENT
+* ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_UNSPECIFIED
+
+Examples:
+
+```php
+$documentPdfBuilder = new ZugferdDocumentPdfBuilder($document, $existingPdf);
+$documentPdfBuilder
+    ->attachAdditionalFileByRealFile(dirname(__FILE__) . '/addattchment.txt', 'Some diffent display name', ZugferdDocumentPdfBuilderAbstract::AF_RELATIONSHIP_UNSPECIFIED)
+    ->attachAdditionalFileByContent("Test Content", "test.txt", "Test")
+    ->generateDocument()
+    ->saveDocument($mergeToPdf);
+```
+
 ## Customize Metadata
 
 It is possible to customize the meta information such as title, subject, author and keywords. There are two ways to do this:
