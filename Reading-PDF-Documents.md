@@ -16,7 +16,7 @@ Reading invoice data from a PDF is similar: you just need to use the `ZugferdDoc
 ```php
 use horstoeko\zugferd\ZugferdDocumentPdfReader;
 
-$document = ZugferdDocumentPdfReader::readAndGuessFromFile(dirname(__FILE__) . "/xml/factur-x.pdf");
+$document = ZugferdDocumentPdfReader::readAndGuessFromFile('/path/to/some.pdf');
 ```
 
 If the content of a PDF is already in a variable, the following procedure can also be selected:
@@ -37,7 +37,7 @@ Additional attachments may be attached to the PDF to be read. These can be read 
 
 ```php
 $additionalDocuments = ZugferdDocumentPdfReaderExt::getAdditionalDocumentContentsFromFile(
-    dirname(__FILE__) . "/xml/factur-x.pdf"
+    '/path/to/some.pdf'
 );
 ```
 
