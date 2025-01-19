@@ -28,6 +28,9 @@ $pdfContent = file_get_contents('/path/to/some.pdf');
 $document = ZugferdDocumentPdfReader::readAndGuessFromContent($pdfContent);
 ```
 
+All variants return a ZugferdDocumentReader-Instance. See [Reading XML documents](https://github.com/horstoeko/zugferd/wiki/Reading-XML-Documents)
+
+
 ## Read additional PDF attachments
 
 Additional attachments may be attached to the PDF to be read. These can be read in quite easily with the class ``ZugferdDocumentPdfReaderExt``:
@@ -58,5 +61,3 @@ The variables can contain the following values for example:
 | $firstAttachmentContent | %PDF-1.4 ......
 | $firstAttachmentFilename | timetable.pdf
 | $firstAttachmentMimeType | application/pdf
-
-The further reading of the invoice data is then identical with [Reading XML documents](https://github.com/horstoeko/zugferd/wiki/Reading-XML-Documents)
