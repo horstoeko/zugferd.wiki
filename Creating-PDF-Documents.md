@@ -2,6 +2,8 @@
 ## Table of contents
 
 - [Related issues](#related-issues)
+- [Additional documentation](#additional-documentation)
+- [Examples](#examples)
 - [Write a pdf file with attached xml file](#write-a-pdf-file-with-attached-xml-file)
 - [Change the relationship type of the attached XML](#change-the-relationship-type-of-the-attached-xml)
 - [Add addtional attachments to PDF](#add-addtional-attachments-to-pdf)
@@ -16,6 +18,15 @@
 - [#208 Customizable PDF Metadata](https://github.com/horstoeko/zugferd/issues/208)
 - [#147 How change AFRelationship From "Data" to "Alternative"](https://github.com/horstoeko/zugferd/issues/147)
 - [#232 Datev Unternehmen Online not valid](https://github.com/horstoeko/zugferd/issues/232)
+
+## Additional documentation
+
+- [Class ZugferdDocumentPdfBuilder](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfBuilder)
+
+## Examples
+
+- [Create XML in EN16931 profile and attach it to PDF](https://github.com/horstoeko/zugferd/blob/master/examples/02_ZugferdDocumentPdfBuilder_EN16931.php)
+- [Create XML in XRECHNUNG3.x profile and attach it to PDF](https://github.com/horstoeko/zugferd/blob/master/examples/02_ZugferdDocumentPdfBuilder_XRECHNUNG.php)
 
 ## Write a pdf file with attached xml file
 

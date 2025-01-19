@@ -2,6 +2,7 @@
 ## Table of contents
 
 - [Related issues](#related-issues)
+- [Additional documentation](#additional-documentation)
 - [Examples](#examples)
 - [Write a xml file](#write-a-xml-file)
 - [Using the document](#using-the-document)
@@ -22,6 +23,12 @@
 - [#18 Not compatible with xrechnung_2.3 and xrechnung_3.0](https://github.com/horstoeko/zugferd/issues/18)
 - [#49 AllowanceCharge on LineItem](https://github.com/horstoeko/zugferd/issues/49)
 - [#101 setDocumentShipToAddress() adds no shipping data](https://github.com/horstoeko/zugferd/issues/101)
+
+## Additional documentation
+
+- [Class ZugferdDocumentBuilder](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentBuilder)
+- [Codelists (Part 1)](https://github.com/horstoeko/zugferd/wiki/Codelists)
+- [Codelists (Part 2)](https://github.com/horstoeko/zugferd/wiki/Codelists2)
 
 ## Examples
 
