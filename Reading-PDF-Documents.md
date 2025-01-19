@@ -49,15 +49,15 @@ $secondAttachment = $additionalDocuments[1];
 
 // Resolve information from first attachment
 
-$firstAttachmentContent = $additionalDocuments[1][ZugferdDocumentPdfReaderExt::ATTACHMENT_KEY_CONTENT];
-$firstAttachmentFilename = $additionalDocuments[1][ZugferdDocumentPdfReaderExt::ATTACHMENT_KEY_FILENAME];
-$firstAttachmentMimeType = $additionalDocuments[1][ZugferdDocumentPdfReaderExt::ATTACHMENT_KEY_MIMETYPE];
+$firstAttachmentContent = $firstAttachment[ZugferdDocumentPdfReaderExt::ATTACHMENT_KEY_CONTENT];
+$firstAttachmentFilename = $firstAttachment[ZugferdDocumentPdfReaderExt::ATTACHMENT_KEY_FILENAME];
+$firstAttachmentMimeType = $firstAttachment[ZugferdDocumentPdfReaderExt::ATTACHMENT_KEY_MIMETYPE];
 ```
 
 The variables can contain the following values for example:
 
 | Variable | Example value |
-| ---- | -----
+| -------- | ------------- |
 | $firstAttachmentContent | %PDF-1.4 ......
 | $firstAttachmentFilename | timetable.pdf
 | $firstAttachmentMimeType | application/pdf
