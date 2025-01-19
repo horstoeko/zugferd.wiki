@@ -30,6 +30,7 @@ $document = ZugferdDocumentPdfReader::readAndGuessFromContent($pdfContent);
 
 All variants return a ZugferdDocumentReader-Instance. See [Reading XML documents](https://github.com/horstoeko/zugferd/wiki/Reading-XML-Documents)
 
+Internally, the class ``ZugferdDocumentPdfReader`` uses the class ``ZugferdDocumentPdfReaderExt`` described below. This was done for reasons of downward compatibility.
 
 ## Read additional PDF attachments
 
