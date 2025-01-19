@@ -2,11 +2,22 @@
 ## Table of contents
 
 - [Related issues](#related-issues)
+- [Additional documentation](#additional-documentation)
+- [Examples](#examples)
 - [Read a xml file](#read-a-xml-file)
 
 ## Related issues
 
 - Nothing found
+
+## Additional documentation
+
+- [Class ZugferdDocumentReader](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentReader)
+
+## Examples
+
+- [Read XML in EN16931 profile](https://github.com/horstoeko/zugferd/blob/master/examples/03_ZugferdDocumentReader_EN16931.php)
+- [Read XML in XRECHNUNG3.x profile](https://github.com/horstoeko/zugferd/blob/master/examples/03_ZugferdDocumentReader_XRECHNUNG3.php)
 
 ## Read a xml file
 
