@@ -8,7 +8,7 @@ Class representing the document reader for incoming PDF/A-Documents with<br/>att
 
 #### Summary
 
-_Load a PDF file (ZUGFeRD/Factur-X)_
+_Tries to load a PDF file (ZUGFeRD/Factur-X) and return a ZugferdDocumentReader_
 
 #### Signature
 
@@ -22,7 +22,7 @@ public static function readAndGuessFromFile(string $pdfFilename): \ZugferdDocume
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| pdfFilename | string | :x: | Contains a full-qualified filename which must exist and must be readable
+| pdfFilename | string | :x: |
 
 #### Returns
 
@@ -46,7 +46,7 @@ public static function readAndGuessFromContent(string $pdfContent): \ZugferdDocu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| pdfContent | string | :x: | String containing the binary pdf data
+| pdfContent | string | :x: |
 
 #### Returns
 
@@ -70,7 +70,7 @@ public static function getXmlFromFile(string $pdfFilename): string
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| pdfFilename | string | :x: | Contains a full-qualified filename which must exist and must be readable
+| pdfFilename | string | :x: |
 
 #### Returns
 
