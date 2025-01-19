@@ -2,12 +2,19 @@
 ## Table of contents
 
 - [Related issues](#related-issues)
+- [Additional documentation](#additional-documentation)
 - [Read a pdf file with attached xml file](#read-a-pdf-file-with-attached-xml-file)
 - [Read additional PDF attachments](#read-additional-pdf-attachments)
 
 ## Related issues
 
 - Nothing found
+
+## Additional documentation
+
+- [Class ZugferdDocumentPdfReader](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfReader)
+- [Class ZugferdDocumentPdfReaderExt](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfReaderExt)
+- [Class ZugferdDocumentReader](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentReader)
 
 ## Read a pdf file with attached xml file
 
@@ -28,7 +35,7 @@ $pdfContent = file_get_contents('/path/to/some.pdf');
 $document = ZugferdDocumentPdfReader::readAndGuessFromContent($pdfContent);
 ```
 
-All variants return a ZugferdDocumentReader-Instance. See [Reading XML documents](https://github.com/horstoeko/zugferd/wiki/Reading-XML-Documents)
+All variants return an instance of ``ZugferdDocumentReader``. See also [Reading XML documents](https://github.com/horstoeko/zugferd/wiki/Reading-XML-Documents)
 
 Internally, the class ``ZugferdDocumentPdfReader`` uses the class ``ZugferdDocumentPdfReaderExt`` described below. This was done for reasons of downward compatibility.
 
