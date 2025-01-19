@@ -3,15 +3,13 @@
 
 - [Related issues](#related-issues)
 - [Read a pdf file with attached xml file](#read-a-pdf-file-with-attached-xml-file)
+- [Read additional PDF attachments](#read-additional-pdf-attachments)
 
 ## Related issues
 
 - Nothing found
 
 ## Read a pdf file with attached xml file
-
-> [!IMPORTANT]
-> This part of the documentation still needs to be revised, but it shows the possibilities.
 
 Reading invoice data from a PDF is similar: you just need to use the `ZugferdDocumentPdfReader` class instead of `ZugferdDocumentReader`:
 
@@ -20,5 +18,45 @@ use horstoeko\zugferd\ZugferdDocumentPdfReader;
 
 $document = ZugferdDocumentPdfReader::readAndGuessFromFile(dirname(__FILE__) . "/xml/factur-x.pdf");
 ```
+
+If the content of a PDF is already in a variable, the following procedure can also be selected:
+
+```php
+use horstoeko\zugferd\ZugferdDocumentPdfReader;
+
+$pdfContent = file_get_contents('/path/to/some.pdf');
+$document = ZugferdDocumentPdfReader::readAndGuessFromContent($pdfContent);
+```
+
+## Read additional PDF attachments
+
+Additional attachments may be attached to the PDF to be read. These can be read in quite easily with the class ``ZugferdDocumentPdfReaderExt``:
+
+```php
+$additionalDocuments = ZugferdDocumentPdfReaderExt::getAdditionalDocumentContentsFromFile(
+    dirname(__FILE__) . "/xml/factur-x.pdf"
+);
+```
+
+``$additionalDocuments`` is an array which you can use in the following way
+
+```php
+$firstAttachment = $additionalDocuments[0];
+$secondAttachment = $additionalDocuments[1];
+
+// Resolve information from first attachment
+
+$firstAttachmentContent = $additionalDocuments[1][ZugferdDocumentPdfReaderExt::ATTACHMENT_KEY_CONTENT];
+$firstAttachmentFilename = $additionalDocuments[1][ZugferdDocumentPdfReaderExt::ATTACHMENT_KEY_FILENAME];
+$firstAttachmentMimeType = $additionalDocuments[1][ZugferdDocumentPdfReaderExt::ATTACHMENT_KEY_MIMETYPE];
+```
+
+The variables can contain the following values for example:
+
+| Variable | Example value |
+| ---- | -----
+| $firstAttachmentContent | %PDF-1.4 ......
+| $firstAttachmentFilename | timetable.pdf
+| $firstAttachmentMimeType | application/pdf
 
 The further reading of the invoice data is then identical with [Reading XML documents](https://github.com/horstoeko/zugferd/wiki/Reading-XML-Documents)
