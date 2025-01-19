@@ -3,6 +3,7 @@
 
 - [Related issues](#related-issues)
 - [Additional documentation](#additional-documentation)
+- [Examples](#examples)
 - [Read a pdf file with attached xml file](#read-a-pdf-file-with-attached-xml-file)
 - [Read additional PDF attachments](#read-additional-pdf-attachments)
 
@@ -15,6 +16,11 @@
 - [Class ZugferdDocumentPdfReader](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfReader)
 - [Class ZugferdDocumentPdfReaderExt](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfReaderExt)
 - [Class ZugferdDocumentReader](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentReader)
+
+## Examples
+
+- [Read XML in EN16931 profile](https://github.com/horstoeko/zugferd/blob/master/examples/03_ZugferdDocumentReader_EN16931.php)
+- [Read XML in XRECHNUNG3.x profile](https://github.com/horstoeko/zugferd/blob/master/examples/03_ZugferdDocumentReader_XRECHNUNG3.php)
 
 ## Read a pdf file with attached xml file
 
