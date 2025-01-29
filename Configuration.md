@@ -87,13 +87,13 @@ Set the character to use as the thousands separator.
 public static function getSerializerCacheDirectory(): string
 ```
 
-Get the path to a directory where the internal serializer stores it's cache
+Get the directory where the internal serializer stores it's cache
 
 ```php
 public static function setSerializerCacheDirectory(string $serializerCacheDirectoty): void
 ```
 
-Set the path to a directory where the internal serializer stores it's cache
+Set the directory where the internal serializer stores it's cache
 
 ## More granular definition of decimal places
 
