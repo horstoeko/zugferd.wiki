@@ -83,6 +83,12 @@ public static function setThousandsSeparator(string $thousandsSeparator): void
 
 Set the character to use as the thousands separator.
 
+```php
+public static function setSerializerCacheDirectory(string $thousandsSeparator): void
+```
+
+Set the path to a directory where the internal serializer stores it's cache
+
 ## More granular definition of decimal places
 
 It is possible to specify further different decimal places for individual node paths, for example:
