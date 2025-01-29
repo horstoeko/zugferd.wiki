@@ -84,7 +84,13 @@ public static function setThousandsSeparator(string $thousandsSeparator): void
 Set the character to use as the thousands separator.
 
 ```php
-public static function setSerializerCacheDirectory(string $thousandsSeparator): void
+public static function getSerializerCacheDirectory(): string
+```
+
+Get the path to a directory where the internal serializer stores it's cache
+
+```php
+public static function setSerializerCacheDirectory(string $serializerCacheDirectoty): void
 ```
 
 Set the path to a directory where the internal serializer stores it's cache
