@@ -421,6 +421,64 @@ public static function setUnitAmountDecimals(int $amountDecimals): void
 | :------ | :------ | :-----: | :------
 | amountDecimals | int | :x: |
 
+### setSerializerCacheDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+_Set the cache directory for the internal serializer_
+
+#### Signature
+
+```php
+public static function setSerializerCacheDirectory(string $serializerCacheDirectoty): void
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| serializerCacheDirectoty | string | :x: |
+
+### getSerializerCacheDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+_Returns the cache directory for the internal serializer. This might be empty_
+
+#### Signature
+
+```php
+public static function getSerializerCacheDirectory(): string
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __string__
+
+### hasSerializerCacheDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+_Returns true if a cache directory for the internal serializer is configured, otherwise false_
+
+#### Signature
+
+```php
+public static function hasSerializerCacheDirectory(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
 ### getRootDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
