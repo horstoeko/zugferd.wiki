@@ -4159,6 +4159,78 @@ public function getDocumentPositionAdditionalReferencedDocument(
 
 Returns a value of type __\ZugferdDocumentReader__
 
+### firstDocumentPositionAdditionalReferencedObjDocument
+
+#### Summary
+
+_Seek to the first documents position additional referenced document (Object detection at the level of the accounting position)._
+
+_Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionAdditionalReferencedObjDocument_
+
+#### Signature
+
+```php
+public function firstDocumentPositionAdditionalReferencedObjDocument(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPositionAdditionalReferencedObjDocument
+
+#### Summary
+
+_Seek to the next documents position additional referenced document (Object detection at the level of the accounting position)._
+
+_Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionAdditionalReferencedObjDocument_
+
+#### Signature
+
+```php
+public function nextDocumentPositionAdditionalReferencedObjDocument(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPositionAdditionalReferencedObjDocument
+
+#### Summary
+
+_Details of an additional Document reference (Object detection at the level of the accounting position) (on position level)_
+
+#### Signature
+
+```php
+public function getDocumentPositionAdditionalReferencedObjDocument(
+  ?string $issuerAssignedId,
+  ?string $typeCode,
+  ?string $refTypeCode,
+): \ZugferdDocumentReader
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerAssignedId | string | :heavy_check_mark: | __BT-128, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| typeCode | string | :heavy_check_mark: | __BT-128-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)
+| refTypeCode | string | :heavy_check_mark: | __BT-128-1, From EXTENDED__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
 ### getDocumentPositionGrossPrice
 
 #### Summary
