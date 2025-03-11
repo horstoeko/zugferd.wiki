@@ -4520,7 +4520,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 _Add an additional Document reference on a position_
 
-_- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents_
+_- The documents justifying the invoice can be used to reference a document number, which should be<br/>known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>from the bill_
 
 #### Signature
 
@@ -5478,6 +5478,36 @@ public function setDocumentPositionLineSummationExt(
 | taxTotalAmount | float | :heavy_check_mark: | __BT-X-329, From EXTENDED__ Total amount of item taxes
 | grandTotalAmount | float | :heavy_check_mark: | __BT-X-330, From EXTENDED__ Total gross amount of the item
 | totalAllowanceChargeAmount | float | :heavy_check_mark: | __BT-X-98, From EXTENDED__ Total amount of item surcharges and discounts
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentPositionAdditionalReferencedDocumentObj
+
+#### Summary
+
+_Add an additional Document reference on a position (Object detection)_
+
+#### Signature
+
+```php
+public function addDocumentPositionAdditionalReferencedDocumentObj(
+  string $issuerAssignedId,
+  string $typeCode,
+  ?string $refTypeCode = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerAssignedId | string | :x: | __BT-128, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| typeCode | string | :x: | __BT-128-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)
+| refTypeCode | string | :heavy_check_mark: | __BT-128-1, From EN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 
 #### Returns
 
