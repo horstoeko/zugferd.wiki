@@ -410,7 +410,7 @@ _Set the number of decimals to use for unit single amount (unit prices) values_
 #### Signature
 
 ```php
-public static function setUnitAmountDecimals(int $amountDecimals): void
+public static function setUnitAmountDecimals(int $defaultDecimalPlaces): void
 {
 }
 
@@ -419,7 +419,7 @@ public static function setUnitAmountDecimals(int $amountDecimals): void
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| amountDecimals | int | :x: |
+| defaultDecimalPlaces | int | :x: |
 
 ### setSerializerCacheDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 

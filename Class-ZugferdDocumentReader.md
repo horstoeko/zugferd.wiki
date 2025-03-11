@@ -3521,6 +3521,72 @@ public function getDiscountTermsFromPaymentTerm(
 
 Returns a value of type __\ZugferdDocumentReader__
 
+### firstDocumentReceivableSpecifiedTradeAccountingAccount
+
+#### Summary
+
+_Seek to the first trade accounting account of the document. Returns true if a first account is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
+
+#### Signature
+
+```php
+public function firstDocumentReceivableSpecifiedTradeAccountingAccount(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentReceivableSpecifiedTradeAccountingAccount
+
+#### Summary
+
+_Seek to the next trade accounting account of the document. Returns true if another account is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
+
+#### Signature
+
+```php
+public function nextDocumentReceivableSpecifiedTradeAccountingAccount(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentReceivableSpecifiedTradeAccountingAccount
+
+#### Summary
+
+_Get information on the booking reference (on document level)_
+
+#### Signature
+
+```php
+public function getDocumentReceivableSpecifiedTradeAccountingAccount(
+  ?string $id,
+  ?string $typeCode,
+): \ZugferdDocumentReader
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| id | string | :heavy_check_mark: | __BT-19, From BASIC WL__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
+| typeCode | string | :heavy_check_mark: | __BT-X-290, From EXTENDED__ Type of the posting reference
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
 ### firstDocumentPosition
 
 #### Summary
@@ -4872,6 +4938,34 @@ public function getDocumentPositionLineSummationExt(
 | taxTotalAmount | float | :heavy_check_mark: | __BT-X-329, From EXTENDED__ Total amount of item taxes
 | grandTotalAmount | float | :heavy_check_mark: | __BT-X-330, From EXTENDED__ Total gross amount of the item
 | totalAllowanceChargeAmount | float | :heavy_check_mark: | __BT-X-98, From EXTENDED__ Total amount of item surcharges and discounts
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
+### getDocumentPositionReceivableSpecifiedTradeAccountingAccount
+
+#### Summary
+
+_Get information on the booking reference (on position level)_
+
+#### Signature
+
+```php
+public function getDocumentPositionReceivableSpecifiedTradeAccountingAccount(
+  ?string $id,
+  ?string $typeCode,
+): \ZugferdDocumentReader
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| id | string | :heavy_check_mark: | __BT-133, From EN 16931__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
+| typeCode | string | :heavy_check_mark: | __BT-X-99, From EXTENDED__ Type of the posting reference
 
 #### Returns
 
