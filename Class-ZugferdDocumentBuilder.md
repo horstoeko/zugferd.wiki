@@ -214,7 +214,7 @@ Returns a value of type __\ZugferdDocument__
 
 #### Summary
 
-_Set main information about this document_
+_Set main information about this document._
 
 #### Signature
 
@@ -255,11 +255,91 @@ $document = ZugferdDocumentBuilder::CreateNew(ZugferdProfiles::PROFILE_EN16931);
 $document->setDocumentInformation('R-2024/00001', ZugferdInvoiceType::INVOICE, DateTime::createFromFormat("Ymd", "20241231"), ZugferdCurrencyCodes::EURO)
 ```
 
+### setDocumentGeneralPaymentInformation
+
+#### Summary
+
+_Set general payment information._
+
+#### Signature
+
+```php
+public function setDocumentGeneralPaymentInformation(
+  ?string $creditorReferenceID = null,
+  ?string $paymentReference = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| creditorReferenceID | string | :heavy_check_mark: | __BT-90, From BASIC WL__ Identifier of the creditor
+| paymentReference | string | :heavy_check_mark: | __BT-83, From BASIC WL__ Intended use for payment
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### setDocumentBuyerReference
+
+#### Summary
+
+_An identifier assigned by the buyer and used for internal routing._
+
+___Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII)._
+
+#### Signature
+
+```php
+public function setDocumentBuyerReference(?string $buyerReference): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| buyerReference | string | :heavy_check_mark: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### setDocumentRoutingId
+
+#### Summary
+
+_Set the routing-id (needed for German XRechnung)._
+
+_This is an alias-method for setDocumentBuyerReference<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung._
+
+#### Signature
+
+```php
+public function setDocumentRoutingId(string $routingId): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| routingId | string | :x: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
 ### setDocumentBusinessProcess
 
 #### Summary
 
-_Set grouping of business process information_
+_Set grouping of business process information._
 
 #### Signature
 
@@ -273,7 +353,7 @@ public function setDocumentBusinessProcess(string $id): \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | __BT-23, From MINIMUM__ Identifies the context of a business process where the transaction is taking place, thus allowing the buyer to process the invoice in an appropriate manner.<br/>__Note__: These data make it possible to define the purpose of the settlement (invoice of the authorised person, contractual partner, subcontractor, settlement document for a<br/>building contract etc.).
+| id | string | :x: | __BT-23, From MINIMUM__ Identifies the context of a business process where the transaction is taking place, thus allowing the buyer to process the invoice in an appropriate manner.
 
 #### Returns
 
@@ -302,7 +382,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Mark document as a test document_
+_Mark document as a test document._
 
 #### Signature
 
@@ -2971,7 +3051,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set details of the associated order confirmation_
+_Set details of the associated order confirmation._
 
 #### Signature
 
@@ -2999,7 +3079,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set details of the related buyer order_
+_Set details of the related buyer order._
 
 #### Signature
 
@@ -3453,34 +3533,6 @@ public function setDocumentDeliveryNoteReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-202, From EXTENDED__ Delivery slip number
 | issueDate | DateTime | :heavy_check_mark: | __BT-X-203, From EXTENDED__ Delivery slip date
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentBuilder__
-
-### setDocumentGeneralPaymentInformation
-
-#### Summary
-
-_Set general payment information_
-
-#### Signature
-
-```php
-public function setDocumentGeneralPaymentInformation(
-  ?string $creditorReferenceID = null,
-  ?string $paymentReference = null,
-): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| creditorReferenceID | string | :heavy_check_mark: | __BT-90, From BASIC WL__ Identifier of the creditor
-| paymentReference | string | :heavy_check_mark: | __BT-83, From BASIC WL__ Intended use for payment
 
 #### Returns
 
@@ -3990,8 +4042,8 @@ _Add information on the booking reference_
 
 ```php
 public function addDocumentReceivableSpecifiedTradeAccountingAccount(
-  ?string $id,
-  ?string $typeCode,
+  string $id,
+  ?string $typeCode = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -4001,60 +4053,8 @@ public function addDocumentReceivableSpecifiedTradeAccountingAccount(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :heavy_check_mark: | __BT-19, From BASIC WL__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
-| typeCode | string | :heavy_check_mark: | __BT-X-290, From EXTENDED__ Type of the posting reference<br/><br/>Allowed values:<br/>- 1 Financial<br/>- 2 Subsidiary<br/>- 3 Budget<br/>- 4 Cost Accounting<br/>- 5 Payable<br/>- 6 Job Cose Accounting
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentBuilder__
-
-### setDocumentBuyerReference
-
-#### Summary
-
-_An identifier assigned by the buyer and used for internal routing._
-
-___Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII)._
-
-#### Signature
-
-```php
-public function setDocumentBuyerReference(?string $buyerReference): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| buyerReference | string | :heavy_check_mark: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentBuilder__
-
-### setDocumentRoutingId
-
-#### Summary
-
-_Set the routing-id (needed for German XRechnung)<br/>This is an alias-method for setDocumentBuyerReference_
-
-___Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung._
-
-#### Signature
-
-```php
-public function setDocumentRoutingId(string $routingId): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| routingId | string | :x: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
+| id | string | :x: | __BT-19, From BASIC WL__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
+| typeCode | string | :heavy_check_mark: | __BT-X-290, From EXTENDED__ Type of the posting reference. Allowed values: 1 = Financial, 2 = Subsidiary, 3 = Budget, 4 = Cost Accounting, 5 = Payable, 6 = Job Cost Accounting
 
 #### Returns
 
@@ -4188,7 +4188,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add detailed information on the free text on the position_
+_Add detailed information on the free text on the position._
 
 #### Signature
 
@@ -4218,7 +4218,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Adds product details to the last created position (line) in the document_
+_Adds product details to the last created position (line) in the document._
 
 #### Signature
 
@@ -4266,7 +4266,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 _Add extra characteristics to the formerly added product._
 
-_Contains information about the characteristics of the goods and services invoiced_
+_Contains information about the characteristics of the goods and services invoiced._
 
 #### Signature
 
@@ -4300,7 +4300,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add detailed information on product classification_
+_Add detailed information on product classification._
 
 #### Signature
 
@@ -4328,35 +4328,11 @@ public function addDocumentPositionProductClassification(
 
 Returns a value of type __\ZugferdDocumentBuilder__
 
-### setDocumentPositionProductOriginTradeCountry
-
-#### Summary
-
-_Sets the detailed information on the product origin_
-
-#### Signature
-
-```php
-public function setDocumentPositionProductOriginTradeCountry(string $country): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| country | string | :x: | __BT-159, From EN 16931__ The code indicating the country the goods came from. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”.
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentBuilder__
-
 ### addDocumentPositionReferencedProduct
 
 #### Summary
 
-_Add detailed information on included products. This information relates to the product that has just been added_
+_Add detailed information on included products. This information relates to the product that has just been added._
 
 #### Signature
 
@@ -4394,11 +4370,35 @@ public function addDocumentPositionReferencedProduct(
 
 Returns a value of type __\ZugferdDocumentBuilder__
 
+### setDocumentPositionProductOriginTradeCountry
+
+#### Summary
+
+_Sets the detailed information on the product origin._
+
+#### Signature
+
+```php
+public function setDocumentPositionProductOriginTradeCountry(string $country): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| country | string | :x: | __BT-159, From EN 16931__ The code indicating the country the goods came from. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”.
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
 ### setDocumentPositionSellerOrderReferencedDocument
 
 #### Summary
 
-_Set details of a sales order reference_
+_Set details of a sales order reference._
 
 #### Signature
 
@@ -4428,7 +4428,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set details of the related buyer order position_
+_Set details of the related buyer order position._
 
 #### Signature
 
@@ -4458,7 +4458,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set details of the associated offer position_
+_Set details of the associated offer position._
 
 #### Signature
 
@@ -4488,7 +4488,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set details of the related contract position_
+_Set details of the related contract position._
 
 #### Signature
 
@@ -4518,9 +4518,9 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add an additional Document reference on a position_
+_Add an additional Document reference on a position._
 
-_- The documents justifying the invoice can be used to reference a document number, which should be<br/>known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>from the bill_
+_The documents justifying the invoice can be used to reference a document number, which should be<br/>known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>from the bill_
 
 #### Signature
 
@@ -4560,7 +4560,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add a referennce of a associated end customer order_
+_Add a referennce of a associated end customer order._
 
 #### Signature
 
@@ -4620,7 +4620,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Detailed information on surcharges and discounts on item gross price_
+_Detailed information on surcharges and discounts on item gross price._
 
 #### Signature
 
@@ -4668,7 +4668,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set detailed information on the net price of the item_
+_Set detailed information on the net price of the item._
 
 #### Signature
 
@@ -4698,7 +4698,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Tax included for B2C on position level_
+_Tax included for B2C on position level._
 
 #### Signature
 
@@ -4734,7 +4734,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set the position Quantity_
+_Set the position Quantity._
 
 #### Signature
 
@@ -4770,7 +4770,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set detailed information on the different ship-to party at position level_
+_Set detailed information on the different ship-to party at position level._
 
 #### Signature
 
@@ -4800,7 +4800,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add a global id for the Ship-to Trade Party at position level_
+_Add a global id for the Ship-to Trade Party at position level._
 
 #### Signature
 
@@ -4828,7 +4828,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add Tax registration to Ship-To Trade party at position level_
+_Add Tax registration to Ship-To Trade party at position level._
 
 #### Signature
 
@@ -4856,7 +4856,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Sets the postal address of the Ship-To party at position level_
+_Sets the postal address of the Ship-To party at position level._
 
 #### Signature
 
@@ -4894,7 +4894,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set legal organisation of the Ship-To party on position level_
+_Set legal organisation of the Ship-To party on position level._
 
 #### Signature
 
@@ -4924,7 +4924,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set contact of the Ship-To party on position level_
+_Set contact of the Ship-To party on position level._
 
 #### Signature
 
@@ -4958,7 +4958,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add an additional contact to the Ship-To party on position level_
+_Add an additional contact to the Ship-To party on position level._
 
 #### Signature
 
@@ -4992,7 +4992,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Detailed information on the different end recipient on position level_
+_Detailed information on the different end recipient on position level._
 
 #### Signature
 
@@ -5022,7 +5022,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add a global id for the Ship-to Trade Party on position level_
+_Add a global id for the Ship-to Trade Party on position level._
 
 #### Signature
 
@@ -5050,7 +5050,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add Tax registration to Ship-To Trade party on position level_
+_Add Tax registration to Ship-To Trade party on position level._
 
 #### Signature
 
@@ -5078,7 +5078,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Sets the postal address of the Ship-To party on position level_
+_Sets the postal address of the Ship-To party on position level._
 
 #### Signature
 
@@ -5116,7 +5116,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set legal organisation of the Ship-To party on position level_
+_Set legal organisation of the Ship-To party on position level._
 
 #### Signature
 
@@ -5146,7 +5146,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set contact of the Ship-To party on position level_
+_Set contact of the Ship-To party on position level._
 
 #### Signature
 
@@ -5180,7 +5180,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add an additional contact of the Ship-To party on position level_
+_Add an additional contact of the Ship-To party on position level._
 
 #### Signature
 
@@ -5214,7 +5214,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Detailed information on the actual delivery on item level_
+_Detailed information on the actual delivery on position level._
 
 #### Signature
 
@@ -5238,7 +5238,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Detailed information on the associated shipping notification on item level_
+_Detailed information on the associated shipping notification on position level._
 
 #### Signature
 
@@ -5268,7 +5268,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Detailed information on the associated goods receipt notification_
+_Detailed information on the associated goods receipt notification._
 
 #### Signature
 
@@ -5298,7 +5298,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Detailed information on the associated delivery bill on item level_
+_Detailed information on the associated delivery bill on position level._
 
 #### Signature
 
@@ -5328,7 +5328,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add information about the sales tax that applies to the goods and services invoiced<br/>in the relevant invoice line_
+_Add information about the sales tax that applies to the goods and services invoiced in the relevant invoice line._
 
 #### Signature
 
@@ -5364,9 +5364,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set information about the period relevant for the invoice item._
-
-_Note: Also known as the invoice line delivery period._
+_Set information about the period relevant for the invoice item. Also known as the invoice line delivery period._
 
 #### Signature
 
@@ -5391,7 +5389,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add surcharges and discounts on position level_
+_Add surcharges and discounts on position level._
 
 #### Signature
 
@@ -5427,7 +5425,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set information on item totals_
+_Set information on item totals._
 
 #### Signature
 
@@ -5451,7 +5449,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set information on item totals (with support for EXTENDED profile)_
+_Set information on item totals (with support for EXTENDED profile)._
 
 #### Signature
 
@@ -5483,11 +5481,48 @@ public function setDocumentPositionLineSummationExt(
 
 Returns a value of type __\ZugferdDocumentBuilder__
 
-### addDocumentPositionAdditionalReferencedDocumentObj
+### addDocumentPositionInvoiceReferencedDocument
 
 #### Summary
 
-_Add an additional Document reference on a position (Object detection)_
+_Add a Reference to the previous invoice (on position level)._
+
+_To be used if:<br/>- a previous invoice is corrected<br/>- reference is made from a final invoice to previous partial invoices<br/>- reference is made from a final invoice to previous invoices for advance payments.     *_
+
+#### Signature
+
+```php
+public function addDocumentPositionInvoiceReferencedDocument(
+  string $issuerAssignedId,
+  string $lineid,
+  ?string $typeCode = null,
+  ?DateTime $issueDate = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerAssignedId | string | :x: | __BT-X-331, From EXTENDED__ The identification of an invoice previously sent by the seller
+| lineid | string | :x: | __BT-X-540, From EXTENDED__ Identification of the invoice item
+| typeCode | string | :heavy_check_mark: | __BT-X-332, From EXTENDED__ Type of previous invoice (code)
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-333, From EXTENDED__ Date of the previous invoice
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentPositionAdditionalReferencedDocumentObj
+
+> [!CAUTION]
+> Deprecated v1.0.110 Please use addDocumentPositionAdditionalReferencedObjDocument instead
+
+#### Summary
+
+_Add an additional Document reference on a position (Object detection)._
 
 #### Signature
 
@@ -5513,18 +5548,19 @@ public function addDocumentPositionAdditionalReferencedDocumentObj(
 
 Returns a value of type __\ZugferdDocumentBuilder__
 
-### addDocumentPositionReceivableSpecifiedTradeAccountingAccount
+### addDocumentPositionAdditionalReferencedObjDocument
 
 #### Summary
 
-_Add an AccountingAccount on position level_
+_Add an additional Document reference on a position (Object detection)._
 
 #### Signature
 
 ```php
-public function addDocumentPositionReceivableSpecifiedTradeAccountingAccount(
-  string $id,
-  ?string $typeCode,
+public function addDocumentPositionAdditionalReferencedObjDocument(
+  string $issuerAssignedId,
+  string $typeCode,
+  ?string $refTypeCode = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -5534,8 +5570,37 @@ public function addDocumentPositionReceivableSpecifiedTradeAccountingAccount(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | __BT-133, From COMFORT__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
-| typeCode | string | :heavy_check_mark: | __BT-X-99, From EXTENDED__ Type of the posting reference<br/><br/>Allowed values:<br/>- 1 Financial<br/>- 2 Subsidiary<br/>- 3 Budget<br/>- 4 Cost Accounting<br/>- 5 Payable<br/>- 6 Job Cose Accounting
+| issuerAssignedId | string | :x: | __BT-128, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| typeCode | string | :x: | __BT-128-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)
+| refTypeCode | string | :heavy_check_mark: | __BT-128-1, From EN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentPositionReceivableSpecifiedTradeAccountingAccount
+
+#### Summary
+
+_Add an AccountingAccount on position level._
+
+#### Signature
+
+```php
+public function addDocumentPositionReceivableSpecifiedTradeAccountingAccount(
+  string $id,
+  ?string $typeCode = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| id | string | :x: | __BT-133, From EN 16931__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
+| typeCode | string | :heavy_check_mark: | __BT-X-99, From EXTENDED__ Type of the posting reference. Allowed values: 1 = Financial, 2 = Subsidiary, 3 = Budget, 4 = Cost Accounting, 5 = Payable, 6 = Job Cost Accounting
 
 #### Returns
 

@@ -8,7 +8,7 @@ Class representing the document reader for incoming XML-Documents with<br/>XML d
 
 #### Summary
 
-_Guess the profile type of a xml file_
+_Guess the profile type of a xml file._
 
 #### Signature
 
@@ -32,7 +32,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Guess the profile type of the readden xml document_
+_Guess the profile type of the readden xml document._
 
 #### Signature
 
@@ -56,7 +56,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Set the directory where the attached binary data from<br/>additional referenced documents are temporary stored_
+_Set the directory where the attached binary data from additional referenced documents are temporary stored._
 
 #### Signature
 
@@ -80,7 +80,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Read general information about the document_
+_Read general information about the document._
 
 #### Signature
 
@@ -120,7 +120,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Read general payment information_
+_Read general payment information._
 
 #### Signature
 
@@ -144,11 +144,61 @@ public function getDocumentGeneralPaymentInformation(
 
 Returns a value of type __\ZugferdDocumentReader__
 
+### getDocumentBuyerReference
+
+#### Summary
+
+_Get the identifier assigned by the buyer and used for internal routing._
+
+#### Signature
+
+```php
+public function getDocumentBuyerReference(?string $buyerReference): \ZugferdDocumentReader
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| buyerReference | string | :heavy_check_mark: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
+### getDocumentRoutingId
+
+#### Summary
+
+_Get the routing-id (needed for German XRechnung)._
+
+_This is an alias-method for getDocumentBuyerReference._
+
+#### Signature
+
+```php
+public function getDocumentRoutingId(string $routingId): \ZugferdDocumentReader
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| routingId | string | :x: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
 ### getIsDocumentCopy
 
 #### Summary
 
-_Read copy indicator_
+_Get the copy-identifier._
 
 #### Signature
 
@@ -172,7 +222,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Read a test document indicator_
+_Get the test-docukent-identifier._
 
 #### Signature
 
@@ -192,53 +242,11 @@ public function getIsTestDocument(?bool $testDocumentIndicator): \ZugferdDocumen
 
 Returns a value of type __\ZugferdDocumentReader__
 
-### getDocumentSummation
-
-#### Summary
-
-_Read Document money summation_
-
-#### Signature
-
-```php
-public function getDocumentSummation(
-  ?float $grandTotalAmount,
-  ?float $duePayableAmount,
-  ?float $lineTotalAmount,
-  ?float $chargeTotalAmount,
-  ?float $allowanceTotalAmount,
-  ?float $taxBasisTotalAmount,
-  ?float $taxTotalAmount,
-  ?float $roundingAmount,
-  ?float $totalPrepaidAmount,
-): \ZugferdDocumentReader
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| grandTotalAmount | float | :heavy_check_mark: | __BT-112, From MINIMUM__ Total invoice amount including sales tax
-| duePayableAmount | float | :heavy_check_mark: | __BT-115, From MINIMUM__ Payment amount due
-| lineTotalAmount | float | :heavy_check_mark: | __BT-106, From BASIC WL__ Sum of the net amounts of all invoice items
-| chargeTotalAmount | float | :heavy_check_mark: | __BT-108, From BASIC WL__ Sum of the surcharges at document level
-| allowanceTotalAmount | float | :heavy_check_mark: | __BT-107, From BASIC WL__ Sum of the discounts at document level
-| taxBasisTotalAmount | float | :heavy_check_mark: | __BT-109, From MINIMUM__ Total invoice amount excluding sales tax
-| taxTotalAmount | float | :heavy_check_mark: | __BT-110/111, From MINIMUM/BASIC WL__ if BT-6 is not null $taxTotalAmount = BT-111. Total amount of the invoice sales tax, Total tax amount in the booking currency
-| roundingAmount | float | :heavy_check_mark: | __BT-114, From EN 16931__ Rounding amount
-| totalPrepaidAmount | float | :heavy_check_mark: | __BT-113, From BASIC WL__ Prepayment amount
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentReader__
-
 ### getDocumentNotes
 
 #### Summary
 
-_Retrieve document notes_
+_Retrieve document notes._
 
 #### Signature
 
@@ -258,37 +266,11 @@ public function getDocumentNotes(?array $notes): \ZugferdDocumentReader
 
 Returns a value of type __\ZugferdDocumentReader__
 
-### getDocumentBuyerReference
-
-#### Summary
-
-_Get the identifier assigned by the buyer and used for internal routing._
-
-___Note__: The reference is specified by the buyer (e.g. contact details, department, office ID, project code),<br/>but stated by the seller on the invoice.<br/><br/>__Note__: The route ID must be specified in the Buyer Reference (BT-10) in the XRechnung. According to the XRechnung<br/>standard, two syntaxes are permitted for displaying electronic invoices: Universal Business Language (UBL) and UN/CEFACT<br/>Cross Industry Invoice (CII)._
-
-#### Signature
-
-```php
-public function getDocumentBuyerReference(?string $buyerReference): \ZugferdDocumentReader
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| buyerReference | string | :heavy_check_mark: | __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentReader__
-
 ### getDocumentSeller
 
 #### Summary
 
-_Get detailed information about the seller (=service provider)_
+_Get detailed information about the seller (=service provider)._
 
 #### Signature
 
@@ -362,7 +344,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get the address of seller trade party_
+_Get the address of seller trade party._
 
 #### Signature
 
@@ -400,7 +382,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get the legal organisation of seller trade party_
+_Get the legal organisation of seller trade party._
 
 #### Signature
 
@@ -430,7 +412,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first seller contact of the document. Returns true if a first seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
+_Seek to the first seller contact of the document. Returns true if a first seller contact is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentSellerContact._
 
 #### Signature
 
@@ -449,7 +433,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next available seller contact of the document. Returns true if another seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
+_Seek to the next available seller contact of the document. Returns true if another seller contact is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentSellerContact._
 
 #### Signature
 
@@ -468,7 +454,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get detailed information on the seller's contact person_
+_Get detailed information on the seller's contact person._
 
 #### Signature
 
@@ -502,7 +488,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the seller's electronic communication information_
+_Get detailed information on the seller's electronic communication information._
 
 #### Signature
 
@@ -527,7 +513,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information about the buyer (service recipient)_
+_Get detailed information about the buyer (service recipient)._
 
 #### Signature
 
@@ -601,7 +587,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get the address of buyer trade party_
+_Get the address of buyer trade party._
 
 #### Signature
 
@@ -639,7 +625,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get the legal organisation of buyer trade party_
+_Get the legal organisation of buyer trade party._
 
 #### Signature
 
@@ -669,7 +655,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first buyer contact of the document. Returns true if a first buyer contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentBuyerContact_
+_Seek to the first buyer contact of the document. Returns true if a first buyer contact is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentBuyerContact_
 
 #### Signature
 
@@ -688,7 +676,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next available Buyer contact of the document. Returns true if another Buyer contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentBuyerContact_
+_Seek to the next available Buyer contact of the document. Returns true if another Buyer contact is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentBuyerContact._
 
 #### Signature
 
@@ -707,7 +697,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get contact information of buyer trade party_
+_Get contact information of buyer trade party._
 
 #### Signature
 
@@ -741,7 +731,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the seller's electronic communication information_
+_Get detailed information on the seller's electronic communication information._
 
 #### Signature
 
@@ -766,7 +756,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information about the seller's tax agent_
+_Get detailed information about the seller's tax agent._
 
 #### Signature
 
@@ -796,7 +786,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get document seller tax agent global ids_
+_Get document seller tax agent global ids._
 
 #### Signature
 
@@ -844,7 +834,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get the address of sellers tax agent_
+_Get the address of sellers tax agent._
 
 #### Signature
 
@@ -882,7 +872,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get the legal organisation of sellers tax agent_
+_Get the legal organisation of sellers tax agent._
 
 #### Signature
 
@@ -912,7 +902,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first seller tax representative contact of the document. Returns true if a first Seller Tax Representative contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerTaxRepresentativeContact_
+_Seek to the first seller tax representative contact of the document. Returns true if a first Seller Tax Representative contact is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentSellerTaxRepresentativeContact._
 
 #### Signature
 
@@ -931,7 +923,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next available seller tax representative contact of the document. Returns true if another seller contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
+_Seek to the next available seller tax representative contact of the document. Returns true if another seller contact is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentSellerContact._
 
 #### Signature
 
@@ -950,7 +944,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get contact information of sellers tax agent_
+_Get contact information of sellers tax agent._
 
 #### Signature
 
@@ -984,7 +978,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the product end user (general information)_
+_Get detailed information on the product end user (general information)._
 
 #### Signature
 
@@ -1034,7 +1028,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the tax number of the product end user_
+_Get detailed information on the tax number of the product end user._
 
 #### Signature
 
@@ -1058,7 +1052,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get the address of product end user_
+_Get the address of product end user._
 
 #### Signature
 
@@ -1085,7 +1079,7 @@ public function getDocumentProductEndUserAddress(
 | lineThree | string | :heavy_check_mark: | __BT-X-399, From EXTENDED__ Line 3 of the product end users address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postCode | string | :heavy_check_mark: | __BT-X-396, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-400, From EXTENDED__ Usual name of the city or municipality in which the product end users address is located
-| country | string | :heavy_check_mark: | __BT-X-401, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their<br/>subdivisions”
+| country | string | :heavy_check_mark: | __BT-X-401, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
 | subDivision | array | :heavy_check_mark: | __BT-X-402, From EXTENDED__ The product end users state
 
 #### Returns
@@ -1096,7 +1090,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get the legal organisation of product end user_
+_Get the legal organisation of product end user._
 
 #### Signature
 
@@ -1126,7 +1120,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first product end-user contact of the document. Returns true if a first product end-user contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentProductEndUserContact_
+_Seek to the first product end-user contact of the document. Returns true if a first product end-user contact is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentProductEndUserContact._
 
 #### Signature
 
@@ -1145,7 +1141,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next available product end-user contact of the document. Returns true if another product end-user contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentProductEndUserContact_
+_Seek to the next available product end-user contact of the document. Returns true if another product end-user contact is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentProductEndUserContact._
 
 #### Signature
 
@@ -1164,7 +1162,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get detailed information on the product end user's contact person_
+_Get detailed information on the product end user's contact person._
 
 #### Signature
 
@@ -1198,7 +1196,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the Ship-To party_
+_Get detailed information on the Ship-To party._
 
 #### Signature
 
@@ -1224,7 +1222,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get global identifier for the Ship-To party_
+_Get global identifier for the Ship-To party._
 
 #### Signature
 
@@ -1248,7 +1246,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on tax details of the Ship-To party_
+_Get detailed information on tax details of the Ship-To party._
 
 #### Signature
 
@@ -1272,7 +1270,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get the postal address of the Ship-To party_
+_Get the postal address of the Ship-To party._
 
 #### Signature
 
@@ -1310,7 +1308,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Legal organisation of Ship-To trade party_
+_Legal organisation of Ship-To trade party._
 
 #### Signature
 
@@ -1340,7 +1338,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first Ship-To contact of the document. Returns true if a first ship-to contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipToContact_
+_Seek to the first Ship-To contact of the document. Returns true if a first ship-to contact is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentShipToContact._
 
 #### Signature
 
@@ -1359,7 +1359,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next available first ship-to contact of the document. Returns true if another ship-to contact is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipToContact_
+_Seek to the next available ship-to contact of the document. Returns true if another ship-to contact is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentShipToContact._
 
 #### Signature
 
@@ -1378,7 +1380,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get detailed information on the contact person of the goods recipient_
+_Get detailed information on the contact person of the goods recipient._
 
 #### Signature
 
@@ -1412,7 +1414,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the different end recipient_
+_Get detailed information on the different end recipient._
 
 #### Signature
 
@@ -1438,7 +1440,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get global identifiers of the different end recipient party_
+_Get global identifiers of the different end recipient party._
 
 #### Signature
 
@@ -1462,7 +1464,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on tax details of the different end recipient party_
+_Get detailed information on tax details of the different end recipient party._
 
 #### Signature
 
@@ -1486,7 +1488,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the address of the different end recipient party_
+_Get detailed information on the address of the different end recipient party._
 
 #### Signature
 
@@ -1524,7 +1526,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information about the Legal organisation of the different end recipient party_
+_Get detailed information about the Legal organisation of the different end recipient party._
 
 #### Signature
 
@@ -1554,7 +1556,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first contact person of the different end recipient party. Returns true if a first contact person of the different end recipient party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentUltimateShipToContact_
+_Seek to the first contact person of the different end recipient party. Returns true if a first contact person of the different end recipient party is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentUltimateShipToContact._
 
 #### Signature
 
@@ -1573,7 +1577,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next available contact person of the different end recipient party. Returns true if another contact person of the different end recipient party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentUltimateShipToContact_
+_Seek to the next available contact person of the different end recipient party. Returns true if another contact person of the different end recipient party is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentUltimateShipToContact._
 
 #### Signature
 
@@ -1592,7 +1598,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get detailed information on the contact person of the different end recipient party_
+_Get detailed information on the contact person of the different end recipient party._
 
 #### Signature
 
@@ -1626,7 +1632,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information of the deviating consignor party_
+_Get detailed information of the deviating consignor party._
 
 #### Signature
 
@@ -1652,7 +1658,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get global identifier of the deviating consignor party_
+_Get global identifier of the deviating consignor party._
 
 #### Signature
 
@@ -1676,7 +1682,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on tax details of the deviating consignor party_
+_Get detailed information on tax details of the deviating consignor party._
 
 #### Signature
 
@@ -1700,7 +1706,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get Detailed information on the address of the deviating consignor party_
+_Get Detailed information on the address of the deviating consignor party._
 
 #### Signature
 
@@ -1727,7 +1733,7 @@ public function getDocumentShipFromAddress(
 | lineThree | string | :heavy_check_mark: | __BT-X-194, From EXTENDED__ Line 3 of the party's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postCode | string | :heavy_check_mark: | __BT-X-191, From EXTENDED__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-X-195, From EXTENDED__ Usual name of the city or municipality in which the party's address is located
-| country | string | :heavy_check_mark: | __BT-X-196, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their<br/>subdivisions”
+| country | string | :heavy_check_mark: | __BT-X-196, From EXTENDED__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
 | subDivision | array | :heavy_check_mark: | __BT-X-197, From EXTENDED__ The party's state
 
 #### Returns
@@ -1738,7 +1744,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get information about the legal organisation of the deviating consignor party_
+_Get information about the legal organisation of the deviating consignor party._
 
 #### Signature
 
@@ -1768,7 +1774,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first contact information of the deviating consignor party of the document. Returns true if a first contact information of the deviating consignor party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipFromContact_
+_Seek to the first contact information of the deviating consignor party of the document. Returns true if a first contact information of the deviating consignor party is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentShipFromContact._
 
 #### Signature
 
@@ -1787,7 +1795,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next available first contact information of the deviating consignor party of the document. Returns true if another contact information of the deviating consignor party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentShipFromContact_
+_Seek to the next available contact information of the deviating consignor party of the document. Returns true if another contact information of the deviating consignor party is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentShipFromContact._
 
 #### Signature
 
@@ -1806,7 +1816,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get contact information of the deviating consignor party_
+_Get contact information of the deviating consignor party._
 
 #### Signature
 
@@ -1840,7 +1850,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information of the invoicer party_
+_Get detailed information of the invoicer party._
 
 #### Signature
 
@@ -1866,7 +1876,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get global identifier of the invoicer party_
+_Get global identifier of the invoicer party._
 
 #### Signature
 
@@ -1890,7 +1900,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on tax details of the invoicer party_
+_Get detailed information on tax details of the invoicer party._
 
 #### Signature
 
@@ -1914,7 +1924,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get Detailed information on the address of the invoicer party_
+_Get Detailed information on the address of the invoicer party._
 
 #### Signature
 
@@ -1952,7 +1962,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get information about the legal organisation of the invoicer party_
+_Get information about the legal organisation of the invoicer party._
 
 #### Signature
 
@@ -1982,7 +1992,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first contact information of the invoicer party of the document. Returns true if a first contact information of the invoicer party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoicerContact_
+_Seek to the first contact information of the invoicer party of the document. Returns true if a first contact information of the invoicer party is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentInvoicerContact._
 
 #### Signature
 
@@ -2001,7 +2013,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next available contact information of the invoicer party of the document. Returns true if another contact information of the invoicer party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoicerContact_
+_Seek to the next available contact information of the invoicer party of the document. Returns true if another contact information of the invoicer party is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentInvoicerContact._
 
 #### Signature
 
@@ -2020,7 +2034,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get contact information of the invoicer party_
+_Get contact information of the invoicer party._
 
 #### Signature
 
@@ -2054,7 +2068,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the different invoice recipient party_
+_Get detailed information on the different invoice recipient party._
 
 #### Signature
 
@@ -2080,7 +2094,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get global identifier of the different invoice recipient party_
+_Get global identifier of the different invoice recipient party._
 
 #### Signature
 
@@ -2104,7 +2118,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on tax details of the different invoice recipient party_
+_Get detailed information on tax details of the different invoice recipient party._
 
 #### Signature
 
@@ -2128,7 +2142,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get Detailed information on the address of the different invoice recipient party_
+_Get Detailed information on the address of the different invoice recipient party._
 
 #### Signature
 
@@ -2166,7 +2180,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get information about the legal organisation of the different invoice recipient party_
+_Get information about the legal organisation of the different invoice recipient party._
 
 #### Signature
 
@@ -2196,7 +2210,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first contact information of the different invoice recipient party of the document. Returns true if a first contact information of the different invoice recipient party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoiceeContact_
+_Seek to the first contact information of the different invoice recipient party of the document. Returns true if a first contact information of the different invoice recipient party is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentInvoiceeContact._
 
 #### Signature
 
@@ -2215,7 +2231,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next available first contact information of the different invoice recipient party of the document. Returns true if another contact information of the different invoice recipient party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoiceeContact_
+_Seek to the next available contact information of the different invoice recipient party of the document. Returns true if another contact information of the different invoice recipient party is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentInvoiceeContact._
 
 #### Signature
 
@@ -2234,7 +2252,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get contact information of the different invoice recipient party_
+_Get contact information of the different invoice recipient party._
 
 #### Signature
 
@@ -2296,7 +2314,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get global identifier of the payee party_
+_Get global identifier of the payee party._
 
 #### Signature
 
@@ -2320,7 +2338,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on tax details of the payee party_
+_Get detailed information on tax details of the payee party._
 
 #### Signature
 
@@ -2344,7 +2362,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get Detailed information on the address of the payee party_
+_Get Detailed information on the address of the payee party._
 
 #### Signature
 
@@ -2382,7 +2400,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get information about the legal organisation of the payee party_
+_Get information about the legal organisation of the payee party._
 
 #### Signature
 
@@ -2412,7 +2430,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first contact information of the payee party of the document. Returns true if a first contact information of the payee party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPayeeContact_
+_Seek to the first contact information of the payee party of the document. Returns true if a first contact information of the payee party is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentPayeeContact._
 
 #### Signature
 
@@ -2431,7 +2451,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next available first contact information of the payee party of the document. Returns true if another contact information of the payee party is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPayeeContact_
+_Seek to the next available contact information of the payee party of the document. Returns true if another contact information of the payee party is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentPayeeContact._
 
 #### Signature
 
@@ -2450,7 +2472,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get contact information of the payee party_
+_Get contact information of the payee party._
 
 #### Signature
 
@@ -2484,7 +2506,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the delivery conditions_
+_Get detailed information on the delivery conditions._
 
 #### Signature
 
@@ -2508,7 +2530,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get details of the associated order confirmation_
+_Get details of the associated order confirmation._
 
 #### Signature
 
@@ -2536,7 +2558,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get details of the related buyer order_
+_Get details of the related buyer order._
 
 #### Signature
 
@@ -2564,7 +2586,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get details of the associated offer_
+_Get details of the associated offer._
 
 #### Signature
 
@@ -2592,7 +2614,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get details of the associated contract_
+_Get details of the associated contract._
 
 #### Signature
 
@@ -2620,7 +2642,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get first additional referenced document for the document. Returns true if an additional referenced document is available, otherwise false<br/>Use with getDocumentAdditionalReferencedDocument_
+_Get first additional referenced document for the document. Returns true if an additional referenced document is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentAdditionalReferencedDocument._
 
 #### Signature
 
@@ -2639,7 +2663,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get next additional referenced document for the document. Returns true when another additional referenced document is available, otherwise false<br/>Use with getDocumentAdditionalReferencedDocument_
+_Get next additional referenced document for the document. Returns true when another additional referenced document is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentAdditionalReferencedDocument._
 
 #### Signature
 
@@ -2658,7 +2684,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get information about billing documents that provide evidence of claims made in the bill_
+_Get information about billing documents that provide evidence of claims made in the bill._
 
 ___Notes__<br/>- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents_
 
@@ -2668,11 +2694,11 @@ ___Notes__<br/>- The documents justifying the invoice can be used to reference a
 public function getDocumentAdditionalReferencedDocument(
   ?string $issuerAssignedId,
   ?string $typeCode,
-  ?string $uriId = null,
-  ?array $name = null,
-  ?string $refTypeCode = null,
-  ?DateTime $issueDate = null,
-  ?string $binaryDataFilename = null,
+  ?string $uriId,
+  ?array $name,
+  ?string $refTypeCode,
+  ?DateTime $issueDate,
+  ?string $binaryDataFilename,
 ): \ZugferdDocumentReader
 {
 }
@@ -2698,7 +2724,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get all additional referenced documents_
+_Get all additional referenced documents._
 
 #### Signature
 
@@ -2712,7 +2738,7 @@ public function getDocumentAdditionalReferencedDocuments(?array $refDocs): \Zugf
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| refDocs | array | :heavy_check_mark: | <br/>Array contains all additional referenced documents, but without extracting attached binary objects. If you<br/>want to access attached binary objects you have to use ZugferdDocumentReader::getDocumentAdditionalReferencedDocument
+| refDocs | array | :heavy_check_mark: | Array contains all additional referenced documents, but without extracting attached binary objects. If you want to access attached binary objects you have to use ZugferdDocumentReader::getDocumentAdditionalReferencedDocument
 
 #### Returns
 
@@ -2722,7 +2748,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get first reference to the previous invoice. Returns true if an invoice reference document is available, otherwise false_
+_Get first reference to the previous invoice. Returns true if an invoice reference document is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentInvoiceReferencedDocument._
 
 #### Signature
 
@@ -2741,7 +2769,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get next reference to the previous invoice Returns true when another invoice reference document is available, otherwise false_
+_Get next reference to the previous invoice Returns true when another invoice reference document is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentInvoiceReferencedDocument._
 
 #### Signature
 
@@ -2760,7 +2788,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get reference to the previous invoice_
+_Get reference to the previous invoice._
 
 #### Signature
 
@@ -2768,7 +2796,7 @@ _Get reference to the previous invoice_
 public function getDocumentInvoiceReferencedDocument(
   ?string $issuerAssignedId,
   ?string $typeCode,
-  ?DateTime $issueDate = null,
+  ?DateTime $issueDate,
 ): void
 {
 }
@@ -2786,7 +2814,7 @@ public function getDocumentInvoiceReferencedDocument(
 
 #### Summary
 
-_Get all references to the previous invoice_
+_Get all references to the previous invoice._
 
 #### Signature
 
@@ -2810,7 +2838,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get Details of a project reference_
+_Get Details of a project reference._
 
 #### Signature
 
@@ -2835,7 +2863,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get first additional referenced document for the document. Returns true if the first position is available, otherwise false_
+_Get first additional referenced document for the document. Returns true if the first position is available, otherwise false._
+
+_Use wuth getDocumentUltimateCustomerOrderReferencedDocument._
 
 #### Signature
 
@@ -2854,7 +2884,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get next additional referenced document for the document. Returns true if the first position is available, otherwise false_
+_Get next additional referenced document for the document. Returns true if the first position is available, otherwise false<br/>Use wuth getDocumentUltimateCustomerOrderReferencedDocument._
 
 #### Signature
 
@@ -2873,7 +2903,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get details of the ultimate customer order_
+_Get details of the ultimate customer order._
 
 #### Signature
 
@@ -2901,7 +2931,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Details of the ultimate customer order_
+_Details of the ultimate customer order._
 
 #### Signature
 
@@ -2920,7 +2950,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the actual delivery_
+_Get detailed information on the actual delivery._
 
 #### Signature
 
@@ -2944,7 +2974,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the associated shipping notification_
+_Get detailed information on the associated shipping notification._
 
 #### Signature
 
@@ -2972,7 +3002,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the associated goods receipt notification_
+_Get detailed information on the associated goods receipt notification._
 
 #### Signature
 
@@ -3000,7 +3030,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the associated delivery note_
+_Get detailed information on the associated delivery note._
 
 #### Signature
 
@@ -3028,7 +3058,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first payment means of the document. Returns true if a first payment mean is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPaymentMeans_
+_Seek to the first payment means of the document. Returns true if a first payment mean is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentPaymentMeans._
 
 #### Signature
 
@@ -3066,7 +3098,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get detailed information on the payment method_
+_Get detailed information on the payment method._
 
 #### Signature
 
@@ -3110,7 +3142,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first document tax. Returns true if a first tax (at document level) is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentTax_
+_Seek to the first document tax. Returns true if a first tax (at document level) is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentTax._
 
 #### Signature
 
@@ -3129,7 +3163,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next document tax. Returns true if another tax (at document level) is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentTax_
+_Seek to the next document tax. Returns true if another tax (at document level) is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentTax._
 
 #### Signature
 
@@ -3148,7 +3184,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get current VAT breakdown (at document level)_
+_Get current VAT breakdown (at document level)._
 
 #### Signature
 
@@ -3190,7 +3226,7 @@ public function getDocumentTax(
 
 #### Summary
 
-_Get detailed information on the billing period_
+_Get detailed information on the billing period._
 
 #### Signature
 
@@ -3215,7 +3251,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get information about surcharges and charges applicable to the bill as a whole, Deductions, such as for<br/>withheld taxes may also be specified in this group_
+_Get information about surcharges and charges applicable to the bill as a whole, Deductions, such as for withheld taxes may also be specified in this group._
 
 #### Signature
 
@@ -3239,7 +3275,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first documents allowance charge. Returns true if the first position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentAllowanceCharge_
+_Seek to the first documents allowance charge. Returns true if the first position is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentAllowanceCharge._
 
 #### Signature
 
@@ -3258,7 +3296,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next documents allowance charge. Returns true if a other position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentAllowanceCharge_
+_Seek to the next documents allowance charge. Returns true if a other position is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentAllowanceCharge._
 
 #### Signature
 
@@ -3277,7 +3317,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get information about the currently seeked surcharges and charges applicable to the<br/>bill as a whole, Deductions, such as for withheld taxes may also be specified in this group_
+_Get information about the currently seeked surcharges and charges applicable to the bill as a whole, Deductions, such as for withheld taxes may also be specified in this group._
 
 #### Signature
 
@@ -3325,7 +3365,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first documents service charge position. Returns true if the first position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentLogisticsServiceCharge_
+_Seek to the first documents service charge position. Returns true if the first position is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentLogisticsServiceCharge._
 
 #### Signature
 
@@ -3344,7 +3386,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next documents service charge position. Returns true if a other position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentLogisticsServiceCharge_
+_Seek to the next documents service charge position. Returns true if a other position is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentLogisticsServiceCharge._
 
 #### Signature
 
@@ -3363,7 +3407,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get currently seeked logistical service fees (On document level)_
+_Get currently seeked logistical service fees (On document level)._
 
 #### Signature
 
@@ -3371,9 +3415,9 @@ _Get currently seeked logistical service fees (On document level)_
 public function getDocumentLogisticsServiceCharge(
   ?string $description,
   ?float $appliedAmount,
-  ?array $taxTypeCodes = null,
-  ?array $taxCategoryCodes = null,
-  ?array $rateApplicablePercents = null,
+  ?array $taxTypeCodes,
+  ?array $taxCategoryCodes,
+  ?array $rateApplicablePercents,
 ): \ZugferdDocumentReader
 {
 }
@@ -3397,7 +3441,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get all documents payment terms_
+_Get all documents payment terms._
 
 #### Signature
 
@@ -3421,7 +3465,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first documents payment terms position. Returns true if the first position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPaymentTerm_
+_Seek to the first documents payment terms position. Returns true if the first position is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentPaymentTerm._
 
 #### Signature
 
@@ -3440,7 +3486,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next documents payment terms position. Returns true if a other position is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentPaymentTerm_
+_Seek to the next documents payment terms position. Returns true if a other position is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentPaymentTerm._
 
 #### Signature
 
@@ -3459,7 +3507,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get currently seeked payment term<br/>This controlled by firstDocumentPaymentTerms and nextDocumentPaymentTerms methods_
+_Get currently seeked payment term._
 
 #### Signature
 
@@ -3489,7 +3537,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on payment discounts_
+_Get detailed information on payment discounts._
 
 #### Signature
 
@@ -3525,7 +3573,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first trade accounting account of the document. Returns true if a first account is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
+_Seek to the first trade accounting account of the document. Returns true if a first account is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentSellerContact._
 
 #### Signature
 
@@ -3544,7 +3594,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next trade accounting account of the document. Returns true if another account is available, otherwise false<br/>You may use this together with ZugferdDocumentReader::getDocumentSellerContact_
+_Seek to the next trade accounting account of the document. Returns true if another account is available, otherwise false._
+
+_You may use this together with ZugferdDocumentReader::getDocumentSellerContact._
 
 #### Signature
 
@@ -3563,7 +3615,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get information on the booking reference (on document level)_
+_Get information on the booking reference (on document level)._
 
 #### Signature
 
@@ -3587,11 +3639,55 @@ public function getDocumentReceivableSpecifiedTradeAccountingAccount(
 
 Returns a value of type __\ZugferdDocumentReader__
 
+### getDocumentSummation
+
+#### Summary
+
+_Read Document money summation._
+
+#### Signature
+
+```php
+public function getDocumentSummation(
+  ?float $grandTotalAmount,
+  ?float $duePayableAmount,
+  ?float $lineTotalAmount,
+  ?float $chargeTotalAmount,
+  ?float $allowanceTotalAmount,
+  ?float $taxBasisTotalAmount,
+  ?float $taxTotalAmount,
+  ?float $roundingAmount,
+  ?float $totalPrepaidAmount,
+): \ZugferdDocumentReader
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| grandTotalAmount | float | :heavy_check_mark: | __BT-112, From MINIMUM__ Total invoice amount including sales tax
+| duePayableAmount | float | :heavy_check_mark: | __BT-115, From MINIMUM__ Payment amount due
+| lineTotalAmount | float | :heavy_check_mark: | __BT-106, From BASIC WL__ Sum of the net amounts of all invoice items
+| chargeTotalAmount | float | :heavy_check_mark: | __BT-108, From BASIC WL__ Sum of the surcharges at document level
+| allowanceTotalAmount | float | :heavy_check_mark: | __BT-107, From BASIC WL__ Sum of the discounts at document level
+| taxBasisTotalAmount | float | :heavy_check_mark: | __BT-109, From MINIMUM__ Total invoice amount excluding sales tax
+| taxTotalAmount | float | :heavy_check_mark: | __BT-110/111, From MINIMUM/BASIC WL__ if BT-6 is not null $taxTotalAmount = BT-111. Total amount of the invoice sales tax, Total tax amount in the booking currency
+| roundingAmount | float | :heavy_check_mark: | __BT-114, From EN 16931__ Rounding amount
+| totalPrepaidAmount | float | :heavy_check_mark: | __BT-113, From BASIC WL__ Prepayment amount
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
 ### firstDocumentPosition
 
 #### Summary
 
-_Seek to the first document position. Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionGenerals_
+_Seek to the first document position. Returns true if the first position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionGenerals._
 
 #### Signature
 
@@ -3610,7 +3706,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next document position. Returns true if another position is available, otherwise false<br/>You may use it together with getDocumentPositionGenerals_
+_Seek to the next document position. Returns true if another position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionGenerals._
 
 #### Signature
 
@@ -3629,7 +3727,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get general information of the current position_
+_Get general information of the current position._
 
 #### Signature
 
@@ -3659,7 +3757,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first document position. Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionNote_
+_Seek to the first document position. Returns true if the first position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionNote._
 
 #### Signature
 
@@ -3678,7 +3778,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next document position. Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionNote_
+_Seek to the next document position. Returns true if the first position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionNote._
 
 #### Signature
 
@@ -3697,7 +3799,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get detailed information on the free text on the position_
+_Get detailed information on the free text on the position._
 
 #### Signature
 
@@ -3727,7 +3829,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get information about the goods and services billed_
+_Get information about the goods and services billed._
 
 #### Signature
 
@@ -3763,7 +3865,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get information about the goods and services billed (Enhanced, with Model, Brand, etc.)_
+_Get information about the goods and services billed (Enhanced, with Model, Brand, etc.)._
 
 #### Signature
 
@@ -3809,7 +3911,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first document position's product characteristic. Returns true if the first position propduct characteristic is available, otherwise false<br/>You may use it together with getDocumentPositionProductCharacteristic_
+_Seek to the first document position's product characteristic. Returns true if the first position propduct characteristic is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionProductCharacteristic._
 
 #### Signature
 
@@ -3828,7 +3932,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next document position's product characteristic. Returns true if more position propduct characteristics are available, otherwise false<br/>You may use it together with getDocumentPositionProductCharacteristic_
+_Seek to the next document position's product characteristic. Returns true if more position propduct characteristics are available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionProductCharacteristic._
 
 #### Signature
 
@@ -3847,9 +3953,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get extra characteristics to the formerly added product._
-
-_Contains information about the characteristics of the goods and services invoiced_
+_Get extra characteristics to the formerly added product. Contains information about the characteristics of the goods and services invoiced._
 
 #### Signature
 
@@ -3883,7 +3987,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first document position's product classification. Returns true if the first position propduct classification is available, otherwise false<br/>You may use it together with getDocumentPositionProductClassification_
+_Seek to the first document position's product classification. Returns true if the first position propduct classification is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionProductClassification._
 
 #### Signature
 
@@ -3902,7 +4008,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next document position's product classification. Returns true if more position propduct classifications are available, otherwise false<br/>You may use it together with getDocumentPositionProductClassification_
+_Seek to the next document position's product classification. Returns true if more position propduct classifications are available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionProductClassification._
 
 #### Signature
 
@@ -3921,7 +4029,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get detailed information on product classification_
+_Get detailed information on product classification._
 
 #### Signature
 
@@ -3953,7 +4061,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first document position's referenced product. Returns true if the first position referenced product is available, otherwise false<br/>You may use it together with getDocumentPositionReferencedProduct_
+_Seek to the first document position's referenced product. Returns true if the first position referenced product is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionReferencedProduct._
 
 #### Signature
 
@@ -3972,7 +4082,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next document position's referenced product. Returns true if more position referenced products are available, otherwise false<br/>You may use it together with getDocumentPositionReferencedProduct_
+_Seek to the next document position's referenced product. Returns true if more position referenced products are available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionReferencedProduct._
 
 #### Signature
 
@@ -3991,7 +4103,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get detailed information on included products. This information relates to the product that has just been added_
+_Get detailed information on included products. This information relates to the product that has just been added._
 
 #### Signature
 
@@ -4027,11 +4139,35 @@ public function getDocumentPositionReferencedProduct(
 
 Returns a value of type __\ZugferdDocumentReader__
 
+### getDocumentPositionProductOriginTradeCountry
+
+#### Summary
+
+_Sets the detailed information on the product origin._
+
+#### Signature
+
+```php
+public function getDocumentPositionProductOriginTradeCountry(?string $country): \ZugferdDocumentReader
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| country | string | :heavy_check_mark: | __BT-159, From EN 16931__ The code indicating the country the goods came from. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”.
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
 ### getDocumentPositionSellerOrderReferencedDocument
 
 #### Summary
 
-_Get details of a related sales order reference_
+_Get details of a related sales order reference._
 
 #### Signature
 
@@ -4061,7 +4197,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get details of the related buyer order position_
+_Get details of the related buyer order position._
 
 #### Signature
 
@@ -4091,7 +4227,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get details of the associated offer position_
+_Get details of the associated offer position._
 
 #### Signature
 
@@ -4121,7 +4257,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get details of the related contract position_
+_Get details of the related contract position._
 
 #### Signature
 
@@ -4151,7 +4287,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first documents position additional referenced document. Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionAdditionalReferencedDocument_
+_Seek to the first documents position additional referenced document. Returns true if the first position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionAdditionalReferencedDocument._
 
 #### Signature
 
@@ -4170,7 +4308,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next documents position additional referenced document. Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionAdditionalReferencedDocument_
+_Seek to the next documents position additional referenced document. Returns true if the first position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionAdditionalReferencedDocument._
 
 #### Signature
 
@@ -4189,7 +4329,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Details of an additional Document reference (on position level)_
+_Details of an additional Document reference (on position level)._
 
 _- The documents justifying the invoice can be used to reference a document number, which should be<br/>  known to the recipient, as well as an external document (referenced by a URL) or an embedded document (such<br/>  as a timesheet as a PDF file). The option of linking to an external document is e.g. required when it comes<br/>  to large attachments and / or sensitive information, e.g. for personal services, which must be separated<br/>  from the bill<br/>- Use ZugferdDocumentReader::firstDocumentAdditionalReferencedDocument and<br/>  ZugferdDocumentReader::nextDocumentAdditionalReferencedDocument to seek between multiple additional referenced<br/>  documents_
 
@@ -4204,6 +4344,7 @@ public function getDocumentPositionAdditionalReferencedDocument(
   ?array $name,
   ?string $refTypeCode,
   ?DateTime $issueDate,
+  ?string $binaryDataFilename,
 ): \ZugferdDocumentReader
 {
 }
@@ -4220,78 +4361,7 @@ public function getDocumentPositionAdditionalReferencedDocument(
 | name | array | :heavy_check_mark: | __BT-X-299, From EXTENDED__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
 | refTypeCode | string | :heavy_check_mark: | __BT-X-32, From EXTENDED__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 | issueDate | DateTime | :heavy_check_mark: | __BT-X-33, From EXTENDED__ Document date
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentReader__
-
-### firstDocumentPositionAdditionalReferencedObjDocument
-
-#### Summary
-
-_Seek to the first documents position additional referenced document (Object detection at the level of the accounting position)._
-
-_Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionAdditionalReferencedObjDocument_
-
-#### Signature
-
-```php
-public function firstDocumentPositionAdditionalReferencedObjDocument(): bool
-{
-}
-
-```
-
-#### Returns
-
-Returns a value of type __bool__
-
-### nextDocumentPositionAdditionalReferencedObjDocument
-
-#### Summary
-
-_Seek to the next documents position additional referenced document (Object detection at the level of the accounting position)._
-
-_Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionAdditionalReferencedObjDocument_
-
-#### Signature
-
-```php
-public function nextDocumentPositionAdditionalReferencedObjDocument(): bool
-{
-}
-
-```
-
-#### Returns
-
-Returns a value of type __bool__
-
-### getDocumentPositionAdditionalReferencedObjDocument
-
-#### Summary
-
-_Details of an additional Document reference (Object detection at the level of the accounting position) (on position level)_
-
-#### Signature
-
-```php
-public function getDocumentPositionAdditionalReferencedObjDocument(
-  ?string $issuerAssignedId,
-  ?string $typeCode,
-  ?string $refTypeCode,
-): \ZugferdDocumentReader
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| issuerAssignedId | string | :heavy_check_mark: | __BT-128, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
-| typeCode | string | :heavy_check_mark: | __BT-128-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)
-| refTypeCode | string | :heavy_check_mark: | __BT-128-1, From EN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
+| binaryDataFilename | string | :heavy_check_mark: | __BT-X-31, From EXTENDED__ Contains a file name of an attachment document embedded as a binary object
 
 #### Returns
 
@@ -4331,7 +4401,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first documents position gross price allowance charge position. Returns true if the first position is available, otherwise false<br/>You may use it together with getDocumentPositionGrossPriceAllowanceCharge_
+_Seek to the first documents position gross price allowance charge position. Returns true if the first position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionGrossPriceAllowanceCharge._
 
 #### Signature
 
@@ -4350,7 +4422,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next documents position gross price allowance charge position. Returns true if a other position is available, otherwise false<br/>You may use it together with getDocumentPositionGrossPriceAllowanceCharge_
+_Seek to the next documents position gross price allowance charge position. Returns true if a other position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionGrossPriceAllowanceCharge._
 
 #### Signature
 
@@ -4369,7 +4443,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get Detailed information on surcharges and discounts on item gross price_
+_Get Detailed information on surcharges and discounts on item gross price._
 
 #### Signature
 
@@ -4417,7 +4491,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the net price of the item_
+_Get detailed information on the net price of the item._
 
 #### Signature
 
@@ -4447,7 +4521,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Tax included for B2C on position level_
+_Tax included for B2C on position level._
 
 #### Signature
 
@@ -4483,7 +4557,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get the position Quantity_
+_Get the position Quantity._
 
 #### Signature
 
@@ -4519,7 +4593,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the actual delivery (on position level)_
+_Get detailed information on the actual delivery (on position level)._
 
 #### Signature
 
@@ -4543,15 +4617,15 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on the associated shipping notification (on position level)_
+_Get detailed information on the associated shipping notification (on position level)._
 
 #### Signature
 
 ```php
 public function getDocumentPositionDespatchAdviceReferencedDocument(
   ?string $issuerAssignedId,
-  ?string $lineId = null,
-  ?DateTime $issueDate = null,
+  ?string $lineId,
+  ?DateTime $issueDate,
 ): \ZugferdDocumentReader
 {
 }
@@ -4573,7 +4647,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Detailed information on the associated shipping notification (on position level)_
+_Detailed information on the associated shipping notification (on position level)._
 
 #### Signature
 
@@ -4603,7 +4677,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Detailed information on the associated delivery note on position level_
+_Detailed information on the associated delivery note on position level._
 
 #### Signature
 
@@ -4633,7 +4707,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first document position tax. Returns true if the first tax position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionTax_
+_Seek to the first document position tax. Returns true if the first tax position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionTax._
 
 #### Signature
 
@@ -4652,7 +4728,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next document position tax. Returns true if another tax position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionTax_
+_Seek to the next document position tax. Returns true if another tax position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionTax._
 
 #### Signature
 
@@ -4671,7 +4749,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get information about the sales tax that applies to the goods and services invoiced<br/>in the relevant invoice line_
+_Get information about the sales tax that applies to the goods and services invoiced in the relevant invoice line._
 
 #### Signature
 
@@ -4707,9 +4785,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get information about the period relevant for the invoice item._
-
-_Note: Also known as the invoice line delivery period._
+_Get information about the period relevant for the invoice item. Also known as the invoice line delivery period._
 
 #### Signature
 
@@ -4734,7 +4810,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Seek to the first allowance charge (on position level). Returns true if the first position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionAllowanceCharge_
+_Seek to the first allowance charge (on position level). Returns true if the first position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionAllowanceCharge._
 
 #### Signature
 
@@ -4753,7 +4831,9 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Seek to the next allowance charge (on position level). Returns true if another position is available, otherwise false<br/>You may use it together with ZugferdDocumentReader::getDocumentPositionAllowanceCharge_
+_Seek to the next allowance charge (on position level). Returns true if another position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionAllowanceCharge._
 
 #### Signature
 
@@ -4772,7 +4852,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Detailed information on currentley seeked surcharges and discounts on position level_
+_Detailed information on currentley seeked surcharges and discounts on position level._
 
 #### Signature
 
@@ -4820,7 +4900,9 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Detailed information on surcharges and discounts on position level (on a simple way)<br/>This is the simplified version of ZugferdDocumentReader::getDocumentPositionAllowanceCharge_
+_Detailed information on surcharges and discounts on position level (on a simple way)._
+
+_This is the simplified version of ZugferdDocumentReader::getDocumentPositionAllowanceCharge._
 
 #### Signature
 
@@ -4859,7 +4941,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on item totals_
+_Get detailed information on item totals._
 
 #### Signature
 
@@ -4887,7 +4969,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on item totals_
+_Get detailed information on item totals._
 
 #### Signature
 
@@ -4911,7 +4993,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Get detailed information on item totals (with support for EXTENDED profile)_
+_Get detailed information on item totals (with support for EXTENDED profile)._
 
 #### Signature
 
@@ -4943,11 +5025,115 @@ public function getDocumentPositionLineSummationExt(
 
 Returns a value of type __\ZugferdDocumentReader__
 
+### getDocumentPositionInvoiceReferencedDocument
+
+#### Summary
+
+_Get a Reference to the previous invoice (on position level)._
+
+#### Signature
+
+```php
+public function getDocumentPositionInvoiceReferencedDocument(
+  ?string $issuerAssignedId,
+  ?string $lineid,
+  ?string $typeCode,
+  ?DateTime $issueDate,
+): \ZugferdDocumentReader
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerAssignedId | string | :heavy_check_mark: | __BT-X-331, From EXTENDED__ The identification of an invoice previously sent by the seller
+| lineid | string | :heavy_check_mark: | __BT-X-540, From EXTENDED__ Identification of the invoice item
+| typeCode | string | :heavy_check_mark: | __BT-X-332, From EXTENDED__ Type of previous invoice (code)
+| issueDate | DateTime | :heavy_check_mark: | __BT-X-333, From EXTENDED__ Date of the previous invoice
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
+### firstDocumentPositionAdditionalReferencedObjDocument
+
+#### Summary
+
+_Seek to the first documents position additional referenced document (Object detection at the level of the accounting position). Returns true if the first position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionAdditionalReferencedObjDocument._
+
+#### Signature
+
+```php
+public function firstDocumentPositionAdditionalReferencedObjDocument(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPositionAdditionalReferencedObjDocument
+
+#### Summary
+
+_Seek to the next documents position additional referenced document (Object detection at the level of the accounting position). Returns true if the first position is available, otherwise false._
+
+_You may use it together with ZugferdDocumentReader::getDocumentPositionAdditionalReferencedObjDocument._
+
+#### Signature
+
+```php
+public function nextDocumentPositionAdditionalReferencedObjDocument(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPositionAdditionalReferencedObjDocument
+
+#### Summary
+
+_Get additional Document reference on a position (Object detection)._
+
+#### Signature
+
+```php
+public function getDocumentPositionAdditionalReferencedObjDocument(
+  ?string $issuerAssignedId,
+  ?string $typeCode,
+  ?string $refTypeCode,
+): \ZugferdDocumentReader
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerAssignedId | string | :heavy_check_mark: | __BT-128, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| typeCode | string | :heavy_check_mark: | __BT-128-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)
+| refTypeCode | string | :heavy_check_mark: | __BT-128-1, From EN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
 ### getDocumentPositionReceivableSpecifiedTradeAccountingAccount
 
 #### Summary
 
-_Get information on the booking reference (on position level)_
+_Get information on the booking reference (on position level)._
 
 #### Signature
 
