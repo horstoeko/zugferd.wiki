@@ -3943,6 +3943,7 @@ public function addDocumentPaymentTerm(
   ?string $description = null,
   ?DateTime $dueDate = null,
   ?string $directDebitMandateID = null,
+  ?float $partialPaymentAmount = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3955,6 +3956,7 @@ public function addDocumentPaymentTerm(
 | description | string | :heavy_check_mark: | __BT-20, From _BASIC WL__ A text description of the payment terms that apply to the payment amount due (including a description of possible penalties). Note: This element can contain multiple lines and multiple conditions.
 | dueDate | DateTime | :heavy_check_mark: | __BT-9, From BASIC WL__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT-20.
 | directDebitMandateID | string | :heavy_check_mark: | __BT-89, From BASIC WL__ Unique identifier assigned by the payee to reference the direct debit authorization.
+| partialPaymentAmount | float | :heavy_check_mark: | __BT-X-275, From EXTENDED__ Amount of the partial payment
 
 #### Returns
 
@@ -3991,6 +3993,42 @@ public function addDiscountTermsToPaymentTerms(
 | basisPeriodMeasureUnitCode | string | :heavy_check_mark: | __BT-X-284, From EXTENDED__ Maturity period (unit)
 | basisAmount | float | :heavy_check_mark: | __BT-X-284, From EXTENDED__ Base amount of the payment discount
 | actualDiscountAmount | float | :heavy_check_mark: | __BT-X-287, From EXTENDED__ Amount of the payment discount
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addPenaltyTermsToPaymentTerms
+
+#### Summary
+
+_Add penalty Terms to last added payment term_
+
+#### Signature
+
+```php
+public function addPenaltyTermsToPaymentTerms(
+  ?float $calculationPercent = null,
+  ?DateTime $basisDateTime = null,
+  ?float $basisPeriodMeasureValue = null,
+  ?string $basisPeriodMeasureUnitCode = null,
+  ?float $basisAmount = null,
+  ?float $actualPenaltyAmount = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| calculationPercent | float | :heavy_check_mark: | __BT-X-280, From EXTENDED__ Percentage of the payment surcharge
+| basisDateTime | DateTime | :heavy_check_mark: | __BT-X-276, From EXTENDED__ Due date reference date
+| basisPeriodMeasureValue | float | :heavy_check_mark: | __BT-X-277, From EXTENDED__ Maturity period (basis)
+| basisPeriodMeasureUnitCode | string | :heavy_check_mark: | __BT-X-277, From EXTENDED__ Maturity period (unit)
+| basisAmount | float | :heavy_check_mark: | __BT-X-279, From EXTENDED__ Basic amount of the payment surcharge
+| actualPenaltyAmount | float | :heavy_check_mark: | __BT-X-281, From EXTENDED__ Amount of the payment surcharge
 
 #### Returns
 

@@ -3569,6 +3569,42 @@ public function getDiscountTermsFromPaymentTerm(
 
 Returns a value of type __\ZugferdDocumentReader__
 
+### getPenaltyTermsFromPaymentTerm
+
+#### Summary
+
+_Get detailed information on payment penalties._
+
+#### Signature
+
+```php
+public function getPenaltyTermsFromPaymentTerm(
+  ?float $calculationPercent,
+  ?DateTime $basisDateTime,
+  ?float $basisPeriodMeasureValue,
+  ?string $basisPeriodMeasureUnitCode,
+  ?float $basisAmount,
+  ?float $actualPenaltyAmount,
+): \ZugferdDocumentReader
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| calculationPercent | float | :heavy_check_mark: | __BT-X-280, From EXTENDED__ Percentage of the payment surcharge
+| basisDateTime | DateTime | :heavy_check_mark: | __BT-X-276, From EXTENDED__ Due date reference date
+| basisPeriodMeasureValue | float | :heavy_check_mark: | __BT-X-277, From EXTENDED__ Maturity period (basis)
+| basisPeriodMeasureUnitCode | string | :heavy_check_mark: | __BT-X-277, From EXTENDED__ Maturity period (unit)
+| basisAmount | float | :heavy_check_mark: | __BT-X-279, From EXTENDED__ Basic amount of the payment surcharge
+| actualPenaltyAmount | float | :heavy_check_mark: | __BT-X-281, From EXTENDED__ Amount of the payment surcharge
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentReader__
+
 ### firstDocumentReceivableSpecifiedTradeAccountingAccount
 
 #### Summary
