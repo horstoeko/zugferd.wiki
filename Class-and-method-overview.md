@@ -14,6 +14,7 @@
 - [ZugferdDocumentPdfReaderExt](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfReaderExt)
 - [ZugferdDocumentPdfBuilder](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfBuilder)
 - [ZugferdDocumentPdfMerger](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentPdfMerger)
+- [ZugferdDocumentProfileConverter](https://github.com/horstoeko/zugferd/wiki/Class-ZugferdDocumentProfileConverter)
 
 ### Validation
 
