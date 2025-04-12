@@ -4,7 +4,7 @@ Class representing a converter to change a document's profile to another profile
 
 ## Methods
 
-### comvertFromFileToFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+### convertFromFileToFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
 
@@ -13,7 +13,7 @@ _Convert from file to file_
 #### Signature
 
 ```php
-public static function comvertFromFileToFile(string $fromFilename, string $toFile, int $newProfileId): void
+public static function convertFromFileToFile(string $fromFilename, string $toFile, int $newProfileId): void
 {
 }
 
