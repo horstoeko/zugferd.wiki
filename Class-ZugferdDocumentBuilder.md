@@ -222,11 +222,11 @@ _Set main information about this document._
 public function setDocumentInformation(
   string $documentNo,
   string $documentTypeCode,
-  DateTime $documentDate,
+  DateTimeInterface $documentDate,
   string $invoiceCurrency,
   ?string $documentName = null,
   ?string $documentLanguage = null,
-  ?DateTime $effectiveSpecifiedPeriod = null,
+  ?DateTimeInterface $effectiveSpecifiedPeriod = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -238,11 +238,11 @@ public function setDocumentInformation(
 | :------ | :------ | :-----: | :------
 | documentNo | string | :x: | __BT-1, From MINIMUM__ The document no issued by the seller
 | documentTypeCode | string | :x: | __BT-3, From MINIMUM__ The type of the document, See \horstoeko\codelists\ZugferdInvoiceType for details
-| documentDate | DateTime | :x: | __BT-2, From MINIMUM__ Date of invoice. The date when the document was issued by the seller
+| documentDate | DateTimeInterface | :x: | __BT-2, From MINIMUM__ Date of invoice. The date when the document was issued by the seller
 | invoiceCurrency | string | :x: | __BT-5, From MINIMUM__ Code for the invoice currency
 | documentName | string | :heavy_check_mark: | __BT-X-2, From EXTENDED__ Document Type. The documenttype (free text)
 | documentLanguage | string | :heavy_check_mark: | __BT-X-4, From EXTENDED__ Language indicator. The language code in which the document was written
-| effectiveSpecifiedPeriod | DateTime | :heavy_check_mark: | __BT-X-6-000, From EXTENDED__ The contractual due date of the invoice
+| effectiveSpecifiedPeriod | DateTimeInterface | :heavy_check_mark: | __BT-X-6-000, From EXTENDED__ The contractual due date of the invoice
 
 #### Returns
 
@@ -3058,7 +3058,7 @@ _Set details of the associated order confirmation._
 ```php
 public function setDocumentSellerOrderReferencedDocument(
   string $issuerAssignedId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3069,7 +3069,7 @@ public function setDocumentSellerOrderReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-14, From EN 16931__ An identifier issued by the seller for a referenced sales order (Order confirmation number)
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-146, From EXTENDED__ Order confirmation date
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-146, From EXTENDED__ Order confirmation date
 
 #### Returns
 
@@ -3086,7 +3086,7 @@ _Set details of the related buyer order._
 ```php
 public function setDocumentBuyerOrderReferencedDocument(
   ?string $issuerAssignedId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3097,7 +3097,7 @@ public function setDocumentBuyerOrderReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :heavy_check_mark: | __BT-13, From MINIMUM__ An identifier issued by the buyer for a referenced order (order number)
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-147, From EXTENDED__ Date of order
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-147, From EXTENDED__ Date of order
 
 #### Returns
 
@@ -3114,7 +3114,7 @@ _Set details of the associated offer_
 ```php
 public function setDocumentQuotationReferencedDocument(
   ?string $issuerAssignedId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3125,7 +3125,7 @@ public function setDocumentQuotationReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :heavy_check_mark: | __BT-X-403, From EXTENDED__ Offer number
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-404, From EXTENDED__ Date of offer
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-404, From EXTENDED__ Date of offer
 
 #### Returns
 
@@ -3142,7 +3142,7 @@ _Set details of the associated contract_
 ```php
 public function setDocumentContractReferencedDocument(
   ?string $issuerAssignedId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3153,7 +3153,7 @@ public function setDocumentContractReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :heavy_check_mark: | __BT-12, From BASIC WL__ The contract reference should be assigned once in the context of the specific trade relationship and for a defined period of time (contract number)
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-26, From EXTENDED__ Contract date
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-26, From EXTENDED__ Contract date
 
 #### Returns
 
@@ -3176,7 +3176,7 @@ public function addDocumentAdditionalReferencedDocument(
   ?string $uriId = null,
   mixed $name = null,
   ?string $refTypeCode = null,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
   ?string $binaryDataFilename = null,
 ): \ZugferdDocumentBuilder
 {
@@ -3192,7 +3192,7 @@ public function addDocumentAdditionalReferencedDocument(
 | uriId | string | :heavy_check_mark: | __BT-124, From EN 16931__ A means of locating the resource, including the primary access method intended for it, e.g. http:// or ftp://. The storage location of the external document must be used if the buyer requires further information as<br/>supporting documents for the invoiced amounts. External documents are not part of the invoice. Invoice processing should be possible without access to external documents. Access to external documents can entail certain risks.
 | name | mixed | :x: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
 | refTypeCode | string | :heavy_check_mark: | __BT-18-1, From ENN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-149, From EXTENDED__ Document date
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-149, From EXTENDED__ Document date
 | binaryDataFilename | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains a file name of an attachment document embedded as a binary object
 
 #### Returns
@@ -3327,7 +3327,7 @@ _To be used if:<br/>- a previous invoice is corrected<br/>- reference is made fr
 public function setDocumentInvoiceReferencedDocument(
   string $issuerAssignedId,
   ?string $typeCode = null,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3339,7 +3339,7 @@ public function setDocumentInvoiceReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-25, From BASIC WL__ The identification of an invoice previously sent by the seller
 | typeCode | string | :heavy_check_mark: | __BT-X-555, From EXTENDED__ Type of previous invoice (code)
-| issueDate | DateTime | :heavy_check_mark: | __BT-26, From BASIC WL__ Date of the previous invoice
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-26, From BASIC WL__ Date of the previous invoice
 
 #### Returns
 
@@ -3359,7 +3359,7 @@ _To be used if:<br/>- a previous invoice is corrected<br/>- reference is made fr
 public function addDocumentInvoiceReferencedDocument(
   string $issuerAssignedId,
   ?string $typeCode = null,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3371,7 +3371,7 @@ public function addDocumentInvoiceReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-25, From BASIC WL__ The identification of an invoice previously sent by the seller
 | typeCode | string | :heavy_check_mark: | __BT-X-555, From EXTENDED__ Type of previous invoice (code)
-| issueDate | DateTime | :heavy_check_mark: | __BT-26, From BASIC WL__ Date of the previous invoice
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-26, From BASIC WL__ Date of the previous invoice
 
 #### Returns
 
@@ -3413,7 +3413,7 @@ _Details of the associated end customer order_
 ```php
 public function addDocumentUltimateCustomerOrderReferencedDocument(
   string $issuerAssignedId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3424,7 +3424,7 @@ public function addDocumentUltimateCustomerOrderReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-150, From EXTENDED__ Order number of the end customer
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-151, From EXTENDED__ Date of the order issued by the end customer
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-151, From EXTENDED__ Date of the order issued by the end customer
 
 #### Returns
 
@@ -3439,7 +3439,7 @@ _Set detailed information on the actual delivery_
 #### Signature
 
 ```php
-public function setDocumentSupplyChainEvent(?DateTime $date): \ZugferdDocumentBuilder
+public function setDocumentSupplyChainEvent(?DateTimeInterface $date): \ZugferdDocumentBuilder
 {
 }
 
@@ -3448,7 +3448,7 @@ public function setDocumentSupplyChainEvent(?DateTime $date): \ZugferdDocumentBu
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| date | DateTime | :heavy_check_mark: | __BT-72, From BASIC WL__ Actual delivery time
+| date | DateTimeInterface | :heavy_check_mark: | __BT-72, From BASIC WL__ Actual delivery time
 
 #### Returns
 
@@ -3465,7 +3465,7 @@ _Set Detailed information on the actual delivery_
 ```php
 public function setDocumentDespatchAdviceReferencedDocument(
   ?string $issuerAssignedId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3476,7 +3476,7 @@ public function setDocumentDespatchAdviceReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :heavy_check_mark: | __BT-16, From BASIC WL__ Shipping notification reference
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-200, From EXTENDED__ Shipping notification date
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-200, From EXTENDED__ Shipping notification date
 
 #### Returns
 
@@ -3493,7 +3493,7 @@ _Set detailed information on the associated goods receipt notification_
 ```php
 public function setDocumentReceivingAdviceReferencedDocument(
   string $issuerAssignedId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3504,7 +3504,7 @@ public function setDocumentReceivingAdviceReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-15, From EN 16931__ An identifier for a referenced goods receipt notification (Goods receipt number)
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-201, From EXTENDED__ Goods receipt date
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-201, From EXTENDED__ Goods receipt date
 
 #### Returns
 
@@ -3521,7 +3521,7 @@ _Set detailed information on the associated delivery bill_
 ```php
 public function setDocumentDeliveryNoteReferencedDocument(
   string $issuerAssignedId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3532,7 +3532,7 @@ public function setDocumentDeliveryNoteReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-202, From EXTENDED__ Delivery slip number
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-203, From EXTENDED__ Delivery slip date
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-203, From EXTENDED__ Delivery slip date
 
 #### Returns
 
@@ -3757,7 +3757,7 @@ public function addDocumentTax(
   ?string $exemptionReasonCode = null,
   ?float $lineTotalBasisAmount = null,
   ?float $allowanceChargeBasisAmount = null,
-  ?DateTime $taxPointDate = null,
+  ?DateTimeInterface $taxPointDate = null,
   ?string $dueDateTypeCode = null,
 ): \ZugferdDocumentBuilder
 {
@@ -3768,7 +3768,7 @@ public function addDocumentTax(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| categoryCode | string | :x: | __BT-118, From BASIC WL__ Coded description of a sales tax category<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/>- Standard rate (sales tax is due according to the normal procedure)<br/>- Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/>- Tax exempt (USt./IGIC/IPSI)<br/>- Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/>- VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/>- Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/>- Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/>- Canary Islands general indirect tax (IGIC tax applies)<br/>- IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/>- S = sales tax is due at the normal rate<br/>- Z = goods to be taxed according to the zero rate<br/>- E = tax exempt<br/>- AE = reversal of tax liability<br/>- K = VAT is not shown for intra-community deliveries<br/>- G = tax not levied due to export outside the EU<br/>- O = Outside the tax scope<br/>- L = IGIC (Canary Islands)<br/>- M = IPSI (Ceuta / Melilla)
+| categoryCode | string | :x: | __BT-118, From BASIC WL__ Coded description of a sales tax category<br/>The following entries from UNTDID 5305 are used (details in<br/>brackets): - Standard rate (sales tax is due according to the<br/>normal procedure) - Goods to be taxed according to the zero rate<br/>(sales tax is charged with a percentage of zero) - Tax exempt<br/>(USt./IGIC/IPSI) - Reversal of the tax liability (the rules for<br/>reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt<br/>for intra-community deliveries of goods (USt./IGIC/IPSI not levied<br/>due to rules on intra-community deliveries) - Free export item, tax<br/>not levied (VAT / IGIC/IPSI not levied due to export outside the<br/>EU) - Services outside the tax scope (sales are not subject to VAT<br/>/ IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax<br/>applies) - IPSI (tax for Ceuta / Melilla) applies. The codes for<br/>the VAT category are as follows: - S = sales tax is due at the<br/>normal rate - Z = goods to be taxed according to the zero rate - E<br/>= tax exempt - AE = reversal of tax liability - K = VAT is not<br/>shown for intra-community deliveries - G = tax not levied due to<br/>export outside the EU - O = Outside the tax scope - L = IGIC<br/>(Canary Islands) - M = IPSI (Ceuta / Melilla)
 | typeCode | string | :x: | __BT-118-0, From BASIC WL__ Coded description of a sales tax category. Note: Fixed value = "VAT"
 | basisAmount | float | :x: | __BT-116, From BASIC WL__ Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
 | calculatedAmount | float | :x: | __BT-117, From BASIC WL__ The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying the amount to be taxed according to the sales tax category by the sales tax rate applicable for the sales tax category concerned
@@ -3777,7 +3777,7 @@ public function addDocumentTax(
 | exemptionReasonCode | string | :heavy_check_mark: | __BT-121, From BASIC WL__ Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility.
 | lineTotalBasisAmount | float | :heavy_check_mark: | __BT-X-262, From EXTENDED__ An amount used as the basis for calculating sales tax, duty or customs duty
 | allowanceChargeBasisAmount | float | :heavy_check_mark: | __BT-X-263, From EXTENDED__ Total amount Additions and deductions to the tax rate at document level
-| taxPointDate | DateTime | :heavy_check_mark: | __BT-7-00, From EN 16931__ Date on which tax is due. This is not used in Germany. Instead, the delivery and service date must be specified.
+| taxPointDate | DateTimeInterface | :heavy_check_mark: | __BT-7-00, From EN 16931__ Date on which tax is due. This is not used in Germany. Instead, the delivery and service date must be specified.
 | dueDateTypeCode | string | :heavy_check_mark: | __BT-8, From BASIC WL__ The code for the date on which the VAT becomes relevant for settlement for the seller and for the buyer
 
 #### Returns
@@ -3828,8 +3828,8 @@ _Get detailed information on the billing period_
 
 ```php
 public function setDocumentBillingPeriod(
-  ?DateTime $startDate,
-  ?DateTime $endDate,
+  ?DateTimeInterface $startDate,
+  ?DateTimeInterface $endDate,
   ?string $description,
 ): \ZugferdDocumentBuilder
 {
@@ -3840,8 +3840,8 @@ public function setDocumentBillingPeriod(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| startDate | DateTime | :heavy_check_mark: | __BT-73, From BASIC WL__ Start of the billing period
-| endDate | DateTime | :heavy_check_mark: | __BT-74, From BASIC WL__ End of the billing period
+| startDate | DateTimeInterface | :heavy_check_mark: | __BT-73, From BASIC WL__ Start of the billing period
+| endDate | DateTimeInterface | :heavy_check_mark: | __BT-74, From BASIC WL__ End of the billing period
 | description | string | :heavy_check_mark: | __BT-X-264, From EXTENDED__ Further information of the billing period (Obsolete)
 
 #### Returns
@@ -3941,7 +3941,7 @@ _Add a payment term_
 ```php
 public function addDocumentPaymentTerm(
   ?string $description = null,
-  ?DateTime $dueDate = null,
+  ?DateTimeInterface $dueDate = null,
   ?string $directDebitMandateID = null,
   ?float $partialPaymentAmount = null,
 ): \ZugferdDocumentBuilder
@@ -3954,7 +3954,7 @@ public function addDocumentPaymentTerm(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | description | string | :heavy_check_mark: | __BT-20, From _BASIC WL__ A text description of the payment terms that apply to the payment amount due (including a description of possible penalties). Note: This element can contain multiple lines and multiple conditions.
-| dueDate | DateTime | :heavy_check_mark: | __BT-9, From BASIC WL__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT-20.
+| dueDate | DateTimeInterface | :heavy_check_mark: | __BT-9, From BASIC WL__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT-20.
 | directDebitMandateID | string | :heavy_check_mark: | __BT-89, From BASIC WL__ Unique identifier assigned by the payee to reference the direct debit authorization.
 | partialPaymentAmount | float | :heavy_check_mark: | __BT-X-275, From EXTENDED__ Amount of the partial payment
 
@@ -3973,7 +3973,7 @@ _Add discount Terms to last added payment term_
 ```php
 public function addDiscountTermsToPaymentTerms(
   ?float $calculationPercent = null,
-  ?DateTime $basisDateTime = null,
+  ?DateTimeInterface $basisDateTime = null,
   ?float $basisPeriodMeasureValue = null,
   ?string $basisPeriodMeasureUnitCode = null,
   ?float $basisAmount = null,
@@ -3988,7 +3988,7 @@ public function addDiscountTermsToPaymentTerms(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | calculationPercent | float | :heavy_check_mark: | __BT-X-286, From EXTENDED__ Percentage of the down payment
-| basisDateTime | DateTime | :heavy_check_mark: | __BT-X-282, From EXTENDED__ Due date reference date
+| basisDateTime | DateTimeInterface | :heavy_check_mark: | __BT-X-282, From EXTENDED__ Due date reference date
 | basisPeriodMeasureValue | float | :heavy_check_mark: | __BT-X-283, From EXTENDED__ Maturity period (basis)
 | basisPeriodMeasureUnitCode | string | :heavy_check_mark: | __BT-X-284, From EXTENDED__ Maturity period (unit)
 | basisAmount | float | :heavy_check_mark: | __BT-X-285, From EXTENDED__ Base amount of the payment discount
@@ -4009,7 +4009,7 @@ _Add penalty Terms to last added payment term_
 ```php
 public function addPenaltyTermsToPaymentTerms(
   ?float $calculationPercent = null,
-  ?DateTime $basisDateTime = null,
+  ?DateTimeInterface $basisDateTime = null,
   ?float $basisPeriodMeasureValue = null,
   ?string $basisPeriodMeasureUnitCode = null,
   ?float $basisAmount = null,
@@ -4024,7 +4024,7 @@ public function addPenaltyTermsToPaymentTerms(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | calculationPercent | float | :heavy_check_mark: | __BT-X-280, From EXTENDED__ Percentage of the payment surcharge
-| basisDateTime | DateTime | :heavy_check_mark: | __BT-X-276, From EXTENDED__ Due date reference date
+| basisDateTime | DateTimeInterface | :heavy_check_mark: | __BT-X-276, From EXTENDED__ Due date reference date
 | basisPeriodMeasureValue | float | :heavy_check_mark: | __BT-X-277, From EXTENDED__ Maturity period (basis)
 | basisPeriodMeasureUnitCode | string | :heavy_check_mark: | __BT-X-278, From EXTENDED__ Maturity period (unit)
 | basisAmount | float | :heavy_check_mark: | __BT-X-279, From EXTENDED__ Basic amount of the payment surcharge
@@ -4048,7 +4048,7 @@ public function addDocumentPaymentTermXRechnung(
   array $paymentDiscountDays = [],
   array $paymentDiscountPercents = [],
   array $paymentDiscountBaseAmounts = [],
-  ?DateTime $dueDate = null,
+  ?DateTimeInterface $dueDate = null,
   ?string $directDebitMandateID = null,
 ): \ZugferdDocumentBuilder
 {
@@ -4063,7 +4063,7 @@ public function addDocumentPaymentTermXRechnung(
 | paymentDiscountDays | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount days (array of integer)
 | paymentDiscountPercents | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount percents (array of decimal)
 | paymentDiscountBaseAmounts | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount base amounts (array of decimal)
-| dueDate | DateTime | :heavy_check_mark: | __BT-9, From EN 16931 XRECHNUNG__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT-20.
+| dueDate | DateTimeInterface | :heavy_check_mark: | __BT-9, From EN 16931 XRECHNUNG__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT-20.
 | directDebitMandateID | string | :heavy_check_mark: | __BT-89, From EN 16931 XRECHNUNG__ Unique identifier assigned by the payee to reference the direct debit authorization.
 
 #### Returns
@@ -4444,7 +4444,7 @@ _Set details of a sales order reference._
 public function setDocumentPositionSellerOrderReferencedDocument(
   string $issuerAssignedId,
   string $lineId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -4456,7 +4456,7 @@ public function setDocumentPositionSellerOrderReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-537, From EXTENDED__ Document number of a sales order reference
 | lineId | string | :x: | __BT-X-538, From EXTENDED__ An identifier for a position within a sales order.
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-539, From EXTENDED__ Date of sales order
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-539, From EXTENDED__ Date of sales order
 
 #### Returns
 
@@ -4474,7 +4474,7 @@ _Set details of the related buyer order position._
 public function setDocumentPositionBuyerOrderReferencedDocument(
   string $issuerAssignedId,
   string $lineId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -4486,7 +4486,7 @@ public function setDocumentPositionBuyerOrderReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-21, From EXTENDED__ An identifier issued by the buyer for a referenced order (order number)
 | lineId | string | :x: | __BT-132, From EN 16931__ An identifier for a position within an order placed by the buyer. Note: Reference is made to the order reference at the document level.
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-22, From EXTENDED__ Date of order
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-22, From EXTENDED__ Date of order
 
 #### Returns
 
@@ -4504,7 +4504,7 @@ _Set details of the associated offer position._
 public function setDocumentPositionQuotationReferencedDocument(
   string $issuerAssignedId,
   string $lineId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -4516,7 +4516,7 @@ public function setDocumentPositionQuotationReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-310, From EXTENDED__ Offer number
 | lineId | string | :x: | __BT-X-311, From EXTENDED__ Position identifier within the offer
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-312, From EXTENDED__ Date of offder
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-312, From EXTENDED__ Date of offder
 
 #### Returns
 
@@ -4534,7 +4534,7 @@ _Set details of the related contract position._
 public function setDocumentPositionContractReferencedDocument(
   string $issuerAssignedId,
   string $lineId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -4546,7 +4546,7 @@ public function setDocumentPositionContractReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-24, From EXTENDED__ The contract reference should be assigned once in the context of the specific trade relationship and for a defined period of time (contract number)
 | lineId | string | :x: | __BT-X-25, From EXTENDED__ Identifier of the according contract position
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-26, From EXTENDED__ Contract date
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-26, From EXTENDED__ Contract date
 
 #### Returns
 
@@ -4570,7 +4570,7 @@ public function addDocumentPositionAdditionalReferencedDocument(
   ?string $lineId = null,
   ?string $name = null,
   ?string $refTypeCode = null,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
   ?string $binaryDataFilename = null,
 ): \ZugferdDocumentBuilder
 {
@@ -4587,7 +4587,7 @@ public function addDocumentPositionAdditionalReferencedDocument(
 | lineId | string | :heavy_check_mark: | __BT-X-29, From EXTENDED__ The referenced position identifier in the additional document
 | name | string | :heavy_check_mark: | __BT-X-299, From EXTENDED__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
 | refTypeCode | string | :heavy_check_mark: | __BT-X-32, From EXTENDED__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-33, From EXTENDED__ Document date
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-33, From EXTENDED__ Document date
 | binaryDataFilename | string | :heavy_check_mark: | __BT-X-31, From EXTENDED__ Contains a file name of an attachment document embedded as a binary object
 
 #### Returns
@@ -4606,7 +4606,7 @@ _Add a referennce of a associated end customer order._
 public function addDocumentPositionUltimateCustomerOrderReferencedDocument(
   string $issuerAssignedId,
   string $lineId,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -4618,7 +4618,7 @@ public function addDocumentPositionUltimateCustomerOrderReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-43, From EXTENDED__ Order number of the end customer
 | lineId | string | :x: | __BT-X-44, From EXTENDED__ Order item (end customer)
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-45, From EXTENDED__ Document date of end customer order
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-45, From EXTENDED__ Document date of end customer order
 
 #### Returns
 
@@ -5257,7 +5257,7 @@ _Detailed information on the actual delivery on position level._
 #### Signature
 
 ```php
-public function setDocumentPositionSupplyChainEvent(?DateTime $date): \ZugferdDocumentBuilder
+public function setDocumentPositionSupplyChainEvent(?DateTimeInterface $date): \ZugferdDocumentBuilder
 {
 }
 
@@ -5266,7 +5266,7 @@ public function setDocumentPositionSupplyChainEvent(?DateTime $date): \ZugferdDo
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| date | DateTime | :heavy_check_mark: | __BT-X-85, From EXTENDED__ Actual delivery date
+| date | DateTimeInterface | :heavy_check_mark: | __BT-X-85, From EXTENDED__ Actual delivery date
 
 #### Returns
 
@@ -5284,7 +5284,7 @@ _Detailed information on the associated shipping notification on position level.
 public function setDocumentPositionDespatchAdviceReferencedDocument(
   string $issuerAssignedId,
   ?string $lineId = null,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -5296,7 +5296,7 @@ public function setDocumentPositionDespatchAdviceReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-86, From EXTENDED__ Shipping notification number
 | lineId | string | :heavy_check_mark: | __BT-X-87, From EXTENDED__ Shipping notification position
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-88, From EXTENDED__ Date of Shipping notification number
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-88, From EXTENDED__ Date of Shipping notification number
 
 #### Returns
 
@@ -5314,7 +5314,7 @@ _Detailed information on the associated goods receipt notification._
 public function setDocumentPositionReceivingAdviceReferencedDocument(
   string $issuerAssignedId,
   ?string $lineId = null,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -5326,7 +5326,7 @@ public function setDocumentPositionReceivingAdviceReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-89, From EXTENDED__ Goods receipt number
 | lineId | string | :heavy_check_mark: | __BT-X-90, From EXTENDED__ Goods receipt position
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-91, From EXTENDED__ Date of Goods receipt
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-91, From EXTENDED__ Date of Goods receipt
 
 #### Returns
 
@@ -5344,7 +5344,7 @@ _Detailed information on the associated delivery bill on position level._
 public function setDocumentPositionDeliveryNoteReferencedDocument(
   string $issuerAssignedId,
   ?string $lineId = null,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -5356,7 +5356,7 @@ public function setDocumentPositionDeliveryNoteReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-92, From EXTENDED__ Delivery note number
 | lineId | string | :heavy_check_mark: | __BT-X-93, From EXTENDED__ Delivery note position
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-94, From EXTENDED__ Date of Delivery note
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-94, From EXTENDED__ Date of Delivery note
 
 #### Returns
 
@@ -5407,7 +5407,10 @@ _Set information about the period relevant for the invoice item. Also known as t
 #### Signature
 
 ```php
-public function setDocumentPositionBillingPeriod(?DateTime $startDate, ?DateTime $endDate): \ZugferdDocumentBuilder
+public function setDocumentPositionBillingPeriod(
+  ?DateTimeInterface $startDate,
+  ?DateTimeInterface $endDate,
+): \ZugferdDocumentBuilder
 {
 }
 
@@ -5416,8 +5419,8 @@ public function setDocumentPositionBillingPeriod(?DateTime $startDate, ?DateTime
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| startDate | DateTime | :heavy_check_mark: | __BT-134, From BASIC__ Start of the billing period
-| endDate | DateTime | :heavy_check_mark: | __BT-135, From BASIC__ End of the billing period
+| startDate | DateTimeInterface | :heavy_check_mark: | __BT-134, From BASIC__ Start of the billing period
+| endDate | DateTimeInterface | :heavy_check_mark: | __BT-135, From BASIC__ End of the billing period
 
 #### Returns
 
@@ -5534,7 +5537,7 @@ public function addDocumentPositionInvoiceReferencedDocument(
   string $issuerAssignedId,
   string $lineid,
   ?string $typeCode = null,
-  ?DateTime $issueDate = null,
+  ?DateTimeInterface $issueDate = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -5547,7 +5550,7 @@ public function addDocumentPositionInvoiceReferencedDocument(
 | issuerAssignedId | string | :x: | __BT-X-331, From EXTENDED__ The identification of an invoice previously sent by the seller
 | lineid | string | :x: | __BT-X-540, From EXTENDED__ Identification of the invoice item
 | typeCode | string | :heavy_check_mark: | __BT-X-332, From EXTENDED__ Type of previous invoice (code)
-| issueDate | DateTime | :heavy_check_mark: | __BT-X-333, From EXTENDED__ Date of the previous invoice
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-333, From EXTENDED__ Date of the previous invoice
 
 #### Returns
 
