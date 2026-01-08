@@ -3178,6 +3178,7 @@ public function addDocumentAdditionalReferencedDocument(
   ?string $refTypeCode = null,
   ?DateTimeInterface $issueDate = null,
   ?string $binaryDataFilename = null,
+  ?string $base64EncodedData = null,
 ): \ZugferdDocumentBuilder
 {
 }
@@ -3194,6 +3195,7 @@ public function addDocumentAdditionalReferencedDocument(
 | refTypeCode | string | :heavy_check_mark: | __BT-18-1, From ENN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 | issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-149, From EXTENDED__ Document date
 | binaryDataFilename | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains a file name of an attachment document embedded as a binary object
+| base64EncodedData | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains BASE64-Encoded data an attachment document embedded as a binary object. You must provide $binaryDataFilename
 
 #### Returns
 
@@ -3308,6 +3310,38 @@ public function addDocumentInvoicedObjectReferenceDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-122, From EN 16931__ Depending on the application, this can be a subscription number, a telephone number, a meter reading, a vehicle, a person, etc.
 | refTypeCode | string | :x: | __BT-18-1, From ENN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentInvoiceSupportingDocumentWithBase64Data
+
+#### Summary
+
+_Add an invoice supporting additional document reference with an URL which specifies the location where the information can be found<br/>The invoice supporting documents can be used to reference both a document number, which should be known to the recipient, and an embedded file (such as a timesheet as a PDF file)._
+
+#### Signature
+
+```php
+public function addDocumentInvoiceSupportingDocumentWithBase64Data(
+  string $issuerAssignedId,
+  string $attachmentFilename,
+  string $base64EncodedData,
+  mixed $name = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| issuerAssignedId | string | :x: | __BT-122, From EN 16931__ Identification of the document supporting the invoice
+| attachmentFilename | string | :x: | __BT-125, From EN 16931__ Contains a file name of an attachment document embedded as a binary object
+| base64EncodedData | string | :x: | __BT-125, From EN 16931__ Contains BASE64-Encoded data an attachment document embedded as a binary object. You must provide $binaryDataFilename
+| name | mixed | :x: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
 
 #### Returns
 
