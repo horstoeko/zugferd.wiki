@@ -114,7 +114,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Initialize a new document with profile settings_
+_Initialized a new document with profile settings_
 
 #### Signature
 
@@ -152,7 +152,7 @@ Returns a value of type __string__
 
 #### Summary
 
-_Write the content of an invoice object to a DOMDocument instance_
+_Write the content of a invoice object to a DOMDocument instance_
 
 #### Signature
 
@@ -171,7 +171,7 @@ Returns a value of type __\DOMDocument__
 
 #### Summary
 
-_Write the content of an invoice object to a DOMXpath instance_
+_Write the content of a invoice object to a DOMXpath instance_
 
 #### Signature
 
@@ -240,7 +240,7 @@ public function setDocumentInformation(
 | documentTypeCode | string | :x: | __BT-3, From MINIMUM__ The type of the document, See \horstoeko\codelists\ZugferdInvoiceType for details
 | documentDate | DateTimeInterface | :x: | __BT-2, From MINIMUM__ Date of invoice. The date when the document was issued by the seller
 | invoiceCurrency | string | :x: | __BT-5, From MINIMUM__ Code for the invoice currency
-| documentName | string | :heavy_check_mark: | __BT-X-2, From EXTENDED__ Document Type. The document type (free text)
+| documentName | string | :heavy_check_mark: | __BT-X-2, From EXTENDED__ Document Type. The documenttype (free text)
 | documentLanguage | string | :heavy_check_mark: | __BT-X-4, From EXTENDED__ Language indicator. The language code in which the document was written
 | effectiveSpecifiedPeriod | DateTimeInterface | :heavy_check_mark: | __BT-X-6-000, From EXTENDED__ The contractual due date of the invoice
 
@@ -431,7 +431,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add a note to the document_
+_Add a note to the docuzment_
 
 #### Signature
 
@@ -645,8 +645,8 @@ public function setDocumentSellerAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineOne | string | :heavy_check_mark: | __BT-35, From BASIC WL__ The main line in the seller's address. This is usually the street name and house number or the post office box
-| lineTwo | string | :heavy_check_mark: | __BT-36, From BASIC WL__ Line 2 of the seller's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineOne | string | :heavy_check_mark: | __BT-35, From BASIC WL__ The main line in the sellers address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-36, From BASIC WL__ Line 2 of the seller's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line used to provide additional details in addition to the main line
 | lineThree | string | :heavy_check_mark: | __BT-162, From BASIC WL__ Line 3 of the seller's address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postCode | string | :heavy_check_mark: | __BT-38, From BASIC WL__ Identifier for a group of properties, such as a zip code
 | city | string | :heavy_check_mark: | __BT-37, From BASIC WL__ Usual name of the city or municipality in which the seller's address is located
@@ -803,7 +803,7 @@ public function setDocumentBuyer(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | name | string | :x: | __BT-44, From MINIMUM__ The full name of the buyer
-| id | string | :heavy_check_mark: | __BT-46, From BASIC WL__ An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged, seller-assigned identifier of the buyer
+| id | string | :heavy_check_mark: | __BT-46, From BASIC WL__ An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
 | description | string | :heavy_check_mark: | __BT-X-334, From EXTENDED__ Further legal information about the buyer
 
 #### Returns
@@ -828,7 +828,7 @@ public function addDocumentBuyerId(string $id): \ZugferdDocumentBuilder
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | __BT-46, From BASIC WL__ An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged, seller-assigned identifier of the buyer
+| id | string | :x: | __BT-46, From BASIC WL__ An identifier of the buyer. In many systems, buyer identification is key information. Multiple buyer IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and buyer, e.g. a previously exchanged, seller-assigned identifier of the buyer
 
 #### Returns
 
@@ -866,9 +866,9 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add detailed information on the buyer's tax information_
+_Add detailed information on the buyers's tax information_
 
-_The local identification (defined by the buyer's address) of the buyer for tax purposes or a reference that enables the buyer<br/>to indicate his reporting status for tax purposes. The sales tax identification number of the buyer.<br/>Note: This information may affect how the buyer settles the invoice (such as in relation to social security contributions). So<br/>e.g. in some countries, if the buyer is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>buyer. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent._
+_The local identification (defined by the buyers's address) of the buyers for tax purposes or a reference that enables the buyers<br/>to indicate his reporting status for tax purposes The sales tax identification number of the buyers<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the buyers is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>buyers. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent._
 
 #### Signature
 
@@ -896,7 +896,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add information about the buyer's VAT Registration Number (Umsatzsteueridentnummer)_
+_Add information about the buyers's VAT Registration Number (Umsatzsteueridentnummer)_
 
 #### Signature
 
@@ -966,11 +966,11 @@ public function setDocumentBuyerAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineOne | string | :heavy_check_mark: | __BT-50, From BASIC WL__ The main line in the buyer address. This is usually the street name and house number or the post office box
-| lineTwo | string | :heavy_check_mark: | __BT-51, From BASIC WL__ Line 2 of the buyer address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| lineThree | string | :heavy_check_mark: | __BT-163, From BASIC WL__ Line 3 of the buyer address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineOne | string | :heavy_check_mark: | __BT-50, From BASIC WL__ The main line in the buyers address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-51, From BASIC WL__ Line 2 of the buyers address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-163, From BASIC WL__ Line 3 of the buyers address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postCode | string | :heavy_check_mark: | __BT-53, From BASIC WL__ Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | __BT-52, From BASIC WL__ Usual name of the city or municipality in which the buyer address is located
+| city | string | :heavy_check_mark: | __BT-52, From BASIC WL__ Usual name of the city or municipality in which the buyers address is located
 | country | string | :heavy_check_mark: | __BT-55, From BASIC WL__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
 | subDivision | string | :heavy_check_mark: | __BT-54, From BASIC WL__ The buyers state
 
@@ -1000,9 +1000,9 @@ public function setDocumentBuyerLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalOrgId | string | :heavy_check_mark: | __BT-47, From MINIMUM__ An identifier issued by an official registrar that identifies the buyer as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer and seller
+| legalOrgId | string | :heavy_check_mark: | __BT-47, From MINIMUM__ An identifier issued by an official registrar that identifies the buyer as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to the buyer and buyer
 | legalOrgType | string | :heavy_check_mark: | __BT-47-1, From MINIMUM__ The identifier for the identification scheme of the legal registration of the buyer. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
-| legalOrgName | string | :heavy_check_mark: | __BT-45, From EN 16931__ A name by which the buyer is known, if different from the buyer name (also known as the company name)
+| legalOrgName | string | :heavy_check_mark: | __BT-45, From EN 16931__ A name by which the buyer is known, if different from the buyers name (also known as the company name)
 
 #### Returns
 
@@ -1080,7 +1080,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set the buyer's electronic communication information_
+_Set the buyers's electronic communication information_
 
 #### Signature
 
@@ -1096,228 +1096,6 @@ public function setDocumentBuyerCommunication(?string $uriScheme, ?string $uri):
 | :------ | :------ | :-----: | :------
 | uriScheme | string | :heavy_check_mark: | __BT-49-1, From BASIC WL__ The identifier for the identification scheme of the buyer's electronic address
 | uri | string | :heavy_check_mark: | __BT-49, From BASIC WL__ Specifies the buyer's electronic address to which the invoice is sent
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentBuilder__
-
-### setDocumentBuyerTaxRepresentativeTradeParty
-
-#### Summary
-
-_Sets the information about the buyer's tax representative party BG-X-54_
-
-#### Signature
-
-```php
-public function setDocumentBuyerTaxRepresentativeTradeParty(
-  string $name,
-  ?string $id = null,
-  ?string $description = null,
-): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| name | string | :x: | __BT-X-362, From EXTENDED__ The full name of the buyer's tax representative party
-| id | string | :heavy_check_mark: | __BT-X-364, From EXTENDED__ An identifier of the buyer's tax representative
-| description | string | :heavy_check_mark: |  Further legal information that is relevant for the buyer's tax representative
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentBuilder__
-
-### addDocumentBuyerTaxRepresentativeGlobalId
-
-#### Summary
-
-_Add a global id for the buyer's tax representative party_
-
-#### Signature
-
-```php
-public function addDocumentBuyerTaxRepresentativeGlobalId(
-  ?string $globalID = null,
-  ?string $globalIDType = null,
-): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | __BT-X-365, From EXTENDED__ The buyer's tax representative identifier
-| globalIDType | string | :heavy_check_mark: | __BT-X-365-0, From EXTENDED__ The identification scheme identifier from ISO/IEC 6523
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentBuilder__
-
-### addDocumentBuyerTaxRepresentativeTaxRegistration
-
-#### Summary
-
-_Add tax registration to buyer's tax representative party_
-
-#### Signature
-
-```php
-public function addDocumentBuyerTaxRepresentativeTaxRegistration(
-  ?string $taxRegType = null,
-  ?string $taxRegId = null,
-): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| taxRegType | string | :heavy_check_mark: | __BT-X-367-0, From EXTENDED__ Type of tax number (VA = Sales tax identification number)
-| taxRegId | string | :heavy_check_mark: | __BT-X-367, From EXTENDED__ The VAT identifier of the buyer's tax representative party
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentBuilder__
-
-### setDocumentBuyerTaxRepresentativeAddress
-
-#### Summary
-
-_Sets the postal address of the buyer's tax representative party_
-
-#### Signature
-
-```php
-public function setDocumentBuyerTaxRepresentativeAddress(
-  ?string $lineOne = null,
-  ?string $lineTwo = null,
-  ?string $lineThree = null,
-  ?string $postCode = null,
-  ?string $city = null,
-  ?string $country = null,
-  ?string $subDivision = null,
-): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| lineOne | string | :heavy_check_mark: | __BT-X-383, From EXTENDED__ The main line in the buyer's tax representative address
-| lineTwo | string | :heavy_check_mark: | __BT-X-384, From EXTENDED__ Line 2 of the buyer's tax representative address
-| lineThree | string | :heavy_check_mark: | __BT-X-385, From EXTENDED__ Line 3 of the buyer's tax representative address
-| postCode | string | :heavy_check_mark: | __BT-X-382, From EXTENDED__ Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | __BT-X-386, From EXTENDED__ Usual name of the city or municipality
-| country | string | :heavy_check_mark: | __BT-X-387, From EXTENDED__ Code used to identify the country (ISO 3166-1)
-| subDivision | string | :heavy_check_mark: | __BT-X-388, From EXTENDED__ The buyer's tax representative state
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentBuilder__
-
-### setDocumentBuyerTaxRepresentativeLegalOrganisation
-
-#### Summary
-
-_Set legal organisation of the buyer's tax representative party_
-
-#### Signature
-
-```php
-public function setDocumentBuyerTaxRepresentativeLegalOrganisation(
-  ?string $legalOrgId,
-  ?string $legalOrgType,
-  ?string $legalOrgName,
-): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| legalOrgId | string | :heavy_check_mark: |  An identifier issued by an official registrar that identifies the buyer's tax representative as a legal entity or legal person
-| legalOrgType | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration (ISO/IEC 6523)
-| legalOrgName | string | :heavy_check_mark: |  A name by which the buyer's tax representative is known, if different from the party name
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentBuilder__
-
-### setDocumentBuyerTaxRepresentativeContact
-
-#### Summary
-
-_Set detailed information on the buyer's tax representative party contact person BG-X-55_
-
-#### Signature
-
-```php
-public function setDocumentBuyerTaxRepresentativeContact(
-  ?string $contactPersonName,
-  ?string $contactDepartmentName,
-  ?string $contactPhoneNo,
-  ?string $contactFaxNo,
-  ?string $contactEmailAddress,
-): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| contactPersonName | string | :heavy_check_mark: | __BT-X-369, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
-| contactDepartmentName | string | :heavy_check_mark: | __BT-X-370, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
-| contactPhoneNo | string | :heavy_check_mark: | __BT-X-372, From EXTENDED__ A telephone number for the contact point
-| contactFaxNo | string | :heavy_check_mark: | __BT-X-373, From EXTENDED__ A fax number of the contact point
-| contactEmailAddress | string | :heavy_check_mark: | __BT-X-374, From EXTENDED__ An e-mail address of the contact point
-
-#### Returns
-
-Returns a value of type __\ZugferdDocumentBuilder__
-
-### addDocumentBuyerTaxRepresentativeContact
-
-#### Summary
-
-_Add an (additional) contact to the buyer's tax representative party (EXTENDED profile only)_
-
-#### Signature
-
-```php
-public function addDocumentBuyerTaxRepresentativeContact(
-  ?string $contactPersonName,
-  ?string $contactDepartmentName,
-  ?string $contactPhoneNo,
-  ?string $contactFaxNo,
-  ?string $contactEmailAddress,
-): \ZugferdDocumentBuilder
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| contactPersonName | string | :heavy_check_mark: | __BT-X-369, From EXTENDED__ Contact point for a legal entity, such as a personal name of the contact person
-| contactDepartmentName | string | :heavy_check_mark: | __BT-X-370, From EXTENDED__ Contact point for a legal entity, such as a name of the department or office
-| contactPhoneNo | string | :heavy_check_mark: | __BT-X-372, From EXTENDED__ A telephone number for the contact point
-| contactFaxNo | string | :heavy_check_mark: | __BT-X-373, From EXTENDED__ A fax number of the contact point
-| contactEmailAddress | string | :heavy_check_mark: | __BT-X-374, From EXTENDED__ An e-mail address of the contact point
 
 #### Returns
 
@@ -1346,8 +1124,8 @@ public function setDocumentSellerTaxRepresentativeTradeParty(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | name | string | :x: | __BT-62, From BASIC WL__ The full name of the seller's tax agent
-| id | string | :heavy_check_mark: | __BT-X-116, From EXTENDED__ An identifier of the seller's tax agent.
-| description | string | :heavy_check_mark: |  Further legal information that is relevant for the seller's tax agent
+| id | string | :heavy_check_mark: | __BT-X-116, From EXTENDED__ An identifier of the sellers tax agent.
+| description | string | :heavy_check_mark: |  Further legal information that is relevant for the sellers tax agent
 
 #### Returns
 
@@ -1435,13 +1213,13 @@ public function setDocumentSellerTaxRepresentativeAddress(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineOne | string | :heavy_check_mark: | __BT-64, From BASIC WL__ The main line in the seller's tax agent address. This is usually the street name and house number or the post office box
-| lineTwo | string | :heavy_check_mark: | __BT-65, From BASIC WL__ Line 2 of the seller's tax agent address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
-| lineThree | string | :heavy_check_mark: | __BT-164, From BASIC WL__ Line 3 of the seller's tax agent address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineOne | string | :heavy_check_mark: | __BT-64, From BASIC WL__ The main line in the sellers tax agent address. This is usually the street name and house number or the post office box
+| lineTwo | string | :heavy_check_mark: | __BT-65, From BASIC WL__ Line 2 of the sellers tax agent address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
+| lineThree | string | :heavy_check_mark: | __BT-164, From BASIC WL__ Line 3 of the sellers tax agent address. This is an additional address line in an address that can be used to provide additional details in addition to the main line
 | postCode | string | :heavy_check_mark: | __BT-67, From BASIC WL__ Identifier for a group of properties, such as a zip code
-| city | string | :heavy_check_mark: | __BT-66, From BASIC WL__ Usual name of the city or municipality in which the seller's tax agent address is located
+| city | string | :heavy_check_mark: | __BT-66, From BASIC WL__ Usual name of the city or municipality in which the sellers tax agent address is located
 | country | string | :heavy_check_mark: | __BT-69, From BASIC WL__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their subdivisions”
-| subDivision | string | :heavy_check_mark: | __BT-68, From BASIC WL__ The seller's tax agent state
+| subDivision | string | :heavy_check_mark: | __BT-68, From BASIC WL__ The sellers tax agent state
 
 #### Returns
 
@@ -1470,8 +1248,8 @@ public function setDocumentSellerTaxRepresentativeLegalOrganisation(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | legalOrgId | string | :heavy_check_mark: |  An identifier issued by an official registrar that identifies the seller tax agent as a legal entity or legal person.
-| legalOrgType | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration of the seller's tax agent. If the identification scheme is used, it must be selected from the ISO/IEC 6523 list
-| legalOrgName | string | :heavy_check_mark: |  A name by which the seller's tax agent is known, if different from the seller's tax agent name (also known as the company name)
+| legalOrgType | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration of the sellers tax agent. If the identification scheme is used, it must be selected from  ISO/IEC 6523 list
+| legalOrgName | string | :heavy_check_mark: |  A name by which the sellers tax agent is known, if different from the  sellers tax agent name (also known as the company name)
 
 #### Returns
 
@@ -1549,7 +1327,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Detailed information on the deviating end user (general information)_
+_Detailed information on the deviating end user (general informaton)_
 
 #### Signature
 
@@ -1579,7 +1357,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add a global identifier of the deviating end user_
+_Add a Global identifier of the deviating end user_
 
 #### Signature
 
@@ -1692,8 +1470,8 @@ public function setDocumentProductEndUserLegalOrganisation(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | legalOrgId | string | :heavy_check_mark: | __BT-X-129, From EXTENDED__ An identifier issued by an official registrar that identifies the product end user as a legal entity or legal person. If no identification scheme ($legalorgtype) is provided, it should be known to all trade parties
-| legalOrgType | string | :heavy_check_mark: | __BT-X-129-0, From EXTENDED__ The identifier for the identification scheme of the legal registration of the product end user. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
-| legalOrgName | string | :heavy_check_mark: | __BT-X-130, From EXTENDED__ A name by which the product end user is known, if different from the product end user's name (also known as the company name)
+| legalOrgType | string | :heavy_check_mark: | __BT-X-129-0, From EXTENDED__The identifier for the identification scheme of the legal registration of the product end user. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
+| legalOrgName | string | :heavy_check_mark: | __BT-X-130, From EXTENDED__ A name by which the product end user is known, if different from the product end users name (also known as the company name)
 
 #### Returns
 
@@ -3103,7 +2881,7 @@ public function addDocumentPayeeTaxRegistration(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | taxRegType | string | :heavy_check_mark: | __BT-X-257-0, From EXTENDED__ Type of tax number (FC = Tax number, VA = Sales tax identification number)
-| taxRegId | string | :heavy_check_mark: | __BT-X-257, From EXTENDED__ Tax number or sales tax identification number
+| taxRegId | string | :heavy_check_mark: | __BT-X-257, From EXTENDED Tax number or sales tax identification number
 
 #### Returns
 
@@ -3414,7 +3192,7 @@ public function addDocumentAdditionalReferencedDocument(
 | typeCode | string | :x: | __BT-122-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the<br/>document on which the invoice is based - Code 50 "Price / sales catalog response"<br/>is used to reference the tender or the lot - Code 130 "invoice data sheet" is used<br/>to reference an identifier for an object specified by the seller.
 | uriId | string | :heavy_check_mark: | __BT-124, From EN 16931__ A means of locating the resource, including the primary access method intended for it, e.g. http:// or ftp://. The storage location of the external document must be used if the buyer requires further information as<br/>supporting documents for the invoiced amounts. External documents are not part of the invoice. Invoice processing should be possible without access to external documents. Access to external documents can entail certain risks.
 | name | mixed | :x: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
-| refTypeCode | string | :heavy_check_mark: | __BT-18-1, From EN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
+| refTypeCode | string | :heavy_check_mark: | __BT-18-1, From ENN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 | issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-149, From EXTENDED__ Document date
 | binaryDataFilename | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains a file name of an attachment document embedded as a binary object
 | base64EncodedData | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains BASE64-Encoded data an attachment document embedded as a binary object. You must provide $binaryDataFilename
@@ -3531,7 +3309,7 @@ public function addDocumentInvoicedObjectReferenceDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-18, From EN 16931__ Depending on the application, this can be a subscription number, a telephone number, a meter reading, a vehicle, a person, etc.
-| refTypeCode | string | :x: | __BT-18-1, From EN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
+| refTypeCode | string | :x: | __BT-18-1, From ENN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 
 #### Returns
 
@@ -3866,7 +3644,7 @@ public function addDocumentPaymentMeanToCreditTransfer(
 | :------ | :------ | :-----: | :------
 | payeeIban | string | :x: | __BT-84, From BASIC WL__ A unique identifier for the financial account held with a payment service provider to which the payment should be made
 | payeeAccountName | string | :heavy_check_mark: | __BT-85, From BASIC WL__ The name of the payment account held with a payment service provider to which the payment should be made
-| payeePropId | string | :heavy_check_mark: | __BT-84-0, From BASIC WL__ National account number (not for SEPA)
+| payeePropId | string | :heavy_check_mark: | __BT-BT-84-0, From BASIC WL__ National account number (not for SEPA)
 | payeeBic | string | :heavy_check_mark: | __BT-86, From EN 16931__ An identifier for the payment service provider with which the payment account is held
 | paymentReference | string | :heavy_check_mark: | __BT-83, From BASIC WL__ A text value used to link the payment to the invoice issued by the seller
 
@@ -3900,7 +3678,7 @@ public function addDocumentPaymentMeanToCreditTransferNonSepa(
 | :------ | :------ | :-----: | :------
 | payeeIban | string | :x: | __BT-84, From BASIC WL__ A unique identifier for the financial account held with a payment service provider to which the payment should be made
 | payeeAccountName | string | :heavy_check_mark: | __BT-85, From BASIC WL__ The name of the payment account held with a payment service provider to which the payment should be made
-| payeePropId | string | :heavy_check_mark: | __BT-84-0, From BASIC WL__ National account number (not for SEPA)
+| payeePropId | string | :heavy_check_mark: | __BT-BT-84-0, From BASIC WL__ National account number (not for SEPA)
 | payeeBic | string | :heavy_check_mark: | __BT-86, From EN 16931__ An identifier for the payment service provider with which the payment account is held
 | paymentReference | string | :heavy_check_mark: | __BT-83, From BASIC WL__ A text value used to link the payment to the invoice issued by the seller
 
@@ -4078,7 +3856,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Set detailed information on the billing period_
+_Get detailed information on the billing period_
 
 #### Signature
 
@@ -4136,7 +3914,7 @@ public function addDocumentAllowanceCharge(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | actualAmount | float | :x: | __BT-92/BT-99, From BASIC WL__ Amount of the surcharge or discount at document level
-| isCharge | bool | :x: | __BT-20-1/BT-21-1, From BASIC WL__ Switch that indicates whether the following data refer to a surcharge or a discount, true means that this is a charge
+| isCharge | bool | :x: | __BT-20-1/BT-21-1, From BASIC WL__ Switch that indicates whether the following data refer to an surcharge or a discount, true means that this an charge
 | taxCategoryCode | string | :x: | __BT-95/BT-102, From BASIC WL__ A coded indication of which sales tax category applies to the surcharge or deduction at document level<br/><br/>The following entries from UNTDID 5305 are used (details in brackets):<br/>- Standard rate (sales tax is due according to the normal procedure)<br/>- Goods to be taxed according to the zero rate (sales tax is charged with a percentage of zero)<br/>- Tax exempt (USt./IGIC/IPSI)<br/>- Reversal of the tax liability (the rules for reversing the tax liability at USt./IGIC/IPSI apply)<br/>- VAT exempt for intra-community deliveries of goods (USt./IGIC/IPSI not levied due to rules on intra-community deliveries)<br/>- Free export item, tax not levied (VAT / IGIC/IPSI not levied due to export outside the EU)<br/>- Services outside the tax scope (sales are not subject to VAT / IGIC/IPSI)<br/>- Canary Islands general indirect tax (IGIC tax applies)<br/>- IPSI (tax for Ceuta / Melilla) applies.<br/><br/>The codes for the VAT category are as follows:<br/>- S = sales tax is due at the normal rate<br/>- Z = goods to be taxed according to the zero rate<br/>- E = tax exempt<br/>- AE = reversal of tax liability<br/>- K = VAT is not shown for intra-community deliveries<br/>- G = tax not levied due to export outside the EU<br/>- O = Outside the tax scope<br/>- L = IGIC (Canary Islands)<br/>- M = IPSI (Ceuta/Melilla)
 | taxTypeCode | string | :x: | __BT-95-0/BT-102-0, From BASIC WL__ Code for the VAT category of the surcharge or charge at document level. Note: Fixed value = "VAT"
 | rateApplicablePercent | float | :heavy_check_mark: | __BT-96/BT-103, From BASIC WL__ VAT rate for the surcharge or discount on document level. Note: The code of the sales tax category and the category-specific sales tax rate must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
@@ -4316,7 +4094,7 @@ public function addDocumentPaymentTermXRechnung(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | description | string | :x: | __BT-20, From _EN 16931 XRECHNUNG__ Text to add
-| paymentDiscountDays | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount days (array of int)
+| paymentDiscountDays | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount days (array of integer)
 | paymentDiscountPercents | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount percents (array of decimal)
 | paymentDiscountBaseAmounts | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount base amounts (array of decimal)
 | dueDate | DateTimeInterface | :heavy_check_mark: | __BT-9, From EN 16931 XRECHNUNG__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT-20.
@@ -4347,7 +4125,7 @@ public function addDocumentReceivableSpecifiedTradeAccountingAccount(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | __BT-19, From BASIC WL__ Posting reference of the buyer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
+| id | string | :x: | __BT-19, From BASIC WL__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
 | typeCode | string | :heavy_check_mark: | __BT-X-290, From EXTENDED__ Type of the posting reference. Allowed values: 1 = Financial, 2 = Subsidiary, 3 = Budget, 4 = Cost Accounting, 5 = Payable, 6 = Job Cost Accounting
 
 #### Returns
@@ -4358,7 +4136,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Initialize the main document summation_
+_Initilize the main document summation_
 
 #### Signature
 
@@ -4772,7 +4550,7 @@ public function setDocumentPositionQuotationReferencedDocument(
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-310, From EXTENDED__ Offer number
 | lineId | string | :x: | __BT-X-311, From EXTENDED__ Position identifier within the offer
-| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-312, From EXTENDED__ Date of offer
+| issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-312, From EXTENDED__ Date of offder
 
 #### Returns
 
@@ -4854,7 +4632,7 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 #### Summary
 
-_Add a reference of an associated end customer order._
+_Add a referennce of a associated end customer order._
 
 #### Signature
 
@@ -4942,8 +4720,8 @@ public function addDocumentPositionGrossPriceAllowanceCharge(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | actualAmount | float | :x: | __BT-147, From BASIC__ Discount on the item price. The total discount subtracted from the gross price to calculate the net price. Note: Only applies if the discount is given per unit and is not included in the gross price.
-| isCharge | bool | :x: | __BT-147-02, From BASIC__ Switch for surcharge/discount, if true then it's a charge
-| calculationPercent | float | :heavy_check_mark: | __BT-X-34, From EXTENDED__ Discount/surcharge in percent. Up to level EN16931, only the final result of the discount (ActualAmount) is transferred
+| isCharge | bool | :x: | __BT-147-02, From BASIC__ Switch for surcharge/discount, if true then its an charge
+| calculationPercent | float | :heavy_check_mark: | __BT-X-34, From EXTENDED__Discount/surcharge in percent. Up to level EN16931, only the final result of the discount (ActualAmount) is transferred
 | basisAmount | float | :heavy_check_mark: | __BT-X-35, From EXTENDED__ Base amount of the discount/surcharge
 | reason | string | :heavy_check_mark: | __BT-X-36, From EXTENDED__ Reason for surcharge/discount (free text)
 | taxTypeCode | string | :heavy_check_mark: | __BT-??, From BASIC__
@@ -5037,7 +4815,7 @@ public function setDocumentPositionQuantity(
   float $billedQuantity,
   string $billedQuantityUnitCode,
   ?float $chargeFreeQuantity = null,
-  ?string $chargeFreeQuantityUnitCode = null,
+  ?string $chargeFreeQuantityUnitCpde = null,
   ?float $packageQuantity = null,
   ?string $packageQuantityUnitCode = null,
 ): \ZugferdDocumentBuilder
@@ -5052,7 +4830,7 @@ public function setDocumentPositionQuantity(
 | billedQuantity | float | :x: | __BT-129, From BASIC__ The quantity of individual items (goods or services) billed in the relevant line
 | billedQuantityUnitCode | string | :x: | __BT-130, From BASIC__ The unit of measure applicable to the amount billed
 | chargeFreeQuantity | float | :heavy_check_mark: | __BT-X-46, From EXTENDED__ Quantity, free of charge
-| chargeFreeQuantityUnitCode | string | :heavy_check_mark: | __BT-X-46-0, From EXTENDED__ Unit of measure code for the quantity free of charge
+| chargeFreeQuantityUnitCpde | string | :heavy_check_mark: | __BT-X-46-0, From EXTENDED__ Unit of measure code for the quantity free of charge
 | packageQuantity | float | :heavy_check_mark: | __BT-X-47, From EXTENDED__ Number of packages
 | packageQuantityUnitCode | string | :heavy_check_mark: | __BT-X-47-0, From EXTENDED__ Unit of measure code for number of packages
 
@@ -5305,7 +5083,7 @@ public function setDocumentPositionUltimateShipTo(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | name | string | :heavy_check_mark: | __BT-X-69, From EXTENDED__ The name of the party to whom the goods are being delivered or for whom the services are being performed. Must be used if the recipient of the goods or services is not the same as the buyer.
-| id | string | :heavy_check_mark: | __BT-X-67, From EXTENDED__ An identifier for the party. Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
+| id | string | :heavy_check_mark: | __BT-X-67, From EXTENDED__ An identifier for the party Multiple IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged identifier assigned by the buyer or seller.
 | description | string | :heavy_check_mark: |  Further legal information that is relevant for the party (Obsolete)
 
 #### Returns
@@ -5333,7 +5111,7 @@ public function addDocumentPositionUltimateShipToGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | __BT-X-68, From EXTENDED__ Global identifier of the party
+| globalID | string | :heavy_check_mark: | __BT-X-68, From EXTENDED__ Global identifier of the parfty
 | globalIDType | string | :heavy_check_mark: | __BT-X-68-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
 
 #### Returns
@@ -5896,7 +5674,7 @@ public function addDocumentPositionReceivableSpecifiedTradeAccountingAccount(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | __BT-133, From EN 16931__ Posting reference of the buyer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
+| id | string | :x: | __BT-133, From EN 16931__ Posting reference of the byuer. If required, this reference shall be provided by the Buyer to the Seller prior to the issuing of the Invoice.
 | typeCode | string | :heavy_check_mark: | __BT-X-99, From EXTENDED__ Type of the posting reference. Allowed values: 1 = Financial, 2 = Subsidiary, 3 = Budget, 4 = Cost Accounting, 5 = Payable, 6 = Job Cost Accounting
 
 #### Returns

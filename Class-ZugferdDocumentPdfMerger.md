@@ -1,6 +1,6 @@
 ## Summary
 
-Class representing the facility adding existing XML data (file or data-string)<br/>to an existing PDF with conversion to PDF/A
+Class representing the facillity adding existing XML data (file or data-string)<br/>to an existing PDF with conversion to PDF/A
 
 ## Example
 
@@ -94,7 +94,7 @@ public function __construct(string $xmlDataOrFilename, string $pdfData): void
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | xmlDataOrFilename | string | :x: | <br/>The XML data as a string or the full qualified path to an XML-File<br/>containing the XML-data
-| pdfData | string | :x: | <br/>The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by an ERP system)
+| pdfData | string | :x: | <br/>The full filename or a string containing the binary pdf data. This<br/>is the original PDF (e.g. created by a ERP system)
 
 ### generateDocument
 
@@ -133,7 +133,7 @@ public function saveDocument(string $toFilename): static
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| toFilename | string | :x: | The fully qualified filename to which the generated PDF (with attachment) is stored
+| toFilename | string | :x: | The full qualified filename to which the generated PDF (with attachment)is stored
 
 #### Returns
 
@@ -143,7 +143,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Starts an HTTP download of the generated PDF document_
+_Starts a HTTP download of the generated PDF document_
 
 #### Signature
 
@@ -167,7 +167,7 @@ Returns a value of type __string__
 
 #### Summary
 
-_Returns the content of the generated PDF as a string_
+_Returns the content of the generared PDF as a string_
 
 #### Signature
 
@@ -291,7 +291,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Attach an additional file to PDF. The file that is specified in $fullFilename<br/>must exist_
+_Attach an additional file to PDF. The file that is specified in $fullFilename<br/>must exists_
 
 #### Signature
 
@@ -353,7 +353,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set the deterministic mode. This mode should only be used<br/>for testing purposes_
+_Set the the deterministic mode. This mode should only be used<br/>for testing purposes_
 
 #### Signature
 

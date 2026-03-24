@@ -120,7 +120,7 @@ Returns a value of type __\ZugferdQuickDescriptor__
 
 _Set payment means to "direct debit"_
 
-_If $isSEPA is true code __31__ will be used for payment means code.<br/>If $isSEPA is false code __59__ will be used for payment means code._
+_If $isSEPA is true code __31__ wil be useed for payment means code.<br/>If $isSEPA is false code __59__ wil be useed for payment means code._
 
 #### Signature
 
@@ -147,7 +147,7 @@ Returns a value of type __\ZugferdQuickDescriptor__
 
 _Set payment means to "credit transfer"_
 
-_If $isSEPA is true code __58__ will be used for payment means code.<br/>If $isSEPA is false code __30__ will be used for payment means code._
+_If $isSEPA is true code __58__ wil be useed for payment means code.<br/>If $isSEPA is false code __30__ wil be useed for payment means code._
 
 #### Signature
 
@@ -544,9 +544,9 @@ Returns a value of type __\ZugferdQuickDescriptor__
 
 #### Summary
 
-_Add detailed information on the buyer's tax information_
+_Add detailed information on the buyers's tax information_
 
-_The local identification (defined by the buyer's address) of the buyer for tax purposes or a reference that enables the buyer<br/>to indicate his reporting status for tax purposes. The sales tax identification number of the buyer.<br/>Note: This information may affect how the buyer settles the invoice (such as in relation to social security contributions). So<br/>e.g. in some countries, if the buyer is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>buyer. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent._
+_The local identification (defined by the buyers's address) of the buyers for tax purposes or a reference that enables the buyers<br/>to indicate his reporting status for tax purposes The sales tax identification number of the buyers<br/>Note: This information may affect how the buyer the invoice settled (such as in relation to social security contributions). So<br/>e.g. In some countries, if the buyers is not reported for tax, the buyer will withhold the tax amount and pay it on behalf of the<br/>buyers. Sales tax number with a prefixed country code. A supplier registered as subject to VAT must provide his sales tax<br/>identification number, unless he uses a tax agent._
 
 #### Signature
 
@@ -571,7 +571,7 @@ Returns a value of type __\ZugferdQuickDescriptor__
 
 #### Summary
 
-_Set buyer's electronic communication information_
+_Set Buyers electronic communication information_
 
 #### Signature
 
@@ -622,7 +622,7 @@ public function doSetSeller(
 | name | string | :x: | __BT-27, From MINIMUM__ The full formal name under which the seller is registered in the National Register of Legal Entities, Taxable Person or otherwise acting as person(s)
 | postcode | string | :x: | __BT-38, From BASIC WL__ Identifier for a group of properties, such as a zip code
 | city | string | :x: | __BT-37, From BASIC WL__ Usual name of the city or municipality in which the seller's address is located
-| street | string | :x: | __BT-35, From BASIC WL__ The main line in the seller's address. This is usually the street name and house number or the post office box
+| street | string | :x: | __BT-35, From BASIC WL__ The main line in the sellers address. This is usually the street name and house number or the post office box
 | country | string | :x: | __BT-40, From MINIMUM__ Code used to identify the country. If no tax agent is specified, this is the country in which the sales tax is due. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency “Codes for the representation of names of countries and their<br/>subdivisions”
 | id | string | :heavy_check_mark: | __BT-29, From BASIC WL__ An identifier of the seller. In many systems, seller identification is key information. Multiple seller IDs can be assigned or specified. They can be differentiated by using different identification schemes. If no scheme is given, it should be known to the buyer and seller, e.g. a previously exchanged, buyer-assigned identifier of the seller
 | globalID | string | :heavy_check_mark: | __BT-29/BT-29-0, From BASIC WL__ The seller's identifier identification scheme is an identifier uniquely assigned to a seller by a global registration organization.
@@ -697,7 +697,7 @@ Returns a value of type __\ZugferdQuickDescriptor__
 
 #### Summary
 
-_Set seller's electronic communication information_
+_Set Sellers electronic communication information_
 
 #### Signature
 
@@ -906,7 +906,7 @@ Returns a value of type __\ZugferdQuickDescriptor__
 
 #### Summary
 
-_Add a logistical service fee (on document level)_
+_Add a logistical service fees (On document level)_
 
 #### Signature
 

@@ -1,6 +1,6 @@
 ## Summary
 
-Class representing the facility adding XML data from ZugferdDocumentBuilder<br/>to an existing PDF with conversion to PDF/A
+Class representing the facillity adding XML data from ZugferdDocumentBuilder<br/>to an existing PDF with conversion to PDF/A
 
 ## Example
 
@@ -198,7 +198,7 @@ public function __construct(horstoeko\zugferd\ZugferdDocumentBuilder $documentBu
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: | The instance of the document builder. Needed to get the XML data
-| pdfData | string | :x: | The full filename or a string containing the binary pdf data. This is the original PDF (e.g. created by an ERP system)
+| pdfData | string | :x: | The full filename or a string containing the binary pdf data. This is the original PDF (e.g. created by a ERP system)
 
 ### generateDocument
 
@@ -237,7 +237,7 @@ public function saveDocument(string $toFilename): static
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| toFilename | string | :x: | The fully qualified filename to which the generated PDF (with attachment) is stored
+| toFilename | string | :x: | The full qualified filename to which the generated PDF (with attachment)is stored
 
 #### Returns
 
@@ -247,7 +247,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Starts an HTTP download of the generated PDF document_
+_Starts a HTTP download of the generated PDF document_
 
 #### Signature
 
@@ -271,7 +271,7 @@ Returns a value of type __string__
 
 #### Summary
 
-_Returns the content of the generated PDF as a string_
+_Returns the content of the generared PDF as a string_
 
 #### Signature
 
@@ -409,7 +409,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Attach an additional file to PDF. The file that is specified in $fullFilename<br/>must exist_
+_Attach an additional file to PDF. The file that is specified in $fullFilename<br/>must exists_
 
 #### Signature
 
@@ -507,7 +507,7 @@ $zugferdDocumentPdfBuilder->saveDocument('/tmp/merged.pdf');
 
 #### Summary
 
-_Set the deterministic mode. This mode should only be used<br/>for testing purposes_
+_Set the the deterministic mode. This mode should only be used<br/>for testing purposes_
 
 #### Signature
 
