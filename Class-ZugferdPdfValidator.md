@@ -2,7 +2,7 @@
 
 Class representing the validator against PDF files using VeraPDF.
 
-This class requires a JAVA running setup
+This class requires a running JAVA setup
 
 ## Methods
 
@@ -161,7 +161,7 @@ _Allowed values are 0, 1a, 1b, 2a, 2b, 2u, 3a, 3b, 3u, 4, 4f, 4e, ua1, ua2_
 #### Signature
 
 ```php
-public function setValidatorRuleset(string $newVlidatorRuleset): \ZugferdPdfValidator
+public function setValidatorRuleset(string $newValidatorRuleset): \ZugferdPdfValidator
 {
 }
 
@@ -170,7 +170,7 @@ public function setValidatorRuleset(string $newVlidatorRuleset): \ZugferdPdfVali
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| newVlidatorRuleset | string | :x: |
+| newValidatorRuleset | string | :x: |
 
 #### Returns
 
@@ -370,7 +370,7 @@ Returns a value of type __array__
 
 #### Summary
 
-_Returns true if __no__ validation information are present otherwise false_
+_Returns true if __no__ validation information is present, otherwise false_
 
 #### Signature
 
@@ -389,7 +389,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Returns true if validation Information are present otherwise false_
+_Returns true if validation information is present, otherwise false_
 
 #### Signature
 

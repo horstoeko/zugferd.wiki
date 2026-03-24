@@ -2,7 +2,7 @@
 
 Class representing the validator against Schematron (Kosit) for documents.
 
-This class requires a JAVA running setup
+This class requires a running JAVA setup
 
 ## Example
 
@@ -606,7 +606,7 @@ Returns a value of type __array__
 
 #### Summary
 
-_Returns true if __no__ validation information are present otherwise false_
+_Returns true if __no__ validation information is present, otherwise false_
 
 #### Signature
 
@@ -625,7 +625,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Returns true if validation Information are present otherwise false_
+_Returns true if validation information is present, otherwise false_
 
 #### Signature
 

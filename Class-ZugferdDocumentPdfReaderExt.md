@@ -1,6 +1,6 @@
 ## Summary
 
-Class representing the extended document reader for incoming PDF/A-Documents with<br/>attached XML data in BASIC-, EN16931- and EXTENDED profile. The Extended PDF reader<br/>reads also additinal attached documents from PDF
+Class representing the extended document reader for incoming PDF/A-Documents with<br/>attached XML data in BASIC-, EN16931- and EXTENDED profile. The Extended PDF reader<br/>also reads additional attached documents from PDF
 
 ## Methods
 
@@ -56,7 +56,7 @@ Returns a value of type __\ZugferdDocumentPdfReaderExt__
 
 #### Summary
 
-_Load a PDF file and return a ZugferDocumentReader-Instance_
+_Load a PDF file and return a ZugferdDocumentReader instance_
 
 #### Signature
 
@@ -80,7 +80,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Load a PDF content and return a ZugferDocumentReader-Instance_
+_Load a PDF content and return a ZugferdDocumentReader instance_
 
 #### Signature
 
@@ -104,7 +104,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Returns a invoice document XML content from a PDF file<br/>similar to ZugferdDocumentPdfReader::getXmlFromContent_
+_Returns an invoice document XML content from a PDF file<br/>similar to ZugferdDocumentPdfReader::getXmlFromFile_
 
 #### Signature
 
@@ -128,7 +128,7 @@ Returns a value of type __string__
 
 #### Summary
 
-_Returns a invoice document XML content from a PDF content string_
+_Returns an invoice document XML content from a PDF content string_
 
 #### Signature
 

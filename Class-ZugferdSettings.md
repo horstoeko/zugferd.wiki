@@ -47,7 +47,7 @@ public static function setAmountDecimals(int $amountDecimals): void
 
 #### Summary
 
-_Get the number of decimals to use for amount values_
+_Get the number of decimals to use for quantity values_
 
 #### Signature
 
@@ -339,7 +339,7 @@ Returns a value of type __array__
 
 #### Summary
 
-_Get a specific map for node paths with a special number of decimal places. If not map<br/>is found then the default value is returns_
+_Get a specific map for node paths with a special number of decimal places. If no map<br/>is found then the default value is returned_
 
 #### Signature
 
@@ -430,7 +430,7 @@ _Set the cache directory for the internal serializer_
 #### Signature
 
 ```php
-public static function setSerializerCacheDirectory(string $serializerCacheDirectoty): void
+public static function setSerializerCacheDirectory(string $serializerCacheDirectory): void
 {
 }
 
@@ -439,7 +439,7 @@ public static function setSerializerCacheDirectory(string $serializerCacheDirect
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| serializerCacheDirectoty | string | :x: |
+| serializerCacheDirectory | string | :x: |
 
 ### getSerializerCacheDirectory <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -540,7 +540,7 @@ Returns a value of type __string__
 
 #### Summary
 
-_Get the directory where all the assets are stored_
+_Get the directory where the YAML metadata files are stored_
 
 #### Signature
 
@@ -654,7 +654,7 @@ Returns a value of type __string__
 
 #### Summary
 
-_Get the full filename containg the XNP information to user_
+_Get the full filename containing the XMP information to use_
 
 #### Signature
 

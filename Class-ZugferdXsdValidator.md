@@ -43,14 +43,36 @@ public function validate(): \ZugferdXsdValidator
 
 Returns a value of type __\ZugferdXsdValidator__
 
-### validationPased
+### validationPassed
 
 > [!CAUTION]
 > Deprecated 1.0.65 Use hasNoValidationErrors instead
 
 #### Summary
 
-_Returns true if validation passed otherwise false_
+_Returns true if validation passed, otherwise false_
+
+#### Signature
+
+```php
+public function validationPassed(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### validationPased
+
+> [!CAUTION]
+> Deprecated 1.0.65 Use hasNoValidationErrors instead. Note: This method was also misspelled and has been replaced by validationPassed()
+
+#### Summary
+
+_Returns true if validation passed, otherwise false_
 
 #### Signature
 

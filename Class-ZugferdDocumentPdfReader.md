@@ -56,7 +56,7 @@ Returns a value of type __\ZugferdDocumentReader__
 
 #### Summary
 
-_Returns a XML content from a PDF file_
+_Returns the XML content from a PDF file_
 
 #### Signature
 
@@ -80,7 +80,7 @@ Returns a value of type __string__
 
 #### Summary
 
-_Returns a XML content from a PDF binary stream (string)_
+_Returns the XML content from a PDF binary stream (string)_
 
 #### Signature
 
