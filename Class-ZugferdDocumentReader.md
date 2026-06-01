@@ -2699,6 +2699,8 @@ public function getDocumentAdditionalReferencedDocument(
   ?string $refTypeCode,
   ?DateTime $issueDate,
   ?string $binaryDataFilename,
+  ?string $binaryMimeCode = null,
+  ?string $binaryFilename = null,
 ): \ZugferdDocumentReader
 {
 }
@@ -2714,7 +2716,9 @@ public function getDocumentAdditionalReferencedDocument(
 | name | array | :heavy_check_mark: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
 | refTypeCode | string | :heavy_check_mark: |  The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 | issueDate | DateTime | :heavy_check_mark: | __BT-X-149, From EXTENDED__ Document date
-| binaryDataFilename | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains a file name of an attachment document embedded as a binary object
+| binaryDataFilename | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains the content located at the path $this->binarydatadirectory + filename of the embedded binary object Attachment
+| binaryMimeCode | string | :heavy_check_mark: | __BT-125-1 From _EN 16931__ Contains the mime code of the embedded binary object Attachment
+| binaryFilename | string | :heavy_check_mark: | __BT-125-2 From _EN 16931__ Contains the filename of the embedded binary object Attachment
 
 #### Returns
 
