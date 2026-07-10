@@ -1323,6 +1323,228 @@ public function addDocumentSellerTaxRepresentativeContact(
 
 Returns a value of type __\ZugferdDocumentBuilder__
 
+### setDocumentBuyerTaxRepresentativeTradeParty
+
+#### Summary
+
+_Sets the information about the buyer's tax representative party (BG-X-54, EXTENDED Profile)_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeTradeParty(
+  string $name,
+  ?string $id = null,
+  ?string $description = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| name | string | :x: | __BT-X-362, From EXTENDED__ The full name of the buyer's tax representative
+| id | string | :heavy_check_mark: | __BT-X-364, From EXTENDED__ An identifier of the buyer's tax representative
+| description | string | :heavy_check_mark: |  Further legal information that is relevant for the buyer's tax representative
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentBuyerTaxRepresentativeGlobalId
+
+#### Summary
+
+_Add a global id for the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeGlobalId(
+  ?string $globalID = null,
+  ?string $globalIDType = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| globalID | string | :heavy_check_mark: | __BT-X-365, From EXTENDED__ The buyer's tax representative identifier identification scheme is an identifier uniquely assigned to a party by a global registration organization.
+| globalIDType | string | :heavy_check_mark: | __BT-X-365-0, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentBuyerTaxRepresentativeTaxRegistration
+
+#### Summary
+
+_Add tax registration to buyer's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeTaxRegistration(
+  ?string $taxRegType = null,
+  ?string $taxRegId = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxRegType | string | :heavy_check_mark: | __BT-X-367-0, From EXTENDED__ Type of tax number (FC = Tax number, VA = Sales tax identification number)
+| taxRegId | string | :heavy_check_mark: | __BT-X-367, From EXTENDED__ Tax number or sales tax identification number
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### setDocumentBuyerTaxRepresentativeAddress
+
+#### Summary
+
+_Sets the postal address of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeAddress(
+  ?string $lineOne = null,
+  ?string $lineTwo = null,
+  ?string $lineThree = null,
+  ?string $postCode = null,
+  ?string $city = null,
+  ?string $country = null,
+  ?string $subDivision = null,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| lineOne | string | :heavy_check_mark: | __BT-X-383, From EXTENDED__ The main line in the buyer's tax representative address
+| lineTwo | string | :heavy_check_mark: | __BT-X-384, From EXTENDED__ Line 2 of the buyer's tax representative address
+| lineThree | string | :heavy_check_mark: | __BT-X-385, From EXTENDED__ Line 3 of the buyer's tax representative address
+| postCode | string | :heavy_check_mark: | __BT-X-382, From EXTENDED__ Identifier for a group of properties, such as a zip code
+| city | string | :heavy_check_mark: | __BT-X-386, From EXTENDED__ Usual name of the city or municipality in which the buyer's tax representative address is located
+| country | string | :heavy_check_mark: | __BT-X-387, From EXTENDED__ Code used to identify the country. The lists of approved countries are maintained by the EN ISO 3166-1 Maintenance Agency "Codes for the representation of names of countries and their subdivisions"
+| subDivision | string | :heavy_check_mark: | __BT-X-388, From EXTENDED__ The buyer's tax representative state
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### setDocumentBuyerTaxRepresentativeLegalOrganisation
+
+#### Summary
+
+_Set legal organisation of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeLegalOrganisation(
+  ?string $legalOrgId,
+  ?string $legalOrgType,
+  ?string $legalOrgName,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| legalOrgId | string | :heavy_check_mark: |  An identifier issued by an official registrar that identifies the buyer's tax representative as a legal entity or legal person.
+| legalOrgType | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration of the buyer's tax representative. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
+| legalOrgName | string | :heavy_check_mark: |  A name by which the buyer's tax representative is known, if different from the buyer's tax representative name (also known as the company name)
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### setDocumentBuyerTaxRepresentativeContact
+
+#### Summary
+
+_Set detailed information on the buyer's tax representative party contact person BG-X-55_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeContact(
+  ?string $contactPersonName,
+  ?string $contactDepartmentName,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactPersonName | string | :heavy_check_mark: | __BT-X-369, From EXTENDED__ Such as personal name, name of contact person or department or office
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-370, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted.
+| contactPhoneNo | string | :heavy_check_mark: | __BT-X-372, From EXTENDED__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-373, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-X-374, From EXTENDED__ An e-mail address of the contact point
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
+### addDocumentBuyerTaxRepresentativeContact
+
+#### Summary
+
+_Add an (additional) contact to the buyer's tax representative party (EXTENDED Profile only)_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeContact(
+  ?string $contactPersonName,
+  ?string $contactDepartmentName,
+  ?string $contactPhoneNo,
+  ?string $contactFaxNo,
+  ?string $contactEmailAddress,
+): \ZugferdDocumentBuilder
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| contactPersonName | string | :heavy_check_mark: | __BT-X-369, From EXTENDED__ Such as personal name, name of contact person or department or office
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-370, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted.
+| contactPhoneNo | string | :heavy_check_mark: | __BT-X-372, From EXTENDED__ A telephone number for the contact point
+| contactFaxNo | string | :heavy_check_mark: | __BT-X-373, From EXTENDED__ A fax number of the contact point
+| contactEmailAddress | string | :heavy_check_mark: | __BT-X-374, From EXTENDED__ An e-mail address of the contact point
+
+#### Returns
+
+Returns a value of type __\ZugferdDocumentBuilder__
+
 ### setDocumentProductEndUser
 
 #### Summary
