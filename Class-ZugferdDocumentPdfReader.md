@@ -13,7 +13,7 @@ _Tries to load a PDF file (ZUGFeRD/Factur-X) and return a ZugferdDocumentReader_
 #### Signature
 
 ```php
-public static function readAndGuessFromFile(string $pdfFilename): \ZugferdDocumentReader
+public static function readAndGuessFromFile(string $pdfFilename): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -37,7 +37,7 @@ _Tries to load an attachment content from PDF and return a ZugferdDocumentReader
 #### Signature
 
 ```php
-public static function readAndGuessFromContent(string $pdfContent): \ZugferdDocumentReader
+public static function readAndGuessFromContent(string $pdfContent): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 

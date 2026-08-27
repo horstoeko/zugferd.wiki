@@ -15,7 +15,7 @@ _Creates a new ZugferdDocumentBuilder with profile EN16931_
 #### Signature
 
 ```php
-public static function doCreateNew(): \ZugferdQuickDescriptor
+public static function doCreateNew(): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -39,7 +39,7 @@ public function doCreateInvoice(
   DateTime $invoiceDate,
   string $currency,
   ?string $invoiceNoReference = null,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -71,7 +71,7 @@ public function doCreateCreditMemo(
   DateTime $invoiceDate,
   string $currency,
   string $creditMemoNoReference = '',
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -98,7 +98,10 @@ _Add a payment term_
 #### Signature
 
 ```php
-public function doSetPaymentTerms(string $description, ?DateTime $dueDate = null): \ZugferdQuickDescriptor
+public function doSetPaymentTerms(
+  string $description,
+  ?DateTime $dueDate = null,
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -125,7 +128,10 @@ _If $isSEPA is true code __31__ wil be useed for payment means code.<br/>If $isS
 #### Signature
 
 ```php
-public function doSetPaymentMeansForDebitTransfer(bool $isSEPA, string $buyerIban): \ZugferdQuickDescriptor
+public function doSetPaymentMeansForDebitTransfer(
+  bool $isSEPA,
+  string $buyerIban,
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -158,7 +164,7 @@ public function doSetPaymentMeansForCreditTransfer(
   ?string $payeeAccountName = null,
   ?string $payeePropId = null,
   ?string $payeeBic = null,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -190,7 +196,7 @@ public function doSetPaymentMeansForBankCard(
   string $cardType,
   string $cardId,
   string $cardHolderName,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -220,7 +226,7 @@ public function doSetPaymentMeansForCreditCard(
   string $cardType,
   string $cardId,
   string $cardHolderName,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -250,7 +256,7 @@ public function doSetPaymentMeansForDebitCard(
   string $cardType,
   string $cardId,
   string $cardHolderName,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -280,7 +286,7 @@ public function doAddNote(
   string $note,
   ?string $subjectCode = null,
   ?string $contentCode = null,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -306,7 +312,10 @@ _Set details of the related buyer order_
 #### Signature
 
 ```php
-public function doSetBuyerOrderReferenceDocument(string $orderNo, DateTime $orderDate): \ZugferdQuickDescriptor
+public function doSetBuyerOrderReferenceDocument(
+  string $orderNo,
+  DateTime $orderDate,
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -340,7 +349,7 @@ public function doAddAdditionalReferencedDocument(
   ?string $name = null,
   ?string $referenceTypeCode = null,
   ?string $filename = null,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -372,7 +381,7 @@ _Set detailed information on the associated delivery note_
 public function doSetDeliveryNoteReferenceDocument(
   string $deliveryNoteNo,
   DateTime $deliveryNoteDate,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -399,7 +408,10 @@ ___Note__: To be used if:<br/>- a previous invoice is corrected<br/>- reference 
 #### Signature
 
 ```php
-public function doSetInvoiceReferencedDocument(string $id, ?DateTime $issueDateTime = null): \ZugferdQuickDescriptor
+public function doSetInvoiceReferencedDocument(
+  string $id,
+  ?DateTime $issueDateTime = null,
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -424,7 +436,10 @@ _Set Details of a project reference_
 #### Signature
 
 ```php
-public function doSetSpecifiedProcuringProject(string $id, string $name): \ZugferdQuickDescriptor
+public function doSetSpecifiedProcuringProject(
+  string $id,
+  string $name,
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -449,7 +464,7 @@ _Set detailed information on the actual delivery_
 #### Signature
 
 ```php
-public function doSetSupplyChainEvent(?DateTime $date): \ZugferdQuickDescriptor
+public function doSetSupplyChainEvent(?DateTime $date): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -483,7 +498,7 @@ public function doSetBuyer(
   ?string $id = null,
   ?string $globalID = null,
   ?string $globalIDscheme = null,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -521,7 +536,7 @@ public function doSetBuyerContact(
   ?string $emailAddress = null,
   ?string $phoneno = null,
   ?string $faxno = null,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -551,7 +566,10 @@ _The local identification (defined by the buyers's address) of the buyers for ta
 #### Signature
 
 ```php
-public function doAddBuyerTaxRegistration(string $no, string $schemeID): \ZugferdQuickDescriptor
+public function doAddBuyerTaxRegistration(
+  string $no,
+  string $schemeID,
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -576,7 +594,10 @@ _Set Buyers electronic communication information_
 #### Signature
 
 ```php
-public function doSetBuyerElectronicCommunication(string $uri, string $uriScheme = 'EM'): \ZugferdQuickDescriptor
+public function doSetBuyerElectronicCommunication(
+  string $uri,
+  string $uriScheme = 'EM',
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -610,7 +631,7 @@ public function doSetSeller(
   ?string $id = null,
   ?string $globalID = null,
   ?string $globalIDscheme = null,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -647,7 +668,7 @@ public function doSetSellerContact(
   ?string $emailAddress = null,
   ?string $phoneno = null,
   ?string $faxno = null,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -677,7 +698,10 @@ _The local identification (defined by the seller's address) of the seller for ta
 #### Signature
 
 ```php
-public function doAddSellerTaxRegistration(string $no, string $schemeID): \ZugferdQuickDescriptor
+public function doAddSellerTaxRegistration(
+  string $no,
+  string $schemeID,
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -686,8 +710,8 @@ public function doAddSellerTaxRegistration(string $no, string $schemeID): \Zugfe
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| no | string | :x: | __BT-31/32, From MINIMUM/EN 16931__ Tax number of the seller or sales tax identification number of the seller
-| schemeID | string | :x: | __BT-31-0/BT-32-0, From MINIMUM/EN 16931__ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
+| no | string | :x: | __BT-31-0/BT-32-0, From MINIMUM/EN 16931__ Type of tax number of the seller (FC = Tax number, VA = Sales tax identification number)
+| schemeID | string | :x: | __BT-31/32, From MINIMUM/EN 16931__ Tax number of the seller or sales tax identification number of the seller
 
 #### Returns
 
@@ -702,7 +726,10 @@ _Set Sellers electronic communication information_
 #### Signature
 
 ```php
-public function doSetSellerElectronicCommunication(string $uri, string $uriScheme = 'EM'): \ZugferdQuickDescriptor
+public function doSetSellerElectronicCommunication(
+  string $uri,
+  string $uriScheme = 'EM',
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -730,7 +757,10 @@ _Add a new text position_
 #### Signature
 
 ```php
-public function doAddTradeLineCommentItem(string $lineId, string $comment): \ZugferdQuickDescriptor
+public function doAddTradeLineCommentItem(
+  string $lineId,
+  string $comment,
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -766,7 +796,7 @@ public function doAddTradeLineItem(
   string $taxCategoryCode,
   string $taxTypeCode,
   float $taxPercent,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -799,7 +829,7 @@ _Add detailed information on the free text on the position_
 #### Signature
 
 ```php
-public function doSetDocumentPositionNote(string $content): \ZugferdQuickDescriptor
+public function doSetDocumentPositionNote(string $content): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -834,7 +864,7 @@ public function doAddTradeLineItemWithSurcharge(
   string $taxCategoryCode,
   string $taxTypeCode,
   float $taxPercent,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -878,7 +908,7 @@ public function doAddTradeLineItemWithDiscount(
   string $taxCategoryCode,
   string $taxTypeCode,
   float $taxPercent,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -917,7 +947,7 @@ public function doAddLogisticsServiceCharge(
   string $taxTypeCode,
   string $taxCategoryCode,
   float $taxPercent,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -951,7 +981,7 @@ public function doAddTradeAllowanceCharge(
   string $taxCategoryCode,
   string $taxTypeCode,
   float $taxPercent,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -987,7 +1017,7 @@ public function doAddApplicableTradeTax(
   ?float $allowanceChargeBasisAmount = null,
   ?string $exemptionReasonCode = null,
   ?string $exemptionReason = null,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -1025,7 +1055,7 @@ public function doAddApplicableTradeTax2(
   ?float $allowanceChargeBasisAmount = null,
   ?string $exemptionReasonCode = null,
   ?string $exemptionReason = null,
-): \ZugferdQuickDescriptor
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 
@@ -1055,7 +1085,7 @@ _Sets the prepaid amount_
 #### Signature
 
 ```php
-public function doSetPrepaidAmount(float $totalPrepaidAmount = 0.0): \ZugferdQuickDescriptor
+public function doSetPrepaidAmount(float $totalPrepaidAmount = 0.0): horstoeko\zugferd\quick\ZugferdQuickDescriptor
 {
 }
 

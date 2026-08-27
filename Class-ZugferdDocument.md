@@ -40,7 +40,7 @@ public function getProfileDefinition(): array
 
 #### Returns
 
-Returns a value of type __array__
+Returns a value of type __\ZugferdProfileDefinition|array{}__
 
 ### getProfileDefinitionParameter
 

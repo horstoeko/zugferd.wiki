@@ -13,7 +13,7 @@ _Guess the profile type of a xml file._
 #### Signature
 
 ```php
-public static function readAndGuessFromFile(string $xmlFilename): \ZugferdDocumentReader
+public static function readAndGuessFromFile(string $xmlFilename): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -37,7 +37,7 @@ _Guess the profile type of the readden xml document._
 #### Signature
 
 ```php
-public static function readAndGuessFromContent(string $xmlContent): \ZugferdDocumentReader
+public static function readAndGuessFromContent(string $xmlContent): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -61,7 +61,7 @@ _Set the directory where the attached binary data from additional referenced doc
 #### Signature
 
 ```php
-public function setBinaryDataDirectory(string $binaryDataDirectory): \ZugferdDocumentReader
+public function setBinaryDataDirectory(string $binaryDataDirectory): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -94,7 +94,7 @@ public function getDocumentInformation(
   ?string $documentName,
   ?string $documentLanguage,
   ?DateTime $effectiveSpecifiedPeriod,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -125,7 +125,7 @@ _Get the business process specified in the document context._
 #### Signature
 
 ```php
-public function getDocumentBusinessProcess(?string $businessProcess): \ZugferdDocumentReader
+public function getDocumentBusinessProcess(?string $businessProcess): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -155,7 +155,7 @@ public function getDocumentForeignCurrency(
   ?string $foreignCurrencyCode,
   ?float $foreignTaxAmount,
   ?float $exchangeRate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -184,7 +184,7 @@ _Read general payment information._
 public function getDocumentGeneralPaymentInformation(
   ?string $creditorReferenceID,
   ?string $paymentReference,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -209,7 +209,7 @@ _Get the identifier assigned by the buyer and used for internal routing._
 #### Signature
 
 ```php
-public function getDocumentBuyerReference(?string $buyerReference): \ZugferdDocumentReader
+public function getDocumentBuyerReference(?string $buyerReference): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -235,7 +235,7 @@ _This is an alias-method for getDocumentBuyerReference._
 #### Signature
 
 ```php
-public function getDocumentRoutingId(?string $routingId): \ZugferdDocumentReader
+public function getDocumentRoutingId(?string $routingId): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -259,7 +259,7 @@ _Get the copy-identifier._
 #### Signature
 
 ```php
-public function getIsDocumentCopy(?bool $copyIndicator): \ZugferdDocumentReader
+public function getIsDocumentCopy(?bool $copyIndicator): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -283,7 +283,7 @@ _Get the test-docukent-identifier._
 #### Signature
 
 ```php
-public function getIsTestDocument(?bool $testDocumentIndicator): \ZugferdDocumentReader
+public function getIsTestDocument(?bool $testDocumentIndicator): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -307,7 +307,7 @@ _Retrieve document notes._
 #### Signature
 
 ```php
-public function getDocumentNotes(?array $notes): \ZugferdDocumentReader
+public function getDocumentNotes(?array $notes): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -331,7 +331,11 @@ _Get detailed information about the seller (=service provider)._
 #### Signature
 
 ```php
-public function getDocumentSeller(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
+public function getDocumentSeller(
+  ?string $name,
+  ?array $id,
+  ?string $description,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -357,7 +361,7 @@ _Get global identifiers of the seller._
 #### Signature
 
 ```php
-public function getDocumentSellerGlobalId(?array $globalID): \ZugferdDocumentReader
+public function getDocumentSellerGlobalId(?array $globalID): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -381,7 +385,7 @@ _Get detailed information on the seller's tax information._
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRegistration(?array $taxReg): \ZugferdDocumentReader
+public function getDocumentSellerTaxRegistration(?array $taxReg): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -413,7 +417,7 @@ public function getDocumentSellerAddress(
   ?string $city,
   ?string $country,
   ?array $subDivision,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -447,7 +451,7 @@ public function getDocumentSellerLegalOrganisation(
   ?string $legalOrgId,
   ?string $legalOrgType,
   ?string $legalOrgName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -521,7 +525,7 @@ public function getDocumentSellerContact(
   ?string $contactPhoneNo,
   ?string $contactFaxNo,
   ?string $contactEmailAddress,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -549,7 +553,10 @@ _Get detailed information on the seller's electronic communication information._
 #### Signature
 
 ```php
-public function getDocumentSellerCommunication(?string $uriScheme, ?string $uri): \ZugferdDocumentReader
+public function getDocumentSellerCommunication(
+  ?string $uriScheme,
+  ?string $uri,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -574,7 +581,11 @@ _Get detailed information about the buyer (service recipient)._
 #### Signature
 
 ```php
-public function getDocumentBuyer(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
+public function getDocumentBuyer(
+  ?string $name,
+  ?array $id,
+  ?string $description,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -600,7 +611,7 @@ _Get global identifiers of the buyer._
 #### Signature
 
 ```php
-public function getDocumentBuyerGlobalId(?array $globalID): \ZugferdDocumentReader
+public function getDocumentBuyerGlobalId(?array $globalID): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -624,7 +635,7 @@ _Get detailed information on the buyer's tax information._
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRegistration(?array $taxReg): \ZugferdDocumentReader
+public function getDocumentBuyerTaxRegistration(?array $taxReg): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -656,7 +667,7 @@ public function getDocumentBuyerAddress(
   ?string $city,
   ?string $country,
   ?array $subDivision,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -690,7 +701,7 @@ public function getDocumentBuyerLegalOrganisation(
   ?string $legalOrgId,
   ?string $legalOrgType,
   ?string $legalOrgName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -764,7 +775,7 @@ public function getDocumentBuyerContact(
   ?string $contactPhoneNo,
   ?string $contactFaxNo,
   ?string $contactEmailAddress,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -792,7 +803,10 @@ _Get detailed information on the seller's electronic communication information._
 #### Signature
 
 ```php
-public function getDocumentBuyerCommunication(?string $uriScheme, ?string $uri): \ZugferdDocumentReader
+public function getDocumentBuyerCommunication(
+  ?string $uriScheme,
+  ?string $uri,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -821,7 +835,7 @@ public function getDocumentSellerTaxRepresentative(
   ?string $name,
   ?array $id,
   ?string $description,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -847,7 +861,9 @@ _Get document seller tax agent global ids._
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeGlobalId(?array $globalID): \ZugferdDocumentReader
+public function getDocumentSellerTaxRepresentativeGlobalId(
+  ?array $globalID,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -871,7 +887,9 @@ _Get detailed information on the seller's tax agent tax information._
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeTaxRegistration(?array $taxReg): \ZugferdDocumentReader
+public function getDocumentSellerTaxRepresentativeTaxRegistration(
+  ?array $taxReg,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -903,7 +921,7 @@ public function getDocumentSellerTaxRepresentativeAddress(
   ?string $city,
   ?string $country,
   ?array $subDivision,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -937,7 +955,7 @@ public function getDocumentSellerTaxRepresentativeLegalOrganisation(
   ?string $legalOrgId,
   ?string $legalOrgType,
   ?string $legalOrgName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1011,7 +1029,7 @@ public function getDocumentSellerTaxRepresentativeContact(
   ?string $contactPhoneNo,
   ?string $contactFaxNo,
   ?string $contactEmailAddress,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1043,7 +1061,7 @@ public function getDocumentBuyerTaxRepresentative(
   ?string $name,
   ?array $id,
   ?string $description,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1069,7 +1087,7 @@ _Get document buyer tax representative global ids._
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRepresentativeGlobalId(?array $globalID): \ZugferdDocumentReader
+public function getDocumentBuyerTaxRepresentativeGlobalId(?array $globalID): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1093,7 +1111,9 @@ _Get detailed information on the buyer's tax representative tax information._
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRepresentativeTaxRegistration(?array $taxReg): \ZugferdDocumentReader
+public function getDocumentBuyerTaxRepresentativeTaxRegistration(
+  ?array $taxReg,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1125,7 +1145,7 @@ public function getDocumentBuyerTaxRepresentativeAddress(
   ?string $city,
   ?string $country,
   ?array $subDivision,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1159,7 +1179,7 @@ public function getDocumentBuyerTaxRepresentativeLegalOrganisation(
   ?string $legalOrgId,
   ?string $legalOrgType,
   ?string $legalOrgName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1233,7 +1253,7 @@ public function getDocumentBuyerTaxRepresentativeContact(
   ?string $contactPhoneNo,
   ?string $contactFaxNo,
   ?string $contactEmailAddress,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1261,7 +1281,11 @@ _Get detailed information on the product end user (general information)._
 #### Signature
 
 ```php
-public function getDocumentProductEndUser(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
+public function getDocumentProductEndUser(
+  ?string $name,
+  ?array $id,
+  ?string $description,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1287,7 +1311,7 @@ _Get global identifier of the product end user._
 #### Signature
 
 ```php
-public function getDocumentProductEndUserGlobalId(?array $globalID): \ZugferdDocumentReader
+public function getDocumentProductEndUserGlobalId(?array $globalID): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1311,7 +1335,7 @@ _Get detailed information on the tax number of the product end user._
 #### Signature
 
 ```php
-public function getDocumentProductEndUserTaxRegistration(?array $taxReg): \ZugferdDocumentReader
+public function getDocumentProductEndUserTaxRegistration(?array $taxReg): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1343,7 +1367,7 @@ public function getDocumentProductEndUserAddress(
   ?string $city,
   ?string $country,
   ?array $subDivision,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1377,7 +1401,7 @@ public function getDocumentProductEndUserLegalOrganisation(
   ?string $legalOrgId,
   ?string $legalOrgType,
   ?string $legalOrgName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1451,7 +1475,7 @@ public function getDocumentProductEndUserContact(
   ?string $contactPhoneNo,
   ?string $contactFaxNo,
   ?string $contactEmailAddress,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1479,7 +1503,11 @@ _Get detailed information on the Ship-To party._
 #### Signature
 
 ```php
-public function getDocumentShipTo(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
+public function getDocumentShipTo(
+  ?string $name,
+  ?array $id,
+  ?string $description,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1505,7 +1533,7 @@ _Get global identifier for the Ship-To party._
 #### Signature
 
 ```php
-public function getDocumentShipToGlobalId(?array $globalID): \ZugferdDocumentReader
+public function getDocumentShipToGlobalId(?array $globalID): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1529,7 +1557,7 @@ _Get detailed information on tax details of the Ship-To party._
 #### Signature
 
 ```php
-public function getDocumentShipToTaxRegistration(?array $taxReg): \ZugferdDocumentReader
+public function getDocumentShipToTaxRegistration(?array $taxReg): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1561,7 +1589,7 @@ public function getDocumentShipToAddress(
   ?string $city,
   ?string $country,
   ?array $subDivision,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1595,7 +1623,7 @@ public function getDocumentShipToLegalOrganisation(
   ?string $legalOrgid,
   ?string $legalOrgType,
   ?string $legalOrgName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1669,7 +1697,7 @@ public function getDocumentShipToContact(
   ?string $contactPhoneNo,
   ?string $contactFaxNo,
   ?string $contactEmailAddress,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1697,7 +1725,11 @@ _Get detailed information on the different end recipient._
 #### Signature
 
 ```php
-public function getDocumentUltimateShipTo(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
+public function getDocumentUltimateShipTo(
+  ?string $name,
+  ?array $id,
+  ?string $description,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1723,7 +1755,7 @@ _Get global identifiers of the different end recipient party._
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToGlobalId(?array $globalID): \ZugferdDocumentReader
+public function getDocumentUltimateShipToGlobalId(?array $globalID): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1747,7 +1779,7 @@ _Get detailed information on tax details of the different end recipient party._
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToTaxRegistration(?array $taxReg): \ZugferdDocumentReader
+public function getDocumentUltimateShipToTaxRegistration(?array $taxReg): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1779,7 +1811,7 @@ public function getDocumentUltimateShipToAddress(
   ?string $city,
   ?string $country,
   ?array $subDivision,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1813,7 +1845,7 @@ public function getDocumentUltimateShipToLegalOrganisation(
   ?string $legalOrgId,
   ?string $legalOrgType,
   ?string $legalOrgName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1887,7 +1919,7 @@ public function getDocumentUltimateShipToContact(
   ?string $contactPhoneNo,
   ?string $contactFaxNo,
   ?string $contactEmailAddress,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1915,7 +1947,11 @@ _Get detailed information of the deviating consignor party._
 #### Signature
 
 ```php
-public function getDocumentShipFrom(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
+public function getDocumentShipFrom(
+  ?string $name,
+  ?array $id,
+  ?string $description,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1941,7 +1977,7 @@ _Get global identifier of the deviating consignor party._
 #### Signature
 
 ```php
-public function getDocumentShipFromGlobalId(?array $globalID): \ZugferdDocumentReader
+public function getDocumentShipFromGlobalId(?array $globalID): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1965,7 +2001,7 @@ _Get detailed information on tax details of the deviating consignor party._
 #### Signature
 
 ```php
-public function getDocumentShipFromTaxRegistration(?array $taxReg): \ZugferdDocumentReader
+public function getDocumentShipFromTaxRegistration(?array $taxReg): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -1997,7 +2033,7 @@ public function getDocumentShipFromAddress(
   ?string $city,
   ?string $country,
   ?array $subDivision,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2031,7 +2067,7 @@ public function getDocumentShipFromLegalOrganisation(
   ?string $legalOrgId,
   ?string $legalOrgType,
   ?string $legalOrgName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2105,7 +2141,7 @@ public function getDocumentShipFromContact(
   ?string $contactPhoneNo,
   ?string $contactFaxNo,
   ?string $contactEmailAddress,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2133,7 +2169,11 @@ _Get detailed information of the invoicer party._
 #### Signature
 
 ```php
-public function getDocumentInvoicer(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
+public function getDocumentInvoicer(
+  ?string $name,
+  ?array $id,
+  ?string $description,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2159,7 +2199,7 @@ _Get global identifier of the invoicer party._
 #### Signature
 
 ```php
-public function getDocumentInvoicerGlobalId(?array $globalID): \ZugferdDocumentReader
+public function getDocumentInvoicerGlobalId(?array $globalID): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2183,7 +2223,7 @@ _Get detailed information on tax details of the invoicer party._
 #### Signature
 
 ```php
-public function getDocumentInvoicerTaxRegistration(?array $taxReg): \ZugferdDocumentReader
+public function getDocumentInvoicerTaxRegistration(?array $taxReg): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2215,7 +2255,7 @@ public function getDocumentInvoicerAddress(
   ?string $city,
   ?string $country,
   ?array $subDivision,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2249,7 +2289,7 @@ public function getDocumentInvoicerLegalOrganisation(
   ?string $legalOrgId,
   ?string $legalOrgType,
   ?string $legalOrgName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2323,7 +2363,7 @@ public function getDocumentInvoicerContact(
   ?string $contactPhoneNo,
   ?string $contactFaxNo,
   ?string $contactEmailAddress,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2351,7 +2391,11 @@ _Get detailed information on the different invoice recipient party._
 #### Signature
 
 ```php
-public function getDocumentInvoicee(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
+public function getDocumentInvoicee(
+  ?string $name,
+  ?array $id,
+  ?string $description,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2377,7 +2421,7 @@ _Get global identifier of the different invoice recipient party._
 #### Signature
 
 ```php
-public function getDocumentInvoiceeGlobalId(?array $globalID): \ZugferdDocumentReader
+public function getDocumentInvoiceeGlobalId(?array $globalID): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2401,7 +2445,7 @@ _Get detailed information on tax details of the different invoice recipient part
 #### Signature
 
 ```php
-public function getDocumentInvoiceeTaxRegistration(?array $taxReg): \ZugferdDocumentReader
+public function getDocumentInvoiceeTaxRegistration(?array $taxReg): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2433,7 +2477,7 @@ public function getDocumentInvoiceeAddress(
   ?string $city,
   ?string $country,
   ?array $subDivision,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2467,7 +2511,7 @@ public function getDocumentInvoiceeLegalOrganisation(
   ?string $legalOrgId,
   ?string $legalOrgType,
   ?string $legalOrgName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2541,7 +2585,7 @@ public function getDocumentInvoiceeContact(
   ?string $contactPhoneNo,
   ?string $contactFaxNo,
   ?string $contactEmailAddress,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2571,7 +2615,11 @@ _The role of the payee may also be performed by a party other than the seller, e
 #### Signature
 
 ```php
-public function getDocumentPayee(?string $name, ?array $id, ?string $description): \ZugferdDocumentReader
+public function getDocumentPayee(
+  ?string $name,
+  ?array $id,
+  ?string $description,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2597,7 +2645,7 @@ _Get global identifier of the payee party._
 #### Signature
 
 ```php
-public function getDocumentPayeeGlobalId(?array $globalID): \ZugferdDocumentReader
+public function getDocumentPayeeGlobalId(?array $globalID): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2621,7 +2669,7 @@ _Get detailed information on tax details of the payee party._
 #### Signature
 
 ```php
-public function getDocumentPayeeTaxRegistration(?array $taxReg): \ZugferdDocumentReader
+public function getDocumentPayeeTaxRegistration(?array $taxReg): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2653,7 +2701,7 @@ public function getDocumentPayeeAddress(
   ?string $city,
   ?string $country,
   ?array $subDivision,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2687,7 +2735,7 @@ public function getDocumentPayeeLegalOrganisation(
   ?string $legalOrgId,
   ?string $legalOrgType,
   ?string $legalOrgName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2761,7 +2809,7 @@ public function getDocumentPayeeContact(
   ?string $contactPhoneNo,
   ?string $contactFaxNo,
   ?string $contactEmailAddress,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2789,7 +2837,7 @@ _Get detailed information on the delivery conditions._
 #### Signature
 
 ```php
-public function getDocumentDeliveryTerms(?string $code): \ZugferdDocumentReader
+public function getDocumentDeliveryTerms(?string $code): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2816,7 +2864,7 @@ _Get details of the associated order confirmation._
 public function getDocumentSellerOrderReferencedDocument(
   ?string $issuerAssignedId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2844,7 +2892,7 @@ _Get details of the related buyer order._
 public function getDocumentBuyerOrderReferencedDocument(
   ?string $issuerAssignedId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2872,7 +2920,7 @@ _Get details of the associated offer._
 public function getDocumentQuotationReferencedDocument(
   ?string $issuerAssignedId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2900,7 +2948,7 @@ _Get details of the associated contract._
 public function getDocumentContractReferencedDocument(
   ?string $issuerAssignedId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2979,7 +3027,7 @@ public function getDocumentAdditionalReferencedDocument(
   ?string $binaryDataFilename,
   ?string $binaryMimeCode = null,
   ?string $binaryFilename = null,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -2991,7 +3039,7 @@ public function getDocumentAdditionalReferencedDocument(
 | issuerAssignedId | string | :heavy_check_mark: | __BT-122, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
 | typeCode | string | :heavy_check_mark: | __BT-122-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the<br/>document on which the invoice is based - Code 50 "Price / sales catalog response"<br/>is used to reference the tender or the lot - Code 130 "invoice data sheet" is used<br/>to reference an identifier for an object specified by the seller.
 | uriId | string | :heavy_check_mark: | __BT-124, From EN 16931__ A means of locating the resource, including the primary access method intended for it, e.g. http:// or ftp://. The storage location of the external document must be used if the buyer requires further information as<br/>supporting documents for the invoiced amounts. External documents are not part of the invoice. Invoice processing should be possible without access to external documents. Access to external documents can entail certain risks.
-| name | array | :heavy_check_mark: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
+| name | array | :heavy_check_mark: |
 | refTypeCode | string | :heavy_check_mark: |  The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 | issueDate | DateTime | :heavy_check_mark: | __BT-X-149, From EXTENDED__ Document date
 | binaryDataFilename | string | :heavy_check_mark: | __BT-125, From EN 16931__ Contains the content located at the path $this->binarydatadirectory + filename of the embedded binary object Attachment
@@ -3011,7 +3059,7 @@ _Get all additional referenced documents._
 #### Signature
 
 ```php
-public function getDocumentAdditionalReferencedDocuments(?array $refDocs): \ZugferdDocumentReader
+public function getDocumentAdditionalReferencedDocuments(?array $refDocs): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3079,7 +3127,7 @@ public function getDocumentInvoiceReferencedDocument(
   ?string $issuerAssignedId,
   ?string $typeCode,
   ?DateTime $issueDate,
-): void
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3101,7 +3149,9 @@ _Get all references to the previous invoice._
 #### Signature
 
 ```php
-public function getDocumentInvoiceReferencedDocuments(?array $invoiceRefDocs): \ZugferdDocumentReader
+public function getDocumentInvoiceReferencedDocuments(
+  ?array $invoiceRefDocs,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3125,7 +3175,7 @@ _Get Details of a project reference._
 #### Signature
 
 ```php
-public function getDocumentProcuringProject(?string $id, ?string $name): \ZugferdDocumentReader
+public function getDocumentProcuringProject(?string $id, ?string $name): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3193,7 +3243,7 @@ _Get details of the ultimate customer order._
 public function getDocumentUltimateCustomerOrderReferencedDocument(
   ?string $issuerAssignedId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3218,7 +3268,9 @@ _Get all ultimate customer order referenced documents as an array._
 #### Signature
 
 ```php
-public function getDocumentUltimateCustomerOrderReferencedDocuments(?array $refdocs): \ZugferdDocumentReader
+public function getDocumentUltimateCustomerOrderReferencedDocuments(
+  ?array $refdocs,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3242,7 +3294,7 @@ _Get detailed information on the actual delivery._
 #### Signature
 
 ```php
-public function getDocumentSupplyChainEvent(?DateTime $date): \ZugferdDocumentReader
+public function getDocumentSupplyChainEvent(?DateTime $date): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3269,7 +3321,7 @@ _Get detailed information on the associated shipping notification._
 public function getDocumentDespatchAdviceReferencedDocument(
   ?string $issuerAssignedId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3297,7 +3349,7 @@ _Get detailed information on the associated goods receipt notification._
 public function getDocumentReceivingAdviceReferencedDocument(
   ?string $issuerAssignedId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3325,7 +3377,7 @@ _Get detailed information on the associated delivery note._
 public function getDocumentDeliveryNoteReferencedDocument(
   ?string $issuerAssignedId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3401,7 +3453,7 @@ public function getDocumentPaymentMeans(
   ?string $payeeAccountName,
   ?string $payeePropId,
   ?string $payeeBic,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3488,7 +3540,7 @@ public function getDocumentTax(
   ?float $allowanceChargeBasisAmount,
   ?DateTime $taxPointDate,
   ?string $dueDateTypeCode,
-): void
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3518,7 +3570,10 @@ _Get detailed information on the billing period._
 #### Signature
 
 ```php
-public function getDocumentBillingPeriod(?DateTime $startDate, ?DateTime $endDate): \ZugferdDocumentReader
+public function getDocumentBillingPeriod(
+  ?DateTime $startDate,
+  ?DateTime $endDate,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3543,7 +3598,7 @@ _Get information about surcharges and charges applicable to the bill as a whole,
 #### Signature
 
 ```php
-public function getDocumentAllowanceCharges(?array $allowanceCharge): \ZugferdDocumentReader
+public function getDocumentAllowanceCharges(?array $allowanceCharge): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3622,7 +3677,7 @@ public function getDocumentAllowanceCharge(
   ?string $basisQuantityUnitCode,
   ?string $reasonCode,
   ?string $reason,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3705,7 +3760,7 @@ public function getDocumentLogisticsServiceCharge(
   ?array $taxTypeCodes,
   ?array $taxCategoryCodes,
   ?array $rateApplicablePercents,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3733,7 +3788,7 @@ _Get all documents payment terms._
 #### Signature
 
 ```php
-public function getDocumentPaymentTerms(?array $paymentTerms): \ZugferdDocumentReader
+public function getDocumentPaymentTerms(?array $paymentTerms): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3803,7 +3858,7 @@ public function getDocumentPaymentTerm(
   ?string $description,
   ?DateTime $dueDate,
   ?string $directDebitMandateID,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3836,7 +3891,7 @@ public function getDiscountTermsFromPaymentTerm(
   ?string $basisPeriodMeasureUnitCode,
   ?float $basisAmount,
   ?float $actualDiscountAmount,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3872,7 +3927,7 @@ public function getPenaltyTermsFromPaymentTerm(
   ?string $basisPeriodMeasureUnitCode,
   ?float $basisAmount,
   ?float $actualPenaltyAmount,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3946,7 +4001,7 @@ _Get information on the booking reference (on document level)._
 public function getDocumentReceivableSpecifiedTradeAccountingAccount(
   ?string $id,
   ?string $typeCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -3981,7 +4036,7 @@ public function getDocumentSummation(
   ?float $taxTotalAmount,
   ?float $roundingAmount,
   ?float $totalPrepaidAmount,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4059,7 +4114,7 @@ public function getDocumentPositionGenerals(
   ?string $lineId,
   ?string $lineStatusCode,
   ?string $lineStatusReasonCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4131,7 +4186,7 @@ public function getDocumentPositionNote(
   ?string $content,
   ?string $contentCode,
   ?string $subjectCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4164,7 +4219,7 @@ public function getDocumentPositionProductDetails(
   ?string $buyerAssignedID,
   ?string $globalIDType,
   ?string $globalID,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4205,7 +4260,7 @@ public function getDocumentPositionProductDetailsExt(
   ?string $batchID,
   ?string $brandName,
   ?string $modelName,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4287,7 +4342,7 @@ public function getDocumentPositionProductCharacteristic(
   ?string $typeCode,
   ?float $valueMeasure,
   ?string $valueMeasureUnitCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4362,7 +4417,7 @@ public function getDocumentPositionProductClassification(
   ?string $className,
   ?string $listID,
   ?string $listVersionID,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4440,7 +4495,7 @@ public function getDocumentPositionReferencedProduct(
   ?float $unitQuantity,
   ?string $unitCode,
   ?string $industryAssignedID,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4471,7 +4526,9 @@ _Sets the detailed information on the product origin._
 #### Signature
 
 ```php
-public function getDocumentPositionProductOriginTradeCountry(?string $country): \ZugferdDocumentReader
+public function getDocumentPositionProductOriginTradeCountry(
+  ?string $country,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4499,7 +4556,7 @@ public function getDocumentPositionSellerOrderReferencedDocument(
   ?string $issuerAssignedId,
   ?string $lineId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4529,7 +4586,7 @@ public function getDocumentPositionBuyerOrderReferencedDocument(
   ?string $issuerAssignedId,
   ?string $lineId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4559,7 +4616,7 @@ public function getDocumentPositionQuotationReferencedDocument(
   ?string $issuerAssignedId,
   ?string $lineId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4589,7 +4646,7 @@ public function getDocumentPositionContractReferencedDocument(
   ?string $issuerAssignedId,
   ?string $lineId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4668,7 +4725,7 @@ public function getDocumentPositionAdditionalReferencedDocument(
   ?string $refTypeCode,
   ?DateTime $issueDate,
   ?string $binaryDataFilename,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4681,7 +4738,7 @@ public function getDocumentPositionAdditionalReferencedDocument(
 | typeCode | string | :heavy_check_mark: | __BT-X-30, From EXTENDED__ Type of referenced document (See codelist UNTDID 1001)
 | uriId | string | :heavy_check_mark: | __BT-X-28, From EXTENDED__ The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resource including the primary access method intended for it, e.g. http: // or ftp: //. The location of the external document must be used if the buyer needs additional information to support the amounts billed. External documents are not part of the invoice. Access to external documents can involve certain risks.
 | lineId | string | :heavy_check_mark: | __BT-X-29, From EXTENDED__ The referenced position identifier in the additional document
-| name | array | :heavy_check_mark: | __BT-X-299, From EXTENDED__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
+| name | array | :heavy_check_mark: |
 | refTypeCode | string | :heavy_check_mark: | __BT-X-32, From EXTENDED__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 | issueDate | DateTime | :heavy_check_mark: | __BT-X-33, From EXTENDED__ Document date
 | binaryDataFilename | string | :heavy_check_mark: | __BT-X-31, From EXTENDED__ Contains a file name of an attachment document embedded as a binary object
@@ -4745,7 +4802,7 @@ public function getDocumentPositionUltimateCustomerOrderReferencedDocument(
   ?string $issuerAssignedId,
   ?string $lineId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4775,7 +4832,7 @@ public function getDocumentPositionGrossPrice(
   ?float $amount,
   ?float $basisQuantity,
   ?string $basisQuantityUnitCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4856,7 +4913,7 @@ public function getDocumentPositionGrossPriceAllowanceCharge(
   ?float $basisQuantity,
   ?string $basisQuantityUnitCode,
   ?string $reasonCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4895,7 +4952,7 @@ public function getDocumentPositionNetPrice(
   ?float $amount,
   ?float $basisQuantity,
   ?string $basisQuantityUnitCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4928,7 +4985,7 @@ public function getDocumentPositionNetPriceTax(
   ?float $calculatedAmount,
   ?string $exemptionReason,
   ?string $exemptionReasonCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4964,7 +5021,7 @@ public function getDocumentPositionQuantity(
   ?string $chargeFreeQuantityUnitCpde,
   ?float $packageQuantity,
   ?string $packageQuantityUnitCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -4993,7 +5050,7 @@ _Get detailed information on the actual delivery (on position level)._
 #### Signature
 
 ```php
-public function getDocumentPositionSupplyChainEvent(?DateTime $date): \ZugferdDocumentReader
+public function getDocumentPositionSupplyChainEvent(?DateTime $date): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5021,7 +5078,7 @@ public function getDocumentPositionDespatchAdviceReferencedDocument(
   ?string $issuerAssignedId,
   ?string $lineId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5051,7 +5108,7 @@ public function getDocumentPositionReceivingAdviceReferencedDocument(
   ?string $issuerAssignedId,
   ?string $lineId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5081,7 +5138,7 @@ public function getDocumentPositionDeliveryNoteReferencedDocument(
   ?string $issuerAssignedId,
   ?string $lineId,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5156,7 +5213,7 @@ public function getDocumentPositionTax(
   ?float $calculatedAmount,
   ?string $exemptionReason,
   ?string $exemptionReasonCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5185,7 +5242,10 @@ _Get information about the period relevant for the invoice item. Also known as t
 #### Signature
 
 ```php
-public function getDocumentPositionBillingPeriod(?DateTime $startDate, ?DateTime $endDate): \ZugferdDocumentReader
+public function getDocumentPositionBillingPeriod(
+  ?DateTime $startDate,
+  ?DateTime $endDate,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5265,7 +5325,7 @@ public function getDocumentPositionAllowanceCharge(
   ?float $basisQuantity,
   ?string $basisQuantityUnitCode,
   ?string $reasonCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5309,7 +5369,7 @@ public function getDocumentPositionAllowanceCharge2(
   ?float $basisAmount,
   ?string $reasonCode,
   ?string $reason,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5344,7 +5404,7 @@ _Get detailed information on item totals._
 public function getDocumentPositionLineSummation(
   ?float $lineTotalAmount,
   ?float $totalAllowanceChargeAmount,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5369,7 +5429,9 @@ _Get detailed information on item totals._
 #### Signature
 
 ```php
-public function getDocumentPositionLineSummationSimple(?float $lineTotalAmount): \ZugferdDocumentReader
+public function getDocumentPositionLineSummationSimple(
+  ?float $lineTotalAmount,
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5400,7 +5462,7 @@ public function getDocumentPositionLineSummationExt(
   ?float $taxTotalAmount,
   ?float $grandTotalAmount,
   ?float $totalAllowanceChargeAmount,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5434,7 +5496,7 @@ public function getDocumentPositionInvoiceReferencedDocument(
   ?string $lineid,
   ?string $typeCode,
   ?DateTime $issueDate,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5507,7 +5569,7 @@ public function getDocumentPositionAdditionalReferencedObjDocument(
   ?string $issuerAssignedId,
   ?string $typeCode,
   ?string $refTypeCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -5536,7 +5598,7 @@ _Get information on the booking reference (on position level)._
 public function getDocumentPositionReceivableSpecifiedTradeAccountingAccount(
   ?string $id,
   ?string $typeCode,
-): \ZugferdDocumentReader
+): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 

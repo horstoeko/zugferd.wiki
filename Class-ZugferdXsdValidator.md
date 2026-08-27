@@ -33,7 +33,7 @@ _Perform validation of document_
 #### Signature
 
 ```php
-public function validate(): \ZugferdXsdValidator
+public function validate(): horstoeko\zugferd\ZugferdXsdValidator
 {
 }
 
@@ -142,4 +142,4 @@ public function validationErrors(): array
 
 #### Returns
 
-Returns a value of type __array__
+Returns a value of type __array<int,string>__

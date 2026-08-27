@@ -33,7 +33,7 @@ _Perform the validation of the document_
 #### Signature
 
 ```php
-public function validateDocument(): \ConstraintViolationListInterface
+public function validateDocument(): Symfony\Component\Validator\ConstraintViolationListInterface
 {
 }
 

@@ -143,7 +143,7 @@ _No summary available._
 public static function fromPdfFile(
   horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
   string $pdfFileName,
-): void
+): self
 {
 }
 
@@ -167,7 +167,7 @@ _No summary available._
 public static function fromPdfString(
   horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
   string $pdfContent,
-): void
+): self
 {
 }
 

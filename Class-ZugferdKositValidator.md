@@ -54,7 +54,7 @@ _Create a KositValidator-Instance by a given content string_
 #### Signature
 
 ```php
-public static function fromString(string $document): \ZugferdKositValidator
+public static function fromString(string $document): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -80,7 +80,7 @@ _Create a KositValidator-Instance by a given ZugferdDocument (ZugferdDocumentRea
 ```php
 public static function fromZugferdDocument(
   horstoeko\zugferd\ZugferdDocument $zugferdDocument,
-): \ZugferdKositValidator
+): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -124,7 +124,7 @@ _Set the ZugferdDocument instance to validate_
 #### Signature
 
 ```php
-public function setDocument(mixed $document): \ZugferdKositValidator
+public function setDocument(mixed $document): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -148,7 +148,7 @@ _Setup the base directory. In the base directory all files will be downloaded<br
 #### Signature
 
 ```php
-public function setBaseDirectory(string $newBaseDirectory): \ZugferdKositValidator
+public function setBaseDirectory(string $newBaseDirectory): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -172,7 +172,7 @@ _Setup the KOSIT validator application download url_
 #### Signature
 
 ```php
-public function setValidatorDownloadUrl(string $newValidatorDownloadUrl): \ZugferdKositValidator
+public function setValidatorDownloadUrl(string $newValidatorDownloadUrl): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -196,7 +196,9 @@ _Setup the KOSIT validator scenario download url_
 #### Signature
 
 ```php
-public function setValidatorScenarioDownloadUrl(string $newValidatorScenarioDownloadUrl): \ZugferdKositValidator
+public function setValidatorScenarioDownloadUrl(
+  string $newValidatorScenarioDownloadUrl,
+): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -220,7 +222,9 @@ _Set the filename of the ZIP file which contains the validation application_
 #### Signature
 
 ```php
-public function setValidatorAppZipFilename(string $newValidatorAppZipFilename): \ZugferdKositValidator
+public function setValidatorAppZipFilename(
+  string $newValidatorAppZipFilename,
+): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -244,7 +248,9 @@ _Set the filename of the ZIP file which contains the validation scenarios_
 #### Signature
 
 ```php
-public function setValidatorScenarioZipFilename(string $newValidatorScenarioZipFilename): \ZugferdKositValidator
+public function setValidatorScenarioZipFilename(
+  string $newValidatorScenarioZipFilename,
+): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -268,7 +274,9 @@ _Set the filename of the applications JAR_
 #### Signature
 
 ```php
-public function setValidatorAppJarFilename(string $newValidatorAppJarFilename): \ZugferdKositValidator
+public function setValidatorAppJarFilename(
+  string $newValidatorAppJarFilename,
+): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -292,7 +300,9 @@ _Set the filename of the application scenario file_
 #### Signature
 
 ```php
-public function setValidatorAppScenarioFilename(string $newValidatorAppScenarioFilename): \ZugferdKositValidator
+public function setValidatorAppScenarioFilename(
+  string $newValidatorAppScenarioFilename,
+): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -316,7 +326,7 @@ _Disable cleanup base directory_
 #### Signature
 
 ```php
-public function disableCleanup(): \ZugferdKositValidator
+public function disableCleanup(): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -335,7 +345,7 @@ _Enable cleanup base directory_
 #### Signature
 
 ```php
-public function enableCleanup(): \ZugferdKositValidator
+public function enableCleanup(): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -354,7 +364,7 @@ _Disable the usage of a remote host validation_
 #### Signature
 
 ```php
-public function disableRemoteMode(): \ZugferdKositValidator
+public function disableRemoteMode(): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -373,7 +383,7 @@ _Enable the usage of a remote host validation_
 #### Signature
 
 ```php
-public function enableRemoteMode(): \ZugferdKositValidator
+public function enableRemoteMode(): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -392,7 +402,7 @@ _Set the hostname or the ip of the remote host where the validation application<
 #### Signature
 
 ```php
-public function setRemoteModeHost(string $remoteModeHost): \ZugferdKositValidator
+public function setRemoteModeHost(string $remoteModeHost): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -416,7 +426,7 @@ _Set the port of the remote host where the validation application<br/>is running
 #### Signature
 
 ```php
-public function setRemoteModePort(int $remoteModePort): \ZugferdKositValidator
+public function setRemoteModePort(int $remoteModePort): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -459,7 +469,7 @@ _Perform validation_
 #### Signature
 
 ```php
-public function validate(): \ZugferdKositValidator
+public function validate(): horstoeko\zugferd\ZugferdKositValidator
 {
 }
 
@@ -486,13 +496,15 @@ public function getValidationErrors(): array
 
 #### Returns
 
-Returns a value of type __array__
+Returns a value of type __array<int,string>__
 
 ### hasNoValidationErrors
 
 #### Summary
 
-_Returns true if __no__ validation errors are present otherwise false_
+_Returns true if the document was actually validated and __no__ validation<br/>errors are present, otherwise false._
+
+_If the validation application never ran - for example because JAVA is missing,<br/>a required file could not be downloaded or the remote host is unreachable - this<br/>returns false, because no statement about the document can be made. Use<br/>ZugferdKositValidator::hasProcessErrors to tell such an infrastructure failure<br/>apart from a document which was really rejected._
 
 #### Signature
 
@@ -543,7 +555,7 @@ public function getValidationWarnings(): array
 
 #### Returns
 
-Returns a value of type __array__
+Returns a value of type __array<int,string>__
 
 ### hasNoValidationWarnings
 
@@ -600,7 +612,7 @@ public function getValidationInformation(): array
 
 #### Returns
 
-Returns a value of type __array__
+Returns a value of type __array<int,string>__
 
 ### hasNoValidationInformation
 
@@ -657,7 +669,7 @@ public function getProcessErrors(): array
 
 #### Returns
 
-Returns a value of type __array__
+Returns a value of type __array<int,string>__
 
 ### hasNoProcessErrors
 
@@ -714,4 +726,4 @@ public function getProcessOutput(): array
 
 #### Returns
 
-Returns a value of type __array__
+Returns a value of type __array<int,string>__

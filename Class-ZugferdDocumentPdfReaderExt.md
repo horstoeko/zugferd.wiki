@@ -13,7 +13,7 @@ _Load a PDF file_
 #### Signature
 
 ```php
-public static function fromFile(string $pdfFilename): \ZugferdDocumentPdfReaderExt
+public static function fromFile(string $pdfFilename): horstoeko\zugferd\ZugferdDocumentPdfReaderExt
 {
 }
 
@@ -37,7 +37,7 @@ _Load a PDF content string_
 #### Signature
 
 ```php
-public static function fromContent(string $pdfContent): \ZugferdDocumentPdfReaderExt
+public static function fromContent(string $pdfContent): horstoeko\zugferd\ZugferdDocumentPdfReaderExt
 {
 }
 
@@ -61,7 +61,7 @@ _Load a PDF file and return a ZugferDocumentReader-Instance_
 #### Signature
 
 ```php
-public static function readAndGuessFromFile(string $pdfFilename): \ZugferdDocumentReader
+public static function readAndGuessFromFile(string $pdfFilename): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -85,7 +85,7 @@ _Load a PDF content and return a ZugferDocumentReader-Instance_
 #### Signature
 
 ```php
-public static function readAndGuessFromContent(string $pdfContent): \ZugferdDocumentReader
+public static function readAndGuessFromContent(string $pdfContent): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
@@ -205,7 +205,7 @@ _Returns an instance of ZugferdDocumentReader by a valid invoice attachment_
 #### Signature
 
 ```php
-public function resolveInvoiceDocumentReader(): \ZugferdDocumentReader
+public function resolveInvoiceDocumentReader(): horstoeko\zugferd\ZugferdDocumentReader
 {
 }
 
