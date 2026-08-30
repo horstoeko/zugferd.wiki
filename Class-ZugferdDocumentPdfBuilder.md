@@ -131,6 +131,27 @@ $zugferdDocumentPdfBuilder->saveDocument('/tmp/merged.pdf');
 
 ## Methods
 
+### __construct
+
+#### Summary
+
+_Constructor_
+
+#### Signature
+
+```php
+public function __construct(horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder, string $pdfData): void
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: | The instance of the document builder. Needed to get the XML data
+| pdfData | string | :x: | The full filename or a string containing the binary pdf data. This is the original PDF (e.g. created by a ERP system)
+
 ### fromPdfFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -143,7 +164,7 @@ _No summary available._
 public static function fromPdfFile(
   horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
   string $pdfFileName,
-): self
+): horstoeko\zugferd\ZugferdDocumentPdfBuilder
 {
 }
 
@@ -167,7 +188,7 @@ _No summary available._
 public static function fromPdfString(
   horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder,
   string $pdfContent,
-): self
+): horstoeko\zugferd\ZugferdDocumentPdfBuilder
 {
 }
 
@@ -178,27 +199,6 @@ public static function fromPdfString(
 | :------ | :------ | :-----: | :------
 | documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: |
 | pdfContent | string | :x: |
-
-### __construct
-
-#### Summary
-
-_Constructor_
-
-#### Signature
-
-```php
-public function __construct(horstoeko\zugferd\ZugferdDocumentBuilder $documentBuilder, string $pdfData): void
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| documentBuilder | horstoeko\zugferd\ZugferdDocumentBuilder | :x: | The instance of the document builder. Needed to get the XML data
-| pdfData | string | :x: | The full filename or a string containing the binary pdf data. This is the original PDF (e.g. created by a ERP system)
 
 ### generateDocument
 

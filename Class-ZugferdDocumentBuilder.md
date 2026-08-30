@@ -186,7 +186,7 @@ public function getContentAsDomXPath(): DOMXPath
 
 #### Returns
 
-Returns a value of type __\DOMXpath__
+Returns a value of type __\DOMXPath__
 
 ### writeFile
 
@@ -355,7 +355,7 @@ public function setDocumentBusinessProcess(string $id): horstoeko\zugferd\Zugfer
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| id | string | :x: | __BT-23, From MINIMUM__ Identifies the context of a business process where the transaction is taking place, thus allowing the buyer to process the invoice in an appropriate manner.
+| id | string | :x: | __BT-23, From MINIMUM__ Identifies the context of a business process where the transaction is taking place, thus allowing the buyer to process the invoice in an appropriate manner
 
 #### Returns
 
@@ -536,8 +536,8 @@ public function addDocumentSellerGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | __BT-29/BT-29-0, From BASIC WL__ The seller's identifier identification scheme is an identifier uniquely assigned to a seller by a global registration organization.
-| globalIDType | string | :heavy_check_mark: | __BT-29-1, From BASIC WL__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-29/BT-29-0, From BASIC WL__ The seller's identifier identification scheme is an identifier uniquely assigned to a seller by a global registration organization
+| globalIDType | string | :heavy_check_mark: | __BT-29-1, From BASIC WL__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -716,7 +716,7 @@ public function setDocumentSellerContact(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactPersonName | string | :heavy_check_mark: | __BT-41, From EN 16931__ Such as personal name, name of contact person or department or office
-| contactDepartmentName | string | :heavy_check_mark: | __BT-41-0, From EN 16931__ If a contact person is specified, either the name or the department must be transmitted.
+| contactDepartmentName | string | :heavy_check_mark: | __BT-41-0, From EN 16931__ If a contact person is specified, either the name or the department must be transmitted
 | contactPhoneNo | string | :heavy_check_mark: | __BT-42, From EN 16931__ A telephone number for the contact point
 | contactFaxNo | string | :heavy_check_mark: | __BT-X-107, From EXTENDED__ A fax number of the contact point
 | contactEmailAddress | string | :heavy_check_mark: | __BT-43, From EN 16931__ An e-mail address of the contact point
@@ -750,7 +750,7 @@ public function addDocumentSellerContact(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactPersonName | string | :heavy_check_mark: | __BT-41, From EN 16931__ Such as personal name, name of contact person or department or office
-| contactDepartmentName | string | :heavy_check_mark: | __BT-41-0, From EN 16931__ If a contact person is specified, either the name or the department must be transmitted.
+| contactDepartmentName | string | :heavy_check_mark: | __BT-41-0, From EN 16931__ If a contact person is specified, either the name or the department must be transmitted
 | contactPhoneNo | string | :heavy_check_mark: | __BT-42, From EN 16931__ A telephone number for the contact point
 | contactFaxNo | string | :heavy_check_mark: | __BT-X-107, From EXTENDED__ A fax number of the contact point
 | contactEmailAddress | string | :heavy_check_mark: | __BT-43, From EN 16931__ An e-mail address of the contact point
@@ -862,8 +862,8 @@ public function addDocumentBuyerGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | __BT-46-0, From BASIC WL__ The buyers's identifier identification scheme is an identifier uniquely assigned to a buyer by a global registration organization.
-| globalIDType | string | :heavy_check_mark: | __BT-46-1, From BASIC WL__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-46-0, From BASIC WL__ The buyers's identifier identification scheme is an identifier uniquely assigned to a buyer by a global registration organization
+| globalIDType | string | :heavy_check_mark: | __BT-46-1, From BASIC WL__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -1136,7 +1136,7 @@ public function setDocumentSellerTaxRepresentativeTradeParty(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | name | string | :x: | __BT-62, From BASIC WL__ The full name of the seller's tax agent
-| id | string | :heavy_check_mark: | __BT-X-116, From EXTENDED__ An identifier of the sellers tax agent.
+| id | string | :heavy_check_mark: | __BT-X-116, From EXTENDED__ An identifier of the sellers tax agent
 | description | string | :heavy_check_mark: |  Further legal information that is relevant for the sellers tax agent
 
 #### Returns
@@ -1164,8 +1164,8 @@ public function addDocumentSellerTaxRepresentativeGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | __BT-X-117, From EXTENDED__ The seller's tax agent identifier identification scheme is an identifier uniquely assigned to a seller by a global registration organization.
-| globalIDType | string | :heavy_check_mark: | __BT-X-117-1, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-X-117, From EXTENDED__ The seller's tax agent identifier identification scheme is an identifier uniquely assigned to a seller by a global registration organization
+| globalIDType | string | :heavy_check_mark: | __BT-X-117-1, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -1259,7 +1259,7 @@ public function setDocumentSellerTaxRepresentativeLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalOrgId | string | :heavy_check_mark: |  An identifier issued by an official registrar that identifies the seller tax agent as a legal entity or legal person.
+| legalOrgId | string | :heavy_check_mark: |  An identifier issued by an official registrar that identifies the seller tax agent as a legal entity or legal person
 | legalOrgType | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration of the sellers tax agent. If the identification scheme is used, it must be selected from  ISO/IEC 6523 list
 | legalOrgName | string | :heavy_check_mark: |  A name by which the sellers tax agent is known, if different from the  sellers tax agent name (also known as the company name)
 
@@ -1292,7 +1292,7 @@ public function setDocumentSellerTaxRepresentativeContact(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactPersonName | string | :heavy_check_mark: | __BT-X-120, From EXTENDED__ Such as personal name, name of contact person or department or office
-| contactDepartmentName | string | :heavy_check_mark: | __BT-X-121, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted.
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-121, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted
 | contactPhoneNo | string | :heavy_check_mark: | __BT-X-122, From EXTENDED__ A telephone number for the contact point
 | contactFaxNo | string | :heavy_check_mark: | __BT-X-123, From EXTENDED__ A fax number of the contact point
 | contactEmailAddress | string | :heavy_check_mark: | __BT-X-124, From EXTENDED__ An e-mail address of the contact point
@@ -1326,7 +1326,7 @@ public function addDocumentSellerTaxRepresentativeContact(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactPersonName | string | :heavy_check_mark: | __BT-X-120, From EXTENDED__ Such as personal name, name of contact person or department or office
-| contactDepartmentName | string | :heavy_check_mark: | __BT-X-121, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted.
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-121, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted
 | contactPhoneNo | string | :heavy_check_mark: | __BT-X-122, From EXTENDED__ A telephone number for the contact point
 | contactFaxNo | string | :heavy_check_mark: | __BT-X-123, From EXTENDED__ A fax number of the contact point
 | contactEmailAddress | string | :heavy_check_mark: | __BT-X-124, From EXTENDED__ An e-mail address of the contact point
@@ -1386,8 +1386,8 @@ public function addDocumentBuyerTaxRepresentativeGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | __BT-X-365, From EXTENDED__ The buyer's tax representative identifier identification scheme is an identifier uniquely assigned to a party by a global registration organization.
-| globalIDType | string | :heavy_check_mark: | __BT-X-365-0, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-X-365, From EXTENDED__ The buyer's tax representative identifier identification scheme is an identifier uniquely assigned to a party by a global registration organization
+| globalIDType | string | :heavy_check_mark: | __BT-X-365-0, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -1481,7 +1481,7 @@ public function setDocumentBuyerTaxRepresentativeLegalOrganisation(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| legalOrgId | string | :heavy_check_mark: |  An identifier issued by an official registrar that identifies the buyer's tax representative as a legal entity or legal person.
+| legalOrgId | string | :heavy_check_mark: |  An identifier issued by an official registrar that identifies the buyer's tax representative as a legal entity or legal person
 | legalOrgType | string | :heavy_check_mark: |  The identifier for the identification scheme of the legal registration of the buyer's tax representative. If the identification scheme is used, it must be selected from ISO/IEC 6523 list
 | legalOrgName | string | :heavy_check_mark: |  A name by which the buyer's tax representative is known, if different from the buyer's tax representative name (also known as the company name)
 
@@ -1514,7 +1514,7 @@ public function setDocumentBuyerTaxRepresentativeContact(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactPersonName | string | :heavy_check_mark: | __BT-X-369, From EXTENDED__ Such as personal name, name of contact person or department or office
-| contactDepartmentName | string | :heavy_check_mark: | __BT-X-370, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted.
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-370, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted
 | contactPhoneNo | string | :heavy_check_mark: | __BT-X-372, From EXTENDED__ A telephone number for the contact point
 | contactFaxNo | string | :heavy_check_mark: | __BT-X-373, From EXTENDED__ A fax number of the contact point
 | contactEmailAddress | string | :heavy_check_mark: | __BT-X-374, From EXTENDED__ An e-mail address of the contact point
@@ -1548,7 +1548,7 @@ public function addDocumentBuyerTaxRepresentativeContact(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | contactPersonName | string | :heavy_check_mark: | __BT-X-369, From EXTENDED__ Such as personal name, name of contact person or department or office
-| contactDepartmentName | string | :heavy_check_mark: | __BT-X-370, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted.
+| contactDepartmentName | string | :heavy_check_mark: | __BT-X-370, From EXTENDED__ If a contact person is specified, either the name or the department must be transmitted
 | contactPhoneNo | string | :heavy_check_mark: | __BT-X-372, From EXTENDED__ A telephone number for the contact point
 | contactFaxNo | string | :heavy_check_mark: | __BT-X-373, From EXTENDED__ A fax number of the contact point
 | contactEmailAddress | string | :heavy_check_mark: | __BT-X-374, From EXTENDED__ An e-mail address of the contact point
@@ -1608,8 +1608,8 @@ public function addDocumentProductEndUserGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | __BT-X-127, From EXTENDED__ The identifier is uniquely assigned to a party by a global registration organization.
-| globalIDType | string | :heavy_check_mark: | __BT-X-127-0, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-X-127, From EXTENDED__ The identifier is uniquely assigned to a party by a global registration organization
+| globalIDType | string | :heavy_check_mark: | __BT-X-127-0, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -1855,7 +1855,7 @@ public function addDocumentShipToGlobalId(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | __BT-71-0, From BASIC WL__ Global identifier of the goods recipient
-| globalIDType | string | :heavy_check_mark: | __BT-71-1, From BASIC WL__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalIDType | string | :heavy_check_mark: | __BT-71-1, From BASIC WL__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -2101,7 +2101,7 @@ public function addDocumentUltimateShipToGlobalId(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | __BT-X-163, From EXTENDED__ Global identifier of the different end recipient
-| globalIDType | string | :heavy_check_mark: | __BT-X-163-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalIDType | string | :heavy_check_mark: | __BT-X-163-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -2347,7 +2347,7 @@ public function addDocumentShipFromGlobalId(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | __BT-X-182, From EXTENDED__ Global identifier of the goods recipient
-| globalIDType | string | :heavy_check_mark: | __BT-X-182-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalIDType | string | :heavy_check_mark: | __BT-X-182-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -2593,7 +2593,7 @@ public function addDocumentInvoicerGlobalId(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | __BT-X-206, From EXTENDED__ Global identifier of the goods recipient
-| globalIDType | string | :heavy_check_mark: | __BT-X-206-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalIDType | string | :heavy_check_mark: | __BT-X-206-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -2839,7 +2839,7 @@ public function addDocumentInvoiceeGlobalId(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | __BT-X-225, From EXTENDED__ Global identification number
-| globalIDType | string | :heavy_check_mark: | __BT-X-225-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalIDType | string | :heavy_check_mark: | __BT-X-225-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -3087,7 +3087,7 @@ public function addDocumentPayeeGlobalId(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | __BT-60-0, From BASIC WL__ Global identification number
-| globalIDType | string | :heavy_check_mark: | __BT-60-1, From BASIC WL__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalIDType | string | :heavy_check_mark: | __BT-60-1, From BASIC WL__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -3422,8 +3422,8 @@ public function addDocumentAdditionalReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerAssignedId | string | :x: | __BT-122, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
-| typeCode | string | :x: | __BT-122-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the<br/>document on which the invoice is based - Code 50 "Price / sales catalog response"<br/>is used to reference the tender or the lot - Code 130 "invoice data sheet" is used<br/>to reference an identifier for an object specified by the seller.
+| issuerAssignedId | string | :x: | __BT-122, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based
+| typeCode | string | :x: | __BT-122-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)<br/>- Code 916 "reference paper" is used to reference the identification of the<br/>document on which the invoice is based - Code 50 "Price / sales catalog response"<br/>is used to reference the tender or the lot - Code 130 "invoice data sheet" is used<br/>to reference an identifier for an object specified by the seller
 | uriId | string | :heavy_check_mark: | __BT-124, From EN 16931__ A means of locating the resource, including the primary access method intended for it, e.g. http:// or ftp://. The storage location of the external document must be used if the buyer requires further information as<br/>supporting documents for the invoiced amounts. External documents are not part of the invoice. Invoice processing should be possible without access to external documents. Access to external documents can entail certain risks.
 | name | mixed | :x: | __BT-123, From EN 16931__ A description of the document, e.g. Hourly billing, usage or consumption report, etc.
 | refTypeCode | string | :heavy_check_mark: | __BT-18-1, From ENN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
@@ -3544,7 +3544,7 @@ public function addDocumentInvoicedObjectReferenceDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerAssignedId | string | :x: | __BT-18, From EN 16931__ Depending on the application, this can be a subscription number, a telephone number, a meter reading, a vehicle, a person, etc.
+| issuerAssignedId | string | :x: | __BT-18, From EN 16931__ Depending on the application, this can be a subscription number, a telephone number, a meter reading, a vehicle, a person, etc
 | refTypeCode | string | :x: | __BT-18-1, From ENN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 
 #### Returns
@@ -4043,7 +4043,7 @@ public function addDocumentTax(
 | :------ | :------ | :-----: | :------
 | categoryCode | string | :x: | __BT-118, From BASIC WL__ Coded description of a sales tax category<br/>The following entries from UNTDID 5305 are used (details in<br/>brackets): - Standard rate (sales tax is due according to the<br/>normal procedure) - Goods to be taxed according to the zero rate<br/>(sales tax is charged with a percentage of zero) - Tax exempt<br/>(USt./IGIC/IPSI) - Reversal of the tax liability (the rules for<br/>reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt<br/>for intra-community deliveries of goods (USt./IGIC/IPSI not levied<br/>due to rules on intra-community deliveries) - Free export item, tax<br/>not levied (VAT / IGIC/IPSI not levied due to export outside the<br/>EU) - Services outside the tax scope (sales are not subject to VAT<br/>/ IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax<br/>applies) - IPSI (tax for Ceuta / Melilla) applies. The codes for<br/>the VAT category are as follows: - S = sales tax is due at the<br/>normal rate - Z = goods to be taxed according to the zero rate - E<br/>= tax exempt - AE = reversal of tax liability - K = VAT is not<br/>shown for intra-community deliveries - G = tax not levied due to<br/>export outside the EU - O = Outside the tax scope - L = IGIC<br/>(Canary Islands) - M = IPSI (Ceuta / Melilla)
 | typeCode | string | :x: | __BT-118-0, From BASIC WL__ Coded description of a sales tax category. Note: Fixed value = "VAT"
-| basisAmount | float | :x: | __BT-116, From BASIC WL__ Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
+| basisAmount | float | :x: | __BT-116, From BASIC WL__ Tax base amount, Each sales tax breakdown must show a category-specific tax base amount
 | calculatedAmount | float | :x: | __BT-117, From BASIC WL__ The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying the amount to be taxed according to the sales tax category by the sales tax rate applicable for the sales tax category concerned
 | rateApplicablePercent | float | :heavy_check_mark: | __BT-119, From BASIC WL__ The sales tax rate, expressed as the percentage applicable to the sales tax category in question. Note: The code of the sales tax category and the category-specific sales tax rate must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
 | exemptionReason | string | :heavy_check_mark: | __BT-120, From BASIC WL__ Reason for tax exemption (free text)
@@ -4083,7 +4083,7 @@ public function addDocumentTaxSimple(
 | :------ | :------ | :-----: | :------
 | categoryCode | string | :x: | __BT-118, From BASIC WL__ Coded description of a sales tax category<br/>The following entries from UNTDID 5305 are used (details in<br/>brackets): - Standard rate (sales tax is due according to the<br/>normal procedure) - Goods to be taxed according to the zero rate<br/>(sales tax is charged with a percentage of zero) - Tax exempt<br/>(USt./IGIC/IPSI) - Reversal of the tax liability (the rules for<br/>reversing the tax liability at USt./IGIC/IPSI apply) - VAT exempt<br/>for intra-community deliveries of goods (USt./IGIC/IPSI not levied<br/>due to rules on intra-community deliveries) - Free export item, tax<br/>not levied (VAT / IGIC/IPSI not levied due to export outside the<br/>EU) - Services outside the tax scope (sales are not subject to VAT<br/>/ IGIC/IPSI) - Canary Islands general indirect tax (IGIC tax<br/>applies) - IPSI (tax for Ceuta / Melilla) applies. The codes for<br/>the VAT category are as follows: - S = sales tax is due at the<br/>normal rate - Z = goods to be taxed according to the zero rate - E<br/>= tax exempt - AE = reversal of tax liability - K = VAT is not<br/>shown for intra-community deliveries - G = tax not levied due to<br/>export outside the EU - O = Outside the tax scope - L = IGIC<br/>(Canary Islands) - M = IPSI (Ceuta / Melilla)
 | typeCode | string | :x: | __BT-118-0, From BASIC WL__ Coded description of a sales tax category. Note: Fixed value = "VAT"
-| basisAmount | float | :x: | __BT-116, From BASIC WL__ Tax base amount, Each sales tax breakdown must show a category-specific tax base amount.
+| basisAmount | float | :x: | __BT-116, From BASIC WL__ Tax base amount, Each sales tax breakdown must show a category-specific tax base amount
 | calculatedAmount | float | :x: | __BT-117, From BASIC WL__ The total amount to be paid for the relevant VAT category. Note: Calculated by multiplying the amount to be taxed according to the sales tax category by the sales tax rate applicable for the sales tax category concerned
 | rateApplicablePercent | float | :heavy_check_mark: | __BT-119, From BASIC WL__ The sales tax rate, expressed as the percentage applicable to the sales tax category in question. Note: The code of the sales tax category and the category-specific sales tax rate must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
 
@@ -4228,7 +4228,7 @@ public function addDocumentPaymentTerm(
 | :------ | :------ | :-----: | :------
 | description | string | :heavy_check_mark: | __BT-20, From _BASIC WL__ A text description of the payment terms that apply to the payment amount due (including a description of possible penalties). Note: This element can contain multiple lines and multiple conditions.
 | dueDate | DateTimeInterface | :heavy_check_mark: | __BT-9, From BASIC WL__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT-20.
-| directDebitMandateID | string | :heavy_check_mark: | __BT-89, From BASIC WL__ Unique identifier assigned by the payee to reference the direct debit authorization.
+| directDebitMandateID | string | :heavy_check_mark: | __BT-89, From BASIC WL__ Unique identifier assigned by the payee to reference the direct debit authorization
 | partialPaymentAmount | float | :heavy_check_mark: | __BT-X-275, From EXTENDED__ Amount of the partial payment
 
 #### Returns
@@ -4337,7 +4337,7 @@ public function addDocumentPaymentTermXRechnung(
 | paymentDiscountPercents | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount percents (array of decimal)
 | paymentDiscountBaseAmounts | array | :x: | __BT-20, BR-DE-18, From _EN 16931 XRECHNUNG__ Array of Payment discount base amounts (array of decimal)
 | dueDate | DateTimeInterface | :heavy_check_mark: | __BT-9, From EN 16931 XRECHNUNG__ The date by which payment is due Note: The payment due date reflects the net payment due date. In the case of partial payments, this indicates the first due date of a net payment. The corresponding description of more complex payment terms can be given in BT-20.
-| directDebitMandateID | string | :heavy_check_mark: | __BT-89, From EN 16931 XRECHNUNG__ Unique identifier assigned by the payee to reference the direct debit authorization.
+| directDebitMandateID | string | :heavy_check_mark: | __BT-89, From EN 16931 XRECHNUNG__ Unique identifier assigned by the payee to reference the direct debit authorization
 
 #### Returns
 
@@ -4455,7 +4455,7 @@ public function addNewPosition(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | lineid | string | :x: | __BT-126, From BASIC__ Identification of the invoice item
-| lineStatusCode | string | :heavy_check_mark: | __BT-X-7, From EXTENDED__ Indicates whether the invoice item contains prices that must be taken into account when calculating the invoice amount or whether only information is included.
+| lineStatusCode | string | :heavy_check_mark: | __BT-X-7, From EXTENDED__ Indicates whether the invoice item contains prices that must be taken into account when calculating the invoice amount or whether only information is included
 | lineStatusReasonCode | string | :heavy_check_mark: | __BT-X-8, From EXTENDED__ Adds the type to specify whether the invoice line is:<br/><br/>- DETAIL: detail (normal position)<br/>- GROUP: Subtotal<br/>- INFORMATION: Information only
 
 #### Returns
@@ -4488,7 +4488,7 @@ public function addNewTextPosition(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | lineid | string | :x: | __BT-126, From BASIC__ Identification of the invoice item
-| lineStatusCode | string | :heavy_check_mark: | __BT-X-7, From EXTENDED__ Indicates whether the invoice item contains prices that must be taken into account when calculating the invoice amount or whether only information is included.
+| lineStatusCode | string | :heavy_check_mark: | __BT-X-7, From EXTENDED__ Indicates whether the invoice item contains prices that must be taken into account when calculating the invoice amount or whether only information is included
 | lineStatusReasonCode | string | :heavy_check_mark: | __BT-X-8, From EXTENDED__ Adds the type to specify whether the invoice line is:
 
 #### Returns
@@ -4556,7 +4556,7 @@ public function setDocumentPositionProductDetails(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | name | string | :x: | __BT-153, From BASIC__ A name of the item (item name)
-| description | string | :heavy_check_mark: | __BT-154, From EN 16931__ A description of the item, the item description makes it possible to describe the item and its properties in more detail than is possible with the item name.
+| description | string | :heavy_check_mark: | __BT-154, From EN 16931__ A description of the item, the item description makes it possible to describe the item and its properties in more detail than is possible with the item name
 | sellerAssignedID | string | :heavy_check_mark: | __BT-155, From EN 16931__ An identifier assigned to the item by the seller
 | buyerAssignedID | string | :heavy_check_mark: | __BT-156, From EN 16931__ An identifier assigned to the item by the buyer. The article number of the buyer is a clear, bilaterally agreed identification of the product. It can, for example, be the customer article number or the article number assigned by the manufacturer.
 | globalIDType | string | :heavy_check_mark: | __BT-157-1, From BASIC__ The scheme for $globalID
@@ -4631,7 +4631,7 @@ public function addDocumentPositionProductClassification(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | classCode | string | :x: | __BT-158, From EN 16931__ Item classification identifier. Classification codes are used for grouping similar items that can serve different purposes, such as public procurement (according to the Common Procurement Vocabulary ([CPV]), e-commerce (UNSPSC), etc.
-| className | string | :heavy_check_mark: | __BT-X-138, From EXTENDED__ Name with which an article can be classified according to type or quality.
+| className | string | :heavy_check_mark: | __BT-X-138, From EXTENDED__ Name with which an article can be classified according to type or quality
 | listId | string | :heavy_check_mark: | __BT-158-1, From EN 16931__ The identifier for the identification scheme of the item classification identifier. The identification scheme must be selected from the entries in UNTDID 7143 [6].
 | listVersionId | string | :heavy_check_mark: | __BT-158-2, From EN 16931__ The version of the identification scheme
 
@@ -4730,7 +4730,7 @@ public function setDocumentPositionSellerOrderReferencedDocument(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | issuerAssignedId | string | :x: | __BT-X-537, From EXTENDED__ Document number of a sales order reference
-| lineId | string | :x: | __BT-X-538, From EXTENDED__ An identifier for a position within a sales order.
+| lineId | string | :x: | __BT-X-538, From EXTENDED__ An identifier for a position within a sales order
 | issueDate | DateTimeInterface | :heavy_check_mark: | __BT-X-539, From EXTENDED__ Date of sales order
 
 #### Returns
@@ -4856,7 +4856,7 @@ public function addDocumentPositionAdditionalReferencedDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerAssignedId | string | :x: | __BT-X-27, From EXTENDED__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| issuerAssignedId | string | :x: | __BT-X-27, From EXTENDED__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based
 | typeCode | string | :x: | __BT-X-30, From EXTENDED__ Type of referenced document (See codelist UNTDID 1001)
 | uriId | string | :heavy_check_mark: | __BT-X-28, From EXTENDED__ The Uniform Resource Locator (URL) at which the external document is available. A means of finding the resource including the primary access method intended for it, e.g. http: // or ftp: //. The location of the external document must be used if the buyer needs additional information to support the amounts billed. External documents are not part of the invoice. Access to external documents can involve certain risks.
 | lineId | string | :heavy_check_mark: | __BT-X-29, From EXTENDED__ The referenced position identifier in the additional document
@@ -5130,8 +5130,8 @@ public function addDocumentPositionShipToGlobalId(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| globalID | string | :heavy_check_mark: | __BT-X-49, From EXTENDED__ The identifier is uniquely assigned to a party by a global registration organization.
-| globalIDType | string | :heavy_check_mark: | __BT-X-49-0, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalID | string | :heavy_check_mark: | __BT-X-49, From EXTENDED__ The identifier is uniquely assigned to a party by a global registration organization
+| globalIDType | string | :heavy_check_mark: | __BT-X-49-0, From EXTENDED__ If the identifier is used for the identification scheme, it must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -5353,7 +5353,7 @@ public function addDocumentPositionUltimateShipToGlobalId(
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | globalID | string | :heavy_check_mark: | __BT-X-68, From EXTENDED__ Global identifier of the parfty
-| globalIDType | string | :heavy_check_mark: | __BT-X-68-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency.
+| globalIDType | string | :heavy_check_mark: | __BT-X-68-0, From EXTENDED__ Type of global identification number, must be selected from the entries in the list published by the ISO / IEC 6523 Maintenance Agency
 
 #### Returns
 
@@ -5757,7 +5757,7 @@ public function setDocumentPositionLineSummation(float $lineTotalAmount): horsto
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| lineTotalAmount | float | :x: | __BT-131, From BASIC__ The total amount of the invoice item.
+| lineTotalAmount | float | :x: | __BT-131, From BASIC__ The total amount of the invoice item
 
 #### Returns
 
@@ -5858,7 +5858,7 @@ public function addDocumentPositionAdditionalReferencedDocumentObj(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerAssignedId | string | :x: | __BT-128, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| issuerAssignedId | string | :x: | __BT-128, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based
 | typeCode | string | :x: | __BT-128-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)
 | refTypeCode | string | :heavy_check_mark: | __BT-128-1, From EN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 
@@ -5888,7 +5888,7 @@ public function addDocumentPositionAdditionalReferencedObjDocument(
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| issuerAssignedId | string | :x: | __BT-128, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based.
+| issuerAssignedId | string | :x: | __BT-128, From EN 16931__ The identifier of the tender or lot to which the invoice relates, or an identifier specified by the seller for an object on which the invoice is based, or an identifier of the document on which the invoice is based
 | typeCode | string | :x: | __BT-128-0, From EN 16931__ Type of referenced document (See codelist UNTDID 1001)
 | refTypeCode | string | :heavy_check_mark: | __BT-128-1, From EN 16931__ The identifier for the identification scheme of the identifier of the item invoiced. If it is not clear to the recipient which scheme is used for the identifier, an identifier of the scheme should be used, which must be selected from UNTDID 1153 in accordance with the code list entries.
 

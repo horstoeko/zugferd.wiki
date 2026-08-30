@@ -40,7 +40,7 @@ public function getProfileDefinition(): array
 
 #### Returns
 
-Returns a value of type __\ZugferdProfileDefinition|array{}__
+Returns a value of type __array{}|\ZugferdProfileDefinition__
 
 ### getProfileDefinitionParameter
 
@@ -77,7 +77,7 @@ _Deserialize XML content to internal invoice object_
 ```php
 public function deserialize(
   mixed $xmlContent,
-): \horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice
+): \CrossIndustryInvoice|\entities\basicwl\rsm\CrossIndustryInvoice|\entities\en16931\rsm\CrossIndustryInvoice|\entities\extended\rsm\CrossIndustryInvoice|\entities\minimum\rsm\CrossIndustryInvoice
 {
 }
 
@@ -90,7 +90,7 @@ public function deserialize(
 
 #### Returns
 
-Returns a value of type __\horstoeko\zugferd\entities\basic\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\basicwl\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\en16931\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\extended\rsm\CrossIndustryInvoice|\horstoeko\zugferd\entities\minimum\rsm\CrossIndustryInvoice__
+Returns a value of type __\CrossIndustryInvoice|\entities\basicwl\rsm\CrossIndustryInvoice|\entities\en16931\rsm\CrossIndustryInvoice|\entities\extended\rsm\CrossIndustryInvoice|\entities\minimum\rsm\CrossIndustryInvoice__
 
 ### serializeAsXml
 

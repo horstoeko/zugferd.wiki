@@ -45,6 +45,26 @@ if ($kositValidator->hasValidationErrors()) {
 
 ## Methods
 
+### __construct
+
+#### Summary
+
+_Constructor_
+
+#### Signature
+
+```php
+public function __construct(mixed $document = null): void
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| document | mixed | :x: |
+
 ### fromString <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -94,26 +114,6 @@ public static function fromZugferdDocument(
 #### Returns
 
 Returns a value of type __\ZugferdKositValidator__
-
-### __construct
-
-#### Summary
-
-_Constructor_
-
-#### Signature
-
-```php
-public function __construct(mixed $document = null): void
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| document | mixed | :x: |
 
 ### setDocument
 
