@@ -108,7 +108,7 @@ public static function createNew(int $profileId): horstoeko\zugferd\ZugferdDocum
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### initNewDocument
 
@@ -129,7 +129,7 @@ public function initNewDocument(): horstoeko\zugferd\ZugferdDocumentBuilder
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### getContent
 

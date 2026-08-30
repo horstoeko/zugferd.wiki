@@ -105,7 +105,7 @@ _Generates the final document_
 #### Signature
 
 ```php
-public function generateDocument(): static
+public function generateDocument(): self
 {
 }
 
@@ -113,7 +113,7 @@ public function generateDocument(): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### saveDocument
 
@@ -124,7 +124,7 @@ _Saves the generated PDF document to a file_
 #### Signature
 
 ```php
-public function saveDocument(string $toFilename): static
+public function saveDocument(string $toFilename): self
 {
 }
 
@@ -137,7 +137,7 @@ public function saveDocument(string $toFilename): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### saveDocumentInline
 
@@ -191,7 +191,7 @@ _Sets an additional creator tool (e.g. the ERP software that called the PHP libr
 #### Signature
 
 ```php
-public function setAdditionalCreatorTool(string $additionalCreatorTool): static
+public function setAdditionalCreatorTool(string $additionalCreatorTool): self
 {
 }
 
@@ -204,7 +204,7 @@ public function setAdditionalCreatorTool(string $additionalCreatorTool): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### setAttachmentRelationshipType
 
@@ -215,7 +215,7 @@ _Set the type of relationship for the XML attachment. Allowed<br/>types are 'Dat
 #### Signature
 
 ```php
-public function setAttachmentRelationshipType(string $relationshipType): static
+public function setAttachmentRelationshipType(string $relationshipType): self
 {
 }
 
@@ -228,7 +228,7 @@ public function setAttachmentRelationshipType(string $relationshipType): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### setAttachmentRelationshipTypeToData
 
@@ -239,7 +239,7 @@ _Set the type of relationship for the XML attachment to "Data"_
 #### Signature
 
 ```php
-public function setAttachmentRelationshipTypeToData(): static
+public function setAttachmentRelationshipTypeToData(): self
 {
 }
 
@@ -247,7 +247,7 @@ public function setAttachmentRelationshipTypeToData(): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### setAttachmentRelationshipTypeToAlternative
 
@@ -258,7 +258,7 @@ _Set the type of relationship for the XML attachment to "Alternative"_
 #### Signature
 
 ```php
-public function setAttachmentRelationshipTypeToAlternative(): static
+public function setAttachmentRelationshipTypeToAlternative(): self
 {
 }
 
@@ -266,7 +266,7 @@ public function setAttachmentRelationshipTypeToAlternative(): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### setAttachmentRelationshipTypeToSource
 
@@ -277,7 +277,7 @@ _Set the type of relationship for the XML attachment to "Source"_
 #### Signature
 
 ```php
-public function setAttachmentRelationshipTypeToSource(): static
+public function setAttachmentRelationshipTypeToSource(): self
 {
 }
 
@@ -285,7 +285,7 @@ public function setAttachmentRelationshipTypeToSource(): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### attachAdditionalFileByRealFile
 
@@ -300,7 +300,7 @@ public function attachAdditionalFileByRealFile(
   string $fullFilename,
   string $displayName = '',
   string $relationshipType = '',
-): static
+): self
 {
 }
 
@@ -315,7 +315,7 @@ public function attachAdditionalFileByRealFile(
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### attachAdditionalFileByContent
 
@@ -331,7 +331,7 @@ public function attachAdditionalFileByContent(
   string $filename,
   string $displayName = '',
   string $relationshipType = '',
-): static
+): self
 {
 }
 
@@ -347,7 +347,7 @@ public function attachAdditionalFileByContent(
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### setDeterministicModeEnabled
 
@@ -358,7 +358,7 @@ _Set the the deterministic mode. This mode should only be used<br/>for testing p
 #### Signature
 
 ```php
-public function setDeterministicModeEnabled(bool $deterministicModeEnabled): static
+public function setDeterministicModeEnabled(bool $deterministicModeEnabled): self
 {
 }
 
@@ -371,7 +371,7 @@ public function setDeterministicModeEnabled(bool $deterministicModeEnabled): sta
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### setAuthorTemplate
 
@@ -382,7 +382,7 @@ _Set the template for the author meta information_
 #### Signature
 
 ```php
-public function setAuthorTemplate(string $authorTemplate): static
+public function setAuthorTemplate(string $authorTemplate): self
 {
 }
 
@@ -395,7 +395,7 @@ public function setAuthorTemplate(string $authorTemplate): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### setKeywordTemplate
 
@@ -406,7 +406,7 @@ _Set the template for the keyword meta information_
 #### Signature
 
 ```php
-public function setKeywordTemplate(string $keywordTemplate): static
+public function setKeywordTemplate(string $keywordTemplate): self
 {
 }
 
@@ -419,7 +419,7 @@ public function setKeywordTemplate(string $keywordTemplate): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### setTitleTemplate
 
@@ -430,7 +430,7 @@ _Set the template for the title meta information_
 #### Signature
 
 ```php
-public function setTitleTemplate(string $titleTemplate): static
+public function setTitleTemplate(string $titleTemplate): self
 {
 }
 
@@ -443,7 +443,7 @@ public function setTitleTemplate(string $titleTemplate): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### setSubjectTemplate
 
@@ -454,7 +454,7 @@ _Set the template for the subject meta information_
 #### Signature
 
 ```php
-public function setSubjectTemplate(string $subjectTemplate): static
+public function setSubjectTemplate(string $subjectTemplate): self
 {
 }
 
@@ -467,7 +467,7 @@ public function setSubjectTemplate(string $subjectTemplate): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
 
 ### setMetaInformationCallback
 
@@ -478,7 +478,7 @@ _Set the user defined callback for generating custom meta information_
 #### Signature
 
 ```php
-public function setMetaInformationCallback(?callable $callback = null): static
+public function setMetaInformationCallback(?callable $callback = null): self
 {
 }
 
@@ -491,4 +491,4 @@ public function setMetaInformationCallback(?callable $callback = null): static
 
 #### Returns
 
-Returns a value of type __static__
+Returns a value of type __self__
