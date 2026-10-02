@@ -99,8 +99,10 @@ $document->addDocumentSellerGlobalId("4000001123452", "0088");
 $document->addDocumentSellerTaxRegistration("FC", "201/113/40209");
 $document->addDocumentSellerTaxRegistration("VA", "DE123456789");
 $document->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "München", "DE");
-$document->setDocumentSellerContact("Heinz Müller", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de");
+$document->setDocumentSellerContact("Heinz Müller", null, "+49-111-2222222", "+49-111-3333333","info@lieferant.de");
 ```
+
+For EN 16931-compliant CII output, the person name and department name of a contact are alternatives, not cumulative fields. For the seller, `contactPersonName` and `contactDepartmentName` both represent the seller contact point (BT-41) and must not be populated together (CII-SR-465). The same applies to the buyer contact point (BT-56) under CII-SR-466. The library deliberately does not choose a precedence between the two values; the application must decide which representation is appropriate.
 
 These calls will render
 
@@ -111,7 +113,6 @@ These calls will render
     <ram:Name>Lieferant GmbH</ram:Name>
     <ram:DefinedTradeContact>
         <ram:PersonName>Heinz Müller</ram:PersonName>
-        <ram:DepartmentName>Buchhaltung</ram:DepartmentName>
         <ram:TelephoneUniversalCommunication>
         <ram:CompleteNumber>+49-111-2222222</ram:CompleteNumber>
         <ram:URIID>info@lieferant.de</ram:URIID>
@@ -168,7 +169,7 @@ $document
     ->addDocumentSellerTaxRegistration("FC", "201/113/40209")
     ->addDocumentSellerTaxRegistration("VA", "DE123456789")
     ->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "München", "DE")
-    ->setDocumentSellerContact("Heinz Mükker", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
+    ->setDocumentSellerContact("Heinz Mükker", null, "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
     ->writeFile(dirname(__FILE__) . "/factur-x.xml");
 ```
 
@@ -209,7 +210,7 @@ $document
     ->addDocumentSellerTaxRegistration("FC", "201/113/40209")
     ->addDocumentSellerTaxRegistration("VA", "DE123456789")
     ->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "München", "DE")
-    ->setDocumentSellerContact("Heinz Mükker", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
+    ->setDocumentSellerContact("Heinz Mükker", null, "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
     ->writeFile(dirname(__FILE__) . "/factur-x.xml");
 ```
 
@@ -237,7 +238,6 @@ $document
         <ram:Name>Lieferant GmbH</ram:Name>
         <ram:DefinedTradeContact>
           <ram:PersonName>Heinz Mükker</ram:PersonName>
-          <ram:DepartmentName>Buchhaltung</ram:DepartmentName>
           <ram:TelephoneUniversalCommunication>
             <ram:CompleteNumber>+49-111-2222222</ram:CompleteNumber>
           </ram:TelephoneUniversalCommunication>
@@ -554,7 +554,7 @@ $document
     ->addDocumentSellerTaxRegistration("FC", "201/113/40209")
     ->addDocumentSellerTaxRegistration("VA", "DE123456789")
     ->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "München", "DE")
-    ->setDocumentSellerContact("Heinz Mükker", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
+    ->setDocumentSellerContact("Heinz Mükker", null, "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
     ->setDocumentBuyer("Kunden AG Mitte", "GE2020211")
     ->setDocumentBuyerReference("34676-342323")
     ->setDocumentBuyerAddress("Kundenstraße 15", "", "", "69876", "Frankfurt", "DE")
@@ -589,7 +589,7 @@ $document
     ->addDocumentSellerTaxRegistration("FC", "201/113/40209")
     ->addDocumentSellerTaxRegistration("VA", "DE123456789")
     ->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "München", "DE")
-    ->setDocumentSellerContact("Heinz Mükker", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
+    ->setDocumentSellerContact("Heinz Mükker", null, "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
     ->setDocumentBuyer("Kunden AG Mitte", "GE2020211")
     ->setDocumentBuyerReference("34676-342323")
     ->setDocumentBuyerAddress("Kundenstraße 15", "", "", "69876", "Frankfurt", "DE")
@@ -624,7 +624,7 @@ $document
     ->addDocumentSellerTaxRegistration("FC", "201/113/40209")
     ->addDocumentSellerTaxRegistration("VA", "DE123456789")
     ->setDocumentSellerAddress("Lieferantenstraße 20", "", "", "80333", "München", "DE")
-    ->setDocumentSellerContact("Heinz Mükker", "Buchhaltung", "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
+    ->setDocumentSellerContact("Heinz Mükker", null, "+49-111-2222222", "+49-111-3333333","info@lieferant.de")
     ->setDocumentBuyer("Kunden AG Mitte", "GE2020211")
     ->setDocumentBuyerReference("34676-342323")
     ->setDocumentBuyerAddress("Kundenstraße 15", "", "", "69876", "Frankfurt", "DE")

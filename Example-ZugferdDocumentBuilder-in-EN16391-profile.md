@@ -116,7 +116,7 @@ $documentBuilder->addDocumentSellerGlobalId('4000001123452', '0088');
 $documentBuilder->addDocumentSellerTaxNumber('201/113/40209');
 $documentBuilder->addDocumentSellerVATRegistrationNumber('DE123456789');
 $documentBuilder->setDocumentSellerAddress('Lieferantenstraße 20', '', '', '80333', 'München', ZugferdCountryCodes::GERMANY);
-$documentBuilder->setDocumentSellerContact('H. Müller', 'Verkauf', '+49-111-2222222', '+49-111-3333333', 'hm@lieferant.de');
+$documentBuilder->setDocumentSellerContact('H. Müller', null, '+49-111-2222222', '+49-111-3333333', 'hm@lieferant.de');
 $documentBuilder->setDocumentSellerCommunication(ZugferdElectronicAddressScheme::UNECE3155_EM, 'sales@lieferant.de');
 ```
 
@@ -125,9 +125,11 @@ The buyer (customer) details are also an important part of the invoice.
 ```php
 $documentBuilder->setDocumentBuyer('Kunden AG Mitte', 'GE2020211');
 $documentBuilder->setDocumentBuyerAddress('Kundenstraße 15', '', '', '69876', 'Frankfurt', ZugferdCountryCodes::GERMANY);
-$documentBuilder->setDocumentBuyerContact('H. Meier', 'Einkauf', '+49-333-4444444', '+49-333-5555555', 'hm@kunde.de');
+$documentBuilder->setDocumentBuyerContact('H. Meier', null, '+49-333-4444444', '+49-333-5555555', 'hm@kunde.de');
 $documentBuilder->setDocumentBuyerCommunication(ZugferdElectronicAddressScheme::UNECE3155_EM, 'purchase@kunde.de');
 ```
+
+For EN 16931-compliant CII output, the person name and department name of a contact are alternatives, not cumulative fields. For the seller, `contactPersonName` and `contactDepartmentName` both represent the seller contact point (BT-41) and must not be populated together (CII-SR-465). The same applies to the buyer contact point (BT-56) under CII-SR-466. The library deliberately does not choose a precedence between the two values; the application must decide which representation is appropriate.
 
 You can specify a different payee. It is possible to enter a postal address and
 a contact, but some validators issue a warning.
@@ -288,11 +290,11 @@ $documentBuilder->addDocumentSellerGlobalId('4000001123452', '0088');
 $documentBuilder->addDocumentSellerTaxNumber('201/113/40209');
 $documentBuilder->addDocumentSellerVATRegistrationNumber('DE123456789');
 $documentBuilder->setDocumentSellerAddress('Lieferantenstraße 20', '', '', '80333', 'München', ZugferdCountryCodes::GERMANY);
-$documentBuilder->setDocumentSellerContact('H. Müller', 'Verkauf', '+49-111-2222222', '+49-111-3333333', 'hm@lieferant.de');
+$documentBuilder->setDocumentSellerContact('H. Müller', null, '+49-111-2222222', '+49-111-3333333', 'hm@lieferant.de');
 $documentBuilder->setDocumentSellerCommunication(ZugferdElectronicAddressScheme::UNECE3155_EM, 'sales@lieferant.de');
 $documentBuilder->setDocumentBuyer('Kunden AG Mitte', 'GE2020211');
 $documentBuilder->setDocumentBuyerAddress('Kundenstraße 15', '', '', '69876', 'Frankfurt', ZugferdCountryCodes::GERMANY);
-$documentBuilder->setDocumentBuyerContact('H. Meier', 'Einkauf', '+49-333-4444444', '+49-333-5555555', 'hm@kunde.de');
+$documentBuilder->setDocumentBuyerContact('H. Meier', null, '+49-333-4444444', '+49-333-5555555', 'hm@kunde.de');
 $documentBuilder->setDocumentBuyerCommunication(ZugferdElectronicAddressScheme::UNECE3155_EM, 'purchase@kunde.de');
 $documentBuilder->setDocumentPayee('Kunden AG Zahlungsdienstleistung');
 $documentBuilder->setDocumentBuyerOrderReferencedDocument('PO-2024-0003324');
