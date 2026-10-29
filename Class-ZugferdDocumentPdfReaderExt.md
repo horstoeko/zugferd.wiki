@@ -170,7 +170,7 @@ public static function getAdditionalDocumentContentsFromFile(string $pdfFilename
 
 #### Returns
 
-Returns a value of type __array<int,array{type: int, content: string, filename: string, mimetype: string}>__
+Returns a value of type __array<int, array{type: int, content: string, filename: string, mimetype: string}>__
 
 ### getAdditionalDocumentContentsFromContent <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -194,7 +194,7 @@ public static function getAdditionalDocumentContentsFromContent(string $pdfConte
 
 #### Returns
 
-Returns a value of type __array<int,array{type: int, content: string, filename: string, mimetype: string}>__
+Returns a value of type __array<int, array{type: int, content: string, filename: string, mimetype: string}>__
 
 ### resolveInvoiceDocumentReader
 
@@ -251,4 +251,4 @@ public function resolveAdditionalDocumentContents(): array
 
 #### Returns
 
-Returns a value of type __array<int,array{type: int, content: string, filename: string, mimetype: string}>__
+Returns a value of type __array<int, array{type: int, content: string, filename: string, mimetype: string}>__

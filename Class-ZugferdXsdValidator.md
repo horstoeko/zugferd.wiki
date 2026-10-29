@@ -142,4 +142,4 @@ public function validationErrors(): array
 
 #### Returns
 
-Returns a value of type __array<int,string>__
+Returns a value of type __array<int, string>__

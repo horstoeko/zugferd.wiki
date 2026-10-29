@@ -697,6 +697,8 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 _Set detailed information on the seller's contact person_
 
+_For EN 16931-compliant CII output, `$contactPersonName` and `$contactDepartmentName` are alternative CII representations<br/>of the seller contact point (BT-41) and must not both be populated (CII-SR-465). The builder does not apply any precedence._
+
 #### Signature
 
 ```php
@@ -730,6 +732,8 @@ Returns a value of type __\ZugferdDocumentBuilder__
 #### Summary
 
 _Add an (additional) contact to the seller party (EXTENDED Profile only)_
+
+_For EN 16931-compliant CII output, `$contactPersonName` and `$contactDepartmentName` are alternative CII representations<br/>of the seller contact point (BT-41) and must not both be populated (CII-SR-465). The builder does not apply any precedence._
 
 #### Signature
 
@@ -1023,6 +1027,8 @@ Returns a value of type __\ZugferdDocumentBuilder__
 
 _Set contact of the buyer party_
 
+_For EN 16931-compliant CII output, `$contactPersonName` and `$contactDepartmentName` are alternative CII representations<br/>of the buyer contact point (BT-56) and must not both be populated (CII-SR-466). The builder does not apply any precedence._
+
 #### Signature
 
 ```php
@@ -1056,6 +1062,8 @@ Returns a value of type __\ZugferdDocumentBuilder__
 #### Summary
 
 _Add an (additional) contact to the buyer party contact person (EXTENDED Profile only)_
+
+_For EN 16931-compliant CII output, `$contactPersonName` and `$contactDepartmentName` are alternative CII representations<br/>of the buyer contact point (BT-56) and must not both be populated (CII-SR-466). The builder does not apply any precedence._
 
 #### Signature
 
@@ -5667,9 +5675,9 @@ public function addDocumentPositionTax(
 | categoryCode | string | :x: | __BT-151, From BASIC__ Coded description of a sales tax category
 | typeCode | string | :x: | __BT-151-0, From BASIC__ In EN 16931 only the tax type “sales tax” with the code “VAT” is supported. Should other types of tax be specified, such as an insurance tax or a mineral oil tax the EXTENDED profile must be used. The code for the tax type must then be taken from the code list UNTDID 5153.
 | rateApplicablePercent | float | :heavy_check_mark: | __BT-152, From BASIC__ The VAT rate applicable to the item invoiced and expressed as a percentage. Note: The code of the sales tax category and the category-specific sales tax rate  must correspond to one another. The value to be given is the percentage. For example, the value 20 is given for 20% (and not 0.2)
-| calculatedAmount | float | :heavy_check_mark: |  Tax amount. Information only for taxes that are not VAT (Obsolete)
-| exemptionReason | string | :heavy_check_mark: |  Reason for tax exemption (free text) (Obsolete)
-| exemptionReasonCode | string | :heavy_check_mark: |  Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility. (Obsolete)
+| calculatedAmount | float | :heavy_check_mark: | __BT-X-95, From EXTENDED__ Tax amount. Information only for taxes that are not VAT (Obsolete)
+| exemptionReason | string | :heavy_check_mark: | __BT-X-96, From EXTENDED__ Reason for tax exemption (free text) (Obsolete)
+| exemptionReasonCode | string | :heavy_check_mark: | __BT-X-97, From EXTENDED__ Reason given in code form for the exemption of the amount from VAT. Note: Code list issued and maintained by the Connecting Europe Facility. (Obsolete)
 
 #### Returns
 

@@ -527,6 +527,8 @@ Returns a value of type __\ZugferdQuickDescriptor__
 
 _Set contact of the buyer party_
 
+_For EN 16931-compliant CII output, `$name` and `$orgunit` must not both be populated (CII-SR-466).<br/>Since `$name` is mandatory in this convenience method, `$orgunit` must remain null for compliant CII output._
+
 #### Signature
 
 ```php
@@ -658,6 +660,8 @@ Returns a value of type __\ZugferdQuickDescriptor__
 #### Summary
 
 _Set contact of the seller party_
+
+_For EN 16931-compliant CII output, `$name` and `$orgunit` must not both be populated (CII-SR-465).<br/>Since `$name` is mandatory in this convenience method, `$orgunit` must remain null for compliant CII output._
 
 #### Signature
 
@@ -1075,6 +1079,40 @@ public function doAddApplicableTradeTax2(
 #### Returns
 
 Returns a value of type __\ZugferdQuickDescriptor__
+
+### doSetVatExemptionReason
+
+#### Summary
+
+_Set VAT Exceptions_
+
+#### Signature
+
+```php
+public function doSetVatExemptionReason(
+  string $taxCategoryCode,
+  string $taxTypeCode,
+  float $taxPercent,
+  string $taxExemptionReasonCode,
+  string $taxExemptionReason,
+): horstoeko\zugferd\quick\ZugferdQuickDescriptor
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| taxCategoryCode | string | :x: |
+| taxTypeCode | string | :x: |
+| taxPercent | float | :x: |
+| taxExemptionReasonCode | string | :x: |
+| taxExemptionReason | string | :x: |
+
+#### Returns
+
+Returns a value of type __self__
 
 ### doSetPrepaidAmount
 

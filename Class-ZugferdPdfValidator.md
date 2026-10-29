@@ -252,7 +252,7 @@ public function getValidationErrors(): array
 
 #### Returns
 
-Returns a value of type __array<int,string>__
+Returns a value of type __array<int, string>__
 
 ### hasNoValidationErrors
 
@@ -309,7 +309,7 @@ public function getValidationWarnings(): array
 
 #### Returns
 
-Returns a value of type __array<int,string>__
+Returns a value of type __array<int, string>__
 
 ### hasNoValidationWarnings
 
@@ -366,7 +366,7 @@ public function getValidationInformation(): array
 
 #### Returns
 
-Returns a value of type __array<int,string>__
+Returns a value of type __array<int, string>__
 
 ### hasNoValidationInformation
 
@@ -423,7 +423,7 @@ public function getProcessErrors(): array
 
 #### Returns
 
-Returns a value of type __array<int,string>__
+Returns a value of type __array<int, string>__
 
 ### hasNoProcessErrors
 
@@ -480,4 +480,4 @@ public function getProcessOutput(): array
 
 #### Returns
 
-Returns a value of type __array<int,string>__
+Returns a value of type __array<int, string>__

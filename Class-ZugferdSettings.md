@@ -333,7 +333,7 @@ public static function getSpecialDecimalPlacesMaps(): array
 
 #### Returns
 
-Returns a value of type __array<string,int>__
+Returns a value of type __array<string, int>__
 
 ### getSpecialDecimalPlacesMap <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
@@ -668,3 +668,44 @@ public static function getFullXmpMetaDataFilename(): string
 #### Returns
 
 Returns a value of type __string__
+
+### setPdfParserConfig <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+_Set a PdfParser config_
+
+_This is optional, to allow for customization of PdfParser used by<br/>PdfReader.<br/><br/>Example:<br/><br/>```<br/>$config = new Config();<br/>$config->setDecodeMemoryLimit(16 * 1024 * 1024);<br/>$config->setRetainImageContent(false);<br/>ZugferdSettings::setPdfParserConfig($config);<br/>```_
+
+#### Signature
+
+```php
+public static function setPdfParserConfig(Smalot\PdfParser\Config $config): void
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| config | Smalot\PdfParser\Config | :x: | Config object for Smalot\PdfParser
+
+### getPdfParserConfig <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+_Get the PdfParser config_
+
+#### Signature
+
+```php
+public static function getPdfParserConfig(): ?Smalot\PdfParser\Config
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __null|\Config__
